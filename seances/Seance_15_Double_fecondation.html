@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6e78">
+<title>La double fécondation et la pérennité de l'espèce</title>
+<style>
+:root{--teal:#0f6e78;--teal2:#0b5960;--tl:#e0f1f2;--ink:#15242a;--mut:#5a6a70;--line:#d6dfe2;--bg:#eef3f4;--card:#fff;--ok:#1e8a4c;--okl:#e2f4e9;--bad:#c0392b;--badl:#fbe7e5;--vio:#6b46c1;--wat:#1f6fd1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,Arial,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 40px}
+header{padding:14px 4px 8px}
+.eyebrow{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+h1{font-size:22px;line-height:1.15;margin:4px 0 8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.bar{flex:1;height:8px;background:#d9e3e5;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .5s}
+.banner{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6dc;border:1px solid #f0d27a;font-size:14px;display:none}
+.banner b{color:#8a5a00}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 12px;margin:0 -12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tab[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab .ck{display:none;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;line-height:16px;text-align:center}
+.tab.done .ck{display:inline-block}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card h2{font-size:19px;margin:0 0 4px;line-height:1.25}
+.card h3{font-size:16px;margin:12px 0 6px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+.t8{font-size:8px}.t9{font-size:9px}.t10{font-size:10px}.t11{font-size:11px}.t12{font-size:12px}.t13{font-size:13px}.b{font-weight:700}.it{font-style:italic}.mut{fill:#5a6a70}
+.lvl{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:2px 2px 3px}
+.lvl span:last-child{font-weight:600;text-transform:none;letter-spacing:0}
+.svgbox{border:1px solid var(--line);border-radius:12px;background:#fbfdfd;padding:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);margin:10px 2px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.sw{width:14px;height:10px;border-radius:3px;display:inline-block}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row .btn{flex:1 1 auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-top:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--tl);border-color:var(--teal);color:var(--teal2)}
+.stepcard h2 .n{display:inline-block;min-width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:28px;font-size:15px;margin-right:6px;vertical-align:2px;padding:0 6px}
+.actor{color:var(--teal);font-weight:700;font-size:14.5px;margin-bottom:6px}
+ul.pts{margin:6px 0;padding-left:20px}ul.pts li{margin:3px 0}
+.ret{background:var(--tl);border-radius:10px;padding:9px 11px;font-size:14.5px;margin-top:8px}
+.ret b{color:var(--teal2)}
+.box{margin-top:8px;border:1px solid #f1c9c4;background:#fff7f6;border-radius:10px;padding:8px 11px;font-size:14px}
+.warn{margin-top:8px;border-left:4px solid #d4900f;background:#fff8e6;border-radius:8px;padding:8px 11px;font-size:14px}
+details{margin-top:10px;border:1px solid #e4dcf5;border-radius:10px;padding:8px 11px;background:#faf8ff}
+details summary{color:var(--vio);font-weight:700;cursor:pointer;font-size:14.5px}
+details p{margin:6px 0 2px;font-size:14.5px}
+#filmBox{scroll-margin-top:58px;padding:10px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px;margin:5px 0 7px}
+.mini div{border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:11.5px;color:var(--mut);line-height:1.2}
+.mini b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini i{display:block;height:4px;border-radius:3px;margin-top:2px;transition:width .15s}
+.capt{font-size:14px;font-weight:600;color:var(--teal2);background:var(--tl);border-radius:8px;padding:6px 9px;margin-top:6px;min-height:34px;line-height:1.3}
+.goal{background:var(--okl)!important;border-color:#bfe3cc!important}
+.audio{display:none}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.opt.good{background:var(--okl);border-color:var(--ok)}
+.opt.wrong{background:var(--badl);border-color:var(--bad)}
+.fb{border-radius:10px;padding:9px 11px;font-size:14.5px;margin-top:8px;background:var(--tl)}
+.fb.good{background:var(--okl)}.fb.wrong{background:var(--badl)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #edf1f2;font-size:14.5px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--teal);flex:0 0 auto}
+.score{font-size:15px;font-weight:700;margin-top:8px}
+.sent{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:6px 0;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.shake{animation:sh .35s;border-color:var(--bad)!important;background:var(--badl)!important}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.para{background:#f6fafa;border:1px dashed #b9cfd2;border-radius:12px;padding:10px 12px;font-size:15px;min-height:60px}
+.para span{background:var(--okl);border-radius:4px;padding:0 2px}
+.kw{display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;background:#eef2f3;font-size:13px}
+.big{font-size:17px;font-weight:600;margin:6px 0 10px}
+.vf{display:flex;gap:8px}.vf .btn{flex:1}
+.revlist{list-style:none;padding:0;margin:8px 0}
+.revlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f2;font-size:14.5px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef2f3;color:var(--mut)}
+.tag.due{background:#fff1c9;color:#8a5a00}.tag.ok{background:var(--okl);color:var(--ok)}
+.foot{font-size:12.5px;color:var(--mut);margin:16px 4px}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;gap:8px}
+.lab b{color:var(--teal)}
+.seg{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.seg .chip{flex:1;text-align:center}
+.hidden{display:none!important}
+.sn{cursor:pointer}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cats .btn:disabled{opacity:1;color:var(--mut)}
+.cats .btn{font-size:14px;padding:9px 8px;min-height:48px;line-height:1.2}
+.item{font-size:17px;font-weight:600;background:#f6fafa;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 10px;text-align:center}
+.mat{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.mat span{font-size:13px;background:#eef4f5;border-radius:999px;padding:3px 9px}
+ol.steps{margin:6px 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:9px;padding:7px 0;border-bottom:1px solid #edf1f2;font-size:14.5px}
+ol.steps li::before{content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:var(--tl);color:var(--teal2);font-weight:700;text-align:center;line-height:24px;font-size:13px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+table.t th{background:#f1f6f7}
+.num{width:110px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.calc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#f6fafa;border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.6}
+</style>
+</head>
+<body>
+<noscript>Active JavaScript pour utiliser cette animation.</noscript>
+<script>
+"use strict";
+/* petits outils SVG communs */
+const SV={
+ cl:(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),
+ lp:(a,b,t)=>a+(b-a)*t,
+ t:(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${o.c||'t11'}"${o.a?` text-anchor="${o.a}"`:''} fill="${o.f||'#15242a'}"${o.op!==undefined?` opacity="${(+o.op).toFixed(2)}"`:''}>${s}</text>`,
+ arr:(x1,y1,x2,y2,col,w,op)=>{col=col||'#1f6fd1';w=w||2.4;op=op===undefined?1:op;if(op<=.02)return '';const a=Math.atan2(y2-y1,x2-x1),h=4+w*1.6,f=n=>n.toFixed(1);
+   return `<g opacity="${op.toFixed(2)}"><line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2-h*.7*Math.cos(a))}" y2="${f(y2-h*.7*Math.sin(a))}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${f(x2)},${f(y2)} ${f(x2-h*Math.cos(a-.5))},${f(y2-h*Math.sin(a-.5))} ${f(x2-h*Math.cos(a+.5))},${f(y2-h*Math.sin(a+.5))}" fill="${col}"/></g>`;},
+ ld:(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'#555'}" stroke-width=".9"/>`,
+ rnd:(seed)=>{let s=seed;return ()=>{s=(s*9301+49297)%233280;return s/233280;};}
+};
+/* petits insectes schématiques (fiches 71-72) */
+const INS={
+ leg:(x1,y1,x2,y2,c)=>`<path d="M${x1},${y1} L${x2},${y2}" stroke="${c||'#333'}" stroke-width="1.6" stroke-linecap="round"/>`,
+ draw(k,x,y,s=1,rot=0){const g=b=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s})">${b}</g>`;let b='';
+  if(k==='termite'){b+=[-6,0,6].map(dx=>INS.leg(dx,0,dx-4,-12)+INS.leg(dx,0,dx-4,12)).join('')+`<ellipse cx="12" cy="0" rx="6" ry="5" fill="#b9770e"/><ellipse cx="0" cy="0" rx="7" ry="5" fill="#f5deb3" stroke="#b9770e"/><ellipse cx="-14" cy="0" rx="11" ry="7" fill="#fbeed7" stroke="#b9770e"/>`+INS.leg(16,-2,24,-8)+INS.leg(16,2,24,8);}
+  else if(k==='criquet'){b+=`<path d="M-4,2 L-18,-14 L-30,8" fill="none" stroke="#2e7d32" stroke-width="3"/>`+INS.leg(4,2,0,12)+INS.leg(10,2,12,12)+`<ellipse cx="-8" cy="0" rx="22" ry="6" fill="#7cb342" stroke="#33691e"/><path d="M-26,-4 L10,-8 L-22,-10Z" fill="#9ccc65" opacity=".9"/><ellipse cx="16" cy="-1" rx="7" ry="6" fill="#8bc34a" stroke="#33691e"/><circle cx="19" cy="-3" r="1.6" fill="#222"/>`+INS.leg(20,-5,32,-14);}
+  else if(k==='chenille'){for(let i=0;i<7;i++)b+=`<circle cx="${-24+i*8}" cy="${(Math.sin(i)*2).toFixed(1)}" r="6" fill="${i===6?'#5d4037':'#8d6e63'}" stroke="#4e342e"/>`;b+=`<circle cx="26" cy="-2" r="1.5" fill="#fff"/>`;}
+  else if(k==='larve'){b+=`<ellipse cx="0" cy="0" rx="18" ry="11" fill="#fff3d6" stroke="#c49a5a"/>`+[-10,-4,2,8].map(dx=>`<path d="M${dx},-10 q2,10 0,20" fill="none" stroke="#c49a5a"/>`).join('')+`<circle cx="18" cy="0" r="5" fill="#8d6e63"/>`;}
+  else if(k==='fourmi'){b+=[-2,2,6].map(dx=>INS.leg(dx,0,dx-6,-10)+INS.leg(dx,0,dx-6,10)).join('')+`<circle cx="-12" cy="0" r="6" fill="#3e2723"/><circle cx="2" cy="0" r="3.5" fill="#3e2723"/><circle cx="12" cy="0" r="4.5" fill="#3e2723"/>`+INS.leg(15,-2,22,-9)+INS.leg(15,2,22,9);}
+  else if(k==='mouche'){b+=`<ellipse cx="-4" cy="-8" rx="10" ry="5" fill="#d6eaf8" opacity=".85" stroke="#7fb3d5"/><ellipse cx="-4" cy="8" rx="10" ry="5" fill="#d6eaf8" opacity=".85" stroke="#7fb3d5"/><ellipse cx="-4" cy="0" rx="9" ry="5" fill="#a1887f"/><circle cx="8" cy="0" r="5" fill="#c0392b"/>`;}
+  else if(k==='cafard'){b+=[-6,0,6].map(dx=>INS.leg(dx,0,dx-6,-13)+INS.leg(dx,0,dx-6,13)).join('')+`<ellipse cx="0" cy="0" rx="17" ry="9" fill="#6d4c41" stroke="#3e2723"/><ellipse cx="16" cy="0" rx="5" ry="6" fill="#4e342e"/>`+INS.leg(19,-2,34,-12)+INS.leg(19,2,34,12);}
+  else if(k==='abeille'){b+=`<ellipse cx="-2" cy="-9" rx="9" ry="5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-2" cy="9" rx="9" ry="5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-6" cy="0" rx="11" ry="7" fill="#f4c430"/><path d="M-10,-6 v12 M-4,-7 v14" stroke="#222" stroke-width="2.5"/><circle cx="8" cy="0" r="5" fill="#222"/>`;}
+  else if(k==='coccinelle'){b+=INS.leg(-4,0,-8,-10)+INS.leg(-4,0,-8,10)+INS.leg(3,0,3,-11)+INS.leg(3,0,3,11)+`<circle cx="0" cy="0" r="10" fill="#e53935" stroke="#7f0000"/><path d="M-10,0 H10" stroke="#222"/><circle cx="-4" cy="-4" r="2" fill="#222"/><circle cx="-4" cy="4" r="2" fill="#222"/><circle cx="4" cy="-5" r="2" fill="#222"/><circle cx="4" cy="5" r="2" fill="#222"/><circle cx="11" cy="0" r="4" fill="#222"/>`;}
+  else if(k==='puceron'){b+=`<ellipse cx="0" cy="0" rx="6" ry="4" fill="#9ccc65" stroke="#558b2f"/>`;}
+  else if(k==='guepe'){b+=`<ellipse cx="-2" cy="-7" rx="8" ry="3.5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-2" cy="7" rx="8" ry="3.5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-8" cy="0" rx="7" ry="3.5" fill="#212121"/><circle cx="2" cy="0" r="2.5" fill="#212121"/><circle cx="7" cy="0" r="3" fill="#ff8f00"/>`;}
+  else if(k==='cochenille'){b+=`<ellipse cx="0" cy="0" rx="7" ry="5" fill="#fafafa" stroke="#bdbdbd"/><path d="M-6,-3 h12 M-6,0 h12 M-6,3 h12" stroke="#e0e0e0"/>`;}
+  else if(k==='libellule'){b+=`<ellipse cx="2" cy="-12" rx="6" ry="14" fill="#e1f5fe" opacity=".8" stroke="#81d4fa" transform="rotate(-20 2 -12)"/><ellipse cx="2" cy="12" rx="6" ry="14" fill="#e1f5fe" opacity=".8" stroke="#81d4fa" transform="rotate(20 2 12)"/><rect x="-34" y="-2" width="36" height="4" rx="2" fill="#1e88e5"/><ellipse cx="6" cy="0" rx="6" ry="4" fill="#1565c0"/><circle cx="13" cy="0" r="4" fill="#0d47a1"/>`;}
+  return g(b);}
+};
+/* chaînes de procédés et petites icônes (fiches 69-77) */
+const FL={
+ ic(k,x,y,s=1){const g=b=>`<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`;const P={
+  sun:`<circle r="8" fill="#f4c430"/>`+[0,1,2,3,4,5,6,7].map(i=>{const a=i*.785;return `<line x1="${(11*Math.cos(a)).toFixed(1)}" y1="${(11*Math.sin(a)).toFixed(1)}" x2="${(15*Math.cos(a)).toFixed(1)}" y2="${(15*Math.sin(a)).toFixed(1)}" stroke="#e6a800" stroke-width="2"/>`;}).join(''),
+  drop:`<path d="M0,-11 C6,-3 8,2 8,5 A8,8 0 0 1 -8,5 C-8,2 -6,-3 0,-11Z" fill="#5dade2"/>`,
+  flame:`<path d="M0,-12 C8,-2 9,4 6,9 Q0,13 -6,9 C-9,4 -5,-2 0,-12Z" fill="#e67e22"/><path d="M0,-2 C3,3 3,6 0,9 C-3,6 -3,3 0,-2Z" fill="#f9e79f"/>`,
+  snow:[0,1,2].map(i=>`<line x1="${(-11*Math.cos(i*1.047)).toFixed(1)}" y1="${(-11*Math.sin(i*1.047)).toFixed(1)}" x2="${(11*Math.cos(i*1.047)).toFixed(1)}" y2="${(11*Math.sin(i*1.047)).toFixed(1)}" stroke="#2e86c1" stroke-width="2.5" stroke-linecap="round"/>`).join(''),
+  flask:`<path d="M-4,-11 h8 v6 l7,13 q2,4 -3,4 h-16 q-5,0 -3,-4 l7,-13z" fill="#d6eaf8" stroke="#2e86c1" stroke-width="1.5"/><path d="M-8,3 h16 l3,6 q1,3 -3,3 h-16 q-4,0 -3,-3z" fill="#8e44ad" opacity=".6"/>`,
+  leaf:`<path d="M-10,8 C-10,-8 6,-12 11,-11 C10,2 2,10 -10,8Z" fill="#58d68d" stroke="#1e8449" stroke-width="1.2"/><path d="M-10,8 L6,-6" stroke="#1e8449"/>`,
+  gear:`<circle r="9" fill="#95a5a6"/><circle r="4" fill="#fff"/>`+[0,1,2,3,4,5].map(i=>`<rect x="-2.5" y="-13" width="5" height="6" fill="#95a5a6" transform="rotate(${i*60})"/>`).join(''),
+  money:`<rect x="-12" y="-7" width="24" height="14" rx="2" fill="#a9dfbf" stroke="#1e8449"/><circle r="4" fill="none" stroke="#1e8449"/>`,
+  fungus:`<path d="M-10,0 A10,9 0 0 1 10,0Z" fill="#7d6608"/><rect x="-2.5" y="0" width="5" height="9" fill="#d4ac0d"/><circle cx="-4" cy="-4" r="1.5" fill="#f9e79f"/><circle cx="3" cy="-5" r="1.5" fill="#f9e79f"/>`,
+  mango:`<path d="M-9,-6 C-2,-14 12,-8 10,4 C8,13 -6,13 -10,4 C-12,-1 -11,-4 -9,-6Z" fill="#f5b041" stroke="#ca6f1e" stroke-width="1.2"/><path d="M-2,-11 q3,-5 7,-4" stroke="#1e8449" stroke-width="2" fill="none"/>`,
+  tomato:`<circle r="10" fill="#e74c3c" stroke="#922b21" stroke-width="1.2"/><path d="M-6,-9 L0,-5 L6,-9 L3,-4 L0,-11 L-3,-4Z" fill="#27ae60"/>`,
+  jar:`<rect x="-9" y="-8" width="18" height="20" rx="3" fill="#fadbd8" stroke="#7f8c8d" stroke-width="1.5"/><rect x="-10" y="-12" width="20" height="5" rx="1" fill="#7f8c8d"/><circle cx="-3" cy="3" r="4" fill="#e74c3c"/><circle cx="4" cy="6" r="3.5" fill="#e74c3c"/>`,
+  bottle:`<path d="M-4,-14 h8 v5 l4,5 v18 q0,2 -2,2 h-12 q-2,0 -2,-2 v-18 l4,-5z" fill="#aed6f1" stroke="#2874a6" stroke-width="1.5"/>`,
+  brick:`<rect x="-13" y="-8" width="26" height="16" rx="2" fill="#7f8c8d" stroke="#424949"/><path d="M-13,0 h26 M0,-8 v8 M-6,0 v8 M7,0 v8" stroke="#424949"/>`,
+  paper:`<path d="M-9,-12 h13 l5,5 v19 h-18z" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.3"/><path d="M-5,-4 h10 M-5,0 h10 M-5,4 h7" stroke="#aab7b8"/>`,
+  factory:`<path d="M-13,10 V-2 l7,-5 v5 l7,-5 v5 l7,-5 V10z" fill="#aab7b8" stroke="#566573"/><rect x="8" y="-14" width="4" height="12" fill="#566573"/>`,
+  recycle:[0,1,2].map(i=>`<path d="M0,-11 L8,2" stroke="#27ae60" stroke-width="3.5" fill="none" stroke-linecap="round" transform="rotate(${i*120})"/><polygon points="8,2 2,1 9,-4" fill="#27ae60" transform="rotate(${i*120})"/>`).join(''),
+  wind:`<line x1="0" y1="0" x2="0" y2="14" stroke="#7f8c8d" stroke-width="2"/>`+[0,1,2].map(i=>`<ellipse cx="0" cy="-7" rx="2.5" ry="7" fill="#d5dbdb" stroke="#7f8c8d" transform="rotate(${i*120})"/>`).join(''),
+  wave:`<path d="M-12,0 q3,-5 6,0 t6,0 t6,0 t6,0" stroke="#2e86c1" stroke-width="2.5" fill="none"/><path d="M-12,6 q3,-5 6,0 t6,0 t6,0 t6,0" stroke="#2e86c1" stroke-width="2.5" fill="none"/>`,
+  earth:`<path d="M-13,6 A13,13 0 0 1 13,6Z" fill="#a04000"/><path d="M-8,6 A8,8 0 0 1 8,6Z" fill="#e67e22"/><path d="M-1,-1 q-3,-6 0,-12 M3,-1 q3,-6 0,-12" stroke="#bdc3c7" stroke-width="2" fill="none"/>`,
+  oil:`<path d="M-8,12 v-14 q0,-4 4,-4 h8 q4,0 4,4 v14z" fill="#212f3d"/><rect x="-3" y="-10" width="6" height="4" fill="#212f3d"/>`,
+  bag:`<path d="M-9,-6 h18 l2,17 h-22z" fill="#d6eaf8" stroke="#5d6d7e" stroke-width="1.3"/><path d="M-5,-6 q0,-7 5,-7 q5,0 5,7" fill="none" stroke="#5d6d7e" stroke-width="1.5"/>`,
+  compost:`<path d="M-13,10 L-8,-4 H8 L13,10Z" fill="#6e2c00"/><path d="M-3,-4 q-4,-8 2,-12 M3,-4 q4,-7 -1,-11" stroke="#27ae60" stroke-width="2" fill="none"/>`,
+  tool:`<rect x="-2" y="-2" width="4" height="16" rx="1" fill="#a04000" transform="rotate(-40)"/><path d="M-12,-12 l8,0 l4,4 l-4,4 l-8,0 l3,-4z" fill="#7f8c8d" transform="rotate(-40)"/>`,
+  shop:`<path d="M-13,-4 h26 l-2,-7 h-22z" fill="#e74c3c"/><rect x="-11" y="-4" width="22" height="15" fill="#fdebd0" stroke="#935116"/><rect x="-4" y="2" width="8" height="9" fill="#935116"/>`,
+  bin:`<rect x="-9" y="-8" width="18" height="20" rx="2" fill="#566573"/><rect x="-11" y="-12" width="22" height="4" rx="1" fill="#2c3e50"/>`
+  };return g(P[k]||'');},
+ /* chaîne en zigzag : items [{t,s,ic,c}], n éléments visibles (restent affichés), hl : élément actif */
+ flow(items,n,hl,o={}){const cols=o.cols||3,w=o.w||104,h=o.h||52,gx=o.gx||124,gy=o.gy||74,x0=o.x0||8,y0=o.y0||34;let s='';
+  const pos=i=>{const r=Math.floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;return [x0+cc*gx,y0+r*gy];};
+  items.forEach((it,i)=>{if(i>=n)return;const [x,y]=pos(i),on=i===hl,col=it.c||'#0f6e78';
+   if(i>0){const [px,py]=pos(i-1);if(py===y)s+=SV.arr(px+(x>px?w:0),y+h/2,x+(x>px?0:w),y+h/2,'#7f8c8d',2,1);else s+=SV.arr(px+w/2,py+h,x+w/2,y,'#7f8c8d',2,1);}
+   s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${on?'#fff6d8':'#fff'}" stroke="${col}" stroke-width="${on?3:1.6}"/>`;
+   s+=SV.t(x+8,y+14,String(i+1),{c:'t9 b',f:col});if(it.ic)s+=FL.ic(it.ic,x+w-14,y+15,.8);
+   s+=`<text x="${x+w/2}" y="${y+(it.s?32:35)}" text-anchor="middle" class="t10 b" fill="#15242a">${it.t}</text>`+(it.s?`<text x="${x+w/2}" y="${y+45}" text-anchor="middle" class="t8" fill="#5a6a70">${it.s}</text>`:'');});
+  return s;}
+};
+
+/* ===== Séance 15 · Double fécondation et pérennité de l'espèce ===== */
+const DF={
+ nuc:(x,y,r,fill,st,op=1,lab)=>`<g opacity="${op.toFixed(2)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${st}" stroke-width="1.6"/>${lab?`<text x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" class="t9 b" fill="#fff">${lab}</text>`:''}</g>`,
+ ovule(P){const f=n=>n.toFixed(1),g=P.gr;let s='';
+  // téguments (deviennent le tégument de la graine)
+  s+=`<path d="M180,36 C${f(70-8*g)},40 ${f(52-8*g)},150 ${f(70-6*g)},230 C90,282 150,292 170,292 L170,276 C140,272 104,250 92,212 C78,150 104,64 180,60 Z" fill="${g>.5?'#b98b52':'#e9d6a4'}" stroke="#8a6a2c" stroke-width="2"/>`;
+  s+=`<path d="M180,36 C${f(290+8*g)},40 ${f(308+8*g)},150 ${f(290+6*g)},230 C270,282 210,292 190,292 L190,276 C220,272 256,250 268,212 C282,150 256,64 180,60 Z" fill="${g>.5?'#b98b52':'#e9d6a4'}" stroke="#8a6a2c" stroke-width="2"/>`;
+  s+=`<path d="M180,60 C104,64 78,150 92,212 C104,250 140,272 170,276 L190,276 C220,272 256,250 268,212 C282,150 256,64 180,60Z" fill="#f6efdc" stroke="#c9b48a" stroke-width="1.2"/>`;
+  s+=`<rect x="172" y="8" width="16" height="30" rx="6" fill="#d8c48f" stroke="#8a6a2c" stroke-width="1.5"/>`;
+  // sac embryonnaire ou albumen
+  const alb=SV.cl(P.alb);s+=`<ellipse cx="180" cy="158" rx="${f(52+30*alb)}" ry="${f(94+18*alb)}" fill="${alb>.05?`rgba(246,212,96,${(.25+.55*alb).toFixed(2)})`:'#fffaf0'}" stroke="#b48a2c" stroke-width="1.6"/>`;
+  if(alb>.1){const R=SV.rnd(5);for(let i=0;i<40;i++){const a=R()*6.28,r=Math.sqrt(R());s+=`<circle cx="${f(180+r*(48+28*alb)*Math.cos(a))}" cy="${f(158+r*(88+16*alb)*Math.sin(a))}" r="${f(5*alb)}" fill="none" stroke="#c99a1c" stroke-width=".8" opacity="${alb.toFixed(2)}"/>`;}}
+  const dg=1-SV.cl(P.dg);
+  // antipodes
+  [[166,84],[194,84],[180,70]].forEach(([x,y])=>s+=DF.nuc(x,y,7,'#9bc59b','#3f7a2e',dg));
+  // noyaux polaires → œuf accessoire
+  const pm=SV.cl(P.pm);
+  if(P.f2<.5){s+=DF.nuc(172+8*pm,158,7.5,'#f2c230','#9a7300',1)+DF.nuc(188-8*pm,158,7.5,'#f2c230','#9a7300',1);}
+  else if(P.alb<.5)s+=DF.nuc(180,158,11,'#e08a1e','#8a4f00',1-SV.cl(P.alb*2),'3n');
+  // synergides
+  s+=DF.nuc(162,238,9,'#b9a6d8','#6b46c1',dg)+DF.nuc(198,238,9,'#b9a6d8','#6b46c1',dg*(1-.5*SV.cl(P.tube-1)));
+  // oosphère → œuf principal → embryon
+  if(P.emb>.05){const e=SV.cl(P.emb);for(let i=0;i<8;i++){const a=i*.8;s+=`<circle cx="${f(180+9*e*Math.cos(a))}" cy="${f(220-6*e+11*e*Math.sin(a))}" r="${f(5+2*e)}" fill="#5fb85f" stroke="#2f7a2f" stroke-width="1"/>`;}}
+  else if(P.f1<.5)s+=DF.nuc(180,222,13,'#e9a0b8','#c2185b',1);else s+=DF.nuc(180,222,14,'#5fb85f','#2f7a2f',1,'2n');
+  // tube pollinique (par le micropyle)
+  const t=SV.cl(P.tube),tipY=SV.lp(320,246,t);if(t>.01&&P.alb<.5){s+=`<path d="M180,320 L180,${f(Math.max(tipY,276))} ${tipY<276?`Q182,258 ${f(SV.lp(180,196,(276-tipY)/30))},${f(tipY)}`:''}" fill="none" stroke="#e7a64a" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;}
+  // anthérozoïdes
+  const ant=(k,x,y)=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="4" ry="5.5" fill="#6b2fa0" stroke="#fff" stroke-width="1"/>`;
+  if(P.tube<1.02&&P.tube>.2){const ty=Math.max(tipY+12,280);s+=ant(1,180,ty+6)+ant(2,180,ty+18);}
+  else if(P.tube>=1.02){const r=SV.cl(P.tube-1);
+    if(P.f1<.98){const x=SV.lp(SV.lp(196,190,r),180,SV.cl(P.a1)),y=SV.lp(SV.lp(246,236,r),222,SV.cl(P.a1));s+=ant(1,x,y);}
+    if(P.f2<.98){const x=SV.lp(SV.lp(196,204,r),180,SV.cl(P.a2)),y=SV.lp(SV.lp(246,250,r),158,SV.cl(P.a2));s+=ant(2,x,y);}}
+  // légendes
+  if(P.lab){s+=SV.t(330,70,'antipodes',{c:'t10',a:'end',f:'#3f7a2e',op:dg})+(P.alb>.3?'':SV.t(330,150,P.f2>.5?'œuf accessoire (3n)':'2 noyaux polaires',{c:'t10 b',a:'end',f:'#8a4f00'}))+SV.t(30,226,P.f1>.5?(P.emb>.05?'embryon (plantule)':'œuf principal (2n)'):'oosphère',{c:'t10 b',f:'#2f7a2f'})+SV.t(330,252,'synergides',{c:'t10',a:'end',f:'#6b46c1',op:dg})+SV.t(196,316,'micropyle',{c:'t9'})+SV.t(196,20,'funicule',{c:'t9'});
+    if(P.alb>.3)s+=SV.t(330,150,'albumen (3n)',{c:'t11 b',a:'end',f:'#9a7300'});if(P.gr>.5)s+=SV.t(30,40,'tégument de la graine',{c:'t10 b',f:'#6b4a1e'});}
+  return s;},
+ fruit(P){const v=SV.cl(P.fr);let s='';const f=n=>n.toFixed(1);
+  // fleur (avant)
+  s+=`<g opacity="${(1-v).toFixed(2)}"><path d="M90,250 L90,160" stroke="#3f7a2e" stroke-width="5"/><ellipse cx="90" cy="150" rx="22" ry="30" fill="#e9d6a4" stroke="#8a6a2c" stroke-width="2"/><rect x="87" y="96" width="6" height="26" fill="#cfe3b9"/><ellipse cx="90" cy="92" rx="10" ry="5" fill="#e7a64a"/>`;
+  [140,150,160].forEach(y=>s+=`<ellipse cx="90" cy="${y}" rx="5" ry="4" fill="#f6efdc" stroke="#8a6a2c"/>`);
+  s+=`<path d="M68,170 Q40,150 50,120 Q70,140 74,160Z M112,170 Q140,150 130,120 Q110,140 106,160Z" fill="#e88cae" opacity=".8"/></g>`+SV.t(90,280,'fleur : ovaire + ovules',{c:'t10',a:'middle',op:1-v});
+  s+=SV.arr(150,150,200,150,'#0f6e78',3,1);
+  s+=`<g opacity="${Math.max(.25,v).toFixed(2)}"><path d="M270,260 L270,214" stroke="#3f7a2e" stroke-width="5"/><ellipse cx="270" cy="150" rx="${f(36+14*v)}" ry="${f(56+14*v)}" fill="#e0603b" stroke="#a33a1d" stroke-width="2.5"/>`;
+  [120,150,180].forEach(y=>s+=`<ellipse cx="270" cy="${y}" rx="8" ry="6" fill="#b98b52" stroke="#6b4a1e" stroke-width="1.5"/>`);s+=`</g>`+SV.t(270,282,'fruit : ovaire mûr + graines',{c:'t10 b',a:'middle',f:'#a33a1d'});
+  return s;}
+};
+const DFS=o=>Object.assign({tube:0,a1:0,a2:0,f1:0,f2:0,pm:0,emb:0,alb:0,dg:0,gr:0,fr:0,lab:1},o);
+window.CFG={
+key:"s15",eyebrow:"SVTEEHB Tle D · Module I · Séquence III · Fiche 15/77",title:"La double fécondation et la pérennité de l'espèce",
+jesais:"① expliquer la double fécondation et distinguer œuf principal et œuf accessoire · ② dire ce que deviennent ovule et ovaire après la fécondation · ③ établir le lien méiose – fécondation – pérennité de l'espèce.",
+foot:"Schémas simplifiés d'un ovule d'angiosperme, pas à l'échelle. Contenu conforme à la fiche 15/77.",
+tabs:[{id:"film",label:"Le film"},{id:"lab",label:"Pérennité"},{id:"tri",label:"Principal ou accessoire ?"},{id:"sch",label:"Schéma du Bac"},{id:"leg",label:"Je légende"},{id:"red",label:"Remettre en ordre"},{id:"pie",label:"Vrai ou piège ?"},{id:"quiz",label:"Bilan et révision"}],
+film:{views:[{label:"Dans l'ovule",vb:"0 0 360 330",side:P=>P.f2>.5?'double fécondation faite':P.tube>1?'anthérozoïdes libérés':'avant la fécondation',render:DF.render=P=>DF.ovule(P)},
+  {label:"De la fleur au fruit",vb:"0 0 360 290",render:DF.fruit}],
+ mini:P=>[["Œuf principal",P.f1>.5?"2n":"—"],["Œuf accessoire",P.f2>.5?"3n":"—"],["Ovule",P.gr>.5?"→ graine":"ovule"],["Ovaire",P.fr>.5?"→ fruit":"ovaire"]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join(''),
+ legend:`<span><i class="dot" style="background:#e9a0b8"></i>oosphère (n)</span><span><i class="dot" style="background:#f2c230"></i>noyaux polaires (n)</span><span><i class="dot" style="background:#6b2fa0"></i>anthérozoïde (n)</span><span><i class="dot" style="background:#b9a6d8"></i>synergides</span><span><i class="dot" style="background:#9bc59b"></i>antipodes</span><span><i class="sw" style="background:#e7a64a"></i>tube pollinique</span>`,
+ base:{},
+ steps:[
+  {k:"Le sac",n:"0",t:"Le sac embryonnaire avant la fécondation",a:"Dans l'ovule, au fond de l'ovaire",capt:"Le sac embryonnaire : 8 noyaux haploïdes, dont l'oosphère et 2 noyaux polaires.",s:DFS({}),
+   pts:["L'ovule contient le <b>sac embryonnaire</b> : 8 noyaux haploïdes (n).","Près du micropyle : l'<b>oosphère</b> (gamète femelle) entre 2 <b>synergides</b> ; au centre : <b>2 noyaux polaires</b> ; en haut : 3 <b>antipodes</b>."],r:"8 noyaux : 1 oosphère + 2 synergides + 2 noyaux polaires + 3 antipodes."},
+  {k:"Le tube arrive",n:"1",t:"Le tube pollinique entre par le micropyle",a:"Il apporte 2 anthérozoïdes",capt:"Le tube pollinique entre par le micropyle, pénètre une synergide et libère 2 anthérozoïdes.",s:DFS({tube:1.6}),dur:2200,
+   pts:["Le tube pollinique a traversé le style. Il entre par le <b>micropyle</b>.","Il pénètre dans une <b>synergide</b> et s'ouvre : <b>2 anthérozoïdes (n)</b> sont libérés."],r:"Un seul tube, deux gamètes mâles."},
+  {k:"1ʳᵉ fécondation",n:"2",t:"1ʳᵉ fécondation : l'œuf principal (2n)",a:"Anthérozoïde 1 + oosphère",capt:"Le 1ᵉʳ anthérozoïde s'unit à l'oosphère : œuf principal 2n.",s:DFS({tube:2,a1:1,f1:1}),dur:1400,
+   pts:["Le <b>1ᵉʳ anthérozoïde (n)</b> s'unit à l'<b>oosphère (n)</b>.","Il se forme l'<b>œuf principal</b> (œuf embryon) : <b>n + n = 2n</b>."],r:"Principal = 2n = Plantule."},
+  {k:"2ᵉ fécondation",n:"3",t:"2ᵉ fécondation : l'œuf accessoire (3n)",a:"Anthérozoïde 2 + 2 noyaux polaires",capt:"Le 2ᵉ anthérozoïde s'unit aux 2 noyaux polaires : œuf accessoire 3n.",s:DFS({tube:2,a1:1,f1:1,a2:1,pm:1,f2:1}),dur:1400,
+   pts:["Le <b>2ᵉ anthérozoïde (n)</b> s'unit aux <b>2 noyaux polaires (n + n)</b>.","Il se forme l'<b>œuf accessoire</b> (œuf albumen) : <b>n + n + n = 3n</b>.","Deux fécondations avec un seul tube : c'est la <b>double fécondation</b>, propre aux <b>angiospermes</b>."],
+   r:"Accessoire = 3n = Albumen (la « nourriture »).",box:`<div class="box"><b>Piège :</b> l'œuf accessoire est triploïde ; il donne un tissu nourricier, <b>pas une 2ᵉ plantule</b>.</div>`},
+  {k:"La graine",n:"4",t:"L'ovule devient la graine",a:"Embryon + albumen + tégument",capt:"L'œuf principal donne l'embryon, l'œuf accessoire l'albumen ; synergides et antipodes dégénèrent ; l'ovule devient la graine.",s:DFS({tube:2,a1:1,f1:1,a2:1,pm:1,f2:1,emb:1,alb:1,dg:1,gr:1}),dur:1800,
+   pts:["L'<b>œuf principal</b> se divise : il donne l'<b>embryon</b> (future plantule).","L'<b>œuf accessoire</b> se divise : il donne l'<b>albumen</b>, tissu nourricier.","Synergides et antipodes <b>dégénèrent</b> ; les téguments de l'ovule deviennent le <b>tégument de la graine</b>."],
+   r:"Ovule → graine.",more:"Les réserves de la graine sont dans l'albumen (maïs) ou dans les 2 cotylédons, qui ont absorbé l'albumen (haricot). Sans albumen, la graine avorte en général."},
+  {k:"Le fruit",n:"5",t:"L'ovaire devient le fruit",a:"La fleur fane",capt:"La fleur fane ; l'ovaire grossit et devient le fruit, qui contient les graines.",s:DFS({tube:2,a1:1,f1:1,a2:1,pm:1,f2:1,emb:1,alb:1,dg:1,gr:1,fr:1}),dur:1600,
+   pts:["Les pétales et les étamines tombent : la fleur <b>fane</b>.","L'<b>ovaire</b> grossit : il devient le <b>fruit</b>, qui contient les graines."],r:"Ovule → graine · ovaire → fruit."}
+ ]},
+tri:{title:"Œuf principal, œuf accessoire ou autre ?",sub:"Mémo : Principal = 2n = Plantule · Accessoire = 3n = Albumen.",cats:["Œuf principal","Œuf accessoire","Autre"],
+ items:[["Formé par l'union d'un anthérozoïde et de l'oosphère.",0,"n + n = 2n."],["Formé par un anthérozoïde et les 2 noyaux polaires.",1,"n + n + n = 3n."],["Il est triploïde.",1,"3n."],["Il est diploïde.",0,"2n."],["Il donne la plantule.",0,"L'embryon de la graine."],["Il donne l'albumen.",1,"Tissu nourricier."],["Devient la graine.",2,"C'est l'ovule."],["Devient le fruit.",2,"C'est l'ovaire."],["Dégénèrent après la fécondation.",2,"Synergides et antipodes."]]},
+schema:{title:"Schéma du Bac",tip:"<b>Indispensable :</b> les deux anthérozoïdes, leurs flèches vers l'oosphère et vers les deux noyaux polaires, et les ploïdies (2n, 3n).",items:[
+ {label:"Double fécondation",ask:"Schématise le sac embryonnaire avec les deux anthérozoïdes : le 1ᵉʳ s'unit à l'oosphère, le 2ᵉ aux deux noyaux polaires.",vb:"0 0 360 330",
+  svg:()=>DF.ovule(DFS({tube:1.6,lab:1}))+SV.arr(186,240,182,230,'#6b2fa0',2.4,1)+SV.arr(202,244,186,170,'#6b2fa0',2.4,1)+SV.t(330,190,'2ᵉ anthérozoïde → 3n',{c:'t10 b',a:'end',f:'#6b2fa0'})+SV.t(30,256,'1ᵉʳ anthérozoïde → 2n',{c:'t10 b',f:'#6b2fa0'}),
+  checks:["Ovule : téguments, micropyle, sac embryonnaire","Sac : oosphère, 2 synergides, 2 noyaux polaires, 3 antipodes","Tube pollinique entrant par le micropyle","1ᵉʳ anthérozoïde → oosphère : œuf principal 2n","2ᵉ anthérozoïde → 2 noyaux polaires : œuf accessoire 3n","Titre"]}]},
+leg:{modes:[{label:"Ovule",vb:"0 0 360 330",svg:()=>DF.ovule(DFS({tube:1.6,lab:0})),
+ items:[[1,"antipodes",180,70],[2,"noyaux polaires",172,158],[3,"oosphère",180,222],[4,"synergide",162,238],[5,"anthérozoïdes",196,246],[6,"tube pollinique",180,300],[7,"tégument de l'ovule",80,150],[8,"sac embryonnaire",225,110],[9,"micropyle",168,282]]}]},
+red:{title:"Remettre les figures dans l'ordre",intro:"Du grain de pollen à la fécondation : touche les étapes dans l'ordre.",
+ sents:["① Pollinisation : le grain de pollen arrive sur le stigmate.","② Germination du grain de pollen sur le stigmate.","③ Le tube pollinique s'allonge dans le style.","④ Le tube arrive au micropyle de l'ovule.","⑤ Il éclate dans le sac embryonnaire et libère deux anthérozoïdes.","⑥ Les deux fusions : anthérozoïde 1 + oosphère → œuf principal (2n) ; anthérozoïde 2 + 2 noyaux polaires → œuf accessoire (3n)."],
+ kw:["pollinisation","stigmate","style","micropyle","deux anthérozoïdes","2n","3n"]},
+pie:[["L'œuf accessoire donne une deuxième plantule.",false,"Il donne l'albumen, tissu nourricier."],["La double fécondation existe chez tous les Spermaphytes.",false,"Elle est propre aux angiospermes."],["L'ovaire devient le fruit.",true,"Et l'ovule devient la graine."],["Sans méiose, le nombre de chromosomes doublerait à chaque génération.",true,"46 → 92 → 184…"],["Des plants F2 issus d'hybrides F1 sont aussi uniformes que la F1.",false,"Le brassage rend la F2 hétérogène."],["Chez les Mammifères, seuls les gamètes sont haploïdes.",true,"Cycle diplophasique."],["Deux espèces éloignées se fécondent facilement.",false,"Les récepteurs membranaires sont incompatibles."],["Le 2ᵉ anthérozoïde s'unit aux deux noyaux polaires.",true,"n + n + n = 3n."]],
+quiz:[["Que donne l'union du 1ᵉʳ anthérozoïde et de l'oosphère ?",["L'œuf principal (2n), futur embryon","L'œuf accessoire (3n)","L'albumen","Le fruit"],"film:2"],
+ ["Quelle est la ploïdie de l'œuf accessoire ?",["3n","2n","n","4n"],"film:3"],
+ ["Que devient l'ovule après la fécondation ?",["La graine","Le fruit","La fleur","L'albumen"],"film:4"],
+ ["Que devient l'ovaire ?",["Le fruit","La graine","La plantule","Le sac embryonnaire"],"film:5"],
+ ["Quels phénomènes gardent constant le nombre de chromosomes de l'espèce ?",["La méiose et la fécondation","La mitose seule","La fécondation seule","La pollinisation"],"lab"],
+ ["Pourquoi racheter des semences F1 chaque saison ?",["La F2 est hétérogène à cause du brassage","La F1 est stérile","Les graines F1 ne germent pas","La F2 est toujours plus productive"],"lab"],
+ ["Quel cycle de développement pour les angiospermes ?",["Diplo-haplophasique","Haplophasique","Diplophasique","Sans alternance"],"lab"],
+ ["Combien de noyaux contient le sac embryonnaire mûr ?",["8","4","2","3"],"film:0"]],
+custom:{lab:{html:`<div class="card"><h2>Méiose + fécondation = nombre constant</h2><p class="sub">Chez l'Homme. Avance de génération en génération, avec ou sans méiose.</p><div class="svgbox"><svg id="pSvg" viewBox="0 0 360 230"></svg></div><div class="row"><button class="btn pri" id="pNext">Génération suivante ▶</button><button class="btn" id="pMode">Supprimer la méiose</button><button class="btn" id="pReset">Recommencer</button></div><div id="pFb"></div></div>
+<div class="card"><h2>Le cas de la coopérative</h2><p class="sub">Une coopérative achète des semences F1 (lignées pures croisées) : 100 % de gros fruits résistants. Elle ressème les graines récoltées.</p><div id="cQ"></div><div id="cFb"></div></div>
+<div class="card"><h2>Les cycles de développement</h2><table class="t"><tr><th>Cycle</th><th>Phase diploïde</th><th>Exemple</th></tr><tr><td>haplophasique</td><td>le zygote seul</td><td>certaines algues, champignons</td></tr><tr><td>diplophasique</td><td>tout l'individu ; seuls les gamètes sont n</td><td>Mammifères</td></tr><tr><td>diplo-haplophasique</td><td>sporophyte 2n (plante) ; gamétophytes n très réduits (pollen, sac)</td><td>angiospermes</td></tr></table></div>`,
+ init(A){let g=0,noM=false;const draw=()=>{let s='';const v=noM?46*Math.pow(2,g):46,gm=noM?v:23;
+  s+=SV.t(180,22,`Génération ${g+1}`,{c:'t13 b',a:'middle'});
+  s+=`<circle cx="70" cy="110" r="44" fill="#e3f2f4" stroke="#0f6e78" stroke-width="2.5"/>`+SV.t(70,106,'parent',{c:'t11',a:'middle'})+SV.t(70,126,String(v),{c:'t13 b',a:'middle',f:noM&&g?'#c0392b':'#0b5960'});
+  s+=SV.arr(116,110,160,110,'#0f6e78',2.5,1)+SV.t(138,98,noM?'pas de méiose':'méiose',{c:'t10 b',a:'middle',f:noM?'#c0392b':'#0f6e78'});
+  s+=`<circle cx="190" cy="80" r="22" fill="#fff6d8" stroke="#c48a2c" stroke-width="2"/><circle cx="190" cy="140" r="22" fill="#fff6d8" stroke="#c48a2c" stroke-width="2"/>`+SV.t(190,84,String(gm),{c:'t12 b',a:'middle'})+SV.t(190,144,String(gm),{c:'t12 b',a:'middle'})+SV.t(190,176,'gamètes',{c:'t10',a:'middle'});
+  s+=SV.arr(216,110,256,110,'#0f6e78',2.5,1)+SV.t(236,98,'fécondation',{c:'t10 b',a:'middle',f:'#0f6e78'});
+  s+=`<circle cx="300" cy="110" r="44" fill="${noM?'#fbe7e5':'#e2f4e9'}" stroke="${noM?'#c0392b':'#1e8a4c'}" stroke-width="2.5"/>`+SV.t(300,106,'enfant',{c:'t11',a:'middle'})+SV.t(300,126,String(gm*2),{c:'t13 b',a:'middle',f:noM?'#c0392b':'#1e8a4c'});
+  s+=SV.t(180,214,noM?'Sans méiose, le nombre double à chaque génération !':'Méiose (2n → n) + fécondation (n + n → 2n) : 46 à chaque génération.',{c:'t11 b',a:'middle',f:noM?'#c0392b':'#1e8a4c'});
+  A.$('#pSvg').innerHTML=s;};
+  A.$('#pNext').onclick=()=>{g=Math.min(g+1,6);draw();if(g>=2)A.markDone('lab');};A.$('#pMode').onclick=()=>{noM=!noM;g=0;A.$('#pMode').textContent=noM?'Rétablir la méiose':'Supprimer la méiose';draw();};A.$('#pReset').onclick=()=>{g=0;draw();};draw();
+  const Q=[["Que donneront les graines récoltées sur les plants F1 (génération F2) ?",["Des plants hétérogènes : certains sans gros fruits ou sans résistance","Des plants tous identiques à la F1","Aucun plant : les graines F1 sont stériles","Uniquement des plants plus productifs"],"Les hybrides F1 sont hétérozygotes : leur méiose brasse les allèles (crossing-over, séparation aléatoire des homologues) et la fécondation les réassocie au hasard. La F2 est donc hétérogène."],
+   ["Que conseilles-tu à la coopérative ?",["Racheter des semences F1 chaque saison","Ressemer uniquement les plus grosses graines F2","Arroser davantage","Croiser la F2 avec la F2"],"Pour garder une récolte uniforme, il faut repartir chaque saison de semences F1."]];let qi=0;
+  const showQ=()=>{if(qi>=Q.length)return;const q=Q[qi],ops=A.shuffle([0,1,2,3]);A.$('#cQ').innerHTML=`<div class="big" style="font-size:15.5px">${q[0]}</div>`+ops.map(k=>`<button class="opt" data-k="${k}">${q[1][k]}</button>`).join('');
+   A.$$('#cQ .opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===0;A.$$('#cQ .opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('good');});if(!ok){b.classList.add('wrong');A.addErr('coop'+qi,q[0]+' → '+q[1][0],'lab');}
+    A.$('#cFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}">${q[2]}</div>`+(qi+1<Q.length?'<div class="row"><button class="btn pri" id="cN">Question suivante ▶</button></div>':'');const n=A.$('#cN');if(n)n.onclick=()=>{qi++;A.$('#cFb').innerHTML='';showQ();};});};showQ();}}}
+};
+
+</script>
+<script>
+"use strict";
+/* ===== Moteur commun Edegard · animations SVTEEHB Tle D ===== */
+(function(){
+const C=window.CFG;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='edegard_tled_'+C.key;
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+ST.done=ST.done||{};ST.err=ST.err||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=(x,d=1)=>(+x).toFixed(d).replace('.',',');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const TABS=C.tabs.map(t=>t.id);
+function markDone(k){if(!ST.done[k]){ST.done[k]=1;save();}updProg();}
+function updProg(){const n=TABS.filter(t=>ST.done[t]).length;$('#progBar').style.width=(n/TABS.length*100)+'%';$('#progTxt').textContent=n+'/'+TABS.length+' activités';
+  $$('.tab').forEach(b=>b.classList.toggle('done',!!ST.done[b.dataset.tab]));}
+function addErr(k,txt,go){ST.err[k]={t:txt,go:go||''};save();renderErr();}
+function clearErr(k){if(ST.err[k]){delete ST.err[k];save();renderErr();}}
+function openTab(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+  const b=$(`.tab[data-tab="${t}"]`);if(b)b.scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:0});}
+function goTo(g){if(!g)return;const [t,n]=String(g).split(':');openTab(t);if(t==='film'&&n!==undefined&&FILM)FILM.go(+n);}
+window.API={ST,save,markDone,addErr,clearErr,shuffle,fr,$,$$,openTab,wait};
+
+/* ---------- squelette ---------- */
+document.title=C.title;
+document.body.innerHTML=`<div class="wrap"><header><div class="eyebrow">${C.eyebrow}</div><h1>${C.title}</h1>
+<div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div><div class="banner" id="banner"></div></header>
+<nav class="tabs" role="tablist" aria-label="Activités">${C.tabs.map((t,i)=>`<button class="tab" role="tab" data-tab="${t.id}" aria-selected="${i===0}"><span class="ck">✓</span>${t.label}</button>`).join('')}</nav>
+${C.tabs.map((t,i)=>`<section class="panel ${i===0?'on':''}" id="p-${t.id}"></section>`).join('')}
+<p class="foot">${C.foot||''} Ta progression est enregistrée sur cet appareil.</p></div>`;
+$$('.tab').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+
+/* ================= FILM ================= */
+let FILM=null;
+function buildFilm(){
+  const F=C.film,el=$('#p-film');const S=F.steps.map(s=>({...F.base,...s.s}));
+  el.innerHTML=`<div class="card" id="filmBox">${F.views.map((v,i)=>`<div class="lvl"><span>${v.label}</span><span id="vl${i}"></span></div><div class="svgbox"><svg id="fv${i}" viewBox="${v.vb}" role="img" aria-label="${v.label.replace(/<[^>]+>/g,'')}"></svg></div>${i===0&&F.mini?'<div class="mini" id="fmini"></div>':''}`).join('')}
+  <div class="capt" id="capt"></div><div class="chips" id="stepChips">${F.steps.map(s=>`<button class="chip">${s.k}</button>`).join('')}</div>
+  <div class="row"><button class="btn" id="bPrev">◀ Précédent</button><button class="btn pri" id="bNext">Suivant ▶</button></div>
+  <div class="row"><button class="btn" id="bPlay">▶ ${F.playLabel||'Film complet'}</button><button class="btn audio" id="bAudio">🔈 Voix : non</button></div>
+  ${F.legend?`<div class="legend">${F.legend}</div>`:''}</div>
+  <div class="card stepcard" id="stepCard"></div><div class="card goal"><b>À la fin, je sais :</b> ${C.jesais}</div>`;
+  let P={...S[0]},cur=0,anim=null,playing=false,voice=false,frV=null;
+  const draw=()=>{F.views.forEach((v,i)=>{$('#fv'+i).innerHTML=v.render(P);$('#vl'+i).textContent=v.side?v.side(P):'';});if(F.mini)$('#fmini').innerHTML=F.mini(P);if(F.after)F.after(P);};
+  const tween=(tg,dur)=>new Promise(res=>{if(anim)cancelAnimationFrame(anim);const from={...P},t0=performance.now();
+    Object.keys(tg).forEach(k=>{if(typeof tg[k]!=='number')P[k]=tg[k];});
+    const stp=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      Object.keys(tg).forEach(k=>{if(typeof tg[k]==='number')P[k]=from[k]+(tg[k]-from[k])*e;});P._e=t;draw();
+      if(t<1)anim=requestAnimationFrame(stp);else{anim=null;res();}};anim=requestAnimationFrame(stp);});
+  function card(i){const s=F.steps[i];
+    $('#stepCard').innerHTML=`<h2><span class="n">${s.n!==undefined?s.n:i}</span>${s.t}</h2>${s.a?`<div class="actor">${s.a}</div>`:''}<ul class="pts">${s.pts.map(x=>'<li>'+x+'</li>').join('')}</ul>${s.r?`<div class="ret"><b>À retenir :</b> ${s.r}</div>`:''}${s.box||''}${s.more?`<details><summary>Aller plus loin · pour comprendre</summary><p>${s.more}</p></details>`:''}`;
+    $('#capt').innerHTML=s.capt||s.t;$$('#stepChips .chip').forEach((c,j)=>c.classList.toggle('on',j===i));
+    const on=$('#stepChips .chip.on');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.clientWidth/2+on.clientWidth/2;
+    $('#bPrev').disabled=i===0;$('#bNext').disabled=i===F.steps.length-1;speak(s.narr||s.capt||s.t);}
+  const readT=i=>{const st=F.steps[i];const txt=((st.t||'')+' '+(st.capt||'')+' '+(st.pts||[]).join(' ')+' '+(st.r||'')+' '+(st.box||'')).replace(/<[^>]+>/g,'');return Math.min(14000,Math.max(4500,txt.length*55));};
+  async function go(i,dur){if(F.steps[i].pre)Object.assign(P,F.steps[i].pre);cur=i;card(i);await tween(S[i],dur||F.steps[i].dur||900);if(i===F.steps.length-1)markDone('film');}
+  const frame=()=>{const r=$('#filmBox').getBoundingClientRect();if(r.top<40||r.top>120)$('#filmBox').scrollIntoView({behavior:'smooth',block:'start'});};
+  const stop=()=>{playing=false;$('#bPlay').textContent='▶ '+(F.playLabel||'Film complet');};
+  $$('#stepChips .chip').forEach((c,i)=>c.onclick=()=>{stop();P={...S[Math.max(0,i-1)]};go(i);});
+  $('#bNext').onclick=()=>{stop();frame();if(cur<F.steps.length-1)go(cur+1);};
+  $('#bPrev').onclick=()=>{stop();if(cur>0){P={...S[Math.max(0,cur-2)]};go(cur-1,400);}};
+  $('#bPlay').onclick=async()=>{if(playing){stop();return;}playing=true;$('#bPlay').textContent='■ Arrêter';frame();
+    P={...S[0]};cur=0;card(0);draw();await wait(voice?3500:readT(0));if(voice&&window.__finVoix)await window.__finVoix();
+    for(let i=1;i<F.steps.length;i++){if(!playing)return;if(F.steps[i].noplay)continue;await go(i);await wait(voice?3200:(F.steps[i].hold||readT(i)));if(voice&&window.__finVoix)await window.__finVoix();}
+    stop();};
+  const pick=()=>{if(!('speechSynthesis' in window))return;frV=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang))||null;if(frV)$('#bAudio').classList.remove('audio');};
+  if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick;}
+  function speak(t){if(!voice||!frV)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.voice=frV;u.lang=frV.lang;u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+  $('#bAudio').onclick=()=>{voice=!voice;$('#bAudio').textContent=voice?'🔊 Voix : oui':'🔈 Voix : non';if(voice){const s=F.steps[cur];speak(s.narr||s.capt||s.t);}else speechSynthesis.cancel();};
+  card(0);draw();
+  FILM={go:i=>{stop();P={...S[Math.max(0,i-1)]};go(i);},state:()=>P};
+}
+
+/* ================= JE CLASSE ================= */
+function buildTri(){const T=C.tri,el=$('#p-tri');let ord=shuffle(T.items.map((x,i)=>i)),i=0,good=0;
+  el.innerHTML=`<div class="card"><h2>${T.title}</h2><p class="sub">${T.sub}</p><p class="sub" id="triN"></p><div class="item" id="triItem"></div><div class="cats" id="triCats">${T.cats.map((c,k)=>`<button class="btn" data-k="${k}">${c}</button>`).join('')}</div><div id="triFb"></div><div class="row"><button class="btn pri hidden" id="triNext">Suivant ▶</button></div></div>${T.after?`<div class="card">${T.after}</div>`:''}`;
+  const show=()=>{if(i>=ord.length){$('#triItem').textContent=`Terminé : ${good} / ${ord.length}`;$('#triCats').classList.add('hidden');$('#triFb').innerHTML='';$('#triN').textContent='';$('#triNext').textContent='Recommencer';$('#triNext').classList.remove('hidden');markDone('tri');return;}
+    const it=T.items[ord[i]];$('#triN').textContent=`${i+1} / ${ord.length}`;$('#triItem').innerHTML=it[0];$('#triCats').classList.remove('hidden');$$('#triCats .btn').forEach(b=>{b.disabled=false;b.classList.remove('shake');b.style.background='';});$('#triFb').innerHTML='';$('#triNext').classList.add('hidden');};
+  $$('#triCats .btn').forEach(b=>b.onclick=()=>{const it=T.items[ord[i]],k=+b.dataset.k,ok=k===it[1];if(ok)good++;else addErr('tri'+ord[i],`Classer « ${it[0].replace(/<[^>]+>/g,'')} » : ${T.cats[it[1]]}.`,'tri');
+    $$('#triCats .btn').forEach(x=>{x.disabled=true;if(+x.dataset.k===it[1])x.style.background='var(--okl)';});if(!ok)b.classList.add('shake');
+    $('#triFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Oui.':'Non : '+T.cats[it[1]]+'.'}</b> ${it[2]||''}</div>`;$('#triNext').textContent='Suivant ▶';$('#triNext').classList.remove('hidden');});
+  $('#triNext').onclick=()=>{if(i>=ord.length){ord=shuffle(ord);i=0;good=0;}else i++;show();};show();}
+
+/* ================= TP ================= */
+function buildTP(){const T=C.tp,el=$('#p-tp');ST.tp=ST.tp||{};
+  el.innerHTML=(T.intro?`<div class="card"><p class="sub" style="margin:0">${T.intro}</p></div>`:'')+T.blocks.map((b,bi)=>`<div class="card"><h2>${b.title}</h2>${b.goal?`<p class="sub">${b.goal}</p>`:''}<h3>Matériel</h3><div class="mat">${b.mat.map(m=>'<span>'+m+'</span>').join('')}</div><h3>Je fais</h3><ol class="steps">${b.steps.map(s=>'<li><span>'+s+'</span></li>').join('')}</ol>${b.q?`<h3>Je prédis le résultat</h3><div class="big" style="font-size:15.5px">${b.q}</div><div id="tpq${bi}">${shuffle(b.opts.map((o,k)=>k)).map(k=>`<button class="opt" data-k="${k}">${b.opts[k]}</button>`).join('')}</div><div id="tpr${bi}"></div>`:''}${b.extra||''}</div>`).join('')+(T.safety?`<div class="card warn" style="border-radius:12px"><b>Précautions :</b> ${T.safety}</div>`:'');
+  T.blocks.forEach((b,bi)=>{if(!b.q)return;$$(`#tpq${bi} .opt`).forEach(o=>o.onclick=()=>{const k=+o.dataset.k,ok=k===0;$$(`#tpq${bi} .opt`).forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('good');});if(!ok){o.classList.add('wrong');addErr('tp'+bi,`TP « ${b.title} » : ${b.opts[0]}`,'tp');}
+    $(`#tpr${bi}`).innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Bien prédit.':'Pas tout à fait.'}</b> ${b.res}</div>`;ST.tp[bi]=1;save();if(T.blocks.every((x,j)=>!x.q||ST.tp[j]))markDone('tp');});});}
+
+/* ================= SCHEMAS DU BAC ================= */
+function buildSchema(){const T=C.schema,el=$('#p-sch');ST.sch=ST.sch||{};let s=0;
+  el.innerHTML=`<div class="card"><h2>${T.title||'Schémas à savoir faire'}</h2><div class="seg" id="schSeg">${T.items.map((it,i)=>`<button class="chip ${i?'':'on'}">${it.label}</button>`).join('')}</div><p class="sub" id="schAsk"></p><button class="btn pri" id="schShow">J'ai dessiné : voir le modèle</button><div id="schModel" class="hidden"><div class="svgbox"><svg id="schSvg"></svg></div><h3>Je corrige mon dessin</h3><div id="schChecks"></div><div class="score" id="schScore"></div></div></div>${T.tip?`<div class="card goal">${T.tip}</div>`:''}`;
+  const sel=i=>{s=i;$$('#schSeg .chip').forEach((c,j)=>c.classList.toggle('on',j===i));$('#schAsk').innerHTML='<b>Consigne :</b> '+T.items[i].ask+' Dessine d\'abord sur ta feuille.';$('#schModel').classList.add('hidden');$('#schShow').classList.remove('hidden');};
+  $$('#schSeg .chip').forEach((c,i)=>c.onclick=()=>sel(i));
+  $('#schShow').onclick=()=>{const it=T.items[s];$('#schShow').classList.add('hidden');$('#schModel').classList.remove('hidden');$('#schSvg').setAttribute('viewBox',it.vb);$('#schSvg').innerHTML=it.svg();
+    $('#schChecks').innerHTML=it.checks.map(c=>`<label class="check"><input type="checkbox"><span>${c}</span></label>`).join('');
+    const upd=()=>{const cb=$$('#schChecks input'),n=cb.filter(c=>c.checked).length;$('#schScore').textContent=`${n} / ${cb.length} éléments présents sur mon dessin`+(n===cb.length?' : bravo !':'');ST.sch[s]=1;save();if(T.items.every((x,j)=>ST.sch[j]))markDone('sch');};
+    $$('#schChecks input').forEach(c=>c.onchange=upd);upd();};
+  sel(0);}
+
+/* ================= JE LEGENDE ================= */
+function buildLeg(){const T=C.leg,el=$('#p-leg');let m=0,sel=null,ok={},cache={};ST.leg=ST.leg||{};
+  el.innerHTML=`<div class="card"><h2>Schémas à savoir légender</h2>${T.modes.length>1?`<div class="seg" id="legSeg">${T.modes.map((x,i)=>`<button class="chip ${i?'':'on'}">${x.label} (${x.items.length})</button>`).join('')}</div>`:''}<p class="sub">Touche un numéro, puis choisis son nom.</p><div class="svgbox"><svg id="legSvg"></svg></div><div class="score" id="legScore"></div><div id="legNames" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div><div id="legFb"></div><div class="row"><button class="btn" id="legReset">Recommencer</button></div></div>`;
+  function draw(){const M=T.modes[m],L=M.items;$('#legSvg').setAttribute('viewBox',M.vb);let s=M.svg();
+    L.forEach(([n,,x,y])=>{const o=ok[n],sl=sel===n;s+=`<g class="sn" data-n="${n}"><circle cx="${x}" cy="${y}" r="10.5" fill="${o?'#1e8a4c':sl?'#0f6e78':'#fff'}" stroke="${o?'#1e8a4c':'#0f6e78'}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" class="t11 b" fill="${o||sl?'#fff':'#0f6e78'}">${n}</text></g>`;});
+    $('#legSvg').innerHTML=s;$('#legScore').textContent=`${Object.keys(ok).length} / ${L.length}`;
+    $$('#legSvg .sn').forEach(g=>g.onclick=()=>{const n=+g.dataset.n;if(ok[n])return;sel=n;draw();$('#legFb').innerHTML=`<div class="fb">Repère <b>${n}</b> : choisis son nom.</div>`;});
+    if(!cache[m])cache[m]=shuffle(L);
+    $('#legNames').innerHTML=cache[m].map(([n,name])=>`<button class="chip" data-n="${n}" ${ok[n]?'disabled style="opacity:.35"':''}>${name}</button>`).join('');
+    $$('#legNames .chip').forEach(b=>b.onclick=()=>{if(sel===null){$('#legFb').innerHTML='<div class="fb wrong">Touche d\'abord un numéro sur le schéma.</div>';return;}
+      const n=+b.dataset.n;if(n===sel){ok[n]=1;$('#legFb').innerHTML=`<div class="fb good">Oui : ${n} = ${L[n-1][1]}.</div>`;sel=null;draw();
+        if(Object.keys(ok).length===L.length){ST.leg[m]=1;save();$('#legFb').innerHTML='<div class="fb good"><b>Schéma complet !</b> Refais-le maintenant de mémoire sur ta feuille.</div>';if(T.modes.every((x,j)=>ST.leg[j]))markDone('leg');}}
+      else{$('#legFb').innerHTML=`<div class="fb wrong">Non, ce n'est pas « ${b.textContent} ».</div>`;addErr('leg'+m+'_'+sel,`Légende : repère « ${L[sel-1][1]} » à revoir.`,'leg');}});}
+  if(T.modes.length>1)$$('#legSeg .chip').forEach((c,i)=>c.onclick=()=>{$$('#legSeg .chip').forEach(x=>x.classList.toggle('on',x===c));m=i;sel=null;ok={};$('#legFb').innerHTML='';draw();});
+  $('#legReset').onclick=()=>{ok={};sel=null;cache={};$('#legFb').innerHTML='';draw();};draw();}
+
+/* ================= JE REDIGE ================= */
+function buildRed(){const T=C.red,el=$('#p-red');let n=0;
+  el.innerHTML=`<div class="card"><h2>${T.title||'Je rédige'}</h2><p class="sub">${T.intro}</p><div class="para" id="redPara"></div><div id="redList" style="margin-top:8px"></div><div id="redFb"></div><div class="row"><button class="btn" id="redReset">Recommencer</button></div></div>`;
+  function init(){n=0;$('#redPara').innerHTML='<i style="color:var(--mut)">Ton paragraphe apparaîtra ici…</i>';$('#redFb').innerHTML='';
+    $('#redList').innerHTML=shuffle(T.sents.map((s,i)=>i)).map(i=>`<button class="sent" data-i="${i}">${T.sents[i]}</button>`).join('');
+    $$('#redList .sent').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+      if(i===n){if(n===0)$('#redPara').innerHTML='';$('#redPara').innerHTML+=`<span>${T.sents[i]}</span> `;b.remove();n++;$('#redFb').innerHTML='';
+        if(n===T.sents.length){$('#redFb').innerHTML=`<div class="fb good"><b>Paragraphe complet !</b> Vérifie qu'il contient tous les mots indispensables :<br>${T.kw.map(k=>'<span class="kw">'+k+'</span>').join('')}<br>Recopie-le maintenant sans regarder.</div>`;markDone('red');}}
+      else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#redFb').innerHTML=`<div class="fb wrong">Pas encore. ${T.hints&&T.hints[n]?'Indice : '+T.hints[n]:'Quelle idée vient logiquement maintenant ?'}</div>`;addErr('red'+n,`Rédaction : « ${T.sents[n].slice(0,70)}… » vient en position ${n+1}.`,'red');}});}
+  $('#redReset').onclick=init;init();}
+
+/* ================= VRAI OU PIEGE ================= */
+function buildPie(){const Q=C.pie,el=$('#p-pie');let i=0,good=0,ord=shuffle(Q.map((x,k)=>k));
+  el.innerHTML=`<div class="card"><h2>Vrai ou piège ?</h2><p class="sub" id="pieN"></p><div class="big" id="pieQ"></div><div class="vf" id="pieVF"><button class="btn" id="pieV">Vrai</button><button class="btn" id="pieF">Faux : c'est un piège</button></div><div id="pieFb"></div><div class="row"><button class="btn pri hidden" id="pieNext">Suivant ▶</button></div></div>`;
+  const show=()=>{if(i>=Q.length){$('#pieQ').textContent=`Terminé : ${good} / ${Q.length} bonnes réponses.`;$('#pieVF').classList.add('hidden');$('#pieFb').innerHTML='';$('#pieN').textContent='';$('#pieNext').textContent='Recommencer';$('#pieNext').classList.remove('hidden');markDone('pie');return;}
+    const q=Q[ord[i]];$('#pieVF').classList.remove('hidden');$('#pieN').textContent=`Affirmation ${i+1} / ${Q.length}`;$('#pieQ').innerHTML='« '+q[0]+' »';$('#pieFb').innerHTML='';$('#pieNext').classList.add('hidden');$('#pieV').disabled=$('#pieF').disabled=false;};
+  const ans=v=>{const k=ord[i],q=Q[k],ok=v===q[1];if(ok)good++;else addErr('pie'+k,`Piège : « ${q[0]} » → ${q[1]?'VRAI':'FAUX'}. ${q[2]}`,'pie');
+    $('#pieFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Exact.':'Raté.'}</b> ${q[1]?'C\'est vrai.':'C\'est un piège.'} ${q[2]}</div>`;$('#pieV').disabled=$('#pieF').disabled=true;$('#pieNext').textContent='Suivant ▶';$('#pieNext').classList.remove('hidden');};
+  $('#pieV').onclick=()=>ans(true);$('#pieF').onclick=()=>ans(false);
+  $('#pieNext').onclick=()=>{if(i>=Q.length){i=0;good=0;ord=shuffle(ord);}else i++;show();};show();}
+
+/* ================= BILAN ET REVISION ================= */
+const dayNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const fmtD=d=>new Date(d*864e5).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+function renderErr(){const box=$('#errList');if(!box)return;const E=Object.entries(ST.err);
+  box.innerHTML=E.length?E.map(([k,e])=>`<div class="check" style="cursor:default"><span style="flex:1">${e.t}</span>${e.go?`<button class="chip" data-go="${e.go}">Revoir</button>`:''}</div>`).join('')+`<div class="row"><button class="btn" id="errClr">Vider la liste</button></div>`:'<p class="sub">Aucune erreur enregistrée pour l\'instant. 👍</p>';
+  $$('#errList .chip').forEach(b=>b.onclick=()=>goTo(b.dataset.go));const c=$('#errClr');if(c)c.onclick=()=>{ST.err={};save();renderErr();};}
+function renderRev(){const L=$('#revList');if(!L)return;if(!ST.rev){L.innerHTML='<li>Fais le bilan une première fois : ton plan J+1, J+7, J+30 se créera automatiquement.</li>';return;}
+  const t=dayNum();L.innerHTML=[1,7,30].map(k=>{const d=ST.rev.d0+k,dn=ST.rev.done[k];return `<li><span>J+${k} · ${fmtD(d)}</span><span class="tag ${dn?'ok':t>=d?'due':''}">${dn?'fait ✓':t>=d?'à faire aujourd\'hui':'prévu'}</span></li>`;}).join('');}
+function banner(){const b=$('#banner');if(!ST.rev){b.style.display='none';return;}const t=dayNum(),due=[1,7,30].find(k=>!ST.rev.done[k]&&t>=ST.rev.d0+k);
+  if(due){b.style.display='block';b.innerHTML=`<b>Révision J+${due} :</b> c'est le moment de refaire le bilan (3 minutes). <button class="chip" id="goRev">Y aller</button>`;$('#goRev').onclick=()=>{openTab('quiz');qStart();};}else b.style.display='none';}
+let qz=null;
+function buildQuiz(){$('#p-quiz').innerHTML=`<div class="card" id="quizCard"></div><div class="card"><h2>Mon plan de révision</h2><p class="sub">On retient mieux en revenant plusieurs fois. Refais le bilan à ces dates :</p><ul class="revlist" id="revList"></ul></div><div class="card"><h2>Mes erreurs à revoir</h2><div id="errList"></div></div>`;qStart();renderRev();renderErr();}
+function qStart(){qz={i:0,good:0,ord:shuffle(C.quiz.map((x,i)=>i))};qShow();}
+function qShow(){const Q=C.quiz,Cd=$('#quizCard');
+  if(qz.i>=Q.length){const n=qz.good,N=Q.length;Cd.innerHTML=`<h2>Résultat : ${n} / ${N}</h2><p class="sub">${n===N?'Parfait ! Reviens aux dates prévues pour l\'ancrer durablement.':n>=Math.ceil(.7*N)?'Bien ! Revois les erreurs listées plus bas.':'Revois le film et les fiches, puis refais le bilan.'}</p><div class="row"><button class="btn pri" id="qAgain">Refaire le bilan</button></div>`;
+    $('#qAgain').onclick=qStart;const t=dayNum();ST.rev=ST.rev||{d0:t,done:{}};[1,7,30].forEach(k=>{if(t>=ST.rev.d0+k)ST.rev.done[k]=1;});save();if(n>=Math.ceil(.7*N))markDone('quiz');renderRev();banner();return;}
+  const k=qz.ord[qz.i],q=Q[k],ops=shuffle(q[1].map((t,i)=>i));
+  Cd.innerHTML=`<p class="sub">Question ${qz.i+1} / ${Q.length}</p><div class="big">${q[0]}</div>`+ops.map(j=>`<button class="opt" data-j="${j}">${q[1][j]}</button>`).join('')+'<div id="qFb"></div>';
+  $$('#quizCard .opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===0;$$('#quizCard .opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add('good');});if(!ok)b.classList.add('wrong');
+    if(ok){qz.good++;clearErr('q'+k);}else addErr('q'+k,q[0]+' → '+q[1][0],q[2]);
+    $('#qFb').innerHTML=`${q[3]?`<div class="fb ${ok?'good':'wrong'}">${q[3]}</div>`:''}<div class="row"><button class="btn pri" id="qN">${qz.i+1<Q.length?'Question suivante ▶':'Voir mon résultat'}</button></div>`;$('#qN').onclick=()=>{qz.i++;qShow();};});}
+
+/* ---------- construction ---------- */
+const B={film:buildFilm,tri:buildTri,tp:buildTP,sch:buildSchema,leg:buildLeg,red:buildRed,pie:buildPie,quiz:buildQuiz};
+C.tabs.forEach(t=>{if(B[t.id])B[t.id]();else if(C.custom&&C.custom[t.id]){const X=C.custom[t.id];$('#p-'+t.id).innerHTML=X.html;X.init(window.API);}});
+updProg();banner();renderErr();
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":15,"gabarit":"B"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body>
+</html>

@@ -1,0 +1,1007 @@
+<!--app:debut--><!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><title>Maladies auto-immunes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+.tcH{text-align:center;font-size:1rem;padding:4px;color:var(--muted);line-height:1.2}
+.tcH small{font-size:.72rem}
+.tcC{text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface);line-height:1.25}
+.tcC small{font-size:.75rem;color:var(--muted)}
+.sdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--muted)}
+.cmp td.hl,.cmp th.hl{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.pcell{display:inline-block}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module II · Séquence X · Séance 1</p>
+      <h1>Les maladies auto-immunes</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+<button class="tab" role="tab" id="t-cas" aria-selected="true" data-tab="cas">Quatre cas</button>
+      <button class="tab" role="tab" id="t-mec" aria-selected="false" data-tab="mec">Mécanisme en 5 étapes</button>
+      <button class="tab" role="tab" id="t-opp" aria-selected="false" data-tab="opp">Ne pas confondre</button>
+      <button class="tab" role="tab" id="t-pri" aria-selected="false" data-tab="pri">Prise en charge</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="cas" role="tabpanel" aria-labelledby="t-cas">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="caSvg" viewBox="0 0 640 400" role="img" aria-label="Les quatre cas à connaître et Hashimoto"></svg></div>
+        <div class="ctrls"><div class="chips" id="caChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="caNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="caName"></h2><p class="sub" id="caSub"></p><ul id="caBul"></ul>
+          <div class="retenir" id="caKeep"></div>
+          <details class="more" id="caMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="caMoreT"></div></details>
+        </div>
+        <div class="card pad" id="caQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mec" role="tabpanel" aria-labelledby="t-mec" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="mcSvg" viewBox="0 0 640 400" role="img" aria-label="Le mécanisme des maladies auto-immunes en cinq étapes"></svg></div>
+        <div class="ctrls"><div class="chips" id="mcChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="mcNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="mcName"></h2><p class="sub" id="mcSub"></p><ul id="mcBul"></ul>
+          <div class="retenir" id="mcKeep"></div>
+          <details class="more" id="mcMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="mcMoreT"></div></details>
+        </div>
+        <div class="card pad" id="mcQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opp" role="tabpanel" aria-labelledby="t-opp" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="opSvg" viewBox="0 0 640 400" role="img" aria-label="Les confusions à éviter"></svg></div>
+        <div class="ctrls"><div class="chips" id="opChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="opNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="opName"></h2><p class="sub" id="opSub"></p><ul id="opBul"></ul>
+          <div class="retenir" id="opKeep"></div>
+          <details class="more" id="opMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="opMoreT"></div></details>
+        </div>
+        <div class="card pad" id="opQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pri" role="tabpanel" aria-labelledby="t-pri" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="prSvg" viewBox="0 0 640 400" role="img" aria-label="Prise en charge et conseils"></svg></div>
+        <div class="ctrls"><div class="chips" id="prChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="prNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="prName"></h2><p class="sub" id="prSub"></p><ul id="prBul"></ul>
+          <div class="retenir" id="prKeep"></div>
+          <details class="more" id="prMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="prMoreT"></div></details>
+        </div>
+        <div class="card pad" id="prQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+<section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="lSet" role="group" aria-label="Schéma"></div>
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 400" role="img" aria-label="Schéma à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount"></span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; le nombre de cellules, d'anticorps et de molécules, les jauges et les vitesses dessinés sont illustratifs. Contenu tiré de la fiche 42/77 (Séquence X, séance 1). Les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='cas';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+const T2=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+const GM='#7C8995',WM='#F3ECDC',GMs='#5F6C77';
+const LD=(x1,y1,x2,y2)=>`<path class="leader" d="M${f1(x1)},${f1(y1)}L${f1(x2)},${f1(y2)}"/><circle cx="${f1(x2)}" cy="${f1(y2)}" r="3" fill="var(--accent)"/>`;
+const CNA='#E0A030',CKK='var(--o2)';
+const panel=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+const bgR=`<rect width="640" height="400" fill="var(--stage)"/>`;
+function texts(list){return list.map(([x,y,t,c,sz,an])=>T2(x,y,t,c||'var(--ink)',sz||12,an)).join('');}
+const trcLine=(d,col,r,w)=>`<path d="${d}" pathLength="100" fill="none" stroke="${col}" stroke-width="${w||5}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${f1(100*clamp(r))} 100"/>`;
+const TX=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'}">${t}</text>`;
+const mkFill=(p,ST,N)=>()=>{const o=N[ST.k];fillInfo(p,o,o.b);$(`#${p}More`).hidden=!o.more.length;$$(`#${p}Chips .chip`).forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===ST.k?'true':'false'));};
+function mkTab(p,ST,labels,fill,Q){
+  $(`#${p}Chips`).innerHTML=labels.map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $(`#${p}Chips`).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ST.k=+b.dataset.k;ST.t0=T;fill();});
+  $(`#${p}Next`).addEventListener('click',()=>{ST.k=(ST.k+1)%labels.length;ST.t0=T;fill();});
+  mcq(`#${p}Q`,Q);fill();
+}
+
+/* ================= OUTILS LOCAUX ================= */
+const polyD=pts=>pts.map((p,i)=>(i?'L':'M')+f1(p[0])+','+f1(p[1])).join('');
+const polyAt=(pts,p)=>{let L=0;const ls=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);ls.push(l);L+=l;}
+  let d=clamp(p)*L;for(let i=0;i<ls.length;i++){if(d<=ls[i]||i===ls.length-1){const u=ls[i]?d/ls[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*clamp(u),pts[i][1]+(pts[i+1][1]-pts[i][1])*clamp(u)];}d-=ls[i];}return pts[pts.length-1];};
+const wrap=(t,n)=>{const w=t.split(' '),o=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n){o.push(c);c=x;}else c=(c+' '+x).trim();});if(c)o.push(c);return o;};
+const dot=(p,c,r)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r||6}" fill="${c}" stroke="var(--stage)" stroke-width="2"/>`;
+const card=(x,y,w,h,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="${col}" stroke-width="2.5"/>`;
+const BL='#4A9FD8',OR='#F29E4C',RD='#E5533D';
+
+
+/* ================= CELLULES (rayon unité 30) ================= */
+const CCOL={stem:['#E6DCF5','#8E6BC9'],gr:['#F8E0C6','#F29E4C'],mo:['#E4D8F5','#A77BE6'],ly:['#CFE3F7','#4A9FD8'],lt:['#CDEFE0','#3FB07A'],mac:['#F3DFC2','#C9873A']};
+function cell(type,x,y,r,o){
+  o=o||{};const c=CCOL[type]||CCOL.ly;
+  let s=`<g transform="translate(${f1(x)} ${f1(y)}) scale(${(r/30).toFixed(3)})" opacity="${o.op==null?1:o.op}">`;
+  if(type==='mac'){for(let i=0;i<9;i++){const a=i/9*6.283;s+=`<circle cx="${f1(31*Math.cos(a))}" cy="${f1(31*Math.sin(a))}" r="6" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`;}}
+  s+=`<circle r="30" fill="${c[0]}" stroke="${c[1]}" stroke-width="2.6"/>`;
+  if(type==='gr'){for(let i=0;i<16;i++){const a=rnd(i+3)*6.283,d=8+rnd(i+40)*19;s+=`<circle cx="${f1(d*Math.cos(a))}" cy="${f1(d*Math.sin(a))}" r="1.9" fill="#D9731A"/>`;}
+    s+=`<path d="M-13,-3 L1,-12 L11,6" fill="none" stroke="var(--nuc)" stroke-width="3" opacity=".8"/>`;
+    [[-13,-3],[1,-12],[11,6]].forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="8.5" fill="var(--nuc)" opacity=".92"/>`;});}
+  else if(type==='mo'||type==='mac'){s+=`<circle cx="5" cy="0" r="18" fill="var(--nuc)" opacity=".92"/><circle cx="-8" cy="2" r="8" fill="${c[0]}"/>`;}
+  else if(type==='stem'){s+=`<circle r="18" fill="var(--nuc)" opacity=".85"/><circle cx="-5" cy="-5" r="4" fill="#fff" opacity=".35"/>`;}
+  else{s+=`<circle r="${type==='ly'||type==='lt'?22:18}" fill="var(--nuc)" opacity=".92"/><circle cx="-6" cy="-6" r="4" fill="#fff" opacity=".25"/>`;}
+  return s+'</g>';
+}
+const ringPulse=(x,y,r,Tm,col)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+4+3*Math.sin(Tm*5))}" fill="none" stroke="${col||'var(--accent)'}" stroke-width="3.5" stroke-dasharray="7 5"/>`;
+
+/* ================= OUTILS ================= */
+const GRN='#3FB07A',PUR='#A77BE6';
+const bact=(x,y,col,rot,op,sc)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot||0}) scale(${sc||1})" opacity="${op==null?1:f1(op)}"><rect x="-9" y="-4" width="18" height="8" rx="4" fill="${col||RD}" stroke="var(--stage)" stroke-width="1.5"/></g>`;
+const infoBox=(x,y,w,h,title,lines,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="${col||'var(--line)'}" stroke-width="2"/>${TX(x+w/2,y+22,title,col||'var(--ink)',12.5)}${lines.map((t,i)=>TX(x+w/2,y+42+i*16,t,'var(--ink)',11)).join('')}`;
+
+function mouse(x,y,s,st){
+  const dead=st==='dead',c=dead?'#B9B2AA':'#E2D6C9';
+  let o=`<g transform="translate(${f1(x)} ${f1(y)}) scale(${s}) ${dead?'rotate(180)':''}" opacity="${dead?.75:1}">`;
+  o+=`<path d="M-30,6Q-60,10 -62,-14" fill="none" stroke="#B8A99A" stroke-width="3" stroke-linecap="round"/>`;
+  o+=`<ellipse cx="0" cy="0" rx="32" ry="19" fill="${c}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/><circle cx="30" cy="-3" r="13" fill="${c}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/><circle cx="26" cy="-14" r="6" fill="#F1BFC0" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.5"/><circle cx="42" cy="-1" r="2.6" fill="#E58A8A"/>`;
+  o+=dead?`<path d="M30,-9l7,7M37,-9l-7,7" stroke="var(--ink)" stroke-width="2.2"/>`:`<circle cx="34" cy="-6" r="2.4" fill="var(--ink)"/>`;
+  o+=`<path d="M-14,18v8M12,18v8" stroke="#B8A99A" stroke-width="3" stroke-linecap="round"/></g>`;
+  return o;
+}
+const syr=(x,y,col,a)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${a||0})"><rect x="-4" y="-34" width="8" height="30" rx="2" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><rect x="-3" y="-20" width="6" height="16" fill="${col}"/><line x1="0" y1="-34" x2="0" y2="-46" stroke="var(--muted)" stroke-width="3"/><line x1="-6" y1="-46" x2="6" y2="-46" stroke="var(--muted)" stroke-width="3"/><line x1="0" y1="-4" x2="0" y2="8" stroke="var(--muted)" stroke-width="1.8"/></g>`;
+const cmhG=(x,y)=>`<g transform="translate(${f1(x)} ${f1(y)})"><path d="M-6,0v9q0,5 6,5q6,0 6,-5v-9" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><path d="M0,-7L4,0L-4,0Z" fill="${RD}"/></g>`;
+
+const sqM=(x,y,col)=>`<rect x="${f1(x-4)}" y="${f1(y-4)}" width="8" height="8" rx="1.5" fill="${col}"/>`;
+const tub=(x,y,kind)=>`<g transform="translate(${f1(x)} ${f1(y)})"><rect x="-7" y="-22" width="14" height="40" rx="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>${kind==='s'?'<rect x="-5" y="-4" width="10" height="20" rx="2" fill="#F4A59A"/>':'<circle cx="-2" cy="2" r="3" fill="#3FB07A"/><circle cx="3" cy="8" r="3" fill="#3FB07A"/><circle cx="-2" cy="13" r="3" fill="#3FB07A"/><circle cx="3" cy="-2" r="3" fill="#3FB07A"/>'}</g>`;
+
+/* ================= OUTILS ANTICORPS ================= */
+const seg=(pts,a,b)=>{const o=[];for(let i=0;i<=10;i++)o.push(polyAt(pts,a+(b-a)*i/10));return o;};
+const AB_H=[[[-62,-72],[-10,0],[-10,92]],[[62,-72],[10,0],[10,92]]],AB_L=[[[-73,-64],[-42,-21]],[[73,-64],[42,-21]]];
+const abCh=(pts,a,b,col,w)=>`<path d="${polyD(seg(pts,a,b))}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// petit anticorps (coordonnées locales : charnière en 0,0 ; bras vers le haut)
+const yAnt=(x,y,sc,rot,col)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot||0}) scale(${sc})"><path d="M0,34V0M0,0L-26,-34M0,0L26,-34" fill="none" stroke="${col||'#2F6DB5'}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20,-26L-26,-34M20,-26L26,-34" stroke="${OR}" stroke-width="7" stroke-linecap="round"/></g>`;
+const triA=(x,y,r,col)=>`<path d="M${f1(x)},${f1(y-r)}L${f1(x+r)},${f1(y+r*.8)}L${f1(x-r)},${f1(y+r*.8)}Z" fill="${col||RD}" stroke="var(--stage)" stroke-width="1.5"/>`;
+const shp=(t,x,y,r,col)=>t===0?triA(x,y,r,col):t===1?`<rect x="${f1(x-r*.8)}" y="${f1(y-r*.8)}" width="${f1(r*1.6)}" height="${f1(r*1.6)}" fill="${col}" stroke="var(--stage)" stroke-width="1.5"/>`:t===2?`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*.9)}" fill="${col}" stroke="var(--stage)" stroke-width="1.5"/>`:`<path d="M${f1(x)},${f1(y-r)}L${f1(x+r)},${f1(y)}L${f1(x)},${f1(y+r)}L${f1(x-r)},${f1(y)}Z" fill="${col}" stroke="var(--stage)" stroke-width="1.5"/>`;
+
+/* ================= OUTILS ================= */
+const gge=(x,frac,col,lbl,thr)=>`<rect x="${x}" y="100" width="22" height="210" rx="6" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><rect x="${x}" y="${f1(310-210*clamp(frac))}" width="22" height="${f1(210*clamp(frac))}" rx="6" fill="${col}"/>`+(thr!=null?`<path d="M${x-8},${f1(310-210*thr)}H${x+30}" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="4 3"/>`:'')+T2(x+11,88,lbl,'var(--ink)',11.5);
+const recep=(x,y,col)=>`<path d="M${x-9},${y}q0,12 9,12q9,0 9,-12" fill="none" stroke="${col||PUR}" stroke-width="4" stroke-linecap="round"/>`;
+const antiD=(x,y,sc)=>yAnt(x,y,sc||.5,180,'#2F6DB5');
+const dotP=(x,y,r,c,o)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}" opacity="${f1(o==null?1:o)}"/>`;
+
+/* ================= LES CAS ================= */
+const CA={k:0,t0:0};
+const CAN=[
+ {n:'① Diabète de type 1',sub:'Cellules β détruites',b:['Les LT cytotoxiques détruisent les cellules β des îlots de Langerhans (pancréas). Les auto-anticorps sont des marqueurs.','Plus d\'insuline : hyperglycémie (> 1,26 g/L à jeun), soif, polyurie, amaigrissement. Traitement : insuline.','Dit « juvénile » : surtout chez l\'enfant, mais à tout âge.'],keep:'<b>Diabète de type 1</b> : cellules β ← LT cytotoxiques → plus d\'insuline → hyperglycémie.',more:['Les cellules β sont les seules à fabriquer l\'insuline : quand elles disparaissent, le glucose ne peut plus entrer dans les cellules et reste dans le sang.']},
+ {n:'② Vitiligo',sub:'Mélanocytes détruits',b:['Les LT cytotoxiques détruisent les mélanocytes de la peau.','Signes : taches blanches (maladie « affichante »). Traitement : crèmes, photothérapie.'],keep:'<b>Vitiligo</b> : mélanocytes ← LT cytotoxiques → taches blanches.',more:['Les mélanocytes fabriquent la mélanine, pigment qui colore la peau : sans eux, la zone devient blanche.']},
+ {n:'③ Myasthénie',sub:'Récepteurs de l\'acétylcholine bloqués',b:['Des auto-anticorps attaquent les récepteurs de l\'acétylcholine, au niveau de la plaque motrice.','Signes : fatigue musculaire, paupières tombantes. Traitement : anticholinestérasiques, immunosuppresseurs.'],keep:'<b>Myasthénie</b> : récepteurs de l\'acétylcholine ← auto-anticorps → fatigue musculaire.',more:['L\'acétylcholine, libérée par le neurone moteur, doit se fixer sur ses récepteurs pour faire contracter le muscle : récepteurs bloqués, contraction affaiblie.']},
+ {n:'④ Maladie de Basedow',sub:'Thyroïde stimulée',b:['Des auto-anticorps stimulent la thyroïde : hyperthyroïdie.','Signes : goitre, exophtalmie, nervosité, chaleur, amaigrissement. Traitement : antithyroïdiens, iode radioactif, chirurgie.'],keep:'<b>Basedow</b> : thyroïde ← auto-anticorps qui la stimulent → hyperthyroïdie.',more:['Les auto-anticorps se fixent sur le récepteur de la TSH et imitent son action : la thyroïde produit trop d\'hormones.']},
+ {n:'⑤ Thyroïdite de Hashimoto',sub:'Thyroïde envahie',b:['La thyroïde est envahie par des lymphocytes ; LT et auto-anticorps agissent.','Signes : hypothyroïdie : fatigue, frilosité, rythme ralenti. Traitement : hormones thyroïdiennes.'],keep:'<b>Hashimoto</b> : thyroïde envahie de lymphocytes → hypothyroïdie. Basedow (hyper) ≠ Hashimoto (hypo).',more:[]}
+];
+function thyro(Tm,u,hyper,bare){
+  const rx=hyper?120:84,ry=hyper?70:48;let s=`<path d="M60,345Q320,325 580,345" fill="none" stroke="${RD}" stroke-width="12" opacity=".35" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="320" cy="235" rx="${rx}" ry="${ry}" fill="#F6D6C3" stroke="#C9731C" stroke-width="3"/><circle cx="320" cy="238" r="${hyper?26:19}" fill="var(--nuc)" opacity=".9"/>`;
+  [-70,-35,0,35,70].forEach((d,i)=>{const dx=d*(rx/120);const yy=235-ry*Math.sqrt(Math.max(0,1-(dx/rx)**2))-6;s+=recep(320+dx,yy,PUR);});
+  if(hyper){[-70,0,70].forEach((d,i)=>{const p=.5+.5*Math.sin(Tm*3+i);const yy=235-70*Math.sqrt(1-(d/120)**2)-8;s+=antiD(320+d,yy-14,.5)+`<circle cx="${320+d}" cy="${f1(yy-4)}" r="${f1(9+5*p)}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;});}
+  const nH=hyper?14:3;for(let i=0;i<nH;i++){const v=(Tm*(hyper?.5:.3)+i/nH)%1,a=-.6+i*.9;s+=dotP(lerp(320+rx*.5*Math.cos(a),320+Math.cos(a)*rx*1.1,v),lerp(235+ry*.8,338,v),5,OR,1-v*.3);}
+  if(!hyper){for(let i=0;i<8;i++){const a=i/8*6.283+.3,rr=hyper?0:1;const x=320+(rx+34)*Math.cos(a),y=235+(ry+30)*Math.sin(a);s+=cell(i%2?'lt':'ly',x,y,15,{op:.4+.6*ease(clamp(u*2-i*.1))});}}
+  return s;
+}
+function casScene(Tm,k,u,bare){
+  let s='';
+  if(k===0){
+    const dead=clamp((u-.25)/.6);
+    s+=`<ellipse cx="320" cy="215" rx="150" ry="100" fill="#F4E2C5" stroke="#C9731C" stroke-width="3" stroke-dasharray="7 5" opacity=".9"/>`;
+    for(let i=0;i<8;i++){const a=i/8*6.283,x=320+95*Math.cos(a),y=215+58*Math.sin(a);const al=dead>(i+1)/9?0:1;
+      s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="22" fill="#9BD3E3" stroke="${BL}" stroke-width="3" opacity="${al?1:.18}" ${al?'':'stroke-dasharray="4 4"'}/><circle cx="${f1(x-2)}" cy="${f1(y)}" r="8" fill="var(--nuc)" opacity="${al?.9:.15}"/>`;
+      if(al)for(let j=0;j<2;j++){const v=(Tm*.4+i*.13+j*.5)%1;s+=dotP(x+(x-320)*.5*v,y+(y-215)*.7*v,3.4,GRN,1-v);}}
+    s+=cell('lt',lerp(80,200,ease(clamp(u*2))),lerp(110,140,ease(clamp(u*2))),26)+cell('lt',lerp(560,450,ease(clamp(u*2))),lerp(120,120,ease(clamp(u*2))),26)+yAnt(120,320,.6,0,'#2F6DB5')+yAnt(160,326,.6,20,'#2F6DB5');
+    s+=gge(596,.15+.75*dead,RD,'glycémie',.3);
+  }else if(k===1){
+    const dead=clamp((u-.25)/.6);
+    s+=`<rect x="20" y="190" width="600" height="70" fill="#F4C9B0" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2"/><rect x="20" y="260" width="600" height="110" fill="#E2A98E" opacity=".7"/>`;
+    s+=`<rect x="${f1(320-dead*130)}" y="150" width="${f1(dead*260)}" height="40" fill="#FFFFFF" opacity="${f1(.5+.5*dead)}"/>`;
+    for(let i=0;i<9;i++){const x=70+i*60,al=Math.abs(x-320)<=dead*130+8?0:1;
+      s+=`<g opacity="${al?1:.18}"><circle cx="${x}" cy="250" r="12" fill="#7A4A2B"/><path d="M${x-12},250l-9,10M${x+12},250l9,10M${x},262v10" stroke="#7A4A2B" stroke-width="3" stroke-linecap="round"/></g>`;}
+    s+=cell('lt',lerp(120,260,ease(clamp(u*2))),lerp(310,282,ease(clamp(u*2))),24)+cell('lt',lerp(520,380,ease(clamp(u*2))),lerp(320,282,ease(clamp(u*2))),24);
+  }else if(k===2){
+    s+=`<rect x="150" y="40" width="340" height="80" rx="30" fill="#CFE3F7" stroke="${BL}" stroke-width="3"/>`;
+    for(let i=0;i<6;i++)s+=`<circle cx="${190+i*52}" cy="82" r="10" fill="#FFF3D6" stroke="${OR}" stroke-width="2"/>`;
+    s+=`<path d="M150,190Q320,176 490,190" fill="none" stroke="var(--muted)" stroke-width="3"/><rect x="150" y="190" width="340" height="150" fill="#E8A397" opacity=".75"/>`;
+    for(let i=0;i<8;i++){const x=170+i*43,bl=i%2===1;s+=recep(x,188,PUR);if(bl)s+=antiD(x,166,.5);
+      const v=(Tm*.45+i*.17)%1;const y0=120,y1=bl?162:184;const y=lerp(y0,y1,Math.min(1,v*1.1));
+      s+=dotP(x,y,4.5,OR,v>.9&&!bl?.2:(bl&&v>.85?.25:1));if(!bl&&v>.8&&v<.95)s+=`<circle cx="${x}" cy="196" r="${f1(6+10*(v-.8)*6)}" fill="none" stroke="var(--good)" stroke-width="2.5"/>`;}
+  }else if(k===3){s+=thyro(Tm,u,true)+gge(596,.88,OR,'hormones');}
+  else{s+=thyro(Tm,u,false)+gge(596,.2,OR,'hormones');}
+  return bare?s.replace(/<text[\s\S]*?<\/text>/g,''):s;
+}
+function caDraw(Tm){
+  const k=CA.k,u=((Tm-CA.t0)*.17)%1;let s=bgR+casScene(Tm,k,u,false);
+  if(k===0)s+=T2(320,48,'îlot de Langerhans','var(--ink)',12.5)+T2(30,70,'LT cytotoxiques','var(--ink)',12,'start')+T2(320,222,'cellules β','var(--ink)',12)+T2(80,356,'auto-anticorps (marqueurs)','var(--muted)',11,'start')+T2(500,350,'moins d\'insuline','var(--bad)',12);
+  if(k===1)s+=T2(320,40,'LT cytotoxiques → mélanocytes','var(--ink)',12.5)+T2(320,134,'taches blanches','var(--ink)',13)+T2(320,214,'épiderme','var(--muted)',11.5)+T2(100,216,'mélanocytes','#7A4A2B',11.5)+T2(320,392,'','var(--ink)',1);
+  if(k===2)s+=T2(320,30,'terminaison du neurone moteur','var(--ink)',12)+T2(320,112,'acétylcholine','#C9731C',11.5)+T2(320,150,'fente synaptique','var(--muted)',11.5)+T2(320,232,'récepteurs de l\'acétylcholine','var(--ink)',12.5)+T2(320,262,'fibre musculaire','var(--muted)',12)+T2(520,170,'auto-anticorps','#2F6DB5',12,'start');
+  if(k===3)s+=T2(320,50,'auto-anticorps qui stimulent la thyroïde','var(--ink)',12.5)+T2(320,288,'cellule thyroïdienne','var(--ink)',12)+T2(320,362,'hormones thyroïdiennes en excès','#C9731C',12);
+  if(k===4)s+=T2(320,50,'thyroïde envahie de lymphocytes','var(--ink)',12.5)+T2(320,272,'cellule thyroïdienne','var(--ink)',12)+T2(320,362,'peu d\'hormones','#C9731C',12);
+  s+=T2(320,392,['LT cytotoxiques détruisent les cellules β : plus d\'insuline','LT cytotoxiques détruisent les mélanocytes : taches blanches','auto-anticorps bloquent les récepteurs de l\'acétylcholine','auto-anticorps stimulent la thyroïde : hyperthyroïdie','lymphocytes envahissent la thyroïde : hypothyroïdie'][k],'var(--ink)',12);
+  return s;
+}
+renderers.cas=function(Tm){$('#caSvg').innerHTML=caDraw(Tm);};
+(function(){mkTab('ca',CA,['① Diabète 1','② Vitiligo','③ Myasthénie','④ Basedow','⑤ Hashimoto'],mkFill('ca',CA,CAN),
+  {q:'Prédis : dans le diabète de type 1, quel tissu est attaqué et que devient la glycémie ?',o:['Les cellules β du pancréas sont détruites : plus d\'insuline, la glycémie monte','Les cellules α : la glycémie baisse','Le foie : la glycémie reste normale','La thyroïde : la glycémie monte'],a:0,fb:'Oui : sans cellules β, plus d\'insuline, d\'où l\'hyperglycémie (> 1,26 g/L à jeun).'});})();
+
+/* ================= LE MÉCANISME EN 5 ÉTAPES ================= */
+const MC={k:0,t0:0};
+const MCN=[
+ {n:'① Tri thymique raté',sub:'La sélection négative est incomplète',b:['Dans le thymus, les LT qui reconnaissent le soi devraient être éliminés (sélection négative).','Ici le tri est incomplet, avec éventuellement un déficit de LT régulateurs.'],keep:'<b>Étape 1</b> : sélection négative incomplète (± déficit de LT régulateurs).',more:['Le thymus est l\'école des LT : il élimine ceux qui reconnaissent trop bien le soi. Les gènes HLA et l\'environnement (infections, certains médicaments, tabac) forment le terrain favorisant.']},
+ {n:'② LT autoréactifs',sub:'Ils survivent',b:['Des LT qui reconnaissent le soi survivent et quittent le thymus.'],keep:'<b>Étape 2</b> : des LT qui reconnaissent le soi survivent.',more:[]},
+ {n:'③ Activation',sub:'Par un antigène du soi',b:['Un antigène du soi active ces LT autoréactifs.'],keep:'<b>Étape 3</b> : activation par un antigène du soi.',more:['Comme dans toute réponse spécifique, le LT est activé après présentation de l\'antigène par une CPA : ici, l\'antigène est un constituant normal de l\'organisme.']},
+ {n:'④ LB stimulés',sub:'Production d\'auto-anticorps',b:['Les LB sont stimulés et deviennent des plasmocytes producteurs d\'auto-anticorps.'],keep:'<b>Étape 4</b> : LB stimulés → plasmocytes → auto-anticorps.',more:[]},
+ {n:'⑤ Attaque du tissu cible',sub:'Auto-anticorps et/ou LT cytotoxiques',b:['Les auto-anticorps et/ou les LT cytotoxiques détruisent le tissu cible.','Formule du manuel : facteurs génétiques et/ou environnementaux → dysfonctionnement du thymus → déficit de LT → LB hyperactifs → auto-anticorps → autodestruction.'],keep:'<b>Étape 5</b> : attaque du tissu cible. Astuce : T-T-A-L-A.',more:[]}
+];
+function mcScene(Tm,k,u,bare){
+  let s='';const sq=(x,y,c)=>`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="${c||RD}" stroke="var(--stage)" stroke-width="1.5"/>`;
+  if(k===0){
+    s+=`<ellipse cx="260" cy="240" rx="190" ry="100" fill="#EAD9F5" stroke="${PUR}" stroke-width="3"/>`;
+    const out=ease(clamp((u-.3)/.6));
+    [0,1,2,3].forEach(i=>{const x=130+i*70,au=i===2;
+      if(au){const xx=lerp(x,500,out);s+=cell('lt',xx,240,22)+sq(xx,214,RD);}
+      else{const d=clamp((u-.15-i*.05)*3);s+=`<g opacity="${f1(1-d*.85)}">${cell('lt',x,240,22)}${triA(x,214,6,'#8A929A')}</g>`;if(d>.2)s+=`<path d="M${x-12},228L${x+12},252M${x+12},228L${x-12},252" stroke="${RD}" stroke-width="5" stroke-linecap="round" opacity="${f1(d)}"/>`;}});
+    s+=`<path d="M455,240H520" stroke="var(--muted)" stroke-width="3" stroke-dasharray="5 4"/>`;
+  }else if(k===1){
+    s+=cell('lt',160,230,36)+sq(160,188,RD)+cell('gr',460,230,46)+sq(410,230,RD)+`<path d="M200,230Q300,170 405,228" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 5"/>`;
+    const p=.5+.5*Math.sin(Tm*3);s+=`<circle cx="160" cy="230" r="${f1(44+3*p)}" fill="none" stroke="var(--good)" stroke-width="3" stroke-dasharray="5 4"/>`;
+  }else if(k===2){
+    s+=cell('mac',190,250,48)+sqM(214,206,RD)+cmhG(214,222)+cell('lt',430,190,34)+sq(430,148,RD);
+    const p=.5+.5*Math.sin(Tm*3);s+=`<circle cx="430" cy="190" r="${f1(42+4*p)}" fill="none" stroke="var(--accent)" stroke-width="4"/>`;
+    for(let i=0;i<5;i++){const v=(Tm*.4+i/5)%1;s+=dotP(lerp(235,395,v),lerp(220,195,v),3.6,PUR,1-v*.5);}
+  }else if(k===3){
+    s+=cell('lt',110,150,28)+cell('ly',110,280,30)+`<path d="M110,182L110,248" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 4"/>`;
+    [[290,250],[360,300],[330,200]].forEach(([x,y],i)=>{s+=`<ellipse cx="${x}" cy="${y}" rx="26" ry="22" fill="#CFE3F7" stroke="${BL}" stroke-width="3"/><circle cx="${x-4}" cy="${y}" r="11" fill="var(--nuc)" opacity=".9"/>`;});
+    s+=`<path d="M146,280L262,260" stroke="var(--muted)" stroke-width="3"/>`;
+    for(let i=0;i<8;i++){const v=(Tm*.35+i/8)%1;s+=yAnt(lerp(390,600,v),lerp(240,150+(i%3)*40,v),.45,15*i,'#2F6DB5');}
+  }else{
+    s+=`<ellipse cx="430" cy="235" rx="${f1(95-40*clamp((u-.3)/.7))}" ry="${f1(70-28*clamp((u-.3)/.7))}" fill="#F6D6C3" stroke="#C9731C" stroke-width="3"/><circle cx="430" cy="237" r="14" fill="var(--nuc)" opacity=".9"/>`;
+    for(let i=0;i<5;i++){const a=i*1.3,x=430+100*Math.cos(a),y=235+78*Math.sin(a),v=ease(clamp(u*1.5));s+=antiD(lerp(250,x,v),lerp(150+i*30,y,v),.5);}
+    s+=cell('lt',lerp(90,330,ease(clamp(u*1.5))),230,28);
+    if(u>.35)s+=`<g stroke="${RD}" stroke-width="5" stroke-linecap="round" opacity="${f1(clamp((u-.35)*3))}"><path d="M365,214l16,16M381,214l-16,16"/></g>`;
+  }
+  return bare?s.replace(/<text[\s\S]*?<\/text>/g,''):s;
+}
+function mcDraw(Tm){
+  const k=MC.k,u=((Tm-MC.t0)*.17)%1;let s=bgR;
+  ['Tri raté','T autoréactifs','Activation','LB stimulés','Attaque'].forEach((t,i)=>{const x=14+i*124,on=i===k;
+    const cx=72+i*124;if(i<4)s+=`<path d="M${cx+18},28h88" stroke="${i<k?'var(--accent)':'var(--line)'}" stroke-width="3"/>`;
+    s+=`<circle cx="${cx}" cy="28" r="17" fill="${on?'var(--accent)':'var(--surface)'}" stroke="${i<=k?'var(--accent)':'var(--line)'}" stroke-width="2.5"/>`+`<text x="${cx}" y="34" text-anchor="middle" style="font:800 15px var(--body);fill:${on?'#fff':'var(--ink)'};stroke:none">${i+1}</text>`;
+    if(on)s+=T2(320,70,(i+1)+' · '+t,'var(--accent)',13);});
+  s+=mcScene(Tm,k,u,false);
+  if(k===0)s+=T2(260,168,'thymus : sélection négative','var(--ink)',12.5)+T2(500,270,'LT autoréactif','var(--bad)',12)+T2(260,350,'les autres sont éliminés','var(--muted)',11.5);
+  if(k===1)s+=T2(160,284,'LT autoréactif','var(--ink)',12)+T2(460,298,'cellule du soi','var(--ink)',12)+T2(300,160,'reconnaît le soi','var(--accent)',12.5)+T2(160,320,'il survit','var(--bad)',12);
+  if(k===2)s+=T2(190,318,'CPA + antigène du soi','var(--ink)',12)+T2(430,250,'LT autoréactif activé','var(--accent)',12.5)+T2(310,150,'interleukines','#7A4FB5',11.5);
+  if(k===3)s+=T2(110,110,'LT activé','var(--ink)',12)+T2(110,328,'LB','var(--ink)',12)+T2(320,340,'plasmocytes','var(--ink)',12)+T2(510,122,'auto-anticorps','#2F6DB5',12);
+  if(k===4)s+=T2(430,330,'tissu cible','var(--ink)',12.5)+T2(160,284,'LTC','var(--ink)',12.5)+T2(300,120,'auto-anticorps','#2F6DB5',12);
+  s+=T2(320,392,['le tri du thymus laisse passer un LT qui reconnaît le soi','le LT autoréactif reconnaît un constituant du soi','un antigène du soi active le LT','les LB deviennent des plasmocytes : auto-anticorps','auto-anticorps et/ou LT cytotoxiques détruisent le tissu cible'][k],'var(--ink)',12);
+  return s;
+}
+renderers.mec=function(Tm){$('#mcSvg').innerHTML=mcDraw(Tm);};
+(function(){mkTab('mc',MC,['① Tri raté','② Autoréactifs','③ Activation','④ LB','⑤ Attaque'],mkFill('mc',MC,MCN),
+  {q:'Prédis : dans le thymus, que devrait-il arriver aux LT qui reconnaissent le soi ?',o:['Ils sont éliminés (sélection négative)','Ils sont activés','Ils deviennent des LB','Ils produisent des anticorps'],a:0,fb:'Oui : quand ce tri est incomplet, des LT autoréactifs survivent.'});})();
+/* ================= NE PAS CONFONDRE ================= */
+const OP={k:0,t0:0};
+const OPN=[
+ {n:'① Basedow ≠ Hashimoto',sub:'Hyperthyroïdie contre hypothyroïdie',b:['Basedow : auto-anticorps qui stimulent la thyroïde → hyperthyroïdie (goitre, exophtalmie, nervosité, chaleur, amaigrissement).','Hashimoto : thyroïde envahie de lymphocytes → hypothyroïdie (fatigue, frilosité, rythme ralenti).','Le manuel les confond : la fiche les distingue.'],keep:'<b>Basedow</b> = hyper ; <b>Hashimoto</b> = hypo.',more:['Astuce : Basedow « Bat » vite (tout accélère) ; Hashimoto « Hache » le rythme (tout ralentit).']},
+ {n:'② Qui attaque ?',sub:'Auto-anticorps ou LT cytotoxiques',b:['Diabète de type 1 et vitiligo : surtout des LT cytotoxiques.','Myasthénie et Basedow : auto-anticorps. Hashimoto : LT et auto-anticorps.','Les auto-anticorps ne sont pas toujours l\'agent destructeur.'],keep:'<b>Piège</b> : dans le diabète de type 1, les auto-anticorps sont des marqueurs ; ce sont surtout des LT cytotoxiques qui détruisent.',more:[]},
+ {n:'③ Auto-immunité ≠ sida',sub:'Réponse inadaptée contre réponse insuffisante',b:['Maladie auto-immune : réponse inadaptée, dirigée contre le soi.','VIH/sida : immunodéficience, réponse insuffisante (séance suivante).'],keep:'<b>Auto-immunité</b> = réponse inadaptée ≠ <b>immunodéficience du VIH/sida</b> = réponse insuffisante.',more:[]}
+];
+function opScene(Tm,k,u,bare){
+  let s='';
+  if(k===0){
+    s+=`<g transform="translate(-10 50) scale(.5)">${thyro(Tm,u,true)}</g><g transform="translate(330 50) scale(.5)">${thyro(Tm,u,false)}</g>`;
+    s+=`<path d="M320,40V380" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/>`;
+  }else if(k===1){
+    const R=[['Diabète de type 1','L','LT cytotoxiques'],['Vitiligo','L','LT cytotoxiques'],['Myasthénie','A','auto-anticorps'],['Basedow','A','auto-anticorps'],['Hashimoto','LA','LT + auto-anticorps']];
+    R.forEach(([m,t,l],i)=>{const y=52+i*62,pl=.5+.5*Math.sin(Tm*3+i);
+      s+=`<rect x="20" y="${y-24}" width="600" height="52" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`+T2(36,y+5,m,'var(--ink)',13,'start');
+      if(t.includes('L'))s+=cell('lt',330,y+1,17);
+      if(t.includes('A'))s+=yAnt(t==='A'?340:380,y+10,.55,0,'#2F6DB5');
+      s+=T2(420,y+5,l,'var(--ink)',12,'start');});
+  }else{
+    s+=card(20,56,290,290,PUR)+card(330,56,290,290,OR);
+    s+=cell('lt',90,170,26)+`<path d="M120,170H180" stroke="${RD}" stroke-width="5" stroke-linecap="round"/><path d="M170,160L182,170L170,180" fill="none" stroke="${RD}" stroke-width="5"/>`+cell('gr',230,170,32);
+    s+=`<rect x="60" y="258" width="${f1(190*(.8+.1*Math.sin(Tm*2)))}" height="22" rx="8" fill="${RD}"/><rect x="60" y="258" width="190" height="22" rx="8" fill="none" stroke="var(--muted)" stroke-width="2"/>`;
+    s+=`<g opacity=".45">${cell('lt',420,170,26)}</g><path d="M400,148L440,192M440,148L400,192" stroke="${RD}" stroke-width="6" stroke-linecap="round"/>`;
+    [[520,130],[550,200],[500,230]].forEach(([x,y],i)=>{s+=triA(x+3*Math.sin(Tm*2+i),y,10,'#7A8B3A');});
+    s+=`<rect x="370" y="258" width="${f1(40*(.9+.1*Math.sin(Tm*2)))}" height="22" rx="8" fill="${OR}"/><rect x="370" y="258" width="190" height="22" rx="8" fill="none" stroke="var(--muted)" stroke-width="2"/>`;
+  }
+  return bare?s.replace(/<text[\s\S]*?<\/text>/g,''):s;
+}
+function opDraw(Tm){
+  const k=OP.k,u=((Tm-OP.t0)*.17)%1;let s=bgR+opScene(Tm,k,u,false);
+  if(k===0)s+=T2(160,36,'Basedow : hyper','#C9731C',14)+T2(480,36,'Hashimoto : hypo','#2F7FC0',14)+T2(160,322,'goitre, exophtalmie,','var(--ink)',11)+T2(160,342,'nervosité, chaleur,','var(--ink)',11)+T2(160,362,'amaigrissement','var(--ink)',11)+T2(480,322,'fatigue, frilosité,','var(--ink)',11)+T2(480,342,'rythme ralenti','var(--ink)',11)+T2(160,100,'auto-anticorps stimulants','#2F6DB5',11.5)+T2(480,100,'lymphocytes qui envahissent','var(--muted)',11.5);
+  if(k===2)s+=T2(165,86,'auto-immunité','#7A4FB5',14)+T2(475,86,'VIH / sida','#C9731C',14)+T2(165,126,'réponse inadaptée','var(--ink)',12.5)+T2(165,230,'attaque du soi','var(--bad)',12)+T2(165,300,'réponse excessive','var(--muted)',11.5)+T2(475,126,'réponse insuffisante','var(--ink)',12.5)+T2(475,230,'LT4 détruits : microbes libres','var(--bad)',11.5)+T2(475,300,'réponse faible','var(--muted)',11.5);
+  s+=T2(320,392,['Basedow (hyperthyroïdie) ≠ Hashimoto (hypothyroïdie)','LT cytotoxiques ou auto-anticorps : l\'agent n\'est pas toujours le même','auto-immunité : réponse inadaptée ; VIH : réponse insuffisante'][k],'var(--ink)',12);
+  return s;
+}
+renderers.opp=function(Tm){$('#opSvg').innerHTML=opDraw(Tm);};
+(function(){mkTab('op',OP,['① Basedow / Hashimoto','② Qui attaque ?','③ Auto-immunité / sida'],mkFill('op',OP,OPN),
+  {q:'Prédis : une personne fatiguée, qui a toujours froid, au rythme ralenti, dont la thyroïde est envahie de lymphocytes. Quelle maladie ?',o:['Thyroïdite de Hashimoto (hypothyroïdie)','Maladie de Basedow (hyperthyroïdie)','Myasthénie','Vitiligo'],a:0,fb:'Oui : Hashimoto = hypothyroïdie ; Basedow = hyperthyroïdie avec goitre, exophtalmie, nervosité.'});})();
+
+/* ================= PRISE EN CHARGE ================= */
+const PR={k:0,t0:0};
+const PRN=[
+ {n:'① Moyens de lutte',sub:'Remplacer, freiner, filtrer, opérer',b:['Hormones de substitution : insuline, hormones thyroïdiennes.','Immunosuppresseurs : freinent l\'immunité.','Plasmaphérèse : retire les auto-anticorps du sang. Chirurgie : dans certains cas.'],keep:'<b>Moyens de lutte</b> : hormones de substitution · immunosuppresseurs · plasmaphérèse · chirurgie.',more:['Ces traitements ne guérissent pas la cause : ils compensent ce qui manque ou freinent l\'attaque.']},
+ {n:'② Conseils',sub:'Prévenir et accompagner',b:['Diagnostic précoce, suivi médical régulier, éducation thérapeutique.','Éviter les facteurs déclenchants ; soutien psychologique et information de l\'entourage.'],keep:'<b>Conseils</b> : diagnostic précoce · suivi régulier · éducation thérapeutique · éviter les facteurs déclenchants · soutien psychologique.',more:['Savoir-être : respecter les prescriptions du personnel médico-sanitaire.']},
+ {n:'③ Pas contagieux',sub:'Ni microbe, ni coupable',b:['Une maladie auto-immune n\'est ni contagieuse ni due à un microbe.','La biologie ne désigne pas de coupable : ni le malade, ni l\'entourage.'],keep:'<b>Piège</b> : pas de microbe, pas de contagion, pas de coupable.',more:[]}
+];
+function prScene(Tm,k,u,bare){
+  let s='';
+  if(k===0){
+    const on=Math.floor(u*4);
+    const C=[['Hormones de substitution',60,60],['Immunosuppresseurs',340,60],['Plasmaphérèse',60,210],['Chirurgie',340,210]];
+    C.forEach(([t,x,y],i)=>{s+=`<rect x="${x}" y="${y}" width="240" height="130" rx="14" fill="var(--surface)" stroke="${i===on?'var(--accent)':'var(--line)'}" stroke-width="${i===on?4:2}"/>`+T2(x+120,y+118,t,'var(--ink)',12.5);});
+    s+=syr(110,90,GRN,0)+`<circle cx="190" cy="115" r="10" fill="${OR}"/><circle cx="215" cy="125" r="8" fill="${OR}"/>`;
+    s+=`<rect x="410" y="100" width="60" height="26" rx="13" fill="#F2C94C" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/><path d="M440,100v26" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/>`+cell('lt',520,114,18)+`<path d="M520,142V132" stroke="var(--muted)" stroke-width="3"/>`;
+    s+=`<path d="M90,260H230Q250,260 250,280V290H90Z" fill="none" stroke="${RD}" stroke-width="6" opacity=".5"/>`;
+    for(let i=0;i<5;i++){const v=(Tm*.3+i/5)%1;s+=yAnt(lerp(100,220,v),282,.35,0,'#2F6DB5').replace('<g ',v>.8?'<g opacity=".3" ':'<g ');}
+    s+=`<path d="M380,290L500,236" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M500,236l18,-8" stroke="#8A929A" stroke-width="7" stroke-linecap="round"/>`;
+  }else if(k===1){
+    ['diagnostic précoce','suivi médical régulier','éducation thérapeutique','éviter les facteurs déclenchants','soutien psychologique, entourage informé'].forEach((t,i)=>{const y=40+i*66,a=clamp(u*6-i*.8+.2);
+      s+=`<rect x="40" y="${y}" width="560" height="52" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><circle cx="76" cy="${y+26}" r="15" fill="${a>.5?'var(--good)':'var(--line)'}"/>`+(a>.5?`<path d="M68,${y+26}l6,7l11,-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`:'')+T2(110,y+31,t,'var(--ink)',14,'start');});
+  }else{
+    s+=`<circle cx="170" cy="130" r="26" fill="#F3D3B3" stroke="var(--ink)" stroke-width="3"/><path d="M170,156V250M170,250L140,330M170,250L200,330M170,180L240,215" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+    s+=`<circle cx="470" cy="130" r="26" fill="#F3D3B3" stroke="var(--ink)" stroke-width="3"/><path d="M470,156V250M470,250L440,330M470,250L500,330M470,180L400,215" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+    s+=`<path d="M240,215H400" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
+    [[300,120],[340,160],[320,260]].forEach(([x,y],i)=>{const o=.35+.1*Math.sin(Tm*2+i);s+=`<g opacity="${o}">${triA(x,y,11,'#7A8B3A')}</g><path d="M${x-14},${y-14}L${x+14},${y+14}M${x+14},${y-14}L${x-14},${y+14}" stroke="${RD}" stroke-width="4" stroke-linecap="round"/>`;});
+  }
+  return bare?s.replace(/<text[\s\S]*?<\/text>/g,''):s;
+}
+function prDraw(Tm){
+  const k=PR.k,u=((Tm-PR.t0)*.17)%1;let s=bgR+prScene(Tm,k,u,false);
+  if(k===2)s+=T2(170,100,'malade','var(--ink)',12)+T2(470,100,'proche','var(--ink)',12)+T2(320,300,'aucun microbe : pas de contagion','var(--good)',13)+T2(320,350,'ni le malade ni l\'entourage ne sont coupables','var(--ink)',12.5);
+  s+=T2(320,392,['hormones de substitution, immunosuppresseurs, plasmaphérèse, chirurgie','conseils : prévenir, suivre, éduquer, soutenir','une maladie auto-immune n\'est ni contagieuse ni due à un microbe'][k],'var(--ink)',12);
+  return s;
+}
+renderers.pri=function(Tm){$('#prSvg').innerHTML=prDraw(Tm);};
+(function(){mkTab('pr',PR,['① Moyens de lutte','② Conseils','③ Pas contagieux'],mkFill('pr',PR,PRN),
+  {q:'Prédis : une personne atteinte de myasthénie peut-elle contaminer ses proches ?',o:['Non : aucun microbe n\'est en cause','Oui, par contact','Oui, par l\'air','Seulement les enfants'],a:0,fb:'Oui : une maladie auto-immune est un dérèglement de la tolérance immunitaire, pas une infection.'});})();
+/* ================= JE LÉGENDE ================= */
+const strip=s=>s.replace(/<text[\s\S]*?<\/text>/g,'');
+const q=(x,y)=>[+(x*.62+120).toFixed(1),+(y*.62).toFixed(1)];
+const mk=(k,mx,y,p)=>({k,mx,y,side:'R',px:p[0],py:p[1]});
+const mecBare=()=>`<g transform="translate(120 0) scale(.62)"><g transform="translate(-215 -118) scale(1.5)">${mcScene(0,4,1,true)}</g></g>`;
+const basBare=()=>`<g transform="translate(120 0) scale(.62)">${casScene(0,3,1,true)}</g>`;
+const myaBare=()=>`<g transform="translate(120 0) scale(.62)">${casScene(0.3,2,.5,true)}</g>`;
+const LGS={
+ mec:{chip:"Attaque du tissu cible",draw:mecBare,L:[
+  mk('LT cytotoxique',30,268,q(280,227)),mk('croix : destruction',30,304,q(344,215)),
+  mk('tissu cible',400,268,q(430,204)),mk('auto-anticorps',400,304,q(580,234))],
+  ok:"Les auto-anticorps et/ou les LT cytotoxiques détruisent le tissu cible : c'est l'étape 5."},
+ bas:{chip:'Maladie de Basedow',draw:basBare,L:[
+  mk('auto-anticorps',30,268,q(320,143)),mk('récepteur de la TSH',30,304,q(320,168)),mk('noyau',30,340,q(320,238)),
+  mk('cellule thyroïdienne',400,268,q(230,255)),mk('vaisseau sanguin',400,304,q(150,338))],
+  ok:"Basedow : des auto-anticorps se fixent sur les récepteurs de la thyroïde et la stimulent : hyperthyroïdie."},
+ mya:{chip:'Myasthénie',draw:myaBare,L:[
+  mk('terminaison nerveuse',30,268,q(200,60)),mk('acétylcholine',30,304,q(190,82)),mk('auto-anticorps',30,340,q(213,166)),
+  mk('récepteur',400,268,q(256,188)),mk('fibre musculaire',400,304,q(320,290))],
+  ok:"Myasthénie : des auto-anticorps bloquent les récepteurs de l'acétylcholine : la contraction du muscle est affaiblie."}
+};
+const LG={set:'mec',sel:null,done:{},opts:[]};
+function lDraw(){
+  const S=LGS[LG.set];
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`+S.draw();
+  S.L.forEach((m,i)=>{const id=i+1,ok=LG.done[id],sel=LG.sel===id,mx=m.mx;
+    s+=`<path class="leader" d="M${mx},${m.y}L${m.px},${m.py}"/><circle cx="${m.px}" cy="${m.py}" r="3" fill="var(--accent)"/>`;
+    s+=`<g class="mkb" data-id="${id}"><circle cx="${mx}" cy="${m.y}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${mx}" y="${m.y+5}" text-anchor="middle" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--ink)'}">${id}</text></g>`;
+    if(ok)s+=`<text class="lab" x="${m.side==='L'?mx-20:mx+20}" y="${m.y+4}" text-anchor="${m.side==='L'?'end':'start'}">${m.k}</text>`;});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${S.L.length}`;
+  $$('#lSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===LG.set?'true':'false'));
+}
+function lNew(){LG.done={};LG.sel=null;LG.opts=shuffle(LGS[LG.set].L.map(m=>m.k));$('#lMsg').className='msg';$('#lMsg').textContent='';lDraw();}
+(function(){
+  $('#lSet').innerHTML=Object.keys(LGS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${LGS[k].chip}</button>`).join('');
+  $('#lSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LG.set=b.dataset.k;lNew();});
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const S=LGS[LG.set],m=S.L[LG.sel-1];
+    if(b.dataset.t===m.k){LG.done[LG.sel]=m.k;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.k}.`;lDraw();
+      if(Object.keys(LG.done).length===S.L.length)$('#lMsg').textContent=S.ok;}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : regarde la position et le rôle de la structure.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',lNew);lNew();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"Dans une maladie auto-immune, le système immunitaire perd sa tolérance envers le soi.",a:1,fb:"Vrai."},
+ {t:"Une maladie auto-immune est causée par un microbe.",a:0,fb:"Piège : aucun microbe n'en est la cause."},
+ {t:"Une maladie auto-immune est contagieuse.",a:0,fb:"Piège : elle n'est pas contagieuse."},
+ {t:"Le diabète de type 1 détruit les cellules β des îlots de Langerhans.",a:1,fb:"Vrai : plus d'insuline, hyperglycémie."},
+ {t:"Dans le diabète de type 1, ce sont surtout des auto-anticorps qui détruisent les cellules β.",a:0,fb:"Piège : ce sont surtout des LT cytotoxiques ; les auto-anticorps sont des marqueurs."},
+ {t:"Le vitiligo est dû à la destruction des mélanocytes par des LT cytotoxiques.",a:1,fb:"Vrai : taches blanches."},
+ {t:"Dans la myasthénie, des auto-anticorps attaquent les récepteurs de l'acétylcholine.",a:1,fb:"Vrai : fatigue musculaire, paupières tombantes."},
+ {t:"La maladie de Basedow est une hypothyroïdie.",a:0,fb:"Piège : Basedow = hyperthyroïdie ; Hashimoto = hypothyroïdie."},
+ {t:"Dans Basedow, des auto-anticorps stimulent la thyroïde.",a:1,fb:"Vrai : goitre, exophtalmie, nervosité."},
+ {t:"Hashimoto : thyroïde envahie de lymphocytes, hypothyroïdie.",a:1,fb:"Vrai : fatigue, frilosité, rythme ralenti."},
+ {t:"Le mécanisme commence par un tri thymique raté.",a:1,fb:"Vrai : sélection négative incomplète."},
+ {t:"Les LT autoréactifs reconnaissent un antigène étranger.",a:0,fb:"Piège : ils reconnaissent un antigène du soi."},
+ {t:"Les LB stimulés deviennent des plasmocytes producteurs d'auto-anticorps.",a:1,fb:"Vrai : étape 4."},
+ {t:"Le terrain favorisant comprend des gènes HLA et des facteurs de l'environnement.",a:1,fb:"Vrai : infections, certains médicaments, tabac."},
+ {t:"On ne peut avoir qu'une seule maladie auto-immune à la fois.",a:0,fb:"Piège : plusieurs peuvent coexister (Basedow et vitiligo, myasthénie et anémie pernicieuse)."},
+ {t:"La plasmaphérèse retire les auto-anticorps du sang.",a:1,fb:"Vrai."},
+ {t:"L'insuline traite le diabète de type 1 en remplaçant l'hormone manquante.",a:1,fb:"Vrai : hormone de substitution."},
+ {t:"Les immunosuppresseurs stimulent l'immunité.",a:0,fb:"Piège : ils la freinent."},
+ {t:"L'auto-immunité et l'immunodéficience du sida sont la même chose.",a:0,fb:"Piège : auto-immunité = réponse inadaptée ; sida = réponse insuffisante."},
+ {t:"Le malade ou son entourage sont responsables de la maladie.",a:0,fb:"Piège : la biologie ne désigne pas de coupable."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ mec:{chip:"Les 5 étapes",steps:["Tri thymique raté (± déficit de LT régulateurs)","Survie de LT autoréactifs","Activation par un antigène du soi","Stimulation des LB : plasmocytes producteurs d'auto-anticorps","Attaque du tissu cible"]},
+ man:{chip:"Formule du manuel",steps:["Facteurs génétiques et/ou environnementaux","Dysfonctionnement du thymus","Déficit de LT","LB hyperactifs","Auto-anticorps","Autodestruction"]},
+ dia:{chip:"Diabète de type 1",steps:["Des LT cytotoxiques attaquent les cellules β","Les cellules β sont détruites","Plus d'insuline","Hyperglycémie : soif, polyurie, amaigrissement","Traitement : insuline"]},
+ mya:{chip:"Myasthénie",steps:["Des auto-anticorps se fixent sur les récepteurs de l'acétylcholine","L'acétylcholine ne peut plus se fixer","La contraction musculaire s'affaiblit","Fatigue musculaire, paupières tombantes","Traitement : anticholinestérasiques, immunosuppresseurs"]}
+};
+let oSet='mec',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Définis une maladie auto-immune et donne deux exemples avec le tissu attaqué.",o:["Le système immunitaire attaque le soi : diabète de type 1 (cellules β), myasthénie (récepteurs de l'acétylcholine)", "Une infection par un microbe : sida et grippe", "Une réponse insuffisante : diabète et paludisme", "Une allergie : asthme et rhume"],a:0,e:"Question flash n° 1."},
+ {q:"Cite les 5 étapes du mécanisme.",o:["Tri thymique raté, LT autoréactifs, activation, stimulation des LB, attaque du tissu cible", "Infection, phagocytose, inflammation, anticorps, mémoire", "Activation, tri, attaque, LB, thymus", "Auto-anticorps, thymus, LB, activation, tri"],a:0,e:"Question flash n° 2 : T-T-A-L-A."},
+ {q:"Une maladie auto-immune est-elle contagieuse ? Justifie.",o:["Non : ce n'est pas un microbe, c'est un dérèglement de la tolérance immunitaire", "Oui, par contact", "Oui, par l'air", "Seulement entre proches"],a:0,e:"Question flash n° 3."},
+ {q:"Quel est l'agent principal de l'attaque dans le diabète de type 1 ?",o:["Les LT cytotoxiques (les auto-anticorps sont des marqueurs)", "Les auto-anticorps seuls", "Les microbes", "L'insuline"],a:0,e:"Piège de la fiche."},
+ {q:"Quel tissu est attaqué dans le vitiligo ?",o:["Les mélanocytes de la peau", "Les cellules β", "La thyroïde", "Les muscles"],a:0,e:"Taches blanches."},
+ {q:"Que bloquent les auto-anticorps dans la myasthénie ?",o:["Les récepteurs de l'acétylcholine", "Les récepteurs de l'insuline", "Les récepteurs de la TSH", "Les mélanocytes"],a:0,e:"Plaque motrice."},
+ {q:"Que provoquent les auto-anticorps dans la maladie de Basedow ?",o:["Ils stimulent la thyroïde : hyperthyroïdie", "Ils détruisent la thyroïde : hypothyroïdie", "Ils bloquent les muscles", "Ils détruisent le pancréas"],a:0,e:"Goitre exophtalmique."},
+ {q:"Quelle différence entre Basedow et Hashimoto ?",o:["Basedow : hyperthyroïdie ; Hashimoto : hypothyroïdie", "Basedow : hypothyroïdie ; Hashimoto : hyperthyroïdie", "Aucune", "Basedow touche le pancréas"],a:0,e:"Le manuel les confond."},
+ {q:"Pourquoi le thymus est-il en cause ?",o:["Sa sélection négative est incomplète : des LT autoréactifs survivent", "Il fabrique les anticorps", "Il détruit le tissu cible", "Il produit l'insuline"],a:0,e:"Étape 1."},
+ {q:"Que deviennent les LB stimulés dans une maladie auto-immune ?",o:["Des plasmocytes producteurs d'auto-anticorps", "Des LTC", "Des LT4", "Des macrophages"],a:0,e:"Étape 4."},
+ {q:"Quel est le terrain favorisant ?",o:["Prédisposition génétique (gènes HLA) et facteurs environnementaux", "Un seul microbe précis", "L'âge uniquement", "Le hasard sans cause"],a:0,e:"Infections, certains médicaments, tabac."},
+ {q:"Quel traitement retire les auto-anticorps du sang ?",o:["La plasmaphérèse", "Les immunosuppresseurs", "L'insuline", "La photothérapie"],a:0,e:"Moyens de lutte."},
+ {q:"Quel est le rôle des immunosuppresseurs ?",o:["Freiner l'immunité", "Stimuler l'immunité", "Remplacer une hormone", "Retirer les auto-anticorps"],a:0,e:"Ils freinent l'attaque."},
+ {q:"Cite deux conseils de prise en charge.",o:["Diagnostic précoce et suivi médical régulier", "Éviter tout contact avec le malade", "Arrêter les médicaments", "Attendre les signes graves"],a:0,e:"Éducation thérapeutique, soutien psychologique, etc."},
+ {q:"Quelle différence entre auto-immunité et sida ?",o:["Auto-immunité : réponse inadaptée contre le soi ; sida : réponse insuffisante", "Les deux sont des réponses excessives", "Le sida est auto-immun", "Aucune différence"],a:0,e:"La fiche 43 traite le VIH/sida."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises les maladies auto-immunes.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Quatre cas » et « Mécanisme en 5 étapes », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":42,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin-->

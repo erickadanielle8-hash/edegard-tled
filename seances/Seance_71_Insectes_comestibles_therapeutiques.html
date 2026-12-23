@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6e78">
+<title>Les insectes comestibles et thérapeutiques</title>
+<style>
+:root{--teal:#0f6e78;--teal2:#0b5960;--tl:#e0f1f2;--ink:#15242a;--mut:#5a6a70;--line:#d6dfe2;--bg:#eef3f4;--card:#fff;--ok:#1e8a4c;--okl:#e2f4e9;--bad:#c0392b;--badl:#fbe7e5;--vio:#6b46c1;--wat:#1f6fd1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,Arial,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 40px}
+header{padding:14px 4px 8px}
+.eyebrow{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+h1{font-size:22px;line-height:1.15;margin:4px 0 8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.bar{flex:1;height:8px;background:#d9e3e5;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .5s}
+.banner{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6dc;border:1px solid #f0d27a;font-size:14px;display:none}
+.banner b{color:#8a5a00}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 12px;margin:0 -12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tab[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab .ck{display:none;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;line-height:16px;text-align:center}
+.tab.done .ck{display:inline-block}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card h2{font-size:19px;margin:0 0 4px;line-height:1.25}
+.card h3{font-size:16px;margin:12px 0 6px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+.t8{font-size:8px}.t9{font-size:9px}.t10{font-size:10px}.t11{font-size:11px}.t12{font-size:12px}.t13{font-size:13px}.b{font-weight:700}.it{font-style:italic}.mut{fill:#5a6a70}
+.lvl{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:2px 2px 3px}
+.lvl span:last-child{font-weight:600;text-transform:none;letter-spacing:0}
+.svgbox{border:1px solid var(--line);border-radius:12px;background:#fbfdfd;padding:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);margin:10px 2px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.sw{width:14px;height:10px;border-radius:3px;display:inline-block}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row .btn{flex:1 1 auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-top:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--tl);border-color:var(--teal);color:var(--teal2)}
+.stepcard h2 .n{display:inline-block;min-width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:28px;font-size:15px;margin-right:6px;vertical-align:2px;padding:0 6px}
+.actor{color:var(--teal);font-weight:700;font-size:14.5px;margin-bottom:6px}
+ul.pts{margin:6px 0;padding-left:20px}ul.pts li{margin:3px 0}
+.ret{background:var(--tl);border-radius:10px;padding:9px 11px;font-size:14.5px;margin-top:8px}
+.ret b{color:var(--teal2)}
+.box{margin-top:8px;border:1px solid #f1c9c4;background:#fff7f6;border-radius:10px;padding:8px 11px;font-size:14px}
+.warn{margin-top:8px;border-left:4px solid #d4900f;background:#fff8e6;border-radius:8px;padding:8px 11px;font-size:14px}
+details{margin-top:10px;border:1px solid #e4dcf5;border-radius:10px;padding:8px 11px;background:#faf8ff}
+details summary{color:var(--vio);font-weight:700;cursor:pointer;font-size:14.5px}
+details p{margin:6px 0 2px;font-size:14.5px}
+#filmBox{scroll-margin-top:58px;padding:10px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px;margin:5px 0 7px}
+.mini div{border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:11.5px;color:var(--mut);line-height:1.2}
+.mini b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini i{display:block;height:4px;border-radius:3px;margin-top:2px;transition:width .15s}
+.capt{font-size:14px;font-weight:600;color:var(--teal2);background:var(--tl);border-radius:8px;padding:6px 9px;margin-top:6px;min-height:34px;line-height:1.3}
+.goal{background:var(--okl)!important;border-color:#bfe3cc!important}
+.audio{display:none}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.opt.good{background:var(--okl);border-color:var(--ok)}
+.opt.wrong{background:var(--badl);border-color:var(--bad)}
+.fb{border-radius:10px;padding:9px 11px;font-size:14.5px;margin-top:8px;background:var(--tl)}
+.fb.good{background:var(--okl)}.fb.wrong{background:var(--badl)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #edf1f2;font-size:14.5px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--teal);flex:0 0 auto}
+.score{font-size:15px;font-weight:700;margin-top:8px}
+.sent{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:6px 0;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.shake{animation:sh .35s;border-color:var(--bad)!important;background:var(--badl)!important}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.para{background:#f6fafa;border:1px dashed #b9cfd2;border-radius:12px;padding:10px 12px;font-size:15px;min-height:60px}
+.para span{background:var(--okl);border-radius:4px;padding:0 2px}
+.kw{display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;background:#eef2f3;font-size:13px}
+.big{font-size:17px;font-weight:600;margin:6px 0 10px}
+.vf{display:flex;gap:8px}.vf .btn{flex:1}
+.revlist{list-style:none;padding:0;margin:8px 0}
+.revlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f2;font-size:14.5px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef2f3;color:var(--mut)}
+.tag.due{background:#fff1c9;color:#8a5a00}.tag.ok{background:var(--okl);color:var(--ok)}
+.foot{font-size:12.5px;color:var(--mut);margin:16px 4px}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;gap:8px}
+.lab b{color:var(--teal)}
+.seg{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.seg .chip{flex:1;text-align:center}
+.hidden{display:none!important}
+.sn{cursor:pointer}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cats .btn:disabled{opacity:1;color:var(--mut)}
+.cats .btn{font-size:14px;padding:9px 8px;min-height:48px;line-height:1.2}
+.item{font-size:17px;font-weight:600;background:#f6fafa;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 10px;text-align:center}
+.mat{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.mat span{font-size:13px;background:#eef4f5;border-radius:999px;padding:3px 9px}
+ol.steps{margin:6px 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:9px;padding:7px 0;border-bottom:1px solid #edf1f2;font-size:14.5px}
+ol.steps li::before{content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:var(--tl);color:var(--teal2);font-weight:700;text-align:center;line-height:24px;font-size:13px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+table.t th{background:#f1f6f7}
+.num{width:110px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.calc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#f6fafa;border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.6}
+</style>
+</head>
+<body>
+<noscript>Active JavaScript pour utiliser cette animation.</noscript>
+<script>
+"use strict";
+/* petits outils SVG communs */
+const SV={
+ cl:(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),
+ lp:(a,b,t)=>a+(b-a)*t,
+ t:(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${o.c||'t11'}"${o.a?` text-anchor="${o.a}"`:''} fill="${o.f||'#15242a'}"${o.op!==undefined?` opacity="${(+o.op).toFixed(2)}"`:''}>${s}</text>`,
+ arr:(x1,y1,x2,y2,col,w,op)=>{col=col||'#1f6fd1';w=w||2.4;op=op===undefined?1:op;if(op<=.02)return '';const a=Math.atan2(y2-y1,x2-x1),h=4+w*1.6,f=n=>n.toFixed(1);
+   return `<g opacity="${op.toFixed(2)}"><line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2-h*.7*Math.cos(a))}" y2="${f(y2-h*.7*Math.sin(a))}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${f(x2)},${f(y2)} ${f(x2-h*Math.cos(a-.5))},${f(y2-h*Math.sin(a-.5))} ${f(x2-h*Math.cos(a+.5))},${f(y2-h*Math.sin(a+.5))}" fill="${col}"/></g>`;},
+ ld:(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'#555'}" stroke-width=".9"/>`,
+ rnd:(seed)=>{let s=seed;return ()=>{s=(s*9301+49297)%233280;return s/233280;};}
+};
+/* petits insectes schématiques (fiches 71-72) */
+const INS={
+ leg:(x1,y1,x2,y2,c)=>`<path d="M${x1},${y1} L${x2},${y2}" stroke="${c||'#333'}" stroke-width="1.6" stroke-linecap="round"/>`,
+ draw(k,x,y,s=1,rot=0){const g=b=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s})">${b}</g>`;let b='';
+  if(k==='termite'){b+=[-6,0,6].map(dx=>INS.leg(dx,0,dx-4,-12)+INS.leg(dx,0,dx-4,12)).join('')+`<ellipse cx="12" cy="0" rx="6" ry="5" fill="#b9770e"/><ellipse cx="0" cy="0" rx="7" ry="5" fill="#f5deb3" stroke="#b9770e"/><ellipse cx="-14" cy="0" rx="11" ry="7" fill="#fbeed7" stroke="#b9770e"/>`+INS.leg(16,-2,24,-8)+INS.leg(16,2,24,8);}
+  else if(k==='criquet'){b+=`<path d="M-4,2 L-18,-14 L-30,8" fill="none" stroke="#2e7d32" stroke-width="3"/>`+INS.leg(4,2,0,12)+INS.leg(10,2,12,12)+`<ellipse cx="-8" cy="0" rx="22" ry="6" fill="#7cb342" stroke="#33691e"/><path d="M-26,-4 L10,-8 L-22,-10Z" fill="#9ccc65" opacity=".9"/><ellipse cx="16" cy="-1" rx="7" ry="6" fill="#8bc34a" stroke="#33691e"/><circle cx="19" cy="-3" r="1.6" fill="#222"/>`+INS.leg(20,-5,32,-14);}
+  else if(k==='chenille'){for(let i=0;i<7;i++)b+=`<circle cx="${-24+i*8}" cy="${(Math.sin(i)*2).toFixed(1)}" r="6" fill="${i===6?'#5d4037':'#8d6e63'}" stroke="#4e342e"/>`;b+=`<circle cx="26" cy="-2" r="1.5" fill="#fff"/>`;}
+  else if(k==='larve'){b+=`<ellipse cx="0" cy="0" rx="18" ry="11" fill="#fff3d6" stroke="#c49a5a"/>`+[-10,-4,2,8].map(dx=>`<path d="M${dx},-10 q2,10 0,20" fill="none" stroke="#c49a5a"/>`).join('')+`<circle cx="18" cy="0" r="5" fill="#8d6e63"/>`;}
+  else if(k==='fourmi'){b+=[-2,2,6].map(dx=>INS.leg(dx,0,dx-6,-10)+INS.leg(dx,0,dx-6,10)).join('')+`<circle cx="-12" cy="0" r="6" fill="#3e2723"/><circle cx="2" cy="0" r="3.5" fill="#3e2723"/><circle cx="12" cy="0" r="4.5" fill="#3e2723"/>`+INS.leg(15,-2,22,-9)+INS.leg(15,2,22,9);}
+  else if(k==='mouche'){b+=`<ellipse cx="-4" cy="-8" rx="10" ry="5" fill="#d6eaf8" opacity=".85" stroke="#7fb3d5"/><ellipse cx="-4" cy="8" rx="10" ry="5" fill="#d6eaf8" opacity=".85" stroke="#7fb3d5"/><ellipse cx="-4" cy="0" rx="9" ry="5" fill="#a1887f"/><circle cx="8" cy="0" r="5" fill="#c0392b"/>`;}
+  else if(k==='cafard'){b+=[-6,0,6].map(dx=>INS.leg(dx,0,dx-6,-13)+INS.leg(dx,0,dx-6,13)).join('')+`<ellipse cx="0" cy="0" rx="17" ry="9" fill="#6d4c41" stroke="#3e2723"/><ellipse cx="16" cy="0" rx="5" ry="6" fill="#4e342e"/>`+INS.leg(19,-2,34,-12)+INS.leg(19,2,34,12);}
+  else if(k==='abeille'){b+=`<ellipse cx="-2" cy="-9" rx="9" ry="5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-2" cy="9" rx="9" ry="5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-6" cy="0" rx="11" ry="7" fill="#f4c430"/><path d="M-10,-6 v12 M-4,-7 v14" stroke="#222" stroke-width="2.5"/><circle cx="8" cy="0" r="5" fill="#222"/>`;}
+  else if(k==='coccinelle'){b+=INS.leg(-4,0,-8,-10)+INS.leg(-4,0,-8,10)+INS.leg(3,0,3,-11)+INS.leg(3,0,3,11)+`<circle cx="0" cy="0" r="10" fill="#e53935" stroke="#7f0000"/><path d="M-10,0 H10" stroke="#222"/><circle cx="-4" cy="-4" r="2" fill="#222"/><circle cx="-4" cy="4" r="2" fill="#222"/><circle cx="4" cy="-5" r="2" fill="#222"/><circle cx="4" cy="5" r="2" fill="#222"/><circle cx="11" cy="0" r="4" fill="#222"/>`;}
+  else if(k==='puceron'){b+=`<ellipse cx="0" cy="0" rx="6" ry="4" fill="#9ccc65" stroke="#558b2f"/>`;}
+  else if(k==='guepe'){b+=`<ellipse cx="-2" cy="-7" rx="8" ry="3.5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-2" cy="7" rx="8" ry="3.5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-8" cy="0" rx="7" ry="3.5" fill="#212121"/><circle cx="2" cy="0" r="2.5" fill="#212121"/><circle cx="7" cy="0" r="3" fill="#ff8f00"/>`;}
+  else if(k==='cochenille'){b+=`<ellipse cx="0" cy="0" rx="7" ry="5" fill="#fafafa" stroke="#bdbdbd"/><path d="M-6,-3 h12 M-6,0 h12 M-6,3 h12" stroke="#e0e0e0"/>`;}
+  else if(k==='libellule'){b+=`<ellipse cx="2" cy="-12" rx="6" ry="14" fill="#e1f5fe" opacity=".8" stroke="#81d4fa" transform="rotate(-20 2 -12)"/><ellipse cx="2" cy="12" rx="6" ry="14" fill="#e1f5fe" opacity=".8" stroke="#81d4fa" transform="rotate(20 2 12)"/><rect x="-34" y="-2" width="36" height="4" rx="2" fill="#1e88e5"/><ellipse cx="6" cy="0" rx="6" ry="4" fill="#1565c0"/><circle cx="13" cy="0" r="4" fill="#0d47a1"/>`;}
+  return g(b);}
+};
+/* chaînes de procédés et petites icônes (fiches 69-77) */
+const FL={
+ ic(k,x,y,s=1){const g=b=>`<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`;const P={
+  sun:`<circle r="8" fill="#f4c430"/>`+[0,1,2,3,4,5,6,7].map(i=>{const a=i*.785;return `<line x1="${(11*Math.cos(a)).toFixed(1)}" y1="${(11*Math.sin(a)).toFixed(1)}" x2="${(15*Math.cos(a)).toFixed(1)}" y2="${(15*Math.sin(a)).toFixed(1)}" stroke="#e6a800" stroke-width="2"/>`;}).join(''),
+  drop:`<path d="M0,-11 C6,-3 8,2 8,5 A8,8 0 0 1 -8,5 C-8,2 -6,-3 0,-11Z" fill="#5dade2"/>`,
+  flame:`<path d="M0,-12 C8,-2 9,4 6,9 Q0,13 -6,9 C-9,4 -5,-2 0,-12Z" fill="#e67e22"/><path d="M0,-2 C3,3 3,6 0,9 C-3,6 -3,3 0,-2Z" fill="#f9e79f"/>`,
+  snow:[0,1,2].map(i=>`<line x1="${(-11*Math.cos(i*1.047)).toFixed(1)}" y1="${(-11*Math.sin(i*1.047)).toFixed(1)}" x2="${(11*Math.cos(i*1.047)).toFixed(1)}" y2="${(11*Math.sin(i*1.047)).toFixed(1)}" stroke="#2e86c1" stroke-width="2.5" stroke-linecap="round"/>`).join(''),
+  flask:`<path d="M-4,-11 h8 v6 l7,13 q2,4 -3,4 h-16 q-5,0 -3,-4 l7,-13z" fill="#d6eaf8" stroke="#2e86c1" stroke-width="1.5"/><path d="M-8,3 h16 l3,6 q1,3 -3,3 h-16 q-4,0 -3,-3z" fill="#8e44ad" opacity=".6"/>`,
+  leaf:`<path d="M-10,8 C-10,-8 6,-12 11,-11 C10,2 2,10 -10,8Z" fill="#58d68d" stroke="#1e8449" stroke-width="1.2"/><path d="M-10,8 L6,-6" stroke="#1e8449"/>`,
+  gear:`<circle r="9" fill="#95a5a6"/><circle r="4" fill="#fff"/>`+[0,1,2,3,4,5].map(i=>`<rect x="-2.5" y="-13" width="5" height="6" fill="#95a5a6" transform="rotate(${i*60})"/>`).join(''),
+  money:`<rect x="-12" y="-7" width="24" height="14" rx="2" fill="#a9dfbf" stroke="#1e8449"/><circle r="4" fill="none" stroke="#1e8449"/>`,
+  fungus:`<path d="M-10,0 A10,9 0 0 1 10,0Z" fill="#7d6608"/><rect x="-2.5" y="0" width="5" height="9" fill="#d4ac0d"/><circle cx="-4" cy="-4" r="1.5" fill="#f9e79f"/><circle cx="3" cy="-5" r="1.5" fill="#f9e79f"/>`,
+  mango:`<path d="M-9,-6 C-2,-14 12,-8 10,4 C8,13 -6,13 -10,4 C-12,-1 -11,-4 -9,-6Z" fill="#f5b041" stroke="#ca6f1e" stroke-width="1.2"/><path d="M-2,-11 q3,-5 7,-4" stroke="#1e8449" stroke-width="2" fill="none"/>`,
+  tomato:`<circle r="10" fill="#e74c3c" stroke="#922b21" stroke-width="1.2"/><path d="M-6,-9 L0,-5 L6,-9 L3,-4 L0,-11 L-3,-4Z" fill="#27ae60"/>`,
+  jar:`<rect x="-9" y="-8" width="18" height="20" rx="3" fill="#fadbd8" stroke="#7f8c8d" stroke-width="1.5"/><rect x="-10" y="-12" width="20" height="5" rx="1" fill="#7f8c8d"/><circle cx="-3" cy="3" r="4" fill="#e74c3c"/><circle cx="4" cy="6" r="3.5" fill="#e74c3c"/>`,
+  bottle:`<path d="M-4,-14 h8 v5 l4,5 v18 q0,2 -2,2 h-12 q-2,0 -2,-2 v-18 l4,-5z" fill="#aed6f1" stroke="#2874a6" stroke-width="1.5"/>`,
+  brick:`<rect x="-13" y="-8" width="26" height="16" rx="2" fill="#7f8c8d" stroke="#424949"/><path d="M-13,0 h26 M0,-8 v8 M-6,0 v8 M7,0 v8" stroke="#424949"/>`,
+  paper:`<path d="M-9,-12 h13 l5,5 v19 h-18z" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.3"/><path d="M-5,-4 h10 M-5,0 h10 M-5,4 h7" stroke="#aab7b8"/>`,
+  factory:`<path d="M-13,10 V-2 l7,-5 v5 l7,-5 v5 l7,-5 V10z" fill="#aab7b8" stroke="#566573"/><rect x="8" y="-14" width="4" height="12" fill="#566573"/>`,
+  recycle:[0,1,2].map(i=>`<path d="M0,-11 L8,2" stroke="#27ae60" stroke-width="3.5" fill="none" stroke-linecap="round" transform="rotate(${i*120})"/><polygon points="8,2 2,1 9,-4" fill="#27ae60" transform="rotate(${i*120})"/>`).join(''),
+  wind:`<line x1="0" y1="0" x2="0" y2="14" stroke="#7f8c8d" stroke-width="2"/>`+[0,1,2].map(i=>`<ellipse cx="0" cy="-7" rx="2.5" ry="7" fill="#d5dbdb" stroke="#7f8c8d" transform="rotate(${i*120})"/>`).join(''),
+  wave:`<path d="M-12,0 q3,-5 6,0 t6,0 t6,0 t6,0" stroke="#2e86c1" stroke-width="2.5" fill="none"/><path d="M-12,6 q3,-5 6,0 t6,0 t6,0 t6,0" stroke="#2e86c1" stroke-width="2.5" fill="none"/>`,
+  earth:`<path d="M-13,6 A13,13 0 0 1 13,6Z" fill="#a04000"/><path d="M-8,6 A8,8 0 0 1 8,6Z" fill="#e67e22"/><path d="M-1,-1 q-3,-6 0,-12 M3,-1 q3,-6 0,-12" stroke="#bdc3c7" stroke-width="2" fill="none"/>`,
+  oil:`<path d="M-8,12 v-14 q0,-4 4,-4 h8 q4,0 4,4 v14z" fill="#212f3d"/><rect x="-3" y="-10" width="6" height="4" fill="#212f3d"/>`,
+  bag:`<path d="M-9,-6 h18 l2,17 h-22z" fill="#d6eaf8" stroke="#5d6d7e" stroke-width="1.3"/><path d="M-5,-6 q0,-7 5,-7 q5,0 5,7" fill="none" stroke="#5d6d7e" stroke-width="1.5"/>`,
+  compost:`<path d="M-13,10 L-8,-4 H8 L13,10Z" fill="#6e2c00"/><path d="M-3,-4 q-4,-8 2,-12 M3,-4 q4,-7 -1,-11" stroke="#27ae60" stroke-width="2" fill="none"/>`,
+  tool:`<rect x="-2" y="-2" width="4" height="16" rx="1" fill="#a04000" transform="rotate(-40)"/><path d="M-12,-12 l8,0 l4,4 l-4,4 l-8,0 l3,-4z" fill="#7f8c8d" transform="rotate(-40)"/>`,
+  shop:`<path d="M-13,-4 h26 l-2,-7 h-22z" fill="#e74c3c"/><rect x="-11" y="-4" width="22" height="15" fill="#fdebd0" stroke="#935116"/><rect x="-4" y="2" width="8" height="9" fill="#935116"/>`,
+  bin:`<rect x="-9" y="-8" width="18" height="20" rx="2" fill="#566573"/><rect x="-11" y="-12" width="22" height="4" rx="1" fill="#2c3e50"/>`
+  };return g(P[k]||'');},
+ /* chaîne en zigzag : items [{t,s,ic,c}], n éléments visibles (restent affichés), hl : élément actif */
+ flow(items,n,hl,o={}){const cols=o.cols||3,w=o.w||104,h=o.h||52,gx=o.gx||124,gy=o.gy||74,x0=o.x0||8,y0=o.y0||34;let s='';
+  const pos=i=>{const r=Math.floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;return [x0+cc*gx,y0+r*gy];};
+  items.forEach((it,i)=>{if(i>=n)return;const [x,y]=pos(i),on=i===hl,col=it.c||'#0f6e78';
+   if(i>0){const [px,py]=pos(i-1);if(py===y)s+=SV.arr(px+(x>px?w:0),y+h/2,x+(x>px?0:w),y+h/2,'#7f8c8d',2,1);else s+=SV.arr(px+w/2,py+h,x+w/2,y,'#7f8c8d',2,1);}
+   s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${on?'#fff6d8':'#fff'}" stroke="${col}" stroke-width="${on?3:1.6}"/>`;
+   s+=SV.t(x+8,y+14,String(i+1),{c:'t9 b',f:col});if(it.ic)s+=FL.ic(it.ic,x+w-14,y+15,.8);
+   s+=`<text x="${x+w/2}" y="${y+(it.s?32:35)}" text-anchor="middle" class="t10 b" fill="#15242a">${it.t}</text>`+(it.s?`<text x="${x+w/2}" y="${y+45}" text-anchor="middle" class="t8" fill="#5a6a70">${it.s}</text>`:'');});
+  return s;}
+};
+
+/* ===== Séance 71 · Insectes comestibles et thérapeutiques ===== */
+const IC={
+ render(P){const sc=P.sc,a=SV.cl(P.a);let s='';const T=t=>SV.t(180,18,t,{c:'t12 b',a:'middle',f:'#0b5960'});
+  if(sc==='ento'){s+=T('L\'entomophagie : manger des insectes');
+   const L=[['termite','termites (adultes)',70,70],['criquet','criquets, sauterelles',260,70],['chenille','chenilles',70,150],['larve','larves (vers de palmier)',260,150]];
+   L.forEach(([k,n,x,y],i)=>{const op=SV.cl(a*4-i);s+=`<g opacity="${Math.max(.1,op).toFixed(2)}"><circle cx="${x}" cy="${y}" r="34" fill="#fdf2e9"/>`+INS.draw(k,x,y,1.5)+SV.t(x,y+50,n,{c:'t10 b',a:'middle'})+'</g>';});
+   s+=SV.t(180,236,'adultes, larves ou nymphes',{c:'t10',a:'middle',f:'#5a6a70'});}
+  else if(sc==='prot'){s+=T('Protéines (g pour 100 g de matière sèche)');
+   const B=[['criquets','61 à 77',69,'#7cb342','criquet'],['termites','≈ 30',30,'#d4a056','termite'],['bœuf','26,1',26.1,'#c0392b','']];
+   B.forEach(([n,v,x,c,k],i)=>{const y=48+i*60,w=200*x/80*a;s+=SV.t(20,y+28,n,{c:'t11 b'})+`<rect x="90" y="${y+10}" width="${w.toFixed(1)}" height="28" rx="6" fill="${c}"/>`+(i===0?`<rect x="${(90+200*61/80*a).toFixed(1)}" y="${y+10}" width="${(200*16/80*a).toFixed(1)}" height="28" rx="6" fill="${c}" opacity=".45"/>`:'')+SV.t(96+w+(i===0?200*16/80*a:0),y+29,v+' g',{c:'t11 b'});});
+   s+=SV.t(180,236,'Criquets = champions des protéines',{c:'t11 b',a:'middle',f:'#33691e'});}
+  else if(sc==='fer'){s+=T('Fer (mg pour 100 g de matière sèche)');
+   s+=SV.t(20,76,'termites',{c:'t11 b'})+`<rect x="90" y="58" width="${(240*a).toFixed(1)}" height="28" rx="6" fill="#d4a056"/>`+SV.t(96,110,'641,67 mg',{c:'t12 b'})+INS.draw('termite',330,40,.8);
+   s+=SV.t(20,156,'bœuf',{c:'t11 b'})+`<rect x="90" y="140" width="${Math.max(1.2,240*2.7/641.67*a).toFixed(1)}" height="28" rx="2" fill="#c0392b"/>`+SV.t(100,160,'2,7 mg',{c:'t12 b'});
+   s+=SV.t(180,206,`≈ ${Math.round(641.67/2.7)} fois plus de fer (chiffres du manuel)`,{c:'t10',a:'middle',op:a})+SV.t(180,236,'Termites = champions du fer',{c:'t11 b',a:'middle',f:'#9a5b12'});}
+  else if(sc==='sec'){s+=T('Matière fraîche ou matière sèche ?');
+   s+=`<rect x="30" y="60" width="110" height="${(120).toFixed(0)}" rx="10" fill="#d6eaf8" stroke="#2e86c1"/><rect x="30" y="${(60+120*.7*a).toFixed(1)}" width="110" height="${(120-120*.7*a).toFixed(1)}" rx="10" fill="#d4a056"/>`;
+   s+=SV.t(85,52,'100 g frais',{c:'t11 b',a:'middle'})+SV.t(85,80,'eau',{c:'t10 b',a:'middle',f:'#1f618d',op:1-a*.3})+SV.arr(150,120,200,120,'#0f6e78',3,1)+SV.t(175,108,'séchage',{c:'t10',a:'middle'});
+   s+=`<rect x="220" y="144" width="110" height="36" rx="8" fill="#d4a056"/>`+SV.t(275,136,'matière sèche',{c:'t11 b',a:'middle'})+SV.t(275,166,'sans l\'eau',{c:'t10 b',a:'middle',f:'#fff'});
+   s+=SV.t(180,212,'Compare toujours à masse égale,',{c:'t11 b',a:'middle',f:'#c0392b'})+SV.t(180,230,'sur la même base (100 g de matière sèche).',{c:'t11 b',a:'middle',f:'#c0392b'});}
+  else if(sc==='ther'){s+=T('Vertus thérapeutiques étudiées');
+   const L=[['fourmi','fourmis','substances fongicides ; venin','(antiparasitaire)'],['mouche','mouche de fruit','alloferon :','peptide antiviral'],['cafard','cafards (et nymphes)','molécule qui détruit 90 %','des staphylocoques résistants']];
+   L.forEach(([k,n,l1,l2],i)=>{const y=58+i*58,op=SV.cl(a*3-i);s+=`<g opacity="${Math.max(.1,op).toFixed(2)}">`+INS.draw(k,44,y+10,1.2)+SV.t(90,y,n,{c:'t11 b'})+SV.t(90,y+16,l1,{c:'t10'})+SV.t(90,y+30,l2,{c:'t10'})+'</g>';});
+   s+=SV.t(180,236,'recherches en cours, pas des traitements courants',{c:'t10 it',a:'middle',f:'#5a6a70'});}
+  else if(sc==='elev'){s+=T('Élever pour en avoir toute l\'année');
+   const M=['J','F','M','A','M','J','J','A','S','O','N','D'];M.forEach((m,i)=>{const x=24+i*27,wild=(i>=5&&i<=8);s+=SV.t(x+11,50,m,{c:'t10 b',a:'middle'})+`<rect x="${x}" y="58" width="22" height="22" rx="4" fill="${wild?'#a9dfbf':'#f2f3f4'}"/>`+`<rect x="${x}" y="104" width="22" height="22" rx="4" fill="#58d68d" opacity="${a.toFixed(2)}"/>`;});
+   s+=SV.t(24,96,'cueillette : seulement en saison',{c:'t9'})+SV.t(24,142,'élevage : toute l\'année',{c:'t9 b',f:'#1e8449'});
+   s+=`<rect x="60" y="154" width="240" height="56" rx="8" fill="#fdf2e9" stroke="#b9770e"/>`;for(let i=0;i<6;i++)s+=INS.draw(i%2?'criquet':'larve',90+i*38,182,.7);
+   s+=SV.t(180,234,'criquets, vers de farine, termites : élevage et séchage',{c:'t10 b',a:'middle'});}
+  return s;}
+};
+const I=(sc,o={})=>Object.assign({sc,a:1},o);
+window.CFG={
+key:"s71",eyebrow:"SVTEEHB Tle D · Module IV · Fiche 71/77",title:"Les insectes comestibles et thérapeutiques",
+jesais:"① définir l'entomophagie et citer des insectes comestibles de notre environnement · ② comparer leur valeur nutritionnelle à celle des viandes · ③ citer des vertus thérapeutiques d'insectes.",
+foot:"Dessins schématiques. Les chiffres de composition sont ceux du manuel (100 g de matière sèche) ; ils varient selon les espèces et les études. Contenu conforme à la fiche 71/77.",
+tabs:[{id:"film",label:"Le film"},{id:"tab",label:"Je lis un tableau"},{id:"plan",label:"Le plan de l'école"},{id:"tri",label:"Qui fait quoi ?"},{id:"sch",label:"Schéma du Bac"},{id:"pie",label:"Vrai ou piège ?"},{id:"quiz",label:"Bilan et révision"}],
+film:{views:[{label:"La scène",vb:"0 0 360 250",render:IC.render}],
+ mini:P=>[["Protéines","criquets"],["Fer","termites"],["Base","100 g sec"]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join(''),legend:'',base:I('ento'),
+ steps:[
+  {k:"Entomophagie",n:"1",t:"Manger des insectes : l'entomophagie",a:"Adultes, larves ou nymphes",capt:"Termites, criquets, chenilles, larves : des insectes comestibles de notre environnement.",pre:{sc:'ento',a:0},s:I('ento'),dur:2400,
+   pts:["L'<b>entomophagie</b> est la consommation d'insectes comme aliments.","L'élevage d'insectes consomme <b>moins de ressources</b> que celui du bétail, pour un <b>rendement très élevé</b>."]},
+  {k:"Protéines",n:"2",t:"Plus de protéines que le bœuf",a:"Pour 100 g de matière sèche",capt:"Criquets 61 à 77 g, termites ≈ 30 g, bœuf 26,1 g de protéines.",pre:{sc:'prot',a:0},s:I('prot'),dur:2200,
+   pts:["<b>Criquets et sauterelles</b> : 61 à 77 g de protéines, le taux le plus élevé.","<b>Termites</b> ≈ 30 g ; <b>bœuf</b> : 26,1 g.","Les insectes <b>égalent ou dépassent</b> les viandes conventionnelles."],r:"Criquets = protéines."},
+  {k:"Fer",n:"3",t:"Les termites, riches en fer",a:"Lutter contre l'anémie",capt:"Termites 641,67 mg de fer ; bœuf 2,7 mg (chiffres du manuel).",pre:{sc:'fer',a:0},s:I('fer'),dur:2200,
+   pts:["<b>Termites</b> : 641,67 mg de fer pour 100 g de matière sèche ; <b>bœuf</b> : 2,7 mg.","Des <b>chenilles comestibles</b>, riches en protéines et en fer, peuvent aider à lutter contre l'<b>anémie</b>."],r:"Termites = fer.",
+   box:`<div class="box"><b>Signalé :</b> la valeur de fer des termites est celle du manuel ; d'autres analyses donnent des valeurs plus faibles. L'idée à retenir reste vraie : les termites sont une source de fer bien plus riche que le bœuf.</div>`},
+  {k:"Matière sèche",n:"4",t:"Comparer à masse égale",a:"Le piège des exercices",capt:"Vérifie si les valeurs sont en matière sèche ou fraîche : on compare toujours sur la même base.",pre:{sc:'sec',a:0},s:I('sec'),dur:2000,
+   pts:["La <b>matière sèche</b> est la masse sans l'eau.","Les mêmes 100 g n'ont pas la même valeur en matière fraîche et en matière sèche : vérifie toujours la base du document."],box:`<div class="box"><b>Piège :</b> comparer des aliments sans préciser la même masse ou la même base.</div>`},
+  {k:"Thérapie",n:"5",t:"Des molécules qui soignent ?",a:"Substances bioactives",capt:"Fourmis : fongicides ; mouche de fruit : alloferon antiviral ; cafards : molécule antibactérienne.",pre:{sc:'ther',a:0},s:I('ther'),dur:2400,
+   pts:["<b>Fourmis</b> : substances <b>fongicides</b> ; le venin de certaines espèces (<i>Crematogaster scutellaris</i>) entre dans des médicaments antiparasitaires.","<b>Mouche de fruit</b> : l'<b>alloferon</b>, peptide <b>antiviral</b>.","<b>Cafards</b> : une molécule qui détruit 90 % des <b>staphylocoques résistants</b> aux antibiotiques classiques."],
+   more:"Ce sont des recherches en cours, pas des traitements courants."},
+  {k:"Élevage",n:"6",t:"Domestiquer et élever",a:"Toute l'année",capt:"Les insectes sauvages ne sont pas disponibles toute l'année : on les élève.",pre:{sc:'elev',a:0},s:I('elev'),dur:2000,
+   pts:["On peut <b>domestiquer et élever</b> criquets, vers de farine, termites.","On assure ainsi un <b>approvisionnement régulier</b> et on forme la population à ces techniques."]}
+ ]},
+tri:{title:"Qui apporte quoi ?",sub:"Associe chaque insecte à ce que retient le cours.",cats:["Protéines","Fer","Médicament (recherche)"],
+ items:[["Criquets",0,"61 à 77 g pour 100 g de matière sèche."],["Sauterelles",0,"Comme les criquets."],["Termites (fer)",1,"641,67 mg pour 100 g de matière sèche (manuel)."],["Chenilles contre l'anémie",1,"Riches en fer et en protéines."],["Venin de fourmi",2,"Antiparasitaire."],["Alloferon",2,"Peptide antiviral de la mouche de fruit."],["Molécule des cafards",2,"Contre les staphylocoques résistants."]]},
+schema:{title:"Schéma du Bac",tip:"<b>Tableau comparatif :</b> même base (100 g de matière sèche), deux colonnes (protéines, fer), valeurs exactes.",items:[
+ {label:"Tableau",ask:"Construis le tableau comparatif (protéines et fer pour 100 g de matière sèche) : termites, criquets, bœuf.",vb:"0 0 360 200",
+  svg:()=>{let s=SV.t(180,18,'Composition pour 100 g de matière sèche',{c:'t11 b',a:'middle',f:'#0b5960'});const R=[['','protéines (g)','fer (mg)'],['termites','≈ 30','641,67'],['criquets','61 à 77','—'],['bœuf','26,1','2,7']];
+   R.forEach((r,i)=>{const y=34+i*38;s+=`<rect x="20" y="${y}" width="320" height="38" fill="${i?'#fff':'#e3f2f4'}" stroke="#9bb"/>`;r.forEach((c,j)=>s+=SV.t(70+j*110,y+24,c,{c:i&&j?'t11':'t11 b',a:'middle'}));});
+   return s+SV.t(180,196,'(— : non donné par le document)',{c:'t9',a:'middle'});},
+  checks:["Titre avec la base : 100 g de matière sèche","Colonnes protéines (g) et fer (mg)","Termites ≈ 30 g et 641,67 mg","Criquets 61 à 77 g","Bœuf 26,1 g et 2,7 mg","Conclusion : les insectes égalent ou dépassent la viande"]}]},
+pie:[["Les criquets ont plus de protéines que le bœuf (100 g de matière sèche).",true,"61 à 77 g contre 26,1 g."],["On peut comparer 100 g de termites séchés et 100 g de bœuf frais.",false,"Même base obligatoire."],["L'alloferon est un peptide antiviral.",true,"Issu de la mouche de fruit."],["Les insectes sont déjà des traitements courants à l'hôpital.",false,"Ce sont des recherches en cours."],["L'élevage d'insectes consomme plus de ressources que celui du bétail.",false,"Moins de ressources."],["Les chenilles peuvent aider à lutter contre l'anémie.",true,"Riches en fer et en protéines."]],
+quiz:[["Qu'est-ce que l'entomophagie ?",["La consommation d'insectes","L'élevage de bétail","L'étude des insectes","La lutte contre les insectes"],"film:0"],
+ ["Quel insecte a le plus de protéines selon la fiche ?",["Criquets et sauterelles","Termites","Fourmis","Mouches"],"film:1"],
+ ["Combien de fer dans 100 g de bœuf (matière sèche) ?",["2,7 mg","641,67 mg","26,1 mg","30 mg"],"film:2"],
+ ["Que faut-il vérifier avant de comparer deux aliments ?",["La même base : 100 g de matière sèche","La couleur","Le prix","Le goût"],"film:3"],
+ ["Que produit la mouche de fruit ?",["L'alloferon, un peptide antiviral","Un fongicide","Du venin","Du miel"],"film:4"],
+ ["Comment avoir des insectes toute l'année ?",["Les domestiquer et les élever","Attendre la saison","Les importer","Les congeler vivants"],"film:5"]],
+custom:{
+ tab:{html:`<div class="card"><h2>Je lis un tableau</h2><p class="sub">Document : composition pour 100 g de matière sèche.</p><table class="t"><tr><th></th><th>protéines (g)</th><th>fer (mg)</th></tr><tr><td>termites</td><td>≈ 30</td><td>641,67</td></tr><tr><td>criquets</td><td>61 à 77</td><td>—</td></tr><tr><td>bœuf</td><td>26,1</td><td>2,7</td></tr></table><div id="tQ"></div><div id="tFb"></div></div>`,
+  init(A){const Q=[["Quel aliment est le plus riche en protéines ?",["Les criquets (61 à 77 g)","Le bœuf (26,1 g)","Les termites (≈ 30 g)"],"Les criquets : 61 à 77 g, plus du double du bœuf."],
+   ["Quel aliment conseiller à un enfant anémié ?",["Les termites (641,67 mg de fer)","Le bœuf (2,7 mg)","Aucun des deux"],"L'anémie est souvent un manque de fer : les termites en sont très riches."],
+   ["Un camarade compare 100 g de termites secs à 100 g de bœuf frais. Que lui dis-tu ?",["Il faut comparer sur la même base (100 g de matière sèche)","Il a raison","Il faut comparer le prix"],"Sinon, l'eau du bœuf frais « dilue » ses valeurs."],
+   ["Quelle conclusion rédiger ?",["Les insectes égalent ou dépassent la viande en protéines et en fer","La viande est toujours meilleure","Les insectes n'ont pas de protéines"],"Cite les chiffres exacts, puis conclus."]];let i=0;
+   const show=()=>{if(i>=Q.length){A.$('#tQ').innerHTML='';A.markDone('tab');A.$('#tFb').innerHTML='<div class="fb good">Méthode : cite les chiffres (protéines et fer), vérifie la base, puis conclus.</div>';return;}
+    const q=Q[i],o=A.shuffle([0,1,2]);A.$('#tQ').innerHTML=`<div class="big" style="font-size:15.5px">${q[0]}</div>`+o.map(k=>`<button class="opt" data-k="${k}">${q[1][k]}</button>`).join('');
+    A.$$('#tQ .opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.k===0;A.$$('#tQ .opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('good');});if(!ok){b.classList.add('wrong');A.addErr('tab'+i,q[0]+' → '+q[1][0],'tab');}
+     A.$('#tFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}">${q[2]}</div><div class="row"><button class="btn pri" id="tN">Suivant ▶</button></div>`;A.$('#tN').onclick=()=>{i++;A.$('#tFb').innerHTML='';show();};});};show();}},
+ plan:{html:`<div class="card"><h2>Le plan de l'école</h2><p class="sub">Dans ton village, des enfants manquent de protéines et de fer. Les criquets et les chenilles ne se trouvent qu'en saison. Construis le plan en choisissant une action par étape.</p><div id="pA"></div><div id="pOut"></div></div>`,
+  init(A){const S=[["Quelle ressource ?",[["Criquets et termites",1,"Riches en protéines (criquets) et en fer (termites)."],["Viande de bœuf importée",0,"Chère et moins riche, à masse égale."]]],
+   ["Comment en avoir toute l'année ?",[["Élever (criquets, vers de farine, termites) et sécher",1,"Approvisionnement régulier ; le séchage conserve."],["Attendre la saison suivante",0,"Les enfants resteraient carencés hors saison."]]],
+   ["Comment convaincre les familles ?",[["Montrer le tableau des chiffres et cuisiner ensemble",1,"Des preuves et une expérience positive."],["Dire que la viande est indigne",0,"Message négatif : il faut valoriser, pas opposer."]]]];let k=0,ok=0;
+   const show=()=>{if(k>=S.length){A.markDone('plan');A.$('#pA').innerHTML=`<div class="fb good">Plan : ${ok} / 3 bons choix. Justifie toujours chaque étape par un chiffre ou un mécanisme.</div><div class="row"><button class="btn pri" id="pR">Recommencer</button></div>`;A.$('#pR').onclick=()=>{k=0;ok=0;A.$('#pOut').innerHTML='';show();};return;}
+    const s=S[k];A.$('#pA').innerHTML=`<div class="big" style="font-size:15.5px">${k+1}. ${s[0]}</div>`+A.shuffle([0,1]).map(j=>`<button class="opt" data-j="${j}">${s[1][j][0]}</button>`).join('');
+    A.$$('#pA .opt').forEach(b=>b.onclick=()=>{const c=s[1][+b.dataset.j];if(c[1])ok++;else A.addErr('plan'+k,s[0]+' → '+s[1].find(x=>x[1])[0],'plan');A.$('#pOut').innerHTML+=`<div class="fb ${c[1]?'good':'wrong'}"><b>${c[0]}</b> : ${c[2]}</div>`;k++;show();});};show();}}
+}
+};
+
+</script>
+<script>
+"use strict";
+/* ===== Moteur commun Edegard · animations SVTEEHB Tle D ===== */
+(function(){
+const C=window.CFG;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='edegard_tled_'+C.key;
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+ST.done=ST.done||{};ST.err=ST.err||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=(x,d=1)=>(+x).toFixed(d).replace('.',',');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const TABS=C.tabs.map(t=>t.id);
+function markDone(k){if(!ST.done[k]){ST.done[k]=1;save();}updProg();}
+function updProg(){const n=TABS.filter(t=>ST.done[t]).length;$('#progBar').style.width=(n/TABS.length*100)+'%';$('#progTxt').textContent=n+'/'+TABS.length+' activités';
+  $$('.tab').forEach(b=>b.classList.toggle('done',!!ST.done[b.dataset.tab]));}
+function addErr(k,txt,go){ST.err[k]={t:txt,go:go||''};save();renderErr();}
+function clearErr(k){if(ST.err[k]){delete ST.err[k];save();renderErr();}}
+function openTab(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+  const b=$(`.tab[data-tab="${t}"]`);if(b)b.scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:0});}
+function goTo(g){if(!g)return;const [t,n]=String(g).split(':');openTab(t);if(t==='film'&&n!==undefined&&FILM)FILM.go(+n);}
+window.API={ST,save,markDone,addErr,clearErr,shuffle,fr,$,$$,openTab,wait};
+
+/* ---------- squelette ---------- */
+document.title=C.title;
+document.body.innerHTML=`<div class="wrap"><header><div class="eyebrow">${C.eyebrow}</div><h1>${C.title}</h1>
+<div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div><div class="banner" id="banner"></div></header>
+<nav class="tabs" role="tablist" aria-label="Activités">${C.tabs.map((t,i)=>`<button class="tab" role="tab" data-tab="${t.id}" aria-selected="${i===0}"><span class="ck">✓</span>${t.label}</button>`).join('')}</nav>
+${C.tabs.map((t,i)=>`<section class="panel ${i===0?'on':''}" id="p-${t.id}"></section>`).join('')}
+<p class="foot">${C.foot||''} Ta progression est enregistrée sur cet appareil.</p></div>`;
+$$('.tab').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+
+/* ================= FILM ================= */
+let FILM=null;
+function buildFilm(){
+  const F=C.film,el=$('#p-film');const S=F.steps.map(s=>({...F.base,...s.s}));
+  el.innerHTML=`<div class="card" id="filmBox">${F.views.map((v,i)=>`<div class="lvl"><span>${v.label}</span><span id="vl${i}"></span></div><div class="svgbox"><svg id="fv${i}" viewBox="${v.vb}" role="img" aria-label="${v.label.replace(/<[^>]+>/g,'')}"></svg></div>${i===0&&F.mini?'<div class="mini" id="fmini"></div>':''}`).join('')}
+  <div class="capt" id="capt"></div><div class="chips" id="stepChips">${F.steps.map(s=>`<button class="chip">${s.k}</button>`).join('')}</div>
+  <div class="row"><button class="btn" id="bPrev">◀ Précédent</button><button class="btn pri" id="bNext">Suivant ▶</button></div>
+  <div class="row"><button class="btn" id="bPlay">▶ ${F.playLabel||'Film complet'}</button><button class="btn audio" id="bAudio">🔈 Voix : non</button></div>
+  ${F.legend?`<div class="legend">${F.legend}</div>`:''}</div>
+  <div class="card stepcard" id="stepCard"></div><div class="card goal"><b>À la fin, je sais :</b> ${C.jesais}</div>`;
+  let P={...S[0]},cur=0,anim=null,playing=false,voice=false,frV=null;
+  const draw=()=>{F.views.forEach((v,i)=>{$('#fv'+i).innerHTML=v.render(P);$('#vl'+i).textContent=v.side?v.side(P):'';});if(F.mini)$('#fmini').innerHTML=F.mini(P);if(F.after)F.after(P);};
+  const tween=(tg,dur)=>new Promise(res=>{if(anim)cancelAnimationFrame(anim);const from={...P},t0=performance.now();
+    Object.keys(tg).forEach(k=>{if(typeof tg[k]!=='number')P[k]=tg[k];});
+    const stp=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      Object.keys(tg).forEach(k=>{if(typeof tg[k]==='number')P[k]=from[k]+(tg[k]-from[k])*e;});P._e=t;draw();
+      if(t<1)anim=requestAnimationFrame(stp);else{anim=null;res();}};anim=requestAnimationFrame(stp);});
+  function card(i){const s=F.steps[i];
+    $('#stepCard').innerHTML=`<h2><span class="n">${s.n!==undefined?s.n:i}</span>${s.t}</h2>${s.a?`<div class="actor">${s.a}</div>`:''}<ul class="pts">${s.pts.map(x=>'<li>'+x+'</li>').join('')}</ul>${s.r?`<div class="ret"><b>À retenir :</b> ${s.r}</div>`:''}${s.box||''}${s.more?`<details><summary>Aller plus loin · pour comprendre</summary><p>${s.more}</p></details>`:''}`;
+    $('#capt').innerHTML=s.capt||s.t;$$('#stepChips .chip').forEach((c,j)=>c.classList.toggle('on',j===i));
+    const on=$('#stepChips .chip.on');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.clientWidth/2+on.clientWidth/2;
+    $('#bPrev').disabled=i===0;$('#bNext').disabled=i===F.steps.length-1;speak(s.narr||s.capt||s.t);}
+  const readT=i=>{const st=F.steps[i];const txt=((st.t||'')+' '+(st.capt||'')+' '+(st.pts||[]).join(' ')+' '+(st.r||'')+' '+(st.box||'')).replace(/<[^>]+>/g,'');return Math.min(14000,Math.max(4500,txt.length*55));};
+  async function go(i,dur){if(F.steps[i].pre)Object.assign(P,F.steps[i].pre);cur=i;card(i);await tween(S[i],dur||F.steps[i].dur||900);if(i===F.steps.length-1)markDone('film');}
+  const frame=()=>{const r=$('#filmBox').getBoundingClientRect();if(r.top<40||r.top>120)$('#filmBox').scrollIntoView({behavior:'smooth',block:'start'});};
+  const stop=()=>{playing=false;$('#bPlay').textContent='▶ '+(F.playLabel||'Film complet');};
+  $$('#stepChips .chip').forEach((c,i)=>c.onclick=()=>{stop();P={...S[Math.max(0,i-1)]};go(i);});
+  $('#bNext').onclick=()=>{stop();frame();if(cur<F.steps.length-1)go(cur+1);};
+  $('#bPrev').onclick=()=>{stop();if(cur>0){P={...S[Math.max(0,cur-2)]};go(cur-1,400);}};
+  $('#bPlay').onclick=async()=>{if(playing){stop();return;}playing=true;$('#bPlay').textContent='■ Arrêter';frame();
+    P={...S[0]};cur=0;card(0);draw();await wait(voice?3500:readT(0));if(voice&&window.__finVoix)await window.__finVoix();
+    for(let i=1;i<F.steps.length;i++){if(!playing)return;if(F.steps[i].noplay)continue;await go(i);await wait(voice?3200:(F.steps[i].hold||readT(i)));if(voice&&window.__finVoix)await window.__finVoix();}
+    stop();};
+  const pick=()=>{if(!('speechSynthesis' in window))return;frV=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang))||null;if(frV)$('#bAudio').classList.remove('audio');};
+  if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick;}
+  function speak(t){if(!voice||!frV)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.voice=frV;u.lang=frV.lang;u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+  $('#bAudio').onclick=()=>{voice=!voice;$('#bAudio').textContent=voice?'🔊 Voix : oui':'🔈 Voix : non';if(voice){const s=F.steps[cur];speak(s.narr||s.capt||s.t);}else speechSynthesis.cancel();};
+  card(0);draw();
+  FILM={go:i=>{stop();P={...S[Math.max(0,i-1)]};go(i);},state:()=>P};
+}
+
+/* ================= JE CLASSE ================= */
+function buildTri(){const T=C.tri,el=$('#p-tri');let ord=shuffle(T.items.map((x,i)=>i)),i=0,good=0;
+  el.innerHTML=`<div class="card"><h2>${T.title}</h2><p class="sub">${T.sub}</p><p class="sub" id="triN"></p><div class="item" id="triItem"></div><div class="cats" id="triCats">${T.cats.map((c,k)=>`<button class="btn" data-k="${k}">${c}</button>`).join('')}</div><div id="triFb"></div><div class="row"><button class="btn pri hidden" id="triNext">Suivant ▶</button></div></div>${T.after?`<div class="card">${T.after}</div>`:''}`;
+  const show=()=>{if(i>=ord.length){$('#triItem').textContent=`Terminé : ${good} / ${ord.length}`;$('#triCats').classList.add('hidden');$('#triFb').innerHTML='';$('#triN').textContent='';$('#triNext').textContent='Recommencer';$('#triNext').classList.remove('hidden');markDone('tri');return;}
+    const it=T.items[ord[i]];$('#triN').textContent=`${i+1} / ${ord.length}`;$('#triItem').innerHTML=it[0];$('#triCats').classList.remove('hidden');$$('#triCats .btn').forEach(b=>{b.disabled=false;b.classList.remove('shake');b.style.background='';});$('#triFb').innerHTML='';$('#triNext').classList.add('hidden');};
+  $$('#triCats .btn').forEach(b=>b.onclick=()=>{const it=T.items[ord[i]],k=+b.dataset.k,ok=k===it[1];if(ok)good++;else addErr('tri'+ord[i],`Classer « ${it[0].replace(/<[^>]+>/g,'')} » : ${T.cats[it[1]]}.`,'tri');
+    $$('#triCats .btn').forEach(x=>{x.disabled=true;if(+x.dataset.k===it[1])x.style.background='var(--okl)';});if(!ok)b.classList.add('shake');
+    $('#triFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Oui.':'Non : '+T.cats[it[1]]+'.'}</b> ${it[2]||''}</div>`;$('#triNext').textContent='Suivant ▶';$('#triNext').classList.remove('hidden');});
+  $('#triNext').onclick=()=>{if(i>=ord.length){ord=shuffle(ord);i=0;good=0;}else i++;show();};show();}
+
+/* ================= TP ================= */
+function buildTP(){const T=C.tp,el=$('#p-tp');ST.tp=ST.tp||{};
+  el.innerHTML=(T.intro?`<div class="card"><p class="sub" style="margin:0">${T.intro}</p></div>`:'')+T.blocks.map((b,bi)=>`<div class="card"><h2>${b.title}</h2>${b.goal?`<p class="sub">${b.goal}</p>`:''}<h3>Matériel</h3><div class="mat">${b.mat.map(m=>'<span>'+m+'</span>').join('')}</div><h3>Je fais</h3><ol class="steps">${b.steps.map(s=>'<li><span>'+s+'</span></li>').join('')}</ol>${b.q?`<h3>Je prédis le résultat</h3><div class="big" style="font-size:15.5px">${b.q}</div><div id="tpq${bi}">${shuffle(b.opts.map((o,k)=>k)).map(k=>`<button class="opt" data-k="${k}">${b.opts[k]}</button>`).join('')}</div><div id="tpr${bi}"></div>`:''}${b.extra||''}</div>`).join('')+(T.safety?`<div class="card warn" style="border-radius:12px"><b>Précautions :</b> ${T.safety}</div>`:'');
+  T.blocks.forEach((b,bi)=>{if(!b.q)return;$$(`#tpq${bi} .opt`).forEach(o=>o.onclick=()=>{const k=+o.dataset.k,ok=k===0;$$(`#tpq${bi} .opt`).forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('good');});if(!ok){o.classList.add('wrong');addErr('tp'+bi,`TP « ${b.title} » : ${b.opts[0]}`,'tp');}
+    $(`#tpr${bi}`).innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Bien prédit.':'Pas tout à fait.'}</b> ${b.res}</div>`;ST.tp[bi]=1;save();if(T.blocks.every((x,j)=>!x.q||ST.tp[j]))markDone('tp');});});}
+
+/* ================= SCHEMAS DU BAC ================= */
+function buildSchema(){const T=C.schema,el=$('#p-sch');ST.sch=ST.sch||{};let s=0;
+  el.innerHTML=`<div class="card"><h2>${T.title||'Schémas à savoir faire'}</h2><div class="seg" id="schSeg">${T.items.map((it,i)=>`<button class="chip ${i?'':'on'}">${it.label}</button>`).join('')}</div><p class="sub" id="schAsk"></p><button class="btn pri" id="schShow">J'ai dessiné : voir le modèle</button><div id="schModel" class="hidden"><div class="svgbox"><svg id="schSvg"></svg></div><h3>Je corrige mon dessin</h3><div id="schChecks"></div><div class="score" id="schScore"></div></div></div>${T.tip?`<div class="card goal">${T.tip}</div>`:''}`;
+  const sel=i=>{s=i;$$('#schSeg .chip').forEach((c,j)=>c.classList.toggle('on',j===i));$('#schAsk').innerHTML='<b>Consigne :</b> '+T.items[i].ask+' Dessine d\'abord sur ta feuille.';$('#schModel').classList.add('hidden');$('#schShow').classList.remove('hidden');};
+  $$('#schSeg .chip').forEach((c,i)=>c.onclick=()=>sel(i));
+  $('#schShow').onclick=()=>{const it=T.items[s];$('#schShow').classList.add('hidden');$('#schModel').classList.remove('hidden');$('#schSvg').setAttribute('viewBox',it.vb);$('#schSvg').innerHTML=it.svg();
+    $('#schChecks').innerHTML=it.checks.map(c=>`<label class="check"><input type="checkbox"><span>${c}</span></label>`).join('');
+    const upd=()=>{const cb=$$('#schChecks input'),n=cb.filter(c=>c.checked).length;$('#schScore').textContent=`${n} / ${cb.length} éléments présents sur mon dessin`+(n===cb.length?' : bravo !':'');ST.sch[s]=1;save();if(T.items.every((x,j)=>ST.sch[j]))markDone('sch');};
+    $$('#schChecks input').forEach(c=>c.onchange=upd);upd();};
+  sel(0);}
+
+/* ================= JE LEGENDE ================= */
+function buildLeg(){const T=C.leg,el=$('#p-leg');let m=0,sel=null,ok={},cache={};ST.leg=ST.leg||{};
+  el.innerHTML=`<div class="card"><h2>Schémas à savoir légender</h2>${T.modes.length>1?`<div class="seg" id="legSeg">${T.modes.map((x,i)=>`<button class="chip ${i?'':'on'}">${x.label} (${x.items.length})</button>`).join('')}</div>`:''}<p class="sub">Touche un numéro, puis choisis son nom.</p><div class="svgbox"><svg id="legSvg"></svg></div><div class="score" id="legScore"></div><div id="legNames" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div><div id="legFb"></div><div class="row"><button class="btn" id="legReset">Recommencer</button></div></div>`;
+  function draw(){const M=T.modes[m],L=M.items;$('#legSvg').setAttribute('viewBox',M.vb);let s=M.svg();
+    L.forEach(([n,,x,y])=>{const o=ok[n],sl=sel===n;s+=`<g class="sn" data-n="${n}"><circle cx="${x}" cy="${y}" r="10.5" fill="${o?'#1e8a4c':sl?'#0f6e78':'#fff'}" stroke="${o?'#1e8a4c':'#0f6e78'}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" class="t11 b" fill="${o||sl?'#fff':'#0f6e78'}">${n}</text></g>`;});
+    $('#legSvg').innerHTML=s;$('#legScore').textContent=`${Object.keys(ok).length} / ${L.length}`;
+    $$('#legSvg .sn').forEach(g=>g.onclick=()=>{const n=+g.dataset.n;if(ok[n])return;sel=n;draw();$('#legFb').innerHTML=`<div class="fb">Repère <b>${n}</b> : choisis son nom.</div>`;});
+    if(!cache[m])cache[m]=shuffle(L);
+    $('#legNames').innerHTML=cache[m].map(([n,name])=>`<button class="chip" data-n="${n}" ${ok[n]?'disabled style="opacity:.35"':''}>${name}</button>`).join('');
+    $$('#legNames .chip').forEach(b=>b.onclick=()=>{if(sel===null){$('#legFb').innerHTML='<div class="fb wrong">Touche d\'abord un numéro sur le schéma.</div>';return;}
+      const n=+b.dataset.n;if(n===sel){ok[n]=1;$('#legFb').innerHTML=`<div class="fb good">Oui : ${n} = ${L[n-1][1]}.</div>`;sel=null;draw();
+        if(Object.keys(ok).length===L.length){ST.leg[m]=1;save();$('#legFb').innerHTML='<div class="fb good"><b>Schéma complet !</b> Refais-le maintenant de mémoire sur ta feuille.</div>';if(T.modes.every((x,j)=>ST.leg[j]))markDone('leg');}}
+      else{$('#legFb').innerHTML=`<div class="fb wrong">Non, ce n'est pas « ${b.textContent} ».</div>`;addErr('leg'+m+'_'+sel,`Légende : repère « ${L[sel-1][1]} » à revoir.`,'leg');}});}
+  if(T.modes.length>1)$$('#legSeg .chip').forEach((c,i)=>c.onclick=()=>{$$('#legSeg .chip').forEach(x=>x.classList.toggle('on',x===c));m=i;sel=null;ok={};$('#legFb').innerHTML='';draw();});
+  $('#legReset').onclick=()=>{ok={};sel=null;cache={};$('#legFb').innerHTML='';draw();};draw();}
+
+/* ================= JE REDIGE ================= */
+function buildRed(){const T=C.red,el=$('#p-red');let n=0;
+  el.innerHTML=`<div class="card"><h2>${T.title||'Je rédige'}</h2><p class="sub">${T.intro}</p><div class="para" id="redPara"></div><div id="redList" style="margin-top:8px"></div><div id="redFb"></div><div class="row"><button class="btn" id="redReset">Recommencer</button></div></div>`;
+  function init(){n=0;$('#redPara').innerHTML='<i style="color:var(--mut)">Ton paragraphe apparaîtra ici…</i>';$('#redFb').innerHTML='';
+    $('#redList').innerHTML=shuffle(T.sents.map((s,i)=>i)).map(i=>`<button class="sent" data-i="${i}">${T.sents[i]}</button>`).join('');
+    $$('#redList .sent').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+      if(i===n){if(n===0)$('#redPara').innerHTML='';$('#redPara').innerHTML+=`<span>${T.sents[i]}</span> `;b.remove();n++;$('#redFb').innerHTML='';
+        if(n===T.sents.length){$('#redFb').innerHTML=`<div class="fb good"><b>Paragraphe complet !</b> Vérifie qu'il contient tous les mots indispensables :<br>${T.kw.map(k=>'<span class="kw">'+k+'</span>').join('')}<br>Recopie-le maintenant sans regarder.</div>`;markDone('red');}}
+      else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#redFb').innerHTML=`<div class="fb wrong">Pas encore. ${T.hints&&T.hints[n]?'Indice : '+T.hints[n]:'Quelle idée vient logiquement maintenant ?'}</div>`;addErr('red'+n,`Rédaction : « ${T.sents[n].slice(0,70)}… » vient en position ${n+1}.`,'red');}});}
+  $('#redReset').onclick=init;init();}
+
+/* ================= VRAI OU PIEGE ================= */
+function buildPie(){const Q=C.pie,el=$('#p-pie');let i=0,good=0,ord=shuffle(Q.map((x,k)=>k));
+  el.innerHTML=`<div class="card"><h2>Vrai ou piège ?</h2><p class="sub" id="pieN"></p><div class="big" id="pieQ"></div><div class="vf" id="pieVF"><button class="btn" id="pieV">Vrai</button><button class="btn" id="pieF">Faux : c'est un piège</button></div><div id="pieFb"></div><div class="row"><button class="btn pri hidden" id="pieNext">Suivant ▶</button></div></div>`;
+  const show=()=>{if(i>=Q.length){$('#pieQ').textContent=`Terminé : ${good} / ${Q.length} bonnes réponses.`;$('#pieVF').classList.add('hidden');$('#pieFb').innerHTML='';$('#pieN').textContent='';$('#pieNext').textContent='Recommencer';$('#pieNext').classList.remove('hidden');markDone('pie');return;}
+    const q=Q[ord[i]];$('#pieVF').classList.remove('hidden');$('#pieN').textContent=`Affirmation ${i+1} / ${Q.length}`;$('#pieQ').innerHTML='« '+q[0]+' »';$('#pieFb').innerHTML='';$('#pieNext').classList.add('hidden');$('#pieV').disabled=$('#pieF').disabled=false;};
+  const ans=v=>{const k=ord[i],q=Q[k],ok=v===q[1];if(ok)good++;else addErr('pie'+k,`Piège : « ${q[0]} » → ${q[1]?'VRAI':'FAUX'}. ${q[2]}`,'pie');
+    $('#pieFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Exact.':'Raté.'}</b> ${q[1]?'C\'est vrai.':'C\'est un piège.'} ${q[2]}</div>`;$('#pieV').disabled=$('#pieF').disabled=true;$('#pieNext').textContent='Suivant ▶';$('#pieNext').classList.remove('hidden');};
+  $('#pieV').onclick=()=>ans(true);$('#pieF').onclick=()=>ans(false);
+  $('#pieNext').onclick=()=>{if(i>=Q.length){i=0;good=0;ord=shuffle(ord);}else i++;show();};show();}
+
+/* ================= BILAN ET REVISION ================= */
+const dayNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const fmtD=d=>new Date(d*864e5).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+function renderErr(){const box=$('#errList');if(!box)return;const E=Object.entries(ST.err);
+  box.innerHTML=E.length?E.map(([k,e])=>`<div class="check" style="cursor:default"><span style="flex:1">${e.t}</span>${e.go?`<button class="chip" data-go="${e.go}">Revoir</button>`:''}</div>`).join('')+`<div class="row"><button class="btn" id="errClr">Vider la liste</button></div>`:'<p class="sub">Aucune erreur enregistrée pour l\'instant. 👍</p>';
+  $$('#errList .chip').forEach(b=>b.onclick=()=>goTo(b.dataset.go));const c=$('#errClr');if(c)c.onclick=()=>{ST.err={};save();renderErr();};}
+function renderRev(){const L=$('#revList');if(!L)return;if(!ST.rev){L.innerHTML='<li>Fais le bilan une première fois : ton plan J+1, J+7, J+30 se créera automatiquement.</li>';return;}
+  const t=dayNum();L.innerHTML=[1,7,30].map(k=>{const d=ST.rev.d0+k,dn=ST.rev.done[k];return `<li><span>J+${k} · ${fmtD(d)}</span><span class="tag ${dn?'ok':t>=d?'due':''}">${dn?'fait ✓':t>=d?'à faire aujourd\'hui':'prévu'}</span></li>`;}).join('');}
+function banner(){const b=$('#banner');if(!ST.rev){b.style.display='none';return;}const t=dayNum(),due=[1,7,30].find(k=>!ST.rev.done[k]&&t>=ST.rev.d0+k);
+  if(due){b.style.display='block';b.innerHTML=`<b>Révision J+${due} :</b> c'est le moment de refaire le bilan (3 minutes). <button class="chip" id="goRev">Y aller</button>`;$('#goRev').onclick=()=>{openTab('quiz');qStart();};}else b.style.display='none';}
+let qz=null;
+function buildQuiz(){$('#p-quiz').innerHTML=`<div class="card" id="quizCard"></div><div class="card"><h2>Mon plan de révision</h2><p class="sub">On retient mieux en revenant plusieurs fois. Refais le bilan à ces dates :</p><ul class="revlist" id="revList"></ul></div><div class="card"><h2>Mes erreurs à revoir</h2><div id="errList"></div></div>`;qStart();renderRev();renderErr();}
+function qStart(){qz={i:0,good:0,ord:shuffle(C.quiz.map((x,i)=>i))};qShow();}
+function qShow(){const Q=C.quiz,Cd=$('#quizCard');
+  if(qz.i>=Q.length){const n=qz.good,N=Q.length;Cd.innerHTML=`<h2>Résultat : ${n} / ${N}</h2><p class="sub">${n===N?'Parfait ! Reviens aux dates prévues pour l\'ancrer durablement.':n>=Math.ceil(.7*N)?'Bien ! Revois les erreurs listées plus bas.':'Revois le film et les fiches, puis refais le bilan.'}</p><div class="row"><button class="btn pri" id="qAgain">Refaire le bilan</button></div>`;
+    $('#qAgain').onclick=qStart;const t=dayNum();ST.rev=ST.rev||{d0:t,done:{}};[1,7,30].forEach(k=>{if(t>=ST.rev.d0+k)ST.rev.done[k]=1;});save();if(n>=Math.ceil(.7*N))markDone('quiz');renderRev();banner();return;}
+  const k=qz.ord[qz.i],q=Q[k],ops=shuffle(q[1].map((t,i)=>i));
+  Cd.innerHTML=`<p class="sub">Question ${qz.i+1} / ${Q.length}</p><div class="big">${q[0]}</div>`+ops.map(j=>`<button class="opt" data-j="${j}">${q[1][j]}</button>`).join('')+'<div id="qFb"></div>';
+  $$('#quizCard .opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===0;$$('#quizCard .opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add('good');});if(!ok)b.classList.add('wrong');
+    if(ok){qz.good++;clearErr('q'+k);}else addErr('q'+k,q[0]+' → '+q[1][0],q[2]);
+    $('#qFb').innerHTML=`${q[3]?`<div class="fb ${ok?'good':'wrong'}">${q[3]}</div>`:''}<div class="row"><button class="btn pri" id="qN">${qz.i+1<Q.length?'Question suivante ▶':'Voir mon résultat'}</button></div>`;$('#qN').onclick=()=>{qz.i++;qShow();};});}
+
+/* ---------- construction ---------- */
+const B={film:buildFilm,tri:buildTri,tp:buildTP,sch:buildSchema,leg:buildLeg,red:buildRed,pie:buildPie,quiz:buildQuiz};
+C.tabs.forEach(t=>{if(B[t.id])B[t.id]();else if(C.custom&&C.custom[t.id]){const X=C.custom[t.id];$('#p-'+t.id).innerHTML=X.html;X.init(window.API);}});
+updProg();banner();renderErr();
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":71,"gabarit":"B"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body>
+</html>

@@ -1,0 +1,922 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Mutations chromosomiques</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence IV · Séance 20</p>
+      <h1>Les mutations chromosomiques et l'importance du brassage des allèles</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-non" aria-selected="true" data-tab="non">Non-disjonction</button>
+      <button class="tab" role="tab" id="t-car" aria-selected="false" data-tab="car">Caryotype</button>
+      <button class="tab" role="tab" id="t-str" aria-selected="false" data-tab="str">Anomalies de structure</button>
+      <button class="tab" role="tab" id="t-tp" aria-selected="false" data-tab="tp">Maquette (TP 6)</button>
+      <button class="tab" role="tab" id="t-uni" aria-selected="false" data-tab="uni">Brassages et mutations</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="non" role="tabpanel" aria-labelledby="t-non">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="ndMode" role="group" aria-label="Mode"></div>
+        <div class="stagebox"><svg id="ndSvg" viewBox="0 0 640 420" role="img" aria-label="Non-disjonction en méiose"></svg></div>
+        <div class="ctrls"><div class="chips" id="ndChips" role="group" aria-label="Étape"></div><div class="chips" id="ndPick" role="group" aria-label="Gamète" hidden></div>
+          <div class="row"><button class="btn" id="ndReplay">Rejouer</button><button class="btn primary" id="ndNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="ndName"></h2><p class="sub" id="ndSub"></p><ul id="ndBul"></ul>
+          <div class="retenir" id="ndKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="ndMoreT"></div></details>
+        </div>
+        <div class="card pad" id="ndQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Méiose I ou méiose II ?</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th><th>Méiose I</th><th>Méiose II</th></tr></thead><tbody>
+        <tr><th>Ce qui ne se sépare pas</th><td>les chromosomes homologues</td><td>les chromatides sœurs</td></tr>
+        <tr><th>Gamètes obtenus</th><td>2 gamètes n + 1 et 2 gamètes n − 1</td><td>1 gamète n + 1, 1 gamète n − 1, 2 gamètes normaux</td></tr>
+        <tr><th>Gamètes anormaux</th><td>tous</td><td>la moitié</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="car" role="tabpanel" aria-labelledby="t-car" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="kaCases" role="group" aria-label="Caryotype"></div>
+        <div class="stagebox"><svg id="kaSvg" viewBox="0 0 640 420" role="img" aria-label="Caryotype"></svg></div>
+        <div class="ctrls"><div class="chips" id="kaChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="kaNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="kaName"></h2><p class="sub" id="kaSub"></p><ul id="kaBul"></ul>
+          <div class="retenir" id="kaKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="kaMoreT"></div></details>
+        </div>
+        <div class="card pad" id="kaQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Mutation génique ou chromosomique ?</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th><th>Génique (fiche 19)</th><th>Chromosomique</th></tr></thead><tbody>
+        <tr><th>Ce qui change</th><td>quelques nucléotides d'un gène</td><td>un chromosome entier ou un grand fragment</td></tr>
+        <tr><th>Comment la voir</th><td>en comparant des séquences d'ADN</td><td>sur un caryotype</td></tr>
+        <tr><th>Origine</th><td>erreur de réplication, agent mutagène</td><td>non-disjonction en méiose ou cassure de chromosomes</td></tr>
+        <tr><th>Exemples</th><td>drépanocytose, mucoviscidose</td><td>trisomie 21, Turner, Klinefelter</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="str" role="tabpanel" aria-labelledby="t-str" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="stChips" role="group" aria-label="Type"></div>
+        <div class="stagebox"><svg id="stSvg" viewBox="0 0 640 420" role="img" aria-label="Anomalies de structure"></svg></div>
+        <div class="ctrls"><div class="row"><button class="btn primary" id="stReplay">Rejouer</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="stName"></h2><p class="sub" id="stSub"></p><ul id="stBul"></ul>
+          <div class="retenir" id="stKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="stMoreT"></div></details>
+        </div>
+        <div class="card pad" id="stQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Complément Bac : translocation robertsonienne (théorique 2021)</h2>
+      <p class="lead">La dame a 45 chromosomes au caryotype mais possède tous ses gènes : aucun signe clinique. Elle produit des gamètes anormaux (excès ou absence d'un chromosome) ; chaque conjoint forme 8 types de gamètes. La fusion d'un ovocyte anormal avec un spermatozoïde normal donne un fœtus à monosomie non viable, éliminé aux premiers stades : interruptions répétées de grossesse.</p>
+      <p class="lead" style="margin-top:6px">Remarque de la fiche : le texte du corrigé parle de la paire 21 alors que ses schémas montrent l'association des chromosomes 13 et 14 ; lire toujours les paires sur les caryotypes du sujet.</p></div>
+  </section>
+
+  <section id="tp" role="tabpanel" aria-labelledby="t-tp" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="tpSex" role="group" aria-label="Sexe"></div>
+        <div class="stagebox"><svg id="tpSvg" viewBox="0 0 640 420" role="img" aria-label="Maquette de caryotype"></svg></div>
+        <div class="ctrls"><div class="chips" id="tpSyn" role="group" aria-label="Planche" hidden></div><div class="row"><button class="btn" id="tpReset">Recommencer</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card pad"><h2>TP 6 : maquette d'une anomalie chromosomique</h2>
+          <p class="lead">Version virtuelle du TP. Matériel réel : fils de fer fins ou cure-pipes (chromosomes), bouchons ou perles (centromères), 2 planches de carton, règle, marqueur.</p>
+          <ol style="margin:8px 0 8px 18px;padding:0;line-height:1.5"><li>Préparer 23 paires, de longueur décroissante.</li><li>Fixer un centromère sur chaque chromosome.</li><li>Planche 1 : ranger les paires par taille décroissante = caryotype normal. <b>Touche ici les pièces, de la plus grande à la plus petite.</b></li><li>Planche 2 : modifier seulement la paire attribuée.</li><li>Étiqueter chaque planche avec sa formule et compter les chromosomes.</li></ol>
+          <p class="msg" id="tpMsg" aria-live="polite"></p></div>
+        <div class="card pad" style="padding:14px"><h3>À retenir</h3><p class="lead" style="margin:0">Présenter les deux planches côte à côte en montrant la paire qui diffère : accident de comptage lors de la méiose (non-disjonction), sans « faute » des parents.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="uni" role="tabpanel" aria-labelledby="t-uni" hidden>
+    <div class="obs">
+      <div class="card pad"><h2>Qui crée un allèle nouveau ?</h2><p class="lead">Les brassages mélangent, les mutations inventent.</p><div id="unL"></div></div>
+      <div class="info">
+        <div class="card pad"><h2>Unicité et polymorphisme</h2>
+          <p class="lead">Chaque individu a une combinaison d'allèles unique : les enfants d'un même couple sont génétiquement différents (sauf vrais jumeaux). Un gène est <b>polymorphe</b> quand au moins deux allèles ont une fréquence supérieure à 1 % dans la population.</p></div>
+        <div class="card pad"><h3>Hétérozygotie : ordre de grandeur du manuel</h3>
+          <p class="lead" style="margin:0 0 8px">Une personne est hétérozygote pour environ 6 à 7 % de ses gènes.</p>
+          <div class="chips k" id="unNch" role="group" aria-label="Nombre de gènes"></div><input type="hidden" id="unN" value="50000">
+          <label style="display:block;font-weight:700;margin-top:8px" for="unP"><span id="unPv"></span></label><input id="unP" type="range" min="6" max="7" step="0.1" value="6" style="width:100%">
+          <p class="msg good" id="unR" aria-live="polite" style="margin-top:8px"></p>
+          <p class="lead" style="margin-top:6px">Le génome humain compte en réalité environ 20 000 gènes (la fiche le précise) : avec cette valeur, le nombre obtenu est plus faible.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés : tailles et formes des chromosomes illustratives. La maquette virtuelle remplace la manipulation de fils de fer du TP 6, qui reste à faire en classe. Contenu tiré de la fiche 20/77 (Séquence IV, séance 3, partie 2) ; les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='non';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+const NU='var(--nuc)',RB='var(--rbc)';
+function chT(x,y,len,col,bi){
+  const a=`stroke="${col}" stroke-width="4.5" stroke-linecap="round"`;
+  if(!bi)return `<line x1="${f1(x)}" y1="${f1(y-len/2)}" x2="${f1(x)}" y2="${f1(y+len/2)}" ${a}/>`;
+  return `<line x1="${f1(x-3.2)}" y1="${f1(y-len/2)}" x2="${f1(x-3.2)}" y2="${f1(y+len/2)}" ${a}/><line x1="${f1(x+3.2)}" y1="${f1(y-len/2)}" x2="${f1(x+3.2)}" y2="${f1(y+len/2)}" ${a}/><circle cx="${f1(x)}" cy="${f1(y)}" r="4" fill="var(--surface)" stroke="${col}" stroke-width="2"/>`;
+}
+/* ================= NON-DISJONCTION ================= */
+const ND={m:'n',k:0,t0:0,g:0};
+const NDG={n:[[NU],[NU],[RB],[RB]],i:[[NU,RB],[NU,RB],[],[]],ii:[[NU],[NU],[RB,RB],[]]};
+const GP=[[170,120],[170,300],[470,120],[470,300]];
+const ndLab=g=>g.length===1?'n':g.length===2?'n + 1':'n − 1';
+function ndCell(cx,cy,r,g,m,idx,bigText){
+  let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--solR)" fill-opacity=".55" stroke="${g.length===1?'var(--sol)':'var(--bad)'}" stroke-width="3" ${g.length===0?'stroke-dasharray="6 4"':''}/>`;
+  const n=g.length,both=(m==='ii'&&idx===2);
+  if(both)s+=chT(cx,cy,r*.9,RB,true);
+  else g.forEach((c,i)=>{s+=chT(cx+(i-(n-1)/2)*16,cy,r*.9,c,false);});
+  return s;
+}
+function ndDraw(Tm){
+  const e=ease(clamp((Tm-ND.t0)/2.5)),m=ND.m,k=ND.k,L=70;
+  const T=(x,y,t,sz,ex)=>`<text class="gz" x="${x}" y="${y}" style="font-size:${sz||12}px;${ex||''}">${t}</text>`;
+  const cap=t=>T(320,402,t,12,'paint-order:stroke;stroke:var(--stage);stroke-width:4px');
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  if(k===0){
+    s+=`<ellipse cx="320" cy="210" rx="250" ry="170" fill="var(--solR)" fill-opacity=".55" stroke="var(--sol)" stroke-width="3"/>`+T(34,215,'pôle 1',12)+T(606,215,'pôle 2',12);
+    const xn=lerp(300,m==='i'?150:150,e),xr=m==='i'?lerp(340,196,e):lerp(340,490,e);
+    s+=`<line x1="70" y1="210" x2="${f1(xn)}" y2="210" stroke="var(--muted)" opacity=".5"/><line x1="${m==='i'?70:570}" y1="210" x2="${f1(xr)}" y2="210" stroke="var(--muted)" opacity=".5"/>`;
+    s+=chT(xn,210,L,NU,true)+chT(xr,210,L,RB,true);
+    s+=T(320,100,'paire de chromosomes homologues',11);
+    s+=cap(m==='i'?'Anaphase I : les 2 homologues partent vers le même pôle (non-disjonction)':'Anaphase I : les homologues se séparent');
+  }else if(k===1||k===2){
+    const sp=k===1?ease(clamp((Tm-ND.t0)/2.2)):1;
+    const G=NDG[m];
+    if(sp<.5){
+      const left=m==='i'?[[NU,true],[RB,true]]:[[NU,true]],right=m==='i'?[]:[[RB,true]];
+      [[170,left],[470,right]].forEach(c=>{s+=`<circle cx="${c[0]}" cy="210" r="115" fill="var(--solR)" fill-opacity=".55" stroke="var(--sol)" stroke-width="3" ${c[1].length?'':'stroke-dasharray="6 4"'}/>`;c[1].forEach((ch,i)=>{s+=chT(c[0]+(i-(c[1].length-1)/2)*30,210,L*.8,ch[0],true);});});
+      s+=cap('Méiose II : chaque cellule se divise');
+    }else{
+      const q=ease(clamp((sp-.5)/.5));
+      G.forEach((g,i)=>{const cx=GP[i][0],cy=lerp(210,GP[i][1],q),r=lerp(115,56,q),c0=[NU,RB][i>1?1:0];
+        s+=ndCell(cx,cy,r,g,m,i);
+        if(k===2&&q>.9)s+=T(cx,cy+r+17,ndLab(g)+(g.length===1?' (normal)':g.length===2?' (1 chromosome en trop)':' (1 en moins)'),12,'fill:'+(g.length===1?'var(--good)':'var(--bad)')+';font-weight:800');});
+      if(m==='ii'&&k>=1)s+=T(470,36,'chromatides sœurs non séparées',11,'fill:var(--bad);font-weight:800');
+      s+=cap(k===1?'Méiose II':m==='n'?'4 gamètes normaux (n)':m==='i'?'2 gamètes n + 1 et 2 gamètes n − 1 : tous anormaux':'1 gamète n + 1, 1 gamète n − 1, 2 gamètes normaux : la moitié anormale');
+    }
+  }else{
+    const G=NDG[m];
+    G.forEach((g,i)=>{const cx=70+(i%2)*110,cy=110+Math.floor(i/2)*130,sel=ND.g===i;
+      s+=`<g opacity="${sel?1:.55}">`+ndCell(cx,cy,42,g,m,i)+T(cx,cy+60,'gamète '+(i+1)+' : '+ndLab(g),11,sel?'fill:var(--accent);font-weight:800':'')+(sel?`<circle cx="${cx}" cy="${cy}" r="48" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`:'')+'</g>';});
+    s+=T(120,360,'+ un gamète normal (n) :',12);
+    s+=`<circle cx="230" cy="352" r="22" fill="var(--solR)" fill-opacity=".55" stroke="var(--sol)" stroke-width="3"/>`+chT(230,352,24,'var(--ink)',false);
+    const g=G[ND.g],c=g.length+1,zx=470,zy=200;
+    s+=`<text class="gz" x="320" y="${zy}" style="font-size:30px">→</text><circle cx="${zx}" cy="${zy}" r="110" fill="var(--solR)" fill-opacity=".55" stroke="${c===2?'var(--sol)':'var(--bad)'}" stroke-width="4"/>`;
+    const cols=[...g,'var(--ink)'];
+    for(let i=0;i<c;i++)s+=chT(zx+(i-(c-1)/2)*34,zy-10,90,cols[i],false);
+    s+=T(zx,zy+132,'zygote : '+(c===3?'2n + 1 : trisomie':c===1?'2n − 1 : monosomie':'2n : normal'),14,'fill:'+(c===2?'var(--good)':'var(--bad)')+';font-weight:800');
+    s+=T(zx,zy-125,'',1);
+  }
+  return s;
+}
+renderers.non=function(Tm){$('#ndSvg').innerHTML=ndDraw(Tm);};
+const NDI=[
+ {n:'① Anaphase I',sub:'Séparation des chromosomes homologues',b:{n:['Les 2 homologues partent chacun vers un pôle'],i:['Les 2 homologues <b>ne se séparent pas</b> et partent au même pôle'],ii:['Anaphase I normale : un homologue par pôle']},keep:'<b>Astuce mémo :</b> méiose I → tous les gamètes touchés ; méiose II → la moitié.',more:['On suit une seule paire de chromosomes ; les autres paires se comportent normalement.']},
+ {n:'② Méiose II',sub:'Séparation des chromatides sœurs',b:{n:['Les chromatides sœurs se séparent dans chaque cellule'],i:['Une cellule a 2 chromosomes, l\'autre aucun'],ii:['Dans une des deux cellules, les <b>chromatides sœurs</b> ne se séparent pas']},keep:'<b>À retenir :</b> méiose I : ce qui ne se sépare pas = les homologues ; méiose II : les chromatides sœurs.',more:['Une non-disjonction peut aussi survenir lors d\'une mitose : une partie du corps a alors des cellules anormales.']},
+ {n:'③ Les gamètes',sub:'Quatre gamètes obtenus',b:{n:['4 gamètes normaux (n)'],i:['<b>2 gamètes n + 1 et 2 gamètes n − 1</b>','Tous les gamètes sont anormaux'],ii:['<b>1 gamète n + 1, 1 gamète n − 1, 2 gamètes normaux</b>','La moitié des gamètes est anormale']},keep:'<b>À retenir :</b> l\'individu n\'est atteint que si le gamète anormal est fécondé.',more:['Le risque de trisomie 21 augmente avec l\'âge de la mère : ce n\'est ni une faute ni une « tare ».']},
+ {n:'④ Fécondation',sub:'Gamète anormal + gamète normal',b:{n:['n + n = 2n : zygote normal'],i:['n + 1 (en trop) → <b>2n + 1 : trisomie</b>','n − 1 (en moins) → <b>2n − 1 : monosomie</b>'],ii:['n + 1 (en trop) → <b>2n + 1 : trisomie</b>','n − 1 (en moins) → <b>2n − 1 : monosomie</b>']},keep:'<b>Piège :</b> un parent n\'est pas « responsable » : c\'est un accident de comptage de la méiose, spontané et aléatoire.',more:['La plupart des embryons aneuploïdes ne sont pas viables (cause importante d\'avortement spontané).']}
+];
+function ndFill(){const o=NDI[ND.k];fillInfo('nd',o,o.b[ND.m]);
+  $$('#ndChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===ND.k?'true':'false'));
+  $$('#ndMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===ND.m?'true':'false'));
+  $('#ndPick').hidden=ND.k!==3;
+  $('#ndPick').innerHTML=NDG[ND.m].map((g,i)=>`<button class="chip" data-k="${i}" aria-pressed="${i===ND.g}">gamète ${i+1}</button>`).join('');}
+(function(){
+  $('#ndMode').innerHTML=[['n','Méiose normale'],['i','Non-disjonction en méiose I'],['ii','Non-disjonction en méiose II']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#ndChips').innerHTML=['① Anaphase I','② Méiose II','③ Gamètes','④ Fécondation'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#ndMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ND.m=b.dataset.k;ND.g=0;ND.t0=T;ndFill();});
+  $('#ndChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ND.k=+b.dataset.k;ND.t0=T;ndFill();});
+  $('#ndPick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ND.g=+b.dataset.k;ndFill();});
+  $('#ndNext').addEventListener('click',()=>{ND.k=(ND.k+1)%4;ND.t0=T;ndFill();});
+  $('#ndReplay').addEventListener('click',()=>{ND.t0=T;});
+  mcq('#ndQ',{q:'Prédis : une non-disjonction a lieu en méiose I pour une paire de chromosomes. Quelle proportion des 4 gamètes est anormale ?',o:['Les 4 gamètes (2 n + 1 et 2 n − 1)','La moitié','Un seul','Aucun'],a:0,fb:'En méiose I, les deux homologues partent au même pôle : tous les gamètes sont anormaux. En méiose II, seule la moitié l\'est.'},()=>{ND.m='i';ND.k=2;ND.t0=T;ndFill();});
+  ndFill();
+})();
+
+/* ================= CARYOTYPE ================= */
+function karGrid(counts,sex,ring,Tm,opt){
+  opt=opt||{};let s='';const W=96,H=76,X0=32,Y0=opt.y0||40;
+  for(let i=0;i<23;i++){
+    const cx=X0+(i%6)*W+W/2,cy=Y0+Math.floor(i/6)*H,sx=i%6*W+X0;
+    const arr=i<22?Array.from({length:counts[i]||0},()=>({l:Math.max(20,40-i*0.85),c:'var(--accent)'})):sex.map(t=>({l:t==='X'?36:24,c:t==='X'?'var(--o2)':'var(--bad)'}));
+    const n=arr.length,sp=n>3?10:14;
+    const LEN=[249,242,198,190,181,171,159,145,138,134,135,133,114,107,102,90,83,80,59,64,47,51],CP=[.48,.39,.47,.29,.27,.39,.36,.34,.35,.32,.40,.27,.15,.16,.17,.43,.33,.30,.46,.45,.2,.22];
+    const chr=(x,top,l,cp,col)=>{const w=5.5,g=1.2,cy0=top+l*cp;let o='';[-1,1].forEach(d=>{const xx=x+d*(w/2+g/2)-w/2;o+=`<rect x="${f1(xx)}" y="${f1(top)}" width="${w}" height="${f1(Math.max(2,l*cp-1.5))}" rx="2.6" fill="${col}"/><rect x="${f1(xx)}" y="${f1(cy0+1.5)}" width="${w}" height="${f1(l*(1-cp)-1.5)}" rx="2.6" fill="${col}"/>`;
+        [.35,.7].forEach(b=>{o+=`<rect x="${f1(xx)}" y="${f1(cy0+1.5+(l*(1-cp)-1.5)*b)}" width="${w}" height="2" fill="#000" opacity=".22"/>`;});if(l*cp>10)o+=`<rect x="${f1(xx)}" y="${f1(top+l*cp*.45)}" width="${w}" height="2" fill="#000" opacity=".22"/>`;});
+      return o+`<ellipse cx="${f1(x)}" cy="${f1(cy0)}" rx="${f1(w+g/2)}" ry="1.6" fill="${col}"/>`;};
+    arr.forEach((a,j)=>{const x=cx+(j-(n-1)/2)*(n>2?15:17);const L=i<22?14+30*LEN[i]/249:(a.c==='var(--bad)'?14+30*57/249:14+30*156/249),cp=i<22?CP[i]:(a.c==='var(--bad)'?.3:.4);s+=chr(x,cy+4+(44-L),L,cp,a.c);});
+    s+=`<text x="${cx}" y="${cy+H-14}" text-anchor="middle" style="font:600 10px var(--body);fill:var(--muted)">${i<22?i+1:'X Y'}</text>`;
+    if(ring===i)s+=`<ellipse cx="${cx}" cy="${cy+30}" rx="${f1(30+3*Math.sin(Tm*5))}" ry="34" fill="none" stroke="var(--bad)" stroke-width="3"/>`;
+  }
+  return s;
+}
+const KAR={
+ n1:{chip:'Normal ♀',f:'46,XX',sex:['X','X'],c21:2,ring:null,name:'Caryotype normal féminin',signs:'—'},
+ n2:{chip:'Normal ♂',f:'46,XY',sex:['X','Y'],c21:2,ring:null,name:'Caryotype normal masculin',signs:'—'},
+ t21:{chip:'Trisomie 21',f:'47,XX,+21',sex:['X','X'],c21:3,ring:20,name:'Trisomie 21 (syndrome de Down)',signs:'déficience intellectuelle, morphologie caractéristique'},
+ tur:{chip:'Turner',f:'45,X',sex:['X'],c21:2,ring:22,name:'Syndrome de Turner',signs:'petite taille, stérilité, caractères sexuels peu développés'},
+ kle:{chip:'Klinefelter',f:'47,XXY',sex:['X','X','Y'],c21:2,ring:22,name:'Syndrome de Klinefelter',signs:'stérilité, caractères sexuels secondaires peu développés, membres allongés'}
+};
+const KA={c:'t21',k:0};
+function kaDraw(Tm){
+  const K=KAR[KA.c],k=KA.k;
+  const counts=Array.from({length:22},(_,i)=>i===20?K.c21:2),tot=counts.reduce((a,b)=>a+b,0)+K.sex.length;
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  s+=karGrid(counts,K.sex,k>=1?K.ring:null,Tm);
+  if(k>=0)s+=`<text class="gz" x="320" y="22" style="font-size:14px;font-weight:800">${k>=0?'Caryotype : '+(k>=0?tot:'')+' chromosomes':''}</text>`;
+  if(k>=2)s+=`<text class="gz" x="320" y="378" style="font-size:16px;font-weight:800;fill:var(--accent)">${K.f}</text><text class="gz" x="320" y="400" style="font-size:12px">${K.name}</text>`;
+  else if(k===1&&K.ring!==null)s+=`<text class="gz" x="320" y="388" style="font-size:12px;fill:var(--bad);font-weight:800">paire anormale repérée</text>`;
+  else if(k===1)s+=`<text class="gz" x="320" y="388" style="font-size:12px">aucune paire anormale</text>`;
+  return s;
+}
+renderers.car=function(Tm){$('#kaSvg').innerHTML=kaDraw(Tm);};
+function kaFill(){
+  const K=KAR[KA.c],k=KA.k;
+  const bul=[['Compte les chromosomes : 46 = normal','Ici : '+K.f.split(',')[0]],['Repère la paire anormale (3 chromosomes, un seul, ou X-X-Y)',K.ring===null?'Aucune anomalie':'La paire anormale est entourée'],['Écris la formule : <b>'+K.f+'</b>','Syndrome : '+K.name+(K.signs!=='—'?'<br>Signes : '+K.signs:'')]][k];
+  const names=['① Compter','② Repérer la paire anormale','③ Formule et nom'];
+  fillInfo('ka',{n:names[k],sub:K.name,keep:'<b>Astuce mémo :</b> trisomie = 3 exemplaires (47) · monosomie = 1 (45).',more:['La plupart des embryons aneuploïdes ne sont pas viables ; seules quelques anomalies permettent une naissance : trisomie 21, anomalies des chromosomes sexuels, et plus rarement trisomies 13 et 18 (survie souvent courte).','Turner est aussi noté 45,X0.']},bul);
+  $$('#kaChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===KA.k?'true':'false'));
+  $$('#kaCases .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===KA.c?'true':'false'));
+}
+(function(){
+  $('#kaCases').innerHTML=Object.keys(KAR).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${KAR[k].chip}</button>`).join('');
+  $('#kaChips').innerHTML=['① Compter','② Repérer','③ Formule'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#kaCases').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;KA.c=b.dataset.k;KA.k=0;kaFill();});
+  $('#kaChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;KA.k=+b.dataset.k;kaFill();});
+  $('#kaNext').addEventListener('click',()=>{KA.k=(KA.k+1)%3;kaFill();});
+  mcq('#kaQ',{q:'Prédis : un caryotype montre 47 chromosomes dont trois chromosomes 21. Quel est le syndrome et la formule ?',o:['Trisomie 21 (syndrome de Down) : 47,XX,+21 ou 47,XY,+21','Turner : 45,X','Klinefelter : 47,XXY','Monosomie 21 : 45'],a:0,fb:'Trois chromosomes 21 : trisomie 21. Les anomalies de nombre (aneuploïdies) se lisent sur le caryotype.'},()=>{KA.c='t21';KA.k=2;kaFill();});
+  kaFill();
+})();
+/* ================= ANOMALIES DE STRUCTURE ================= */
+const SC=['#d9534f','#e08a3a','#e7c53a','#6aa84f','#2f7f86','#7a5ea8'],SL=['a','b','c','d','e','f'];
+const SC2=['#8a6d3b','#a58f5c','#b9a77d','#7c6a47'],SL2=['w','x','y','z'];
+const STD={
+ del:{chip:'Délétion',n:'Délétion : perte d\'un fragment',b:['Un fragment du chromosome est <b>perdu</b>','Exemple : syndrome du cri du chat (délétion d\'un bras court du chromosome 5)'],keep:'<b>Piège :</b> délétion = perte ; duplication = doublement.'},
+ dup:{chip:'Duplication',n:'Duplication : doublement d\'un fragment',b:['Un fragment est <b>doublé</b>','Un gène est alors présent en deux exemplaires'],keep:'<b>À retenir :</b> le chromosome s\'allonge.'},
+ tra:{chip:'Translocation',n:'Translocation : transfert d\'un fragment',b:['Un fragment passe sur un chromosome <b>non homologue</b>','Exemple : chromosome de Philadelphie (9 ; 22) dans une leucémie'],keep:'<b>À retenir :</b> un porteur de translocation équilibrée est normal, mais ses gamètes peuvent être déséquilibrés.'},
+ inv:{chip:'Inversion',n:'Inversion : retournement d\'un fragment',b:['Un fragment est <b>retourné</b> (180°)','Le fragment reste sur le même chromosome'],keep:'<b>À retenir :</b> aucune perte ni gain de matériel : les gènes sont dans un autre ordre.'}
+};
+const SS={c:'del',t0:0};
+function stDraw(Tm){
+  const c=SS.c,p=ease(clamp((Tm-SS.t0)/3)),Y0=72,ST=36,H=34;
+  const tr=c==='tra';
+  const xB1=tr?70:120,xB2=170,xA1=tr?330:400,xA2=450;
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  const seg=(x,y,col,l,o,rot)=>`<g opacity="${f1(o)}" transform="rotate(${f1(rot||0)} ${f1(x)} ${f1(y+H/2)})"><rect x="${f1(x-22)}" y="${f1(y)}" width="44" height="${H}" rx="6" fill="${col}" stroke="var(--ink)" stroke-width="1.5"/><text x="${f1(x)}" y="${f1(y+H/2+5)}" text-anchor="middle" style="font:800 15px var(--body);fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2px">${l}</text></g>`;
+  s+=`<text class="gz" x="${(xB1+(tr?xB2:xB1))/2}" y="40" style="font-size:13px;font-weight:800">avant</text><text class="gz" x="${(xA1+(tr?xA2:xA1))/2}" y="40" style="font-size:13px;font-weight:800">après</text><text class="gz" x="${tr?245:260}" y="${Y0+110}" style="font-size:28px">→</text>`;
+  for(let i=0;i<6;i++)s+=seg(xB1,Y0+i*ST,SC[i],SL[i],1);
+  if(tr)for(let i=0;i<4;i++)s+=seg(xB2,Y0+i*ST,SC2[i],SL2[i],1);
+  const idxs=[0,1,2,3,4,5];
+  if(c==='del'){idxs.forEach(i=>{const lost=i>=4;s+=seg(xA1+(lost?lerp(0,90,p):0),Y0+i*ST,SC[i],SL[i],lost?1-.75*p:1);});s+=`<text class="gz" x="${xA1+90}" y="${Y0+4*ST-8}" style="font-size:12px;fill:var(--bad);font-weight:800;opacity:${f1(p)}">fragment perdu</text>`;}
+  else if(c==='dup'){
+    idxs.forEach(i=>{const to=i>=4?i+2:i;s+=seg(xA1,Y0+lerp(i,to,p)*ST,SC[i],SL[i],1);});
+    [2,3].forEach(i=>{s+=seg(xA1,Y0+lerp(i,i+2,p)*ST,SC[i],SL[i],p);});
+    s+=`<text class="gz" x="${xA1+70}" y="${Y0+4*ST+22}" style="font-size:12px;fill:var(--bad);font-weight:800;opacity:${f1(p)}">c d en double</text>`;
+  }else if(c==='inv'){
+    const to={0:0,1:1,2:4,3:3,4:2,5:5};
+    idxs.forEach(i=>{const fl=i>=2&&i<=4;s+=seg(xA1,Y0+lerp(i,to[i],p)*ST,SC[i],SL[i],1,fl?180*p:0);});
+    s+=`<text class="gz" x="${xA1+80}" y="${Y0+3*ST+22}" style="font-size:12px;fill:var(--bad);font-weight:800;opacity:${f1(p)}">c d e retournés</text>`;
+  }else{
+    idxs.forEach(i=>{if(i>=4)s+=seg(lerp(xA1,xA2,p),Y0+i*ST,SC[i],SL[i],1);else s+=seg(xA1,Y0+i*ST,SC[i],SL[i],1);});
+    for(let i=0;i<4;i++)s+=seg(xA2,Y0+i*ST,SC2[i],SL2[i],1);
+    s+=`<text class="gz" x="${(xA1+xA2)/2}" y="${Y0+6*ST+26}" style="font-size:12px;fill:var(--bad);font-weight:800;opacity:${f1(p)}">e f sur un chromosome non homologue</text>`;
+  }
+  return s;
+}
+renderers.str=function(Tm){$('#stSvg').innerHTML=stDraw(Tm);};
+function stFill(){const o=STD[SS.c];fillInfo('st',{n:o.n,sub:'Anomalie de structure (cassures de chromosomes)',keep:o.keep,more:['Ces cassures sont dues à des erreurs de méiose ou à des agents mutagènes comme les rayons X.','Translocation robertsonienne : entre deux chromosomes acrocentriques ; le porteur est normal, ses gamètes peuvent être déséquilibrés.']},o.b);
+  $$('#stChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===SS.c?'true':'false'));}
+(function(){
+  $('#stChips').innerHTML=Object.keys(STD).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${STD[k].chip}</button>`).join('');
+  $('#stChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SS.c=b.dataset.k;SS.t0=T;stFill();});
+  $('#stReplay').addEventListener('click',()=>{SS.t0=T;});
+  mcq('#stQ',{q:'Prédis : un fragment d\'un chromosome passe sur un chromosome qui n\'est pas son homologue. Quelle anomalie est-ce ?',o:['Une translocation','Une délétion','Une duplication','Une inversion'],a:0,fb:'Translocation : transfert d\'un fragment sur un chromosome non homologue (ex. chromosome de Philadelphie).'},()=>{SS.c='tra';SS.t0=T;stFill();});
+  stFill();
+})();
+
+/* ================= MAQUETTE (TP 6) ================= */
+const TP={ord:[],placed:0,sex:'XX',syn:null,done:false,view:1};
+function tpNew(){TP.ord=shuffle(Array.from({length:22},(_,i)=>i+1));TP.placed=0;TP.done=false;TP.syn=null;TP.view=1;$('#tpMsg').className='msg';$('#tpMsg').textContent='';tpDraw();}
+function tpDraw(){
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  const sexArr=TP.sex==='XX'?['X','X']:['X','Y'];
+  const counts=Array.from({length:22},(_,i)=>i<TP.placed?2:0);
+  let sx=TP.done?sexArr:[],c21=counts.slice();
+  let ring=null,tot=TP.placed*2+sx.length;
+  if(TP.done&&TP.view===2&&TP.syn){
+    if(TP.syn==='t21'){c21[20]=3;ring=20;}
+    if(TP.syn==='tur'){sx=['X'];ring=22;}
+    if(TP.syn==='kle'){sx=['X','X','Y'];ring=22;}
+    tot=c21.reduce((a,b)=>a+b,0)+sx.length;}
+  s+=`<text class="gz" x="320" y="16" style="font-size:12px;font-weight:800">${TP.done?'Planche '+TP.view+' : '+tot+' chromosomes'+(TP.view===2&&TP.syn?' · '+({t21:'47,'+TP.sex+',+21',tur:'45,X',kle:'47,XXY'})[TP.syn]:' · 46,'+TP.sex):'Planche 1 : '+tot+' chromosomes'}</text>`;
+  s+=karGrid(c21,sx,ring,0,{y0:26});
+  if(!TP.done){
+    s+=`<text class="gz" x="320" y="346" style="font-size:12px">Pièces à ranger : touche toujours la plus grande</text>`;
+    TP.ord.filter(id=>id>TP.placed).forEach((id,j)=>{const x=34+j*26,L=Math.max(20,40-(id-1)*.85)*.9;
+      s+=`<g class="tpi" data-id="${id}" style="cursor:pointer"><rect x="${x-13}" y="352" width="26" height="54" fill="transparent"/><line x1="${x-4}" y1="${360}" x2="${x-4}" y2="${360+L}" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/><line x1="${x+4}" y1="360" x2="${x+4}" y2="${360+L}" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/></g>`;});
+  }
+  $('#tpSvg').innerHTML=s;
+  $('#tpSyn').hidden=!TP.done;
+  $$('#tpSyn .chip').forEach(c=>c.setAttribute('aria-pressed',(c.dataset.k===TP.syn&&TP.view===2)||(c.dataset.k==='p1'&&TP.view===1)?'true':'false'));
+}
+(function(){
+  $('#tpSyn').innerHTML=[['p1','Planche 1 (normale)'],['t21','Planche 2 : trisomie 21'],['tur','Planche 2 : Turner'],['kle','Planche 2 : Klinefelter']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#tpSex').innerHTML=[['XX','♀ 46,XX'],['XY','♂ 46,XY']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="${a[0]===TP.sex}">${a[1]}</button>`).join('');
+  $('#tpSex').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;TP.sex=b.dataset.k;$$('#tpSex .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));tpNew();});
+  $('#tpSyn').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+    if(b.dataset.k==='p1'){TP.view=1;TP.syn=null;$('#tpMsg').textContent='';}
+    else{TP.view=2;TP.syn=b.dataset.k;const m={t21:'Planche 2 : 3 chromosomes 21 (47). Accident de comptage lors de la méiose (non-disjonction), sans « faute » des parents.',tur:'Planche 2 : un seul X (45,X). Accident de comptage, sans « faute » des parents.',kle:'Planche 2 : X, X, Y (47,XXY). Accident de comptage, sans « faute » des parents.'};$('#tpMsg').className='msg good';$('#tpMsg').textContent=m[b.dataset.k];}
+    tpDraw();});
+  $('#tpSvg').addEventListener('click',e=>{const g=e.target.closest('.tpi');if(!g||TP.done)return;const id=+g.dataset.id;
+    if(id===TP.placed+1){TP.placed++;if(TP.placed===22){TP.done=true;$('#tpMsg').className='msg good';$('#tpMsg').textContent='Caryotype normal : '+(TP.sex==='XX'?'46,XX':'46,XY')+'. Choisis maintenant une anomalie pour la planche 2.';}else{$('#tpMsg').className='msg';$('#tpMsg').textContent=TP.placed+' paires rangées sur 22.';}}
+    else{$('#tpMsg').className='msg bad';$('#tpMsg').textContent='Pas celle-là : range par taille décroissante, donc la plus grande des pièces restantes.';}
+    tpDraw();});
+  $('#tpReset').addEventListener('click',tpNew);
+  tpNew();
+})();
+
+/* ================= BRASSAGES OU MUTATIONS ================= */
+const UN=[
+ {n:'Brassage interchromosomique (anaphase I)',d:'associe au hasard les chromosomes',a:0},
+ {n:'Brassage intrachromosomique (crossing-over, prophase I)',d:'échange des fragments entre homologues',a:0},
+ {n:'Fécondation',d:'réunit au hasard deux gamètes',a:0},
+ {n:'Mutation',d:'modifie l\'ADN',a:1}
+];
+(function(){
+  $('#unL').innerHTML=UN.map((u,i)=>`<div class="card pad" style="padding:12px;margin:0 0 8px"><b>${u.n}</b><p class="lead" style="margin:2px 0 8px">${u.d}</p><div class="gcase" data-i="${i}"><button class="o" data-a="1">Crée un allèle nouveau</button><button class="o" data-a="0">Ne crée pas d'allèle nouveau</button></div><p class="msg" data-m="${i}"></p></div>`).join('');
+  $('#unL').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;const g=b.parentNode,i=+g.dataset.i,ok=+b.dataset.a===UN[i].a;
+    g.querySelectorAll('.o').forEach(x=>{x.disabled=true;if(+x.dataset.a===UN[i].a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    const m=$(`#unL [data-m="${i}"]`);m.className='msg '+(ok?'good':'bad');m.textContent=UN[i].a?'Seules les mutations créent des allèles nouveaux.':'Les brassages mélangent des allèles déjà existants : ils n\'en créent aucun nouveau.';});
+  function het(){const p=+$('#unP').value,N=+$('#unN').value;$('#unPv').textContent=p.toFixed(1).replace('.',',')+' % de gènes hétérozygotes';$('#unR').textContent='≈ '+Math.round(p/100*N).toLocaleString('fr-FR').replace(/ /g,' ')+' gènes hétérozygotes sur '+N.toLocaleString('fr-FR').replace(/ /g,' ');}
+  $('#unP').addEventListener('input',het);
+  $('#unNch').innerHTML=[[50000,'Ordre de grandeur du manuel : 50 000 gènes'],[20000,'Génome humain réel : ≈ 20 000 gènes']].map((a,i)=>`<button class="chip" data-k="${a[0]}" aria-pressed="${i===0}">${a[1]}</button>`).join('');
+  $('#unN').value=50000;
+  $('#unNch').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('#unN').value=b.dataset.k;$$('#unNch .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));het();});
+  het();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"Un parent est responsable d'une anomalie chromosomique.",a:0,fb:"Piège : c'est un accident de la méiose, spontané et aléatoire : ni faute ni malédiction."},
+ {t:"Non-disjonction en méiose I : tous les gamètes sont anormaux.",a:1,fb:"Vrai : 2 gamètes n + 1 et 2 gamètes n − 1."},
+ {t:"Non-disjonction en méiose II : tous les gamètes sont anormaux.",a:0,fb:"Piège : seule la moitié l'est (1 n + 1, 1 n − 1, 2 normaux)."},
+ {t:"Un gamète n + 1 fécondé par un gamète normal donne une trisomie (2n + 1).",a:1,fb:"Vrai. Un gamète n − 1 donne une monosomie (2n − 1)."},
+ {t:"L'aneuploïdie est une mutation génique.",a:0,fb:"Piège : aneuploïdie = nombre anormal de chromosomes ; mutation génique = quelques nucléotides d'un gène."},
+ {t:"Les brassages créent des allèles nouveaux.",a:0,fb:"Piège : seules les mutations créent des allèles nouveaux."},
+ {t:"Le syndrome de Turner correspond à un caryotype 45,X.",a:1,fb:"Vrai : un seul X et 44 autosomes."},
+ {t:"Le syndrome de Klinefelter correspond à un caryotype 47,XXY.",a:1,fb:"Vrai : X, X, Y et 44 autosomes."},
+ {t:"Une trisomie vient de l'alimentation (viande de brousse) ou d'une malédiction.",a:0,fb:"Piège : c'est un mécanisme biologique, spontané et aléatoire."},
+ {t:"Un porteur de translocation équilibrée à 45 chromosomes peut n'avoir aucun signe clinique.",a:1,fb:"Vrai : tous ses gènes sont présents, mais ses gamètes peuvent être déséquilibrés."},
+ {t:"La délétion est le doublement d'un fragment de chromosome.",a:0,fb:"Piège : la délétion est une perte ; le doublement est la duplication."},
+ {t:"Un gène est polymorphe quand au moins deux allèles ont une fréquence supérieure à 1 %.",a:1,fb:"Vrai."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ non:{chip:'Non-disjonction en méiose I',steps:["Paire de chromosomes homologues en métaphase I","Anaphase I : les 2 homologues partent au même pôle","Méiose II : les chromatides sœurs se séparent","4 gamètes : 2 n + 1 et 2 n − 1","Fécondation avec un gamète normal : trisomie ou monosomie"]},
+ kar:{chip:'Lire un caryotype',steps:["Compter les chromosomes (46 : normal)","Repérer la paire anormale (3 chromosomes, un seul, ou X-X-Y)","Écrire la formule et nommer le syndrome"]},
+ tp:{chip:'TP 6 : maquette',steps:["Préparer 23 paires de segments de longueur décroissante","Fixer un centromère sur chaque chromosome","Planche 1 : ranger les paires par taille décroissante (caryotype normal)","Planche 2 : recopier les 22 paires puis modifier la paire attribuée","Étiqueter chaque planche avec sa formule et compter","Présenter les 2 planches côte à côte"]},
+ bac:{chip:'Texte « origine » (Bac 2026)',steps:["Origine : non-disjonction des homologues en anaphase I (ou des chromatides sœurs en anaphase II)","Gamètes n + 1 et n − 1","Nommer l'anomalie à partir du caryotype","Illustrer par un schéma de non-disjonction en méioses I et II","Lever le préjugé : mécanisme biologique, spontané et aléatoire"]}
+};
+let oSet='non',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Que montre un caryotype à 47 chromosomes avec trois chromosomes 21 ?",o:["Une trisomie 21 (syndrome de Down)","Un syndrome de Turner","Un syndrome de Klinefelter","Une monosomie 21"],a:0,e:"47,XX,+21 ou 47,XY,+21."},
+ {q:"Distingue la non-disjonction en méiose I et en méiose II.",o:["I : tous les gamètes anormaux ; II : la moitié","I : la moitié ; II : tous","Les deux : un seul gamète anormal","Les deux : aucun gamète anormal"],a:0,e:"En méiose I, les homologues ne se séparent pas ; en méiose II, ce sont les chromatides sœurs."},
+ {q:"Un parent est-il « responsable » d'une anomalie chromosomique ?",o:["Non : c'est un accident de méiose, sans faute ni malédiction","Oui, à cause de l'alimentation","Oui, c'est héréditaire à coup sûr","Oui, à cause de l'âge seulement"],a:0,e:"Mécanisme biologique, spontané et aléatoire."},
+ {q:"Une dame à 45 chromosomes n'a aucun signe clinique mais a des fausses couches. Explique.",o:["Translocation équilibrée : tous les gènes sont présents, mais ses gamètes sont déséquilibrés","Trisomie 21","Syndrome de Klinefelter","Mutation génique"],a:0,e:"Les fœtus à monosomie sont non viables."},
+ {q:"Quel syndrome correspond à un chromosome 13 en trop ? À un seul X ?",o:["Trisomie 13 (Patau) ; monosomie X (Turner)","Trisomie 18 (Edwards) ; Klinefelter","Trisomie 21 ; Turner","Cri du chat ; Turner"],a:0,e:"Trisomie 13 = Patau ; un seul X = Turner. On peut ajouter la trisomie 18 (Edwards)."},
+ {q:"Quelle est la formule du syndrome de Klinefelter ?",o:["47,XXY","45,X","47,XX,+21","46,XY"],a:0,e:"X, X, Y et 44 autosomes."},
+ {q:"Un gamète n + 1 est fécondé par un gamète normal. Quel zygote ?",o:["2n + 1 : trisomie","2n − 1 : monosomie","2n : normal","3n"],a:0,e:"Un chromosome en trop."},
+ {q:"Quelle anomalie de structure est une perte de fragment ?",o:["La délétion","La duplication","La translocation","L'inversion"],a:0,e:"Exemple : syndrome du cri du chat (délétion d'un bras court du chromosome 5)."},
+ {q:"Quel phénomène crée des allèles nouveaux ?",o:["La mutation","Le brassage interchromosomique","Le crossing-over","La fécondation"],a:0,e:"Les brassages et la fécondation mélangent des allèles déjà présents."},
+ {q:"Comment reconnaît-on une anomalie chromosomique ?",o:["Sur un caryotype","En comparant des séquences d'ADN","Par le groupe sanguin","Par un test-cross"],a:0,e:"Séquence d'ADN : anomalie génique ; caryotype : anomalie chromosomique."},
+ {q:"Que veut dire « polymorphe » pour un gène ?",o:["Au moins deux allèles de fréquence > 1 % dans la population","Un seul allèle","Un gène muté","Un gène lié au sexe"],a:0,e:"Exemple du manuel : environ 6 à 7 % de gènes hétérozygotes par personne."},
+ {q:"Pourquoi la plupart des embryons aneuploïdes ne sont-ils pas viables ?",o:["Le déséquilibre du nombre de chromosomes perturbe le développement : cause importante d'avortement spontané","Ils manquent de nutriments","Ils sont trop petits","Ils ont trop de gènes mutés"],a:0,e:"Seules quelques anomalies permettent une naissance : trisomie 21, anomalies des chromosomes sexuels, et plus rarement trisomies 13 et 18 (survie souvent courte)."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises les mutations chromosomiques.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Non-disjonction » et « Caryotype », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":20,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

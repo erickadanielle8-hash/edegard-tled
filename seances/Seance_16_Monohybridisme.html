@@ -1,0 +1,916 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Le monohybridisme</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence IV · Séance 16</p>
+      <h1>Le monohybridisme et ses exceptions</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-ech" aria-selected="true" data-tab="ech">Démarche et échiquier</button>
+      <button class="tab" role="tab" id="t-cas" aria-selected="false" data-tab="cas">Reconnaître le cas</button>
+      <button class="tab" role="tab" id="t-tc" aria-selected="false" data-tab="tc">Test-cross</button>
+      <button class="tab" role="tab" id="t-sex" aria-selected="false" data-tab="sex">Lié au sexe</button>
+      <button class="tab" role="tab" id="t-fil" aria-selected="false" data-tab="fil">Je complète l'échiquier</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="ech" role="tabpanel" aria-labelledby="t-ech">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="ecCases" role="group" aria-label="Cas"></div>
+        <div class="stagebox"><svg id="ecSvg" viewBox="0 0 640 420" role="img" aria-label="Démarche en 7 étapes et échiquier"></svg></div>
+        <div class="ctrls"><div class="chips" id="ecChips" role="group" aria-label="Étape"></div>
+          <div class="row"><button class="btn" id="ecReplay">Rejouer l'échiquier</button><button class="btn primary" id="ecNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="ecName"></h2><p class="sub" id="ecSub"></p><ul id="ecBul"></ul>
+          <div class="retenir" id="ecKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="ecMoreT"></div></details>
+        </div>
+        <div class="card pad" id="ecQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Les 2 moments, les 7 étapes</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th>Moment</th><th>Étape</th><th>Je fais</th></tr></thead><tbody>
+        <tr><th rowspan="3">1 · Analyse</th><td>① Compter</td><td>combien de caractères ? (1 = monohybridisme)</td></tr>
+        <tr><td>② Parents purs ?</td><td>de race pure (homozygotes) ou non</td></tr>
+        <tr><td>③ F1 homogène ?</td><td>identique à un parent : dominance · intermédiaire : dominance incomplète ou codominance · non homogène : lié au sexe</td></tr>
+        <tr><th rowspan="4">2 · Interprétation</th><td>④ Lettres</td><td>majuscule = dominant ; X / Y si lié au sexe</td></tr>
+        <tr><td>⑤ Génotypes</td><td>écrire phénotypes et génotypes des croisés</td></tr>
+        <tr><td>⑥ Gamètes</td><td>un seul allèle par gamète</td></tr>
+        <tr><td>⑦ Échiquier</td><td>croiser, compter, conclure</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="cas" role="tabpanel" aria-labelledby="t-cas" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Quel est le cas ?</h2>
+      <div class="qprog"><span id="cCount"></span><div class="bar"><i id="cBar"></i></div></div>
+      <p class="qtext" id="cTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="cO"></div>
+      <p class="msg" id="cM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="cNext" hidden>Suivante</button></div>
+      <div class="hist" id="cHist"></div>
+    </div>
+    <div class="card pad" style="max-width:760px;margin:14px auto 0"><h2>Vérification numérique</h2>
+      <p class="lead">À l'examen, la vérification numérique est obligatoire. Entre deux effectifs (exemple de la fiche : 6022 et 2001).</p>
+      <div class="row" style="gap:10px;flex-wrap:wrap"><label>Effectif 1 <input id="vA" type="number" min="1" value="6022" style="width:110px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></label><label>Effectif 2 <input id="vB" type="number" min="1" value="2001" style="width:110px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)"></label></div>
+      <p class="msg good" id="vOut" aria-live="polite" style="margin-top:10px"></p></div>
+  </section>
+
+  <section id="tc" role="tabpanel" aria-labelledby="t-tc" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+
+        <div class="stagebox"><svg id="tcSvg" viewBox="0 0 640 420" role="img" aria-label="Test-cross"></svg></div>
+        <div class="ctrls"><div class="chips" id="tcN" role="group" aria-label="Effectif"></div>
+          <div class="row"><button class="btn" id="tcAgain">Refaire le croisement</button><button class="btn primary" id="tcNew">Nouvel individu</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="tcName"></h2><p class="sub" id="tcSub"></p><ul id="tcBul"></ul>
+          <div class="retenir" id="tcKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="tcMoreT"></div></details>
+        </div>
+        <div class="card pad" style="padding:14px"><h3>Défi : conclus</h3><p style="margin:0 0 8px">Quel est le génotype de l'individu dominant testé ?</p><div class="gcase" id="tcA"></div><p class="msg" id="tcM" aria-live="polite"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sex" role="tabpanel" aria-labelledby="t-sex" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="sxSys" role="group" aria-label="Système"></div>
+        <div class="stagebox"><svg id="sxSvg" viewBox="0 0 640 420" role="img" aria-label="Hérédité liée au sexe"></svg></div>
+        <div class="ctrls"><div class="chips" id="sxCross" role="group" aria-label="Croisement"></div>
+          <div class="row"><button class="btn primary" id="sxReplay">Rejouer</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="sxName"></h2><p class="sub" id="sxSub"></p><ul id="sxBul"></ul>
+          <div class="retenir" id="sxKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="sxMoreT"></div></details>
+        </div>
+        <div class="card pad" id="sxQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fil" role="tabpanel" aria-labelledby="t-fil" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="flSet" role="group" aria-label="Croisement"></div>
+        <div class="stagebox"><svg id="flSvg" viewBox="0 0 640 420" role="img" aria-label="Échiquier de croisement à compléter"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche une case de l'échiquier, puis choisis son génotype.</p>
+          <div class="qprog"><span id="flCount"></span></div>
+          <div class="opt2" id="flOpts"></div>
+          <p class="msg" id="flMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="flReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés ; les échantillons de descendants du test-cross sont tirés au hasard (illustratifs) ; le caractère rouge/blanc chez les oiseaux est fictif. Contenu tiré de la fiche 16/77 (Séquence IV, séance 1) ; les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='ech';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+/* ---- notation génétique ---- */
+const gtS=g=>g.split(/(\^\w)/).map((p,i,a)=>p[0]==='^'?`<tspan dy="-5" style="font-size:10px">${p[1]}</tspan>`:(i>0&&a[i-1][0]==='^'?`<tspan dy="5">${p}</tspan>`:p)).join('');
+const gtH=g=>g.replace(/\^(\w)/g,'<sup>$1</sup>');
+/* ================= DÉMARCHE ET ÉCHIQUIER ================= */
+const CS={
+ dom:{chip:'Dominance (pois)',ph:{J:['jaune','#e7c53a'],V:['vert','#6aa84f']},P:[['J','A//A'],['V','a//a']],F1:['J','A//a'],gam:['A','a'],
+  cells:[['A//A','J'],['A//a','J'],['A//a','J'],['a//a','V']],tally:'3 jaunes : 1 vert',obs:'Observé (manuel) : 6022 jaunes / 2001 verts ≈ 3 : 1',purs:true,
+  s3:'F1 identique à un parent (jaune) : dominance',lett:[['A','jaune (dominant)'],['a','vert (récessif)']],f1txt:'F1 : 100 % jaunes',concl:'3 jaunes : 1 vert'},
+ inc:{chip:'Dominance incomplète (muflier)',ph:{R:['rouge','#d9534f'],O:['rose','#f2a0b4'],B:['blanc','#f4f4f4']},P:[['R','R//R'],['B','B//B']],F1:['O','R//B'],gam:['R','B'],
+  cells:[['R//R','R'],['R//B','O'],['R//B','O'],['B//B','B']],tally:'1 rouge : 2 roses : 1 blanc',obs:'Observé : 25 % rouges, 50 % roses, 25 % blancs',purs:true,
+  s3:'F1 intermédiaire (rose) : dominance incomplète',lett:[['R','allèle rouge'],['B','allèle blanc (ne masque pas)']],f1txt:'F1 : 100 % roses',concl:'1 rouge : 2 roses : 1 blanc'},
+ let:{chip:'Gène létal (canaris)',ph:{A:['argenté','#b9c0c8'],N:['non argenté','#d9b44a']},P:[['A','A//a'],['A','A//a']],F1:null,gam:['A','a'],
+  cells:[['A//A','X'],['A//a','A'],['A//a','A'],['a//a','N']],tally:'2/3 argentés : 1/3 non argentés',obs:'Observé : 2 : 1 au lieu de 3 : 1',purs:false,
+  s3:'Rapport 2 : 1 au lieu de 3 : 1 : gène létal',lett:[['A','argenté (dominant, létal si A//A)'],['a','non argenté']],f1txt:'',concl:'2/3 argentés : 1/3 non argentés'}
+};
+const EC={c:'dom',k:0,t0:0};
+function ecStep(c,k){
+  const C=CS[c],ltl=c==='let';
+  const S=[
+   {n:'① Compter les caractères',sub:'Moment 1 · Analyse',b:ltl?['Un seul caractère étudié : la couleur du plumage','1 caractère = <b>monohybridisme</b>']:['Un seul caractère étudié','1 caractère = <b>monohybridisme</b>'],keep:'<b>Astuce mémo :</b> « Les 7 marchandes du marché de Sangmélima » : Compte, Parents purs, F1, Lettres, Génotypes, Sachets (gamètes), Échiquier.',more:['Un caractère = une version observable d\'un trait (couleur, forme). Les caractères à plusieurs allèles viendront plus tard.']},
+   {n:'② Les parents sont-ils purs ?',sub:'Moment 1 · Analyse',b:C.purs?['Parents de <b>race pure</b> = homozygotes','Un parent de phénotype récessif est toujours homozygote']:['Les parents ne sont <b>pas</b> de race pure : ils sont hétérozygotes','Ils ont le même phénotype mais portent un allèle caché'],keep:'<b>À retenir :</b> race pure = lignée homozygote.',more:['Deux individus de même phénotype peuvent avoir des génotypes différents : le phénotype est le résultat du génotype et du milieu.']},
+   {n:'③ La F1 est-elle homogène ?',sub:'Moment 1 · Analyse',b:[C.s3,'F1 identique à un parent : dominance · intermédiaire : dominance incomplète ou codominance · non homogène : lié au sexe'],keep:'<b>1ʳᵉ loi de Mendel :</b> uniformité de la F1.',more:['Le manuel appelle « codominance » ce que la fiche nomme dominance incomplète. La codominance au sens strict (groupe sanguin AB) montre les deux caractères.']},
+   {n:'④ Choisir les lettres',sub:'Moment 2 · Interprétation',b:C.lett.map(l=>`<b>${l[0]}</b> : ${l[1]}`),keep:'<b>À retenir :</b> majuscule = allèle dominant. Gène autosomique : jamais X ou Y.',more:['Dominant = qui masque ; récessif = caché, pas « faible ».']},
+   {n:'⑤ Écrire les génotypes',sub:'Moment 2 · Interprétation',b:ltl?['Parents : <b>A//a × A//a</b>']:['Parents : <b>'+C.P[0][1]+' × '+C.P[1][1]+'</b>','F1 : <b>'+C.F1[1]+'</b>'],keep:'<b>À retenir :</b> écris phénotype et génotype de chaque croisé.',more:['Le double trait // sépare les deux allèles portés par les deux chromosomes de la paire.']},
+   {n:'⑥ Écrire les gamètes',sub:'Moment 2 · Interprétation',b:['Chaque gamète ne reçoit <b>qu\'un seul allèle</b>','L\'hétérozygote donne <b>'+C.gam[0]+'</b> et <b>'+C.gam[1]+'</b> en proportions égales'],keep:'<b>2ᵉ loi de Mendel :</b> pureté des gamètes. Les deux allèles se séparent.',more:['C\'est la séparation des deux chromosomes d\'une paire en méiose qui explique cette loi.']},
+   {n:'⑦ Remplir l\'échiquier, compter, conclure',sub:'Moment 2 · Interprétation',b:['Gamètes en ligne et en colonne, génotypes dans les cases','Résultat : <b>'+C.concl+'</b>',C.obs],keep:ltl?'<b>Piège :</b> la loi de Mendel n\'est pas « cassée » : l\'homozygote A//A meurt, donc 2/3 – 1/3.':'<b>Piège :</b> la vérification numérique est obligatoire (6022 / 2001 ≈ 3 : 1).',more:['Un échiquier donne des probabilités : un rapport 3 : 1 se vérifie sur de grands effectifs, pas sur 4 descendants.']}
+  ];
+  return S[k];
+}
+function ecDraw(Tm){
+  const C=CS[EC.c],k=EC.k,ltl=EC.c==='let',st=k+1;
+  const cir=(x,y,r,p)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C.ph[p][1]}" stroke="var(--ink)" stroke-width="2"/>`;
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  const T=(x,y,t,sz)=>`<text class="gz" x="${x}" y="${y}" style="font-size:${sz||12}px">${t}</text>`;
+  // parents
+  s+=cir(60,62,24,C.P[0][0])+cir(180,62,24,C.P[1][0])+`<text x="120" y="70" class="gz" style="font-size:22px">×</text>`;
+  s+=T(60,102,ltl?'argenté':C.ph[C.P[0][0]][0])+T(180,102,ltl?'argenté':C.ph[C.P[1][0]][0])+T(60,22,'parent 1',11)+T(180,22,'parent 2',11);
+  if(st>=2)s+=T(120,122,C.purs?'parents de race pure':'parents non purs',11).replace('class="gz"','class="gz" style="fill:var(--accent);font-size:11px"');
+  if(st>=5){s+=`<text class="gz" x="60" y="140">${C.P[0][1]}</text><text class="gz" x="180" y="140">${C.P[1][1]}</text>`;}
+  if(st>=3){
+    if(!ltl){s+=`<path d="M70,152 L110,178 M170,152 L130,178" stroke="var(--muted)" stroke-width="2" fill="none"/>`+cir(120,200,24,C.F1[0]);s+=T(120,242,C.f1txt);if(st>=5)s+=`<text class="gz" x="120" y="260">${C.F1[1]}</text>`;}
+    else{s+=`<text class="gz" x="120" y="200" style="fill:var(--bad);font-size:13px">2 : 1 ≠ 3 : 1</text>`+T(120,220,'des œufs ou individus meurent',11);}
+  }
+  if(st>=4){C.lett.forEach((l,i)=>{s+=`<text class="gz" x="22" y="${300+i*22}" text-anchor="start" style="font-size:12px;fill:var(--accent)">${l[0]}</text>`+`<text class="gz" x="40" y="${300+i*22}" text-anchor="start" style="font-size:11px">${l[1]}</text>`;});}
+  // échiquier
+  const GX=360,GY=110,W=100,H=70;
+  if(st>=6){
+    s+=T(GX+W,GY-52,ltl?'gamètes des 2 parents':'gamètes de la F1',11);
+    C.gam.forEach((g,i)=>{
+      s+=`<circle cx="${GX+W/2+i*W}" cy="${GY-22}" r="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><text class="gz" x="${GX+W/2+i*W}" y="${GY-17}" style="font-size:15px">${g}</text>`;
+      s+=`<circle cx="${GX-24}" cy="${GY+H/2+i*H}" r="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><text class="gz" x="${GX-24}" y="${GY+H/2+i*H+5}" style="font-size:15px">${g}</text>`;
+    });
+    s+=`<rect x="${GX}" y="${GY}" width="${2*W}" height="${2*H}" fill="none" stroke="var(--muted)" stroke-width="2"/><line x1="${GX+W}" y1="${GY}" x2="${GX+W}" y2="${GY+2*H}" stroke="var(--muted)"/><line x1="${GX}" y1="${GY+H}" x2="${GX+2*W}" y2="${GY+H}" stroke="var(--muted)"/>`;
+  }
+  if(st>=7){
+    const n=Math.min(4,Math.floor((Tm-EC.t0)*1.6)+1);
+    C.cells.forEach((c,i)=>{if(i>=n)return;const r=Math.floor(i/2),q=i%2,x=GX+q*W,y=GY+r*H,dead=c[1]==='X';
+      s+=`<rect x="${x+2}" y="${y+2}" width="${W-4}" height="${H-4}" fill="${dead?'var(--muted)':C.ph[c[1]][1]}" fill-opacity="${dead?.15:.4}" ${dead?'stroke="var(--bad)" stroke-dasharray="5 4" stroke-width="2"':''}/>`;
+      s+=`<text class="gz" x="${x+W/2}" y="${y+H/2-2}" style="font-size:16px">${c[0]}</text><text class="gz" x="${x+W/2}" y="${y+H/2+20}" style="font-size:11px">${dead?'meurt (létal)':C.ph[c[1]][0]}</text>`;});
+    if(n>=4)s+=`<text class="gz" x="${GX+W}" y="${GY+2*H+34}" style="font-size:14px;fill:var(--good)">${C.tally}</text>`+`<text class="gz" x="${GX+W}" y="${GY+2*H+56}" style="font-size:11px">${C.obs}</text>`;
+  }
+  return s;
+}
+renderers.ech=function(Tm){$('#ecSvg').innerHTML=ecDraw(Tm);};
+function ecFill(){const o=ecStep(EC.c,EC.k);fillInfo('ec',o,o.b);
+  $$('#ecChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===EC.k?'true':'false'));
+  $$('#ecCases .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===EC.c?'true':'false'));}
+(function(){
+  $('#ecCases').innerHTML=Object.keys(CS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${CS[k].chip}</button>`).join('');
+  $('#ecChips').innerHTML=['①','②','③','④','⑤','⑥','⑦'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false" aria-label="Étape ${i+1}">${t}</button>`).join('');
+  $('#ecCases').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;EC.c=b.dataset.k;EC.k=0;EC.t0=T;ecFill();});
+  $('#ecChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;EC.k=+b.dataset.k;EC.t0=T;ecFill();});
+  $('#ecNext').addEventListener('click',()=>{EC.k=(EC.k+1)%7;EC.t0=T;ecFill();});
+  $('#ecReplay').addEventListener('click',()=>{EC.t0=T;if(EC.k<6)EC.k=6;ecFill();});
+  mcq('#ecQ',{q:'Prédis : deux canaris argentés sont croisés. Sur 12 descendants, combien d\'argentés attends-tu si le gène est létal à l\'état homozygote ?',o:['8 argentés et 4 non argentés (2 : 1)','9 argentés et 3 non argentés (3 : 1)','6 et 6 (1 : 1)','12 argentés'],a:0,fb:'Le génotype A//A meurt : il reste 2 hétérozygotes argentés pour 1 non argenté, soit 2/3 – 1/3.'},()=>{EC.c='let';EC.k=6;EC.t0=T;ecFill();});
+  ecFill();
+})();
+/* ================= RECONNAÎTRE LE CAS ================= */
+const CAS={dom:'Dominance',inc:'Dominance incomplète',cod:'Codominance',let:'Gène létal',sex:'Lié au sexe'};
+const CQ=[
+ {t:"Pois de race pure jaune × vert : F1 100 % jaunes ; F2 : 6022 jaunes et 2001 verts.",a:'dom',fb:"F1 identique à un parent, F2 ≈ 3 : 1 (6022 / 2001 ≈ 3,01)."},
+ {t:"Muflier rouge × muflier blanc : F1 100 % roses ; F2 : 25 % rouges, 50 % roses, 25 % blancs.",a:'inc',fb:"F1 intermédiaire, F2 en 1 : 2 : 1."},
+ {t:"Chez un individu de groupe sanguin AB, les deux caractères A et B apparaissent à la fois.",a:'cod',fb:"L'hétérozygote montre les deux caractères : codominance au sens strict."},
+ {t:"Deux canaris argentés donnent 2/3 d'argentés et 1/3 d'une autre couleur ; les homozygotes pour l'allèle argenté meurent.",a:'let',fb:"Rapport 2 : 1 au lieu de 3 : 1 avec des individus qui meurent."},
+ {t:"Drosophile : ♀ aux yeux blancs × ♂ aux yeux rouges donne des ♀ rouges et des ♂ blancs.",a:'sex',fb:"F1 non homogène (♀ ≠ ♂) : criss-cross, gène lié au sexe."},
+ {t:"La F1 est identique à l'un des deux parents de race pure ; la F2 est en 3 : 1.",a:'dom',fb:"C'est la dominance."},
+ {t:"La F1 est intermédiaire entre les deux parents ; la F2 est en 1 : 2 : 1.",a:'inc',fb:"Dominance incomplète : aucun allèle ne masque l'autre."},
+ {t:"Le croisement et son réciproque donnent des F1 différentes.",a:'sex',fb:"Des croisements réciproques différents indiquent un gène lié au sexe."},
+ {t:"On obtient 2 : 1 en F2 au lieu de 3 : 1, avec des œufs qui ne se développent pas.",a:'let',fb:"Gène létal : l'homozygote pour l'allèle létal meurt."},
+ {t:"Chez l'hétérozygote, les deux allèles s'expriment séparément et se voient tous les deux ; F2 en 1 : 2 : 1.",a:'cod',fb:"Les deux caractères sont visibles à la fois : codominance."}
+];
+let cqOrder=[],cqI=0,cqAns=false,cqHist=[];
+function cqDraw(){const c=CQ[cqOrder[cqI]];cqAns=false;$('#cTx').textContent=c.t;$('#cCount').textContent=`Situation ${cqI+1} / ${CQ.length}`;$('#cBar').style.width=(cqI/CQ.length*100)+'%';$$('#cO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#cM').className='msg';$('#cM').textContent='';$('#cNext').hidden=true;}
+(function(){
+  $('#cO').innerHTML=Object.keys(CAS).map(k=>`<button class="o" data-a="${k}">${CAS[k]}</button>`).join('');
+  cqOrder=shuffle(CQ.map((_,i)=>i));
+  $('#cO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||cqAns)return;cqAns=true;const c=CQ[cqOrder[cqI]],ok=b.dataset.a===c.a;
+    $$('#cO .o').forEach(x=>{x.disabled=true;if(x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#cM').className='msg '+(ok?'good':'bad');$('#cM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    cqHist.push(ok);$('#cHist').innerHTML=cqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#cNext').hidden=false;$('#cNext').textContent=cqI+1<CQ.length?'Suivante':'Recommencer';});
+  $('#cNext').addEventListener('click',()=>{cqI++;if(cqI>=CQ.length){cqI=0;cqOrder=shuffle(CQ.map((_,i)=>i));cqHist=[];$('#cHist').innerHTML='';}cqDraw();});
+  cqDraw();
+  function calc(){
+    const a=+$('#vA').value,b=+$('#vB').value;const o=$('#vOut');
+    if(!(a>0&&b>0)){o.textContent='Entre deux effectifs positifs.';return;}
+    const r=Math.max(a,b)/Math.min(a,b),rs=r.toFixed(2).replace('.',',');let v;
+    if(r>=2.6&&r<=3.4)v='≈ 3 : 1 : F2 d\'une dominance.';
+    else if(r>=1.7&&r<=2.3)v='≈ 2 : 1 : pense à un gène létal.';
+    else if(r<=1.25)v='≈ 1 : 1 : test-cross d\'un hétérozygote (le testé est hétérozygote).';
+    else v='Rapport non standard : revois le cas ou les effectifs.';
+    o.textContent=`Rapport ${rs} : 1 → ${v}`;
+  }
+  $('#vA').addEventListener('input',calc);$('#vB').addEventListener('input',calc);calc();
+})();
+
+/* ================= TEST-CROSS ================= */
+const TC={g:'Aa',n:20,res:[],t0:0,ans:false};
+function tcGen(){const AA=TC.g==='AA';let r;
+  do{r=Array.from({length:TC.n},()=>AA?true:Math.random()<0.5);}while(!AA&&(r.every(x=>x)||r.every(x=>!x)));
+  TC.res=r;TC.t0=T;}
+function tcNew(){TC.g=Math.random()<0.5?'AA':'Aa';TC.ans=false;tcGen();tcUI();}
+function tcUI(){$('#tcM').className='msg';$('#tcM').textContent='';
+  $('#tcA').innerHTML=TC.ans?'':`<button class="o" data-a="AA">Homozygote A//A</button><button class="o" data-a="Aa">Hétérozygote A//a</button>`;
+  $$('#tcN .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===TC.n?'true':'false'));}
+function tcDraw(Tm){
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  const J='#e7c53a',V='#6aa84f';
+  s+=`<circle cx="170" cy="60" r="28" fill="${J}" stroke="var(--ink)" stroke-width="2"/><text class="gz" x="170" y="108" style="font-size:12px">dominant testé</text><text class="gz" x="170" y="126" style="font-size:15px;fill:var(--accent)">${TC.ans?(TC.g==='AA'?'A//A':'A//a'):'A//?'}</text>`;
+  s+=`<text class="gz" x="320" y="68" style="font-size:24px">×</text>`;
+  s+=`<circle cx="470" cy="60" r="28" fill="${V}" stroke="var(--ink)" stroke-width="2"/><text class="gz" x="470" y="108" style="font-size:12px">récessif</text><text class="gz" x="470" y="126" style="font-size:15px">a//a</text>`;
+  const n=TC.n,cols=n===100?20:10,sp=500/cols,r=n===100?8:n===20?13:16;
+  const vis=Math.min(n,Math.floor((Tm-TC.t0)*14));
+  let d=0;
+  for(let i=0;i<vis;i++){const x=70+sp/2+(i%cols)*sp,y=165+sp/2+Math.floor(i/cols)*sp,dom=TC.res[i];if(dom)d++;
+    s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${dom?J:V}" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  if(vis>=n){const rc=n-d;
+    s+=`<text class="gz" x="320" y="392" style="font-size:14px;fill:var(--accent)">${d} dominants · ${rc} récessifs ${rc===0?'→ 100 % dominants':'≈ '+(d>=rc?fr(d/Math.max(rc,1),1)+' : 1':'1 : '+fr(rc/Math.max(d,1),1))}</text>`;}
+  else s+=`<text class="gz" x="320" y="392" style="font-size:12px">descendance en cours de comptage…</text>`;
+  return s;
+}
+renderers.tc=function(Tm){$('#tcSvg').innerHTML=tcDraw(Tm);};
+(function(){
+  $('#tcN').innerHTML=[10,20,100].map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${k} descendants</button>`).join('');
+  $('#tcN').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;TC.n=+b.dataset.k;tcGen();tcUI();});
+  $('#tcNew').addEventListener('click',tcNew);
+  $('#tcAgain').addEventListener('click',()=>{tcGen();});
+  $('#tcA').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;
+    if(b.dataset.a===TC.g){TC.ans=true;$('#tcA').innerHTML='';$('#tcM').className='msg good';
+      $('#tcM').textContent=TC.g==='AA'?'Oui : 100 % de dominants, donc l\'individu testé est homozygote A//A.':'Oui : environ 1 : 1, donc l\'individu testé est hétérozygote A//a. Avec peu de descendants le rapport fluctue : refais le croisement.';}
+    else{b.classList.add('wrong');$('#tcM').className='msg bad';$('#tcM').textContent=TC.g==='AA'?'Regarde : y a-t-il des récessifs dans la descendance ?':'Regarde : il y a des récessifs, donc le testé a transmis l\'allèle a.';}});
+  fillInfo('tc',{n:'Le test-cross',sub:'Individu dominant (génotype inconnu) × homozygote récessif',keep:'<b>Piège :</b> un individu de phénotype récessif est toujours homozygote (race pure).',more:['Le partenaire a//a ne donne que des gamètes « a » : le phénotype de chaque descendant révèle donc l\'allèle venu du parent testé.','Back-cross : un hybride croisé avec l\'un de ses parents. Si ce parent est homozygote récessif, c\'est un test-cross.']},['Descendance <b>100 % dominants</b> : l\'individu testé est <b>homozygote</b>','Descendance <b>50 % / 50 % (1 : 1)</b> : l\'individu testé est <b>hétérozygote</b>','Exemple de la fiche : 48 blancs / 52 noirs ≈ 1 : 1']);
+  tcNew();
+})();
+
+/* ================= LIÉ AU SEXE ================= */
+const SXD={
+ XY:[
+  {n:'♀ rouge × ♂ blanc',par:[['X^R X^R','♀','R'],['X^r Y','♂','B']],f:['X^R'],m:['X^r','Y'],res:'F1 : 100 % yeux rouges',keep:'Le croisement de Morgan : F1 homogène, mais cela ne suffit pas pour conclure.'},
+  {n:'♀ blanc × ♂ rouge (réciproque)',par:[['X^r X^r','♀','B'],['X^R Y','♂','R']],f:['X^r'],m:['X^R','Y'],res:'♀ rouges, ♂ blancs : criss-cross',keep:'<b>Criss-cross :</b> les fils ressemblent à leur mère, les filles à leur père. Des croisements réciproques différents indiquent un gène lié au sexe.'},
+  {n:'F1 × F1 du 1ᵉʳ croisement',par:[['X^R X^r','♀','R'],['X^R Y','♂','R']],f:['X^R','X^r'],m:['X^R','Y'],res:'♀ toutes rouges ; ♂ ½ rouges, ½ blancs',keep:'<b>À retenir :</b> le mâle XY est <b>hémizygote</b> : il n\'a qu\'un seul allèle du gène porté par X.'}],
+ ZW:[
+  {n:'♂ rouge × ♀ blanche',par:[['Z^r W','♀','B'],['Z^R Z^R','♂','R']],f:['Z^r','W'],m:['Z^R'],res:'F1 : 100 % rouges',keep:'Même logique que chez la drosophile, mais les rôles des sexes sont inversés.'},
+  {n:'♂ blanc × ♀ rouge (réciproque)',par:[['Z^R W','♀','R'],['Z^r Z^r','♂','B']],f:['Z^R','W'],m:['Z^r'],res:'♂ rouges, ♀ blanches : criss-cross',keep:'<b>Criss-cross :</b> les fils ressemblent à leur mère, les filles à leur père.'},
+  {n:'F1 × F1 du 1ᵉʳ croisement',par:[['Z^R W','♀','R'],['Z^R Z^r','♂','R']],f:['Z^R','W'],m:['Z^R','Z^r'],res:'♂ tous rouges ; ♀ ½ rouges, ½ blanches',keep:'<b>À retenir :</b> chez les oiseaux, c\'est la femelle ZW qui est hémizygote.'}]
+};
+const SX={s:'XY',x:0,t0:0};
+function sxCells(){const D=SXD[SX.s][SX.x],out=[];
+  D.f.forEach(f=>D.m.forEach(m=>{const g=SX.s==='XY'?f+' '+m:m+' '+f;const fem=SX.s==='XY'?!g.includes('Y'):g.includes('W');out.push({g,fem,red:g.includes('^R')});}));return out;}
+function sxDraw(Tm){
+  const D=SXD[SX.s][SX.x],cells=sxCells();
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  const RC='#d9534f',BC='#f4f4f4';
+  D.par.forEach((p,i)=>{const x=60+i*120;
+    s+=`<circle cx="${x}" cy="62" r="24" fill="${p[2]==='R'?RC:BC}" stroke="var(--ink)" stroke-width="2"/><text class="gz" x="${x}" y="70" style="font-size:20px;${p[2]==='R'?'fill:#fff':''}">${p[1]}</text>`;
+    s+=`<text class="gz" x="${x}" y="108" style="font-size:11px">${p[2]==='R'?'yeux rouges':'yeux blancs'}</text><text class="gz" x="${x}" y="128" style="font-size:14px;fill:var(--accent)">${gtS(p[0])}</text>`;});
+  s+=`<text class="gz" x="120" y="66" style="font-size:20px">×</text>`;
+  const R=D.f.length,C=D.m.length,W=110,H=70,GX=330+(2-C)*W/2*0+0,GY=130;
+  const x0=GX+(2-C)*W/2,y0=GY+(2-R)*H/2;
+  s+=`<text class="gz" x="${x0+C*W/2}" y="${GY-52}" style="font-size:11px">gamètes ♂</text><text class="gz" x="${x0-62}" y="${y0-8}" style="font-size:11px">gamètes ♀</text>`;
+  D.m.forEach((g,i)=>{s+=`<circle cx="${x0+W/2+i*W}" cy="${GY-22}" r="17" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><text class="gz" x="${x0+W/2+i*W}" y="${GY-17}" style="font-size:13px">${gtS(g)}</text>`;});
+  D.f.forEach((g,i)=>{s+=`<circle cx="${x0-26}" cy="${y0+H/2+i*H}" r="17" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><text class="gz" x="${x0-26}" y="${y0+H/2+i*H+5}" style="font-size:13px">${gtS(g)}</text>`;});
+  s+=`<rect x="${x0}" y="${y0}" width="${C*W}" height="${R*H}" fill="none" stroke="var(--muted)" stroke-width="2"/>`;
+  for(let i=1;i<C;i++)s+=`<line x1="${x0+i*W}" y1="${y0}" x2="${x0+i*W}" y2="${y0+R*H}" stroke="var(--muted)"/>`;
+  for(let i=1;i<R;i++)s+=`<line x1="${x0}" y1="${y0+i*H}" x2="${x0+C*W}" y2="${y0+i*H}" stroke="var(--muted)"/>`;
+  const n=Math.min(cells.length,Math.floor((Tm-SX.t0)*1.6)+1);
+  cells.forEach((c,i)=>{if(i>=n)return;const r=Math.floor(i/C),q=i%C,x=x0+q*W,y=y0+r*H;
+    s+=`<rect x="${x+2}" y="${y+2}" width="${W-4}" height="${H-4}" fill="${c.red?RC:BC}" fill-opacity="${c.red?.45:.7}"/><text class="gz" x="${x+W/2}" y="${y+H/2-2}" style="font-size:15px">${gtS(c.g)}</text><text class="gz" x="${x+W/2}" y="${y+H/2+20}" style="font-size:11px">${c.fem?'♀':'♂'} ${c.red?'rouge':'blanc'}</text>`;});
+  if(n>=cells.length){s+=`<text class="gz" x="${x0+C*W/2}" y="${y0+R*H+34}" style="font-size:13px;fill:var(--good)">${D.res}</text>`;}
+  return s;
+}
+renderers.sex=function(Tm){$('#sxSvg').innerHTML=sxDraw(Tm);};
+function sxFill(){const D=SXD[SX.s][SX.x],xy=SX.s==='XY';
+  const b=xy?['Le <b>mâle</b> donne 2 types de gamètes (X ou Y)','Le père donne X à toutes ses filles, Y à tous ses fils','La mère donne X à tous ses enfants','Le sexe est décidé par le <b>spermatozoïde</b>']:['La <b>femelle</b> donne 2 types de gamètes (Z ou W)','Le père donne Z à tous ses enfants','La mère donne Z à ses fils, W à ses filles','Le sexe est décidé par l\'<b>ovule</b>'];
+  fillInfo('sx',{n:D.n,sub:xy?'Mammifères, drosophile (♀ XX, ♂ XY) · rouge dominant sur blanc':'Oiseaux, certains papillons (♀ ZW, ♂ ZZ) · caractère illustratif',keep:D.keep,more:['Notation obligatoire : X^R X^r ou X^R Y pour un gène lié à X. Jamais A//a pour un gène lié au sexe.','Un gène porté par la partie commune à X et à Y se comporte presque comme un gène autosomique ; un gène propre à Y ne passe que de père en fils.'+(xy?'':' Chez les oiseaux, la couleur rouge/blanc est ici un caractère fictif pour appliquer la même logique.')]},b);
+  $$('#sxCross .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===SX.x?'true':'false'));
+  $$('#sxSys .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===SX.s?'true':'false'));
+  $('#sxCross').innerHTML=SXD[SX.s].map((d,i)=>`<button class="chip" data-k="${i}" aria-pressed="${i===SX.x}">${d.n}</button>`).join('');}
+(function(){
+  $('#sxSys').innerHTML=[['XY','Drosophile, Mammifères (XY)'],['ZW','Oiseaux (ZW)']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#sxSys').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SX.s=b.dataset.k;SX.t0=T;sxFill();});
+  $('#sxCross').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SX.x=+b.dataset.k;SX.t0=T;sxFill();});
+  $('#sxReplay').addEventListener('click',()=>{SX.t0=T;});
+  mcq('#sxQ',{q:'Prédis : chez la drosophile, on croise une ♀ aux yeux blancs avec un ♂ aux yeux rouges (rouge dominant, gène lié à X). Quelle est la F1 ?',o:['Les ♀ sont rouges et les ♂ sont blancs','Tous rouges','Tous blancs','♀ blanches et ♂ rouges'],a:0,fb:'Les fils reçoivent leur X de leur mère (X^r) et Y du père : ils sont blancs. Les filles reçoivent X^R du père : elles sont rouges. C\'est le criss-cross.'},()=>{SX.s='XY';SX.x=1;SX.t0=T;sxFill();});
+  sxFill();
+})();
+
+/* ================= JE COMPLÈTE L'ÉCHIQUIER ================= */
+const FLS={
+ dom:{chip:'Pois (F1 × F1)',f:['A','a'],m:['A','a'],cells:['A//A','A//a','A//a','a//a'],opt:['A//A','A//a','a//a'],ok:'3 jaunes (A//A, A//a, A//a) : 1 vert (a//a).'},
+ inc:{chip:'Muflier (F1 × F1)',f:['R','B'],m:['R','B'],cells:['R//R','R//B','R//B','B//B'],opt:['R//R','R//B','B//B'],ok:'1 rouge : 2 roses : 1 blanc.'},
+ xy:{chip:'Drosophile (liée à X)',f:['X^R','X^r'],m:['X^R','Y'],cells:['X^R X^R','X^R Y','X^r X^R','X^r Y'],opt:['X^R X^R','X^R Y','X^r X^R','X^r Y','X^r X^r'],ok:'♀ toutes rouges ; ♂ ½ rouges, ½ blancs.'}
+};
+const FL={set:'dom',sel:null,done:{}};
+function flDraw(){
+  const S=FLS[FL.set];let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  const W=140,H=90,x0=270,y0=150;
+  s+=`<text class="gz" x="${x0+W}" y="70" style="font-size:12px">gamètes ♂ (colonnes)</text><text class="gz" x="110" y="${y0-12}" style="font-size:12px">gamètes ♀ (lignes)</text>`;
+  S.m.forEach((g,i)=>{s+=`<circle cx="${x0+W/2+i*W}" cy="110" r="20" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><text class="gz" x="${x0+W/2+i*W}" y="115" style="font-size:14px">${gtS(g)}</text>`;});
+  S.f.forEach((g,i)=>{s+=`<circle cx="${x0-34}" cy="${y0+H/2+i*H}" r="20" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"/><text class="gz" x="${x0-34}" y="${y0+H/2+i*H+5}" style="font-size:14px">${gtS(g)}</text>`;});
+  S.cells.forEach((c,i)=>{const r=Math.floor(i/2),q=i%2,x=x0+q*W,y=y0+r*H,ok=FL.done[i],sel=FL.sel===i;
+    s+=`<g class="flc" data-i="${i}" style="cursor:pointer"><rect x="${x+2}" y="${y+2}" width="${W-4}" height="${H-4}" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" fill-opacity="${ok||sel?.25:1}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5" stroke-dasharray="${ok?'0':'6 4'}"/><text class="gz" x="${x+W/2}" y="${y+H/2+6}" style="font-size:17px">${ok?gtS(c):'?'}</text></g>`;});
+  $('#flSvg').innerHTML=s;
+  $('#flOpts').innerHTML=shuffle(S.opt.slice()).map(t=>`<button class="o" data-t="${t}">${gtH(t)}</button>`).join('');
+  $('#flCount').textContent=`${Object.keys(FL.done).length} / 4`;
+  $$('#flSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===FL.set?'true':'false'));
+}
+function flNew(){FL.done={};FL.sel=null;$('#flMsg').className='msg';$('#flMsg').textContent='';flDraw();}
+(function(){
+  $('#flSet').innerHTML=Object.keys(FLS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${FLS[k].chip}</button>`).join('');
+  $('#flSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;FL.set=b.dataset.k;flNew();});
+  $('#flSvg').addEventListener('click',e=>{const g=e.target.closest('.flc');if(!g)return;const i=+g.dataset.i;if(FL.done[i]!==undefined)return;FL.sel=i;$('#flMsg').className='msg';$('#flMsg').textContent='Case choisie : quel génotype ?';flDraw();});
+  $('#flOpts').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b)return;
+    if(FL.sel===null){$('#flMsg').className='msg';$('#flMsg').textContent='Touche d\'abord une case de l\'échiquier.';return;}
+    const S=FLS[FL.set];
+    if(b.dataset.t===S.cells[FL.sel]){FL.done[FL.sel]=true;FL.sel=null;$('#flMsg').className='msg good';$('#flMsg').textContent='Oui.';flDraw();
+      if(Object.keys(FL.done).length===4)$('#flMsg').textContent='Échiquier complet : '+S.ok;}
+    else{b.classList.add('wrong');$('#flMsg').className='msg bad';$('#flMsg').textContent='Pas celui-là : combine l\'allèle de la ligne avec celui de la colonne.';setTimeout(()=>b.classList.remove('wrong'),700);}});
+  $('#flReset').addEventListener('click',flNew);flNew();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"Pour un gène autosomique, on écrit X^A Y quand l'énoncé précise le sexe.",a:0,fb:"Piège : gène autosomique, jamais X/Y, même si l'énoncé précise le sexe."},
+ {t:"Pour un gène lié à X, on peut écrire A//a.",a:0,fb:"Piège : A//a désigne un gène autosomique. Un gène lié à X s'écrit X^A Y ou X^A X^a."},
+ {t:"Dominant veut dire « plus fort » et récessif « faible ».",a:0,fb:"Piège : dominant = qui masque ; récessif = caché, pas faible."},
+ {t:"Le mâle XY est homozygote pour un gène porté par X.",a:0,fb:"Piège : il est hémizygote : il n'a qu'un seul allèle de ce gène."},
+ {t:"En monohybridisme, la F2 s'explique par la pureté des gamètes.",a:1,fb:"Vrai : c'est la 2ᵉ loi. L'indépendance des caractères (3ᵉ loi) viendra à la fiche 17."},
+ {t:"Un individu de phénotype récessif est toujours homozygote.",a:1,fb:"Vrai : il porte deux allèles récessifs (race pure)."},
+ {t:"Un test-cross donne 100 % de dominants : l'individu testé est hétérozygote.",a:0,fb:"Piège : 100 % de dominants indique un individu testé homozygote."},
+ {t:"Un test-cross qui donne 1 : 1 montre que l'individu testé est hétérozygote.",a:1,fb:"Vrai : il donne deux types de gamètes, A et a."},
+ {t:"Un rapport 2 : 1 au lieu de 3 : 1 prouve que la loi de Mendel est fausse.",a:0,fb:"Piège : la loi n'est pas « cassée » : un gène létal supprime les homozygotes."},
+ {t:"Chez les Mammifères, le père donne X à toutes ses filles et Y à tous ses fils.",a:1,fb:"Vrai."},
+ {t:"Chez les oiseaux, le sexe est décidé par le spermatozoïde.",a:0,fb:"Piège : chez les oiseaux (♀ ZW), c'est l'ovule qui décide du sexe."},
+ {t:"Des croisements réciproques qui donnent des F1 différentes indiquent un gène lié au sexe.",a:1,fb:"Vrai : c'est le criss-cross."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ sev:{chip:'Les 7 étapes',steps:["Compter les caractères","Les parents sont-ils purs ?","La F1 est-elle homogène ?","Choisir les lettres","Écrire les génotypes","Écrire les gamètes","Remplir l'échiquier, compter, conclure"]},
+ ech:{chip:'Construire un échiquier',steps:["Écrire les génotypes des deux parents croisés","Écrire les gamètes de chaque parent","Placer les gamètes en ligne et en colonne","Remplir les cases avec les génotypes","Compter les phénotypes et conclure"]},
+ tc:{chip:'Lire un test-cross',steps:["Croiser l'individu dominant à génotype inconnu avec un homozygote récessif","Compter les phénotypes de la descendance","Comparer avec 100 % dominants ou 1 : 1","Conclure : homozygote ou hétérozygote"]},
+ mor:{chip:'Expérience de Morgan',steps:["♀ rouge × ♂ blanc : F1 100 % yeux rouges","♀ blanc × ♂ rouge (réciproque) : ♀ rouges, ♂ blancs","Les résultats diffèrent : criss-cross","Gène lié à X : notation X^R Y et X^R X^r","F1 × F1 du 1ᵉʳ croisement : ♀ toutes rouges, ♂ ½ rouges ½ blancs"]}
+};
+let oSet='sev',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Quels sont les résultats d'un test-cross d'un dominant hétérozygote ?",o:["50 % de dominants, 50 % de récessifs (1 : 1)","100 % de dominants","3 dominants : 1 récessif","100 % de récessifs"],a:0,e:"L'hétérozygote donne deux types de gamètes ; le récessif en donne un seul (a)."},
+ {q:"Un croisement donne 2 : 1 au lieu de 3 : 1. Que suppose-t-on ?",o:["Un gène létal : l'homozygote pour l'allèle létal meurt","Une dominance incomplète","Un gène lié au sexe","Une erreur de calcul"],a:0,e:"On obtient 2/3 – 1/3 (canaris argentés)."},
+ {q:"Pour un gène lié à X, comment note-t-on un homme et une femme porteuse ?",o:["X^A Y et X^A X^a","A//A et A//a","X^A X^A et X^a Y","A//a dans les deux cas"],a:0,e:"A//a désigne un gène autosomique, pas porté par les gonosomes."},
+ {q:"6022 pois jaunes et 2001 verts en F2. Quel est le rapport ?",o:["≈ 3 : 1 : dominance","≈ 1 : 1","≈ 2 : 1","≈ 1 : 2 : 1"],a:0,e:"6022 / 2001 ≈ 3,01. La vérification numérique est obligatoire à l'examen."},
+ {q:"Test-cross : 48 blancs et 52 noirs. Que conclure du coq blanc testé ?",o:["Il est hétérozygote","Il est homozygote","Il est hémizygote","On ne peut pas conclure"],a:0,e:"48 / 52 ≈ 1 : 1."},
+ {q:"F1 100 % roses ; F2 : 25 % rouges, 50 % roses, 25 % blancs. De quel cas s'agit-il ?",o:["Dominance incomplète (« codominance » dans le manuel)","Dominance","Gène létal","Lié au sexe"],a:0,e:"F1 intermédiaire, F2 en 1 : 2 : 1."},
+ {q:"Qu'est-ce qu'un mâle hémizygote ?",o:["Un mâle XY qui n'a qu'un seul allèle du gène porté par X","Un mâle homozygote","Un mâle hétérozygote","Un mâle sans chromosome Y"],a:0,e:"Il n'a qu'un seul X : il est ni homozygote ni hétérozygote pour ce gène."},
+ {q:"Dans l'expérience de Morgan, la F1 de ♀ blanc × ♂ rouge est :",o:["♀ rouges et ♂ blancs (criss-cross)","100 % rouges","100 % blancs","♀ blanches et ♂ rouges"],a:0,e:"Les fils reçoivent leur X de leur mère."},
+ {q:"Chez les oiseaux, la mère donne :",o:["Z à ses fils, W à ses filles","Z à tous ses enfants","W à tous ses enfants","X à ses filles"],a:0,e:"Le père donne Z à tous ses enfants ; le sexe est décidé par l'ovule."},
+ {q:"Quelle est la 2ᵉ loi de Mendel ?",o:["La pureté des gamètes : les 2 allèles se séparent","L'uniformité de la F1","L'indépendance des caractères","La dominance incomplète"],a:0,e:"1ʳᵉ loi : uniformité de la F1 ; 3ᵉ loi : indépendance des caractères (fiche 17)."},
+ {q:"Dans la démarche en 7 étapes, que fait-on en premier ?",o:["Compter les caractères","Écrire les gamètes","Remplir l'échiquier","Choisir les lettres"],a:0,e:"Compte, Parents purs, F1, Lettres, Génotypes, Sachets, Échiquier."},
+ {q:"Dans le croisement de deux canaris A//a, quel génotype meurt ?",o:["A//A (homozygote pour l'allèle létal)","A//a","a//a","Aucun"],a:0,e:"Il reste A//a (argenté) et a//a : 2/3 – 1/3."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises le monohybridisme.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Démarche et échiquier » et « Lié au sexe », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":16,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

@@ -1,0 +1,1594 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>L'osmose et la dialyse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que la séance 1 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence I · Séance 2</p>
+      <h1>L'osmose et la dialyse</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-obs" aria-selected="true" data-tab="obs">Observer</button>
+      <button class="tab" role="tab" id="t-exp" aria-selected="false" data-tab="exp">Expérimenter</button>
+      <button class="tab" role="tab" id="t-dia" aria-selected="false" data-tab="dia">Osmose ou dialyse</button>
+      <button class="tab" role="tab" id="t-pi" aria-selected="false" data-tab="pi">Calculer Π</button>
+      <button class="tab" role="tab" id="t-con" aria-selected="false" data-tab="con">Je lis le schéma</button>
+      <button class="tab" role="tab" id="t-tp" aria-selected="false" data-tab="tp">TP 3</button>
+      <button class="tab" role="tab" id="t-ges" aria-selected="false" data-tab="ges">Gestes du Bac</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <!-- OBSERVER -->
+  <section id="obs" role="tabpanel" aria-labelledby="t-obs">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="oKind" role="group" aria-label="Osmomètre">
+          <button class="chip" data-k="dut" aria-pressed="true">Dutrochet (CuSO₄)</button>
+          <button class="chip" data-k="pf" aria-pressed="false">Pfeiffer (eau sucrée)</button>
+        </div>
+        <div class="stagebox"><svg id="oSvg" viewBox="0 0 640 480" role="img" aria-label="Osmomètre animé : montée de l'eau dans le tube et courbe du niveau"></svg></div>
+        <div class="key" id="oKey" aria-label="Légende"></div>
+        <div class="ctrls">
+          <div class="chips" id="oChips" role="group" aria-label="Aller à une étape"></div>
+          <input type="range" id="oSeek" min="0" max="1000" value="0" aria-label="Avancement de l'animation">
+          <div class="row">
+            <button class="btn" id="oPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="oPlay"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg><span>Lancer</span></button>
+            <button class="btn" id="oNext">Suivant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+            <label class="opt">Vitesse
+              <select id="oSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </label>
+            <label class="opt"><input type="checkbox" id="oLabels" checked> Légendes</label>
+            <label class="opt"><input type="checkbox" id="oArrows" checked> Flèches</label>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <p class="eq eqw" id="oEq"></p>
+          <h2 id="oName"></h2>
+          <p class="sub" id="oSub"></p>
+          <ul id="oBul"></ul>
+          <div class="retenir" id="oKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="oMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Ce qui traverse</small><strong class="t" id="oR1">—</strong></div>
+          <div class="card read"><small>Niveau</small><strong class="t" id="oR2">—</strong></div>
+          <div class="card read"><small>ΔΠ</small><strong class="t" id="oR3">—</strong></div>
+        </div>
+        <div class="tip" style="margin:0"><b>À la fin, je sais :</b> 1 · interpréter les expériences de Dutrochet et de Pfeiffer · 2 · définir osmose, pression osmotique et dialyse · 3 · calculer une pression osmotique et concevoir un protocole.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPÉRIMENTER -->
+  <section id="exp" role="tabpanel" aria-labelledby="t-exp" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="xSvg" viewBox="0 0 640 480" role="img" aria-label="Osmomètre dont tu règles la membrane, le soluté, la concentration et la température"></svg></div>
+        <div class="ctrls">
+          <div class="row"><span class="small" style="font-weight:700">Membrane :</span>
+            <div class="chips" id="xMem" role="group" aria-label="Membrane">
+              <button class="chip" data-m="sp" aria-pressed="true">Eau seule passe</button>
+              <button class="chip" data-m="pe" aria-pressed="false">Eau et soluté passent</button>
+            </div></div>
+          <div class="row"><span class="small" style="font-weight:700">Soluté :</span>
+            <div class="chips" id="xSol" role="group" aria-label="Soluté">
+              <button class="chip" data-i="1" aria-pressed="true">Saccharose (i = 1)</button>
+              <button class="chip" data-i="2" aria-pressed="false">NaCl (i ≈ 2)</button>
+            </div></div>
+          <div class="field"><label for="xN">Concentration molaire</label><output id="xNo">0,32 mol/L</output>
+            <input type="range" id="xN" min="0" max="0.8" step="0.01" value="0.32"></div>
+          <div class="field"><label for="xT">Température</label><output id="xTo">300 K</output>
+            <input type="range" id="xT" min="278" max="323" step="1" value="300"></div>
+          <div class="row"><button class="btn primary" id="xRun">Relancer l'expérience</button>
+            <label class="opt"><input type="checkbox" id="xLabels"> Légendes</label>
+            <label class="opt"><input type="checkbox" id="xArrows" checked> Flèches</label></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2>Je règle, j'observe</h2>
+          <p class="eq" id="xPi" style="margin:6px 0;white-space:normal"></p>
+          <ul>
+            <li>Plus la solution est concentrée, plus le niveau monte haut (solutions diluées : Π double quand la concentration double).</li>
+            <li>Plus la température est élevée, plus Π augmente.</li>
+            <li>Avec une membrane qui laisse passer le soluté, le niveau monte puis <b>redescend</b>.</li>
+          </ul>
+          <div class="retenir"><b>Piège :</b> osmose (mouvement de l'eau) ≠ dialyse (mouvement des solutés).</div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt">
+            <span class="tagp">Pour comprendre</span>
+            <p>Le niveau final ne dépend pas du volume de la solution, mais de sa concentration en particules : c'est pourquoi on compte <b>i</b>, le nombre de particules libérées par molécule dissoute (NaCl se dissocie en Na⁺ et Cl⁻).</p>
+            <p>Les courbes sont <b>qualitatives</b> : seule la formule de van 't Hoff vient de la fiche, pas l'échelle de temps ni la hauteur en cm.</p>
+          </div></details>
+        </div>
+        <div class="card pad" style="padding:14px">
+          <h3>Défi : prédis le niveau</h3>
+          <p id="xPredQ" style="margin:0 0 8px">Un montage est choisi au hasard. Prédis ce que fait le niveau avant de lancer.</p>
+          <div class="opt2" id="xPredO" hidden>
+            <button class="o" data-a="stable">Monte puis reste stable</button><button class="o" data-a="redescend">Monte puis redescend</button><button class="o" data-a="rien">Ne bouge pas</button>
+          </div>
+          <p class="msg" id="xPredM" aria-live="polite" style="min-height:0"></p>
+          <div class="row" style="margin-top:8px"><button class="btn primary" id="xPredNew">Lancer un défi</button></div>
+        </div>
+        <p class="small">Données de la fiche : R = 0,082 ; T en kelvin (°C + 273) ; saccharose 0,32 mol/L à 300 K → Π ≈ 7,9 atm. L'échelle de temps du graphique est illustrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OSMOSE OU DIALYSE -->
+  <section id="dia" role="tabpanel" aria-labelledby="t-dia" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="dKind" role="group" aria-label="Type de membrane">
+          <button class="chip" data-k="os" aria-pressed="true">Membrane semi-perméable</button>
+          <button class="chip" data-k="di" aria-pressed="false">Membrane de dialyse</button>
+        </div>
+        <div class="stagebox"><svg id="dSvg" viewBox="0 0 640 420" role="img" aria-label="Deux compartiments séparés par une membrane : l'eau et les petits solutés se déplacent"></svg></div>
+        <div class="key" aria-label="Légende">
+          <span><i class="sw w"></i>eau</span>
+          <span><i class="sw s"></i>petit soluté (glucose)</span>
+          <span><i class="sw en"></i>grosse molécule (amidon)</span>
+        </div>
+        <div class="ctrls">
+          <div class="chips" id="dChips" role="group" aria-label="Aller à une étape"></div>
+          <input type="range" id="dSeek" min="0" max="1000" value="0" aria-label="Avancement">
+          <div class="row">
+            <button class="btn" id="dPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="dPlay"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg><span>Lancer</span></button>
+            <button class="btn" id="dNext">Suivant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+            <label class="opt"><input type="checkbox" id="dArrows" checked> Flèches</label>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="dName"></h2><p class="sub" id="dSub"></p>
+          <ul id="dBul"></ul>
+          <div class="retenir" id="dKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="dMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Eau</small><strong class="t" id="dR1">—</strong></div>
+          <div class="card read"><small>Glucose</small><strong class="t" id="dR2">—</strong></div>
+          <div class="card read"><small>Amidon</small><strong class="t" id="dR3">—</strong></div>
+        </div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px">
+      <h2>Osmose contre dialyse</h2>
+      <div style="overflow-x:auto"><table class="cmp">
+        <thead><tr><th></th><th>Osmose</th><th>Dialyse</th></tr></thead>
+        <tbody>
+          <tr><th>Ce qui traverse</th><td>l'eau (solvant)</td><td>les petits solutés (ions, urée, glucose)</td></tr>
+          <tr><th>Sens</th><td>vers le milieu le plus concentré en soluté (hypertonique)</td><td>du milieu où le soluté est le plus concentré vers celui où il l'est le moins</td></tr>
+          <tr><th>Condition</th><td>membrane semi-perméable (laisse passer l'eau)</td><td>membrane perméable à ce soluté ; les grosses molécules (protéines) sont retenues</td></tr>
+          <tr><th>Moteur</th><td>différence de pression osmotique (ΔΠ)</td><td>différence de concentration du soluté</td></tr>
+          <tr><th>Fin</th><td>équilibre osmotique : ΔΠ = 0</td><td>égalité de concentration de part et d'autre</td></tr>
+          <tr><th>Ce qu'on voit</th><td>le niveau varie</td><td>le soluté apparaît de l'autre côté (couleur, test)</td></tr>
+          <tr><th>Exemple</th><td>cellules en milieu hypo- ou hypertonique ; laxatif osmotique (lactulose)</td><td>rein artificiel (hémodialyse)</td></tr>
+        </tbody></table></div>
+      <div class="tip"><b>Astuce mémo :</b> Osmose = l'<b>E</b>au · Dialyse = les petits <b>D</b>échets dissous (urée, ions). L'eau va « là où c'est le plus concentré ».</div>
+    </div>
+  </section>
+
+  <!-- CALCULER Π -->
+  <section id="pi" role="tabpanel" aria-labelledby="t-pi" hidden>
+    <div class="cols">
+      <div class="card pad">
+        <h2>Pourquoi toutes les cellules ne se plasmolysent pas en même temps ?</h2>
+        <p class="lead">Chaque cellule a sa propre pression osmotique. Fais varier le saccharose : à <b>50 %</b> de cellules plasmolysées, il y a équilibre osmotique.</p>
+        <div class="cvs"><svg id="gpSvg" viewBox="0 0 420 360" role="img" aria-label="Graphe du pourcentage de cellules plasmolysées en fonction de la concentration en saccharose"></svg></div>
+        <div class="field"><label for="gpC">Concentration en saccharose</label><output id="gpO">0,20 mol/L</output>
+          <input type="range" id="gpC" min="0" max="0.7" step="0.01" value="0.2"></div>
+        <p class="msg" id="gpM" aria-live="polite"></p>
+        <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt">
+          <span class="tagp">Pour comprendre</span>
+          <p>Les cellules d'un même tissu ne sont pas identiques : chacune se plasmolyse quand la solution extérieure devient plus concentrée que son contenu.</p>
+          <p>La courbe tracée ici est <b>illustrative</b>. Seule la valeur lue au Bac 2023 (50 % de cellules plasmolysées pour 0,32 mol/L) vient de la fiche.</p>
+        </div></details>
+      </div>
+      <div class="card pad">
+        <h2>Calcule Π (van 't Hoff)</h2>
+        <p class="eq" style="margin:4px 0">Π = R · n · i · T  <span class="small">(R = 0,082 · T en kelvin · n en mol/L)</span></p>
+        <p class="lead" id="pcTxt"></p>
+        <div class="steps2" id="pcSteps">
+          <div class="field"><label for="pcT">1 · Température en kelvin</label><input type="number" class="numi" id="pcT" inputmode="numeric"></div>
+          <div class="field" id="pcNrow" hidden><label for="pcNn">2 · Concentration molaire (mol/L)</label><input type="number" class="numi" id="pcNn" inputmode="decimal" step="any"></div>
+          <div class="field"><label for="pcP"><span id="pcPl">2</span> · Π (atm)</label><input type="number" class="numi" id="pcP" inputmode="decimal" step="any"></div>
+        </div>
+        <div class="row" style="margin-top:8px"><button class="btn primary" id="pcChk">Vérifier</button><button class="btn" id="pcNew">Autre calcul</button></div>
+        <p class="msg" id="pcM" aria-live="polite"></p>
+        <div class="warn"><b>Piège de notation :</b> au cours, Π = R·n·i·T avec n la concentration molaire et i le nombre de particules par mole. Au Bac 2023, P = R·T·n·C/M avec n le nombre de particules par mole (c'est le i du cours) et C/M la molarité. Même formule, lettres différentes : repère toujours la signification donnée par l'énoncé.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JE LIS LE SCHÉMA -->
+  <section id="con" role="tabpanel" aria-labelledby="t-con" hidden>
+    <div class="cols">
+      <div class="card pad">
+        <h2>Je lis le schéma, je prédis</h2>
+        <div class="qprog"><span id="cCount">Cas 1 / 6</span><div class="bar"><i id="cBar"></i></div></div>
+        <div class="cvs"><svg id="cSvg" viewBox="0 0 440 240" role="img" aria-label="Deux compartiments séparés par une membrane"></svg></div>
+        <p class="qtext" id="cTxt" style="font-size:1.05rem">Quel mouvement prédis-tu ?</p>
+        <div class="opt2 o4" id="cOpts">
+          <button class="o" data-a="eau">L'eau seule</button><button class="o" data-a="sol">Le soluté seul</button><button class="o" data-a="deux">L'eau et le soluté</button><button class="o" data-a="rien">Aucun mouvement net</button>
+        </div>
+        <p class="msg" id="cMsg" aria-live="polite"></p>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="cNext" hidden>Cas suivant</button></div>
+      </div>
+      <div class="card pad">
+        <h2>Les 4 questions</h2>
+        <ol class="four">
+          <li><b>Quels compartiments ?</b> Que contient chacun ?</li>
+          <li><b>Quelle membrane ?</b> Laisse-t-elle passer l'eau seule, ou aussi un soluté ?</li>
+          <li><b>Quel gradient ?</b> Où est-ce le plus concentré ?</li>
+          <li><b>Quel mouvement prédire ?</b> Eau, soluté, ou les deux ?</li>
+        </ol>
+        <div class="tip">C'est la méthode de la fiche pour lire n'importe quel schéma d'expérience. Écris les quatre réponses avant de conclure.</div>
+        <div class="hist" id="cHist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TP 3 -->
+  <section id="tp" role="tabpanel" aria-labelledby="t-tp" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="tKind" role="group" aria-label="Choix de l'expérience">
+          <button class="chip" data-k="sac" aria-pressed="true">Sac amidon + glucose</button>
+          <button class="chip" data-k="cup" aria-pressed="false">Pomme de terre, 2 cupules (Bac 2022)</button>
+          <button class="chip" data-k="bat" aria-pressed="false">Pomme de terre, 4 bâtonnets</button>
+        </div>
+        <div class="stagebox"><svg id="tSvg" viewBox="0 0 640 440" role="img" aria-label="Expérience de TP sur l'osmose et la dialyse"></svg></div>
+        <div class="ctrls"><div class="row">
+          <button class="btn" id="tPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+          <button class="btn primary" id="tNext">Étape suivante<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+          <span class="small" id="tCount" style="font-weight:700"></span></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="tName"></h2><p class="sub" id="tSub"></p>
+          <ul id="tBul"></ul>
+          <div class="retenir" id="tKeep"></div>
+          <details class="more" id="tMore" hidden><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="tMoreT"></div></details>
+        </div>
+        <div class="warn">Précautions : couteau dirigé vers l'extérieur, ne jamais goûter les solutions, se laver les mains.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESTES -->
+  <section id="ges" role="tabpanel" aria-labelledby="t-ges" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="gMode" role="group" aria-label="Mode">
+          <button class="chip" data-m="watch" aria-pressed="true">Regarde</button>
+          <button class="chip" data-m="err" aria-pressed="false">Trouve l'erreur</button>
+        </div>
+        <div class="chips k" id="gScenes" role="group" aria-label="Épreuve"></div>
+        <div class="stagebox"><svg id="gSvg" viewBox="0 0 640 440" role="img" aria-label="Personnage qui réalise les gestes du TP, avec un gros plan"></svg></div>
+        <div class="ctrls">
+          <div class="chips" id="gSteps" role="group" aria-label="Geste"></div>
+          <div class="row">
+            <button class="btn" id="gPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="gPlay"><svg viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><span>Pause</span></button>
+            <button class="btn" id="gNext">Suivant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+            <label class="opt">Vitesse
+              <select id="gSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="gName"></h2><p class="sub" id="gSub"></p>
+          <ul id="gBul"></ul>
+          <div class="retenir" id="gKeep"></div>
+          <details class="more" id="gMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="gMoreT"></div></details>
+        </div>
+        <div class="card pad" id="gQ" hidden style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les gestes dans l'ordre</h2>
+      <p class="lead">Choisis une étape, puis touche les gestes dans l'ordre où on les fait.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Protocole"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schéma simplifié et qualitatif : les molécules sont des symboles, pas à l'échelle ; les courbes et les durées sont illustratives. Valeurs, formule et protocoles tirés de la fiche 2/77 (Séquence I, séance 2).</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>n.toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='obs';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= Osmomètre ================= */
+const diam=(x,y,r,col,op)=>`<path d="M${f1(x)},${f1(y-r)}L${f1(x+r)},${f1(y)}L${f1(x)},${f1(y+r)}L${f1(x-r)},${f1(y)}Z" fill="${col}" stroke="var(--surface)" stroke-width="1.3" opacity="${op===undefined?1:op}"/>`;
+const RANKW=(n=>{const u=[];for(let i=0;i<n;i++)u.push([(i*0.6180339)%1,i]);u.sort((a,b)=>a[0]-b[0]);const r=[];u.forEach((p,k)=>r[p[1]]=k);return r;})(12);
+const LVL=h=>230-150*h;
+/* st : {h,cin,cout,s (bilan d'eau, >0 entre),sf (flux de soluté vers l'extérieur 0..1),run} */
+function osmoSvg(kind,st,Tm,o){
+  o=o||{};
+  const dut=kind==='dut',mY=dut?410:436;
+  const vessel=dut?"M205,60V300C205,330 140,350 140,410H280C280,350 215,330 215,300V60Z":"M205,60V318C170,326 150,350 150,380V410Q150,436 176,436H244Q270,436 270,410V380C270,350 250,326 215,318V60Z";
+  const cid='oVes'+(o.uid||'');let s=`<defs><clipPath id="${cid}"><path d="${vessel}"/></clipPath></defs>`;
+  const top=300+26*clamp(st.h,0,1.2);
+  s+=`<rect x="44" y="${f1(top)}" width="332" height="${f1(450-top)}" fill="var(--h2o)" opacity=".13"/>`;
+  if(dut)s+=`<rect x="44" y="${f1(top)}" width="332" height="${f1(450-top)}" fill="var(--cu)" opacity="${f1(0.62*st.cout)}"/>`;
+  if(st.h>0.02){s+=`<line x1="44" y1="300" x2="120" y2="300" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="4 3"/><text class="gz" x="48" y="294" text-anchor="start" style="font-size:11px">niveau initial</text>`;}
+  s+=`<line x1="44" y1="${f1(top)}" x2="376" y2="${f1(top)}" stroke="var(--o2)" stroke-width="2" opacity=".55"/>`;
+  s+=`<path d="M40,270V440Q40,452 52,452H368Q380,452 380,440V270" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>`;
+  s+=`<path d="${vessel}" fill="var(--surface)"/>`;
+  const y=LVL(st.h);
+  const solCol=dut?'var(--cu)':'var(--sol)';
+  s+=`<g clip-path="url(#${cid})"><rect x="130" y="${f1(y)}" width="160" height="${f1(450-y)}" fill="${solCol}" opacity="${f1(0.62*st.cin)}"/></g>`;
+  s+=`<path d="${vessel}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>`;
+  if(dut)s+=`<line x1="140" y1="410" x2="280" y2="410" stroke="var(--glc)" stroke-width="5" stroke-dasharray="7 4"/>`;
+  else s+=`<path d="M150,380V410Q150,436 176,436H244Q270,436 270,410V380" fill="none" stroke="var(--glc)" stroke-width="8" stroke-dasharray="3 3"/>`;
+  for(let i=0;i<14;i++)s+=`<line x1="215" y1="${70+i*12}" x2="${i%2?220:224}" y2="${70+i*12}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=`<circle cx="210" cy="${f1(y)}" r="0" />`;
+  /* repères n1, n2, n3 */
+  if(o.marks){
+    const mk=(h,t)=>`<line x1="190" y1="${f1(LVL(h))}" x2="204" y2="${f1(LVL(h))}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="3 2"/><text class="lab" x="186" y="${f1(LVL(h)+4)}" text-anchor="end" style="font-size:12px">${t}</text>`;
+    s+=mk(0,'n₁');
+    if(dut&&o.t>=0.42)s+=mk(1,'n₂');
+    if(dut&&o.t>=0.88)s+=mk(0.45,'n₃');
+    if(!dut&&o.t>=0.55)s+=mk(1,'h');
+  }
+  /* solutés à l'intérieur */
+  const sCol=dut?'var(--cuD)':'var(--sol)';
+  const inN=Math.round(12*st.cin),bx0=dut?152:164,bx1=dut?268:256,by0=dut?352:350,by1=dut?404:426;
+  for(let i=0;i<inN;i++){
+    const px=bx0+rnd(i+5)*(bx1-bx0)+3*Math.sin(Tm*1.1+i),py=by0+rnd(i+40)*(by1-by0)+3*Math.cos(Tm*0.9+i*1.7);
+    s+=diam(px,py,5,sCol);
+  }
+  /* solutés dehors (dialyse) */
+  if(dut){const outN=Math.round(14*st.cout);for(let i=0;i<outN;i++){s+=diam(60+rnd(i+90)*300+4*Math.sin(Tm+i),Math.max(top+12,330)+rnd(i+130)*90*0.95+4*Math.cos(Tm*0.8+i),5,sCol,.9);}}
+  /* flux à la membrane */
+  if(st.run){
+    const lanesX=dut?[150,170,190,210,230,250,270]:[182,200,218,236];
+    const nI=Math.round(lanesX.length*(0.5+0.5*clamp(st.s,-1,1)));
+    lanesX.forEach((x,i)=>{
+      const dirIn=RANKW[i]<nI,p=(Tm*0.5+i*0.37)%1,d=dirIn?40-80*p:-40+80*p;
+      s+=`<circle cx="${x}" cy="${f1(mY+d)}" r="4.6" fill="var(--o2)" stroke="var(--surface)" stroke-width="1" opacity="${f1(Math.sin(p*Math.PI))}"/>`;
+    });
+    if(dut){
+      const nS=Math.round(4*st.sf);
+      for(let i=0;i<nS;i++){const x=165+i*32,p=(Tm*0.3+i*0.27)%1,yy=mY-50+100*p;s+=`<line x1="${x}" y1="${mY-50}" x2="${x}" y2="${f1(yy)}" stroke="${sCol}" stroke-width="1.6" stroke-dasharray="3 3" opacity=".6"/>`+diam(x,yy,6,sCol,Math.min(1,Math.sin(p*Math.PI)*2));}
+    }else{
+      for(let i=0;i<2;i++){const x=196+i*24,p=(Tm*0.45+i*0.5)%1;s+=diam(x,mY-12-26*Math.sin(p*Math.PI),6,sCol);}
+      s+=`<text x="210" y="${mY+20}" text-anchor="middle" style="font:800 16px var(--display);fill:var(--bad)">✕</text>`;
+    }
+  }
+  /* flèches */
+  if(o.arrows&&st.run){
+    const pIn=0.5+0.5*clamp(st.s,-1,1),pOut=1-pIn,wi=3+11*pIn,wo=3+11*pOut,y0=366,L=44,iso=Math.abs(st.s)<0.06;
+    s+=arrowV(86,y0+L,y0,wi,pIn<0.04?0.35:0.95,pIn<0.04);
+    s+=arrowV(150,y0,y0+L,wo,pOut<0.04?0.35:0.95,pOut<0.04);
+    s+=`<text class="gz" x="86" y="${y0+L+15}">entre</text><text class="gz" x="150" y="${y0+L+15}">sort</text>`;
+    if(iso)s+=`<text class="gz" x="118" y="${y0-8}" style="fill:var(--good)">flux égaux</text>`;
+    if(dut&&st.sf>0.04)s+=arrowV(326,376,430,3+11*st.sf,0.95,false,'var(--glc)')+`<text class="gz" x="326" y="446" style="fill:var(--glc)">soluté sort</text>`;
+    if(!dut)s+=`<text class="gz" x="326" y="408" style="fill:var(--bad)">soluté bloqué ✕</text>`;
+  }
+  /* légendes */
+  if(o.labels){
+    s+=lab('tube gradué',300,100,223,120,'start');
+    s+=lab(dut?'solution concentrée (CuSO₄ 2 %)':'eau sucrée',310,356,252,376,'start');
+    s+=lab(dut?'membrane (cellophane)':'vase poreux (ferrocyanure de cuivre)',300,420-(dut?0:0),dut?276:268,dut?410:420,'start');
+    s+=lab('eau distillée',60,342,78,346,'start');
+    s+=lab('niveau',130,Math.round(LVL(st.h))-8,206,LVL(st.h),'end');
+  }
+  return s;
+}
+function graphSvg(x0,y0,w,h,fn,tNow,ghost,xmax){
+  let s=`<rect x="${x0-34}" y="${y0-24}" width="${w+54}" height="${h+66}" rx="10" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=`<text class="gz" x="${x0+w/2}" y="${y0-8}">h = f(t)</text>`;
+  s+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0+h}" stroke="var(--ink)" stroke-width="2"/><line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="var(--ink)" stroke-width="2"/>`;
+  for(let m=0;m<=xmax;m+=xmax/3)s+=`<line x1="${x0+w*m/xmax}" y1="${y0+h}" x2="${x0+w*m/xmax}" y2="${y0+h+5}" stroke="var(--ink)"/><text class="gz" x="${x0+w*m/xmax}" y="${y0+h+19}">${Math.round(m)}</text>`;
+  s+=`<text class="gz" x="${x0+w/2}" y="${y0+h+36}">temps (min)</text>`;
+  for(let k=0;k<=4;k++)s+=`<line x1="${x0-4}" y1="${y0+h-h*k/4}" x2="${x0}" y2="${y0+h-h*k/4}" stroke="var(--ink)"/>`;
+  s+=`<text class="gz" x="${x0-14}" y="${y0+h/2}" transform="rotate(-90 ${x0-14} ${y0+h/2})">niveau</text>`;
+  const pts=(f,tm)=>{let d='';const n=60;for(let i=0;i<=n;i++){const t=tm*i/n;d+=(i?'L':'M')+f1(x0+w*t/xmax)+','+f1(y0+h-h*clamp(f(t))*0.92);}return d;};
+  if(ghost)s+=`<path d="${pts(ghost,xmax)}" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="5 4" opacity=".7"/>`;
+  s+=`<path d="${pts(fn,tNow)}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>`;
+  s+=`<circle cx="${f1(x0+w*tNow/xmax)}" cy="${f1(y0+h-h*clamp(fn(tNow))*0.92)}" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`;
+  return s;
+}
+
+/* ================= OBSERVER ================= */
+const OK={
+ dut:{
+  b:[0,0.12,0.42,0.65,0.88,1.0001],tg:[0.06,0.40,0.62,0.86,0.995],
+  h:[[0,0],[0.12,0],[0.42,1],[0.52,1],[0.65,0.93],[0.88,0.45],[1,0.45]],
+  s:[[0,0],[0.12,0.9],[0.42,0.5],[0.55,0.2],[0.65,-0.1],[0.76,-0.4],[0.88,-0.1],[1,0]],
+  sf:[[0,0],[0.42,0],[0.52,0.7],[0.65,0.85],[0.88,0.3],[1,0]],
+  cin:[[0,1],[0.12,1],[0.42,0.72],[0.65,0.62],[0.88,0.52],[1,0.5]],
+  cout:[[0,0],[0.42,0],[0.65,0.3],[0.88,0.46],[1,0.5]],
+  eq:'Osmomètre de Dutrochet : entonnoir, CuSO₄ à 2 %, eau distillée',
+  ph:[
+   {chip:'Dispositif',nom:'Le dispositif de Dutrochet',sub:"Un entonnoir fermé par une membrane, plongé dans l'eau distillée",
+    bul:["Entonnoir fermé par une <b>membrane</b> (cellophane ou vessie de porc).","Il contient du <b>CuSO₄ à 2 %</b>, plongé dans de l'<b>eau distillée</b>.","Un tube où le niveau varie permet de suivre ce qui se passe."],
+    keep:"<b>À retenir :</b> on regarde ce qui traverse la membrane et on suit le niveau.",
+    more:["René Dutrochet est le physiologiste français qui a décrit ce phénomène en 1826 et lui a donné le nom d'<b>osmose</b>.","La membrane laisse passer l'eau, mais aussi, plus lentement, le sulfate de cuivre : c'est ce qui rend l'expérience si riche."],
+    r:['—','n₁ (départ)','—']},
+   {chip:'Osmose',nom:"Osmose : le niveau monte",sub:'n₁ → n₂',
+    bul:["L'<b>eau</b> entre vers la solution la plus concentrée.","Le niveau monte dans le tube (n₁ → n₂).","Ce qui traverse d'abord, c'est le <b>solvant</b> : l'eau."],
+    keep:"<b>À retenir :</b> osmose = l'eau passe vers le milieu le plus concentré en soluté.",
+    more:["Tout se passe comme si le soluté « attirait » l'eau. En réalité, l'eau diffuse vers la zone où elle est la moins abondante, donc la plus concentrée en soluté.","Le moteur est la différence de <b>pression osmotique</b> ΔΠ entre les deux compartiments."],
+    r:['l\'eau','monte (n₁ → n₂)','grande']},
+   {chip:'Dialyse',nom:"Dialyse : le CuSO₄ sort",sub:"L'eau extérieure bleuit",
+    bul:["La membrane laisse aussi passer le <b>CuSO₄</b>.","Il sort selon son gradient de concentration : c'est la <b>dialyse</b>.","L'eau extérieure <b>bleuit</b> : on voit le soluté de l'autre côté."],
+    keep:"<b>À retenir :</b> dialyse = les petits solutés passent vers le milieu où ils sont moins concentrés.",
+    more:["La couleur bleue de l'eau extérieure est le « test » de la dialyse dans cette expérience : le soluté est apparu de l'autre côté.","Les molécules plus grosses, comme les protéines, resteraient retenues par la membrane."],
+    r:["l'eau et le CuSO₄",'n₂ (maximum)','diminue']},
+   {chip:'Niveau redescend',nom:'Le niveau redescend',sub:'n₂ → n₃',
+    bul:["Le CuSO₄ sort (dialyse) → l'écart de concentration <b>diminue</b>.","Donc ΔΠ diminue → l'eau <b>ressort</b> par osmose.","Le niveau baisse (n₂ → n₃)."],
+    keep:"<b>Piège :</b> le soluté qui sort ne « traîne » pas l'eau avec lui. Si le niveau redescend, c'est que l'eau ressort par osmose.",
+    more:["Les deux phénomènes se suivent : l'osmose est rapide, la dialyse plus lente. Le niveau reflète la somme des deux.","À la fin, le niveau n₃ reste un peu au-dessus de n₁ : il y a plus de liquide dans l'entonnoir qu'au départ."],
+    r:["l'eau (qui ressort) et le CuSO₄",'baisse (n₂ → n₃)','diminue']},
+   {chip:'Équilibre',nom:'Équilibre : isotonie',sub:'Les concentrations sont égales',
+    bul:["Concentrations égales de part et d'autre : solutions <b>isotoniques</b>.","ΔΠ = 0 : plus de mouvement net.","Le niveau reste stable (n₃)."],
+    keep:"<b>À retenir :</b> d'abord osmose, puis dialyse ; à la fin ΔΠ = 0.",
+    more:["Les molécules continuent de traverser dans les deux sens : l'équilibre est dynamique."],
+    r:['plus de flux net','n₃ (stable)','nulle (0)']}
+  ]},
+ pf:{
+  b:[0,0.12,0.55,0.8,1.0001],tg:[0.06,0.53,0.78,0.995],
+  h:[[0,0],[0.12,0],[0.55,1],[0.8,1],[1,1]],
+  s:[[0,0],[0.12,0.95],[0.55,0.05],[1,0]],
+  sf:[[0,0],[1,0]],
+  cin:[[0,1],[0.12,1],[0.55,0.78],[1,0.78]],
+  cout:[[0,0],[1,0]],
+  eq:'Osmomètre de Pfeiffer : vase poreux, eau sucrée, eau distillée',
+  ph:[
+   {chip:'Dispositif',nom:'Le dispositif de Pfeiffer',sub:"Un vase poreux plongé dans l'eau distillée",
+    bul:["Vase poreux dont la membrane est du <b>ferrocyanure de cuivre</b>.","Il est rempli d'<b>eau sucrée</b> et plongé dans de l'eau distillée.","Le tube gradué permet de suivre le niveau."],
+    keep:"<b>À retenir :</b> cette membrane laisse passer l'eau seule.",
+    more:["Wilhelm Pfeffer (son nom s'écrit ainsi dans la littérature scientifique) a mesuré la pression osmotique avec ce type de membrane en 1877.","Cette membrane est vraiment <b>semi-perméable</b> : seule l'eau la traverse."],
+    r:['—','n₁ (départ)','—']},
+   {chip:'Osmose',nom:'Osmose : le niveau monte',sub:"L'eau entre dans la solution sucrée",
+    bul:["L'<b>eau</b> traverse la membrane vers l'eau sucrée.","Le niveau monte dans le tube.","Le sucre, lui, ne peut pas traverser."],
+    keep:"<b>À retenir :</b> osmose = l'eau va vers le milieu le plus concentré.",
+    more:["L'eau sucrée est plus concentrée en soluté : l'eau y entre jusqu'à ce que la colonne qui monte freine l'entrée."],
+    r:["l'eau seule",'monte','grande']},
+   {chip:'h stable',nom:'Un niveau h stable',sub:'h est proportionnelle à la pression osmotique',
+    bul:["Le niveau monte jusqu'à une hauteur <b>h stable</b>.","h est proportionnelle à la <b>pression osmotique</b> Π."],
+    keep:"<b>À retenir :</b> plus la solution est concentrée, plus h est grande.",
+    more:["La colonne d'eau exerce une pression qui s'oppose à l'entrée d'eau. À h stable, cette pression égale la pression osmotique de la solution.","Si on double la concentration (solutions diluées), Π double, donc h aussi : tu peux le vérifier dans l'onglet Expérimenter."],
+    r:["l'eau seule",'h (stable)','équilibrée']},
+   {chip:'Sucre bloqué',nom:'Le sucre ne passe pas',sub:'Osmose seule',
+    bul:["Pas de sucre dans l'eau extérieure.","L'eau seule a traversé : c'est de l'<b>osmose seule</b>.","Conclusion : la membrane laisse passer l'eau, pas le sucre."],
+    keep:"<b>À retenir :</b> Pfeiffer = osmose seule ; Dutrochet = osmose puis dialyse.",
+    more:["C'est la différence avec Dutrochet : ici la membrane retient le soluté, donc le niveau ne redescend pas."],
+    r:["l'eau seule (sucre bloqué)",'h (stable)','équilibrée']}
+  ]}
+};
+let oKind='dut',oT=0,oPlaying=false,oShown='';
+function oPh(t){const b=OK[oKind].b;for(let i=0;i<b.length-1;i++)if(t<b[i+1])return i;return b.length-2;}
+function oState(t){const k=OK[oKind];return {h:kf(t,k.h),s:kf(t,k.s),sf:kf(t,k.sf),cin:kf(t,k.cin),cout:kf(t,k.cout),run:t>=k.b[1]};}
+function oFill(i){
+  const k=OK[oKind],p=k.ph[i];
+  $('#oName').textContent=p.nom;$('#oSub').textContent=p.sub;
+  $('#oBul').innerHTML=p.bul.map(b=>`<li>${b}</li>`).join('');$('#oKeep').innerHTML=p.keep;
+  $('#oMoreT').innerHTML=moreHtml(p.more);
+  $$('#oChips .chip').forEach((c,j)=>c.setAttribute('aria-pressed',j===i?'true':'false'));
+  $('#oEq').innerHTML=k.eq;
+  $('#oKey').innerHTML=oKind==='dut'?'<span><i class="sw w"></i>eau</span><span><i class="sw d"></i>CuSO₄ (soluté)</span>':'<span><i class="sw w"></i>eau</span><span><i class="sw dg"></i>sucre (soluté)</span>';
+  $('#oR1').textContent=p.r[0];$('#oR2').textContent=p.r[1];$('#oR3').textContent=p.r[2];
+  oShown=i+'|'+oKind;
+}
+function oChipsBuild(){$('#oChips').innerHTML=OK[oKind].ph.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${p.chip}</button>`).join('');}
+function oRender(Tm){
+  const t=oT,ph=oPh(t);if(oShown!==ph+'|'+oKind)oFill(ph);
+  const st=oState(t),k=OK[oKind];
+  let s=`<rect x="4" y="4" width="632" height="472" rx="20" fill="var(--stage)"/>`;
+  s+=osmoSvg(oKind,st,Tm,{uid:'o',labels:$('#oLabels').checked,arrows:$('#oArrows').checked,marks:true,t});
+  s+=graphSvg(452,70,150,150,tt=>kf(tt/30,k.h),t*30,null,30);
+  s+=`<text class="gz" x="527" y="304">ΔΠ = ${ph===0?'—':(oKind==='dut'?(t>=0.88?'0':(t>=0.5?'diminue':'grande')):(t>=0.55?'compense h':'grande'))}</text>`;
+  $('#oSvg').innerHTML=s;$('#oSeek').value=Math.round(t*1000);
+}
+renderers.obs=function(Tm,dt){
+  if(oPlaying){oT+=dt*parseFloat($('#oSpeed').value)/36;if(oT>=1){oT=1;oSetPlay(false);}}
+  oRender(Tm);
+};
+function oSetPlay(p){oPlaying=p;$('#oPlay span').textContent=p?'Pause':(oT>=1?'Rejouer':'Lancer');}
+function oGo(i){const k=OK[oKind];oT=k.tg[clamp(i,0,k.tg.length-1)];oSetPlay(false);}
+(function(){
+  oChipsBuild();
+  $('#oChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)oGo(+b.dataset.i);});
+  $('#oKind').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oKind=b.dataset.k;$$('#oKind .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oChipsBuild();oT=0;oSetPlay(false);oShown='';});
+  $('#oPlay').addEventListener('click',()=>{if(oPlaying)oSetPlay(false);else{if(oT>=1)oT=0;oSetPlay(true);}});
+  $('#oSeek').addEventListener('input',e=>{oT=e.target.value/1000;oSetPlay(false);});
+  $('#oPrev').addEventListener('click',()=>{const p=oPh(oT),b=OK[oKind].b;oGo(oT-b[p]>0.03?p:p-1);});
+  $('#oNext').addEventListener('click',()=>oGo(oPh(oT)+1));
+})();
+
+/* ================= EXPÉRIMENTER ================= */
+const RGAS=0.082;
+const X={mem:'sp',n:0.32,i:1,Tk:300,t:0,running:false,ghost:null,cur:null,pred:{on:false,done:false,k:''},dur:0};
+const hEq=(n,i,Tk)=>RGAS*n*i*Tk;         /* Π en atm */
+function xCurve(Pi,perm){
+  const heq=clamp(Pi/32,0,1);
+  return tt=>perm?heq*(1-Math.exp(-tt/5))*(0.35+0.65*Math.exp(-tt/12)):heq*(1-Math.exp(-tt/7));
+}
+function xRefresh(){
+  const Pi=hEq(X.n,X.i,X.Tk);X.Pi=Pi;
+  $('#xN').nextElementSibling;
+  $('#xNo').textContent=fr(X.n,2)+' mol/L';$('#xTo').textContent=X.Tk+' K ('+(X.Tk-273)+' °C)';
+  $('#xPi').innerHTML=`Π = R · n · i · T = 0,082 × ${fr(X.n,2)} × ${X.i} × ${X.Tk} = <b>${fr(Pi,1)} atm</b>`;
+}
+function xRestart(){
+  if(X.cur&&X.t>2)X.ghost=X.cur;
+  X.cur=xCurve(hEq(X.n,X.i,X.Tk),X.mem==='pe');X.t=0;X.running=true;xRefresh();
+}
+renderers.exp=function(Tm,dt){
+  if(X.running){X.t+=dt*3.2;if(X.t>=30){X.t=30;X.running=false;}}
+  const f=X.cur||xCurve(0,false),perm=X.mem==='pe',tt=X.t;
+  const heq=clamp(hEq(X.n,X.i,X.Tk)/32,0,1)||0.0001;
+  const h=f(tt),eqNow=perm?heq*(0.35+0.65*Math.exp(-tt/12)):heq;
+  const sig=heq<0.01?0:clamp((eqNow-h)/Math.max(heq,0.15),-1,1);
+  const sf=perm?Math.exp(-tt/12)*(heq<0.01?0:1)*(tt>0.3?1:0.1):0;
+  const cin=1-0.3*clamp(h/heq,0,1)-(perm?0.2*(1-Math.exp(-tt/12)):0),cout=perm?0.5*(1-Math.exp(-tt/12)):0;
+  const st={h:h*(0.9),cin:clamp(cin,0.3,1),cout,s:sig,sf,run:X.n>0.001};
+  let s=`<rect x="4" y="4" width="632" height="472" rx="20" fill="var(--stage)"/>`;
+  s+=osmoSvg(perm?'dut':'pf',st,Tm,{uid:'x',labels:$('#xLabels').checked,arrows:$('#xArrows').checked&&!(X.pred.on&&!X.pred.done),marks:false,t:0});
+  s+=graphSvg(452,70,150,150,f,tt,X.ghost,30);
+  s+=`<text class="gz" x="527" y="300">${X.ghost?'tirets : essai précédent':'—'}</text>`;
+  if(X.pred.on&&!X.pred.done)s+=`<rect x="20" y="20" width="360" height="440" rx="16" fill="var(--stage)" opacity=".94"/><text class="big" x="200" y="220">Prédis d'abord</text><text class="gz" x="200" y="246">Réponds dans le panneau de droite.</text>`;
+  $('#xSvg').innerHTML=s;
+};
+(function(){
+  const upd=()=>{xRestart();};
+  $('#xMem').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;X.mem=b.dataset.m;$$('#xMem .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));upd();});
+  $('#xSol').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;X.i=+b.dataset.i;$$('#xSol .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));upd();});
+  $('#xN').addEventListener('input',e=>{X.n=parseFloat(e.target.value);xRefresh();});$('#xN').addEventListener('change',upd);
+  $('#xT').addEventListener('input',e=>{X.Tk=parseInt(e.target.value,10);xRefresh();});$('#xT').addEventListener('change',upd);
+  $('#xRun').addEventListener('click',upd);
+  /* défi */
+  const CFG=[{k:'stable',m:'sp',i:1,n:0.32,t:"Un vase à membrane semi-perméable (eau seule) contient du saccharose à 0,32 mol/L, plongé dans l'eau distillée. Que fait le niveau ?",fb:"Le niveau monte puis se stabilise à une hauteur h : l'eau entre par osmose, le sucre ne passe pas (Pfeiffer)."},
+             {k:'redescend',m:'pe',i:1,n:0.32,t:"Un entonnoir à membrane perméable à l'eau et au soluté contient une solution concentrée, plongé dans l'eau distillée. Que fait le niveau ?",fb:"Le niveau monte puis redescend : osmose d'abord, puis dialyse (le soluté sort, ΔΠ diminue, l'eau ressort), comme Dutrochet."},
+             {k:'rien',m:'sp',i:1,n:0,t:"Témoin : de l'eau pure dans le sac et dans le bécher. Que fait le niveau ?",fb:"Le niveau ne bouge pas : pas de différence de concentration, donc pas d'osmose."}];
+  let last=-1;
+  $('#xPredNew').addEventListener('click',()=>{
+    let k;do{k=Math.floor(Math.random()*CFG.length);}while(k===last);last=k;const c=CFG[k];
+    X.pred={on:true,done:false,k:c.k,c};
+    X.mem=c.m;X.i=c.i;X.n=c.n;$('#xN').value=c.n;$$('#xMem .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===c.m?'true':'false'));
+    X.running=false;X.t=0;X.cur=xCurve(0,false);xRefresh();
+    $('#xPredQ').textContent=c.t;$('#xPredO').hidden=false;$$('#xPredO .o').forEach(b=>{b.disabled=false;b.className='o';});
+    $('#xPredM').className='msg';$('#xPredM').textContent='';$('#xPredNew').textContent='Nouveau défi';
+  });
+  $('#xPredO').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||!X.pred.on||X.pred.done)return;
+    const ok=b.dataset.a===X.pred.k;X.pred.done=true;
+    $$('#xPredO .o').forEach(x=>{x.disabled=true;if(x.dataset.a===X.pred.k)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#xPredM').className='msg '+(ok?'good':'bad');$('#xPredM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+X.pred.c.fb;
+    xRestart();
+  });
+  X.cur=xCurve(hEq(X.n,X.i,X.Tk),false);xRefresh();X.t=30;X.running=false;
+})();
+
+/* ================= OSMOSE OU DIALYSE ================= */
+function arrowH(y,xTail,xHead,wid,op,col){
+  const dir=xHead>xTail?1:-1,hs=wid*1.5+6,xb=xHead-dir*hs;
+  return `<g opacity="${op}"><line x1="${xTail}" y1="${y}" x2="${f1(xb)}" y2="${y}" stroke="${col}" stroke-width="${f1(wid)}"/><polygon points="${f1(xb)},${y-hs*0.8} ${f1(xb)},${y+hs*0.8} ${xHead},${y}" fill="${col}"/></g>`;
+}
+const DK={
+ os:{b:[0,0.15,0.75,1.0001],tg:[0.07,0.45,0.95],
+  lv:[[0,0],[0.15,0],[0.7,1],[1,1]],s:[[0,0],[0.15,0.9],[0.7,0.05],[1,0]],sf:[[0,0],[1,0]],q:[[0,0],[1,0]],
+  ph:[
+   {chip:'Situation de départ',n:'Départ : A est plus concentré que B',s:'Membrane semi-perméable : elle laisse passer l\'eau seule',
+    bul:["<b>A</b> contient glucose et amidon : milieu <b>concentré</b> (hypertonique).","<b>B</b> contient de l'eau distillée : milieu <b>peu concentré</b> (hypotonique).","Les deux milieux ne sont pas isotoniques : il y aura un mouvement d'eau."],
+    keep:"<b>À retenir :</b> on commence toujours par comparer la concentration des deux milieux.",
+    more:["Dans A, il y a moins de molécules d'eau libres par volume (elles sont « occupées » par les solutés) : l'eau y est moins abondante que dans B."],
+    r:['—','dans A','dans A']},
+   {chip:'Osmose',n:"Osmose : l'eau va vers A",s:'B perd de l\'eau, A en gagne',
+    bul:["L'<b>eau</b> traverse la membrane de B (peu concentré) vers A (concentré).","Le niveau monte dans A, il baisse dans B.","Le glucose et l'amidon, eux, ne traversent pas."],
+    keep:"<b>À retenir :</b> osmose = l'eau passe vers le milieu le plus concentré en soluté.",
+    more:["Le moteur est la différence de pression osmotique ΔΠ entre A et B."],
+    r:['de B vers A','bloqué','bloqué']},
+   {chip:'Équilibre',n:'Équilibre osmotique',s:"Plus de flux net d'eau",
+    bul:["Le niveau de A se stabilise : <b>équilibre osmotique</b>.","Les solutés sont restés dans A : la membrane ne les laisse pas passer.","Seule l'eau a bougé : c'est de l'<b>osmose seule</b>."],
+    keep:"<b>À retenir :</b> avec une membrane semi-perméable : osmose seule (Pfeiffer).",
+    more:["À l'équilibre, la pression due à la différence de niveau compense la pression osmotique : l'eau continue de passer dans les deux sens, à égalité."],
+    r:['plus de flux net','bloqué','bloqué']}
+  ]},
+ di:{b:[0,0.15,0.45,0.8,1.0001],tg:[0.07,0.3,0.62,0.97],
+  lv:[[0,0],[0.15,0],[0.45,1],[0.6,1],[0.8,0.72],[1,0.68]],s:[[0,0],[0.15,0.9],[0.45,0.5],[0.6,0.2],[0.78,-0.15],[0.92,0],[1,0]],
+  sf:[[0,0],[0.4,0],[0.5,0.6],[0.65,1],[0.8,0.5],[0.95,0],[1,0]],q:[[0,0],[0.42,0],[0.65,0.3],[0.85,0.5],[1,0.5]],
+  ph:[
+   {chip:'Situation de départ',n:'Départ : A est plus concentré que B',s:"Membrane de dialyse : l'eau et les petites molécules passent",
+    bul:["<b>A</b> contient glucose (petite molécule) et amidon (grosse molécule) : milieu <b>concentré</b>.","<b>B</b> contient de l'eau distillée : milieu <b>peu concentré</b>.","La membrane laisse passer l'eau et les petits solutés, pas les grosses molécules."],
+    keep:"<b>À retenir :</b> on repère d'abord le milieu le plus concentré, puis ce que la membrane laisse passer.",
+    more:["Le TP 3 reprend cette situation : sac d'amidon + glucose plongé dans l'eau distillée."],
+    r:['—','dans A','dans A']},
+   {chip:'Osmose',n:"Étape 1 · Osmose : l'eau va vers A",s:"L'eau se déplace d'abord",
+    bul:["L'<b>eau</b> passe de B vers A, le milieu concentré.","Le niveau monte dans A, il baisse dans B.","C'est le mouvement le plus rapide : il se voit en premier."],
+    keep:"<b>À retenir :</b> d'abord, l'osmose (mouvement de l'eau).",
+    more:["Les petites molécules d'eau traversent plus vite que le glucose : l'osmose est visible avant la dialyse."],
+    r:['de B vers A','dans A','retenu']},
+   {chip:'Dialyse',n:"Étape 2 · Dialyse : le glucose va vers B",s:'Les petits solutés se déplacent ensuite',
+    bul:["Le <b>glucose</b> passe de A (où il est le plus concentré) vers B (où il l'est le moins).","L'<b>amidon</b>, grosse molécule, reste dans A.","A devient moins concentré : l'eau commence à ressortir."],
+    keep:"<b>À retenir :</b> ensuite, la dialyse (mouvement des petits solutés).",
+    more:["Le glucose qui sort ne « traîne » pas l'eau : si le niveau de A baisse, c'est que ΔΠ a diminué et que l'eau ressort par osmose."],
+    r:['revient un peu vers B','de A vers B','retenu']},
+   {chip:'Équilibre',n:'Équilibre : même concentration en glucose',s:'Plus de mouvement net',
+    bul:["Le glucose est <b>aussi concentré</b> dans A et dans B.","Il n'y a plus de flux net d'eau ni de glucose.","L'amidon est resté dans A."],
+    keep:"<b>À retenir :</b> d'abord osmose, puis dialyse, jusqu'à l'équilibre.",
+    more:["L'équilibre est dynamique : des molécules continuent de traverser, autant dans un sens que dans l'autre."],
+    r:['plus de flux net','même concentration','retenu dans A']}
+  ]}
+};
+let dKind='os',dT=0,dPlaying=false,dShown='';
+const dPh=t=>{const b=DK[dKind].b;for(let i=0;i<b.length-1;i++)if(t<b[i+1])return i;return b.length-2;};
+function dChipsBuild(){$('#dChips').innerHTML=DK[dKind].ph.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${p.chip}</button>`).join('');}
+function dFill(i){
+  const p=DK[dKind].ph[i];
+  $('#dName').textContent=p.n;$('#dSub').textContent=p.s;
+  $('#dBul').innerHTML=p.bul.map(b=>`<li>${b}</li>`).join('');$('#dKeep').innerHTML=p.keep;
+  $('#dMoreT').innerHTML=moreHtml(p.more);$('#dR1').textContent=p.r[0];$('#dR2').textContent=p.r[1];$('#dR3').textContent=p.r[2];
+  $$('#dChips .chip').forEach((c,j)=>c.setAttribute('aria-pressed',j===i?'true':'false'));
+  $$('#dKind .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===dKind?'true':'false'));
+  dShown=i+'|'+dKind;
+}
+function dSetPlay(p){dPlaying=p;$('#dPlay span').textContent=p?'Pause':(dT>=1?'Rejouer':'Lancer');}
+function dGo(i){const k=DK[dKind];dT=k.tg[clamp(i,0,k.tg.length-1)];dSetPlay(false);}
+renderers.dia=function(Tm,dt){
+  if(dPlaying){dT+=dt/ (reduce?4:14);if(dT>=1){dT=1;dSetPlay(false);}}
+  const ph=dPh(dT);if(dShown!==ph+'|'+dKind)dFill(ph);
+  const k=DK[dKind],t=dT,di=dKind==='di',run=t>=k.b[1],last=ph===k.b.length-2;
+  const lv=kf(t,k.lv),sw=kf(t,k.s),sf=kf(t,k.sf),q=kf(t,k.q),arrows=$('#dArrows').checked;
+  const yA=200-45*lv,yB=200+45*lv;
+  let s=`<rect x="4" y="4" width="632" height="412" rx="20" fill="var(--stage)"/>`;
+  /* liquides */
+  s+=`<rect x="40" y="${f1(yA)}" width="280" height="${f1(340-yA)}" fill="var(--h2o)" opacity=".14"/><rect x="40" y="${f1(yA)}" width="280" height="${f1(340-yA)}" fill="var(--sol)" opacity="${f1(0.06+0.3*(1-q))}"/>`;
+  s+=`<rect x="320" y="${f1(yB)}" width="280" height="${f1(340-yB)}" fill="var(--h2o)" opacity=".14"/><rect x="320" y="${f1(yB)}" width="280" height="${f1(340-yB)}" fill="var(--sol)" opacity="${f1(0.02+0.3*q)}"/>`;
+  s+=`<line x1="40" y1="${f1(yA)}" x2="320" y2="${f1(yA)}" stroke="var(--o2)" stroke-width="2" opacity=".6"/><line x1="320" y1="${f1(yB)}" x2="600" y2="${f1(yB)}" stroke="var(--o2)" stroke-width="2" opacity=".6"/>`;
+  if(lv>0.02)s+=`<line x1="44" y1="200" x2="598" y2="200" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/><text class="gz" x="46" y="195" text-anchor="start" style="font-size:11px">niveau initial</text>`;
+  s+=`<path d="M40,70V340H600V70" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>`;
+  s+=`<line x1="320" y1="70" x2="320" y2="340" stroke="var(--glc)" stroke-width="${di?4:7}" stroke-dasharray="${di?'10 6':'3 3'}"/>`;
+  s+=`<text class="zone" x="180" y="56" text-anchor="middle">A · milieu concentré</text><text class="zone" x="460" y="56" text-anchor="middle">B · eau distillée</text>`;
+  /* molécules d'eau (fond) */
+  const nWA=Math.round(lerp(8,11,lv)),nWB=Math.round(lerp(16,12,lv));
+  for(let i=0;i<nWA;i++)s+=`<circle cx="${f1(52+rnd(i+200)*256+4*Math.sin(Tm*0.8+i))}" cy="${f1(yA+14+rnd(i+230)*(318-yA-14)+4*Math.cos(Tm*0.7+i))}" r="3" fill="var(--o2)" opacity=".5"/>`;
+  for(let i=0;i<nWB;i++)s+=`<circle cx="${f1(332+rnd(i+260)*256+4*Math.sin(Tm*0.8+i))}" cy="${f1(yB+14+rnd(i+290)*(318-yB-14)+4*Math.cos(Tm*0.7+i))}" r="3" fill="var(--o2)" opacity=".5"/>`;
+  /* amidon */
+  for(let i=0;i<4;i++)s+=`<circle cx="${f1(75+rnd(i+3)*200+5*Math.sin(Tm*0.7+i))}" cy="${f1(yA+22+rnd(i+9)*(310-yA-22)+5*Math.cos(Tm*0.6+i*2))}" r="9" fill="var(--enz)" stroke="var(--surface)" stroke-width="1.5"/>`;
+  /* glucose */
+  const nL=Math.round(8*(1-q)),nR=Math.round(8*q);
+  for(let i=0;i<nL;i++)s+=diam(66+rnd(i+30)*230+6*Math.sin(Tm*1.1+i),yA+16+rnd(i+60)*(312-yA-16)+6*Math.cos(Tm*0.9+i*1.3),5.5,'var(--sol)');
+  for(let i=0;i<nR;i++)s+=diam(346+rnd(i+80)*230+6*Math.sin(Tm*1.1+i),yB+16+rnd(i+95)*(312-yB-16)+6*Math.cos(Tm*0.8+i),5.5,'var(--sol)');
+  /* flux à la membrane */
+  if(run){
+    const lanes=[252,274,296,318],nI=Math.round(lanes.length*(0.5+0.5*clamp(sw,-1,1)));
+    lanes.forEach((y,i)=>{const toL=RANKW[i]<nI,p=(dT*14*0.45*1+Tm*0.45+i*0.31)%1,d=toL?36-72*p:-36+72*p;
+      s+=`<circle cx="${f1(320+d)}" cy="${y}" r="4.6" fill="var(--o2)" stroke="var(--surface)" stroke-width="1" opacity="${f1(Math.sin(p*Math.PI))}"/>`;});
+    if(di){const n=Math.round(3*sf);for(let i=0;i<n;i++){const y=263+i*22,p=(Tm*0.32+i*0.37)%1,x=284+72*p;
+      s+=`<line x1="284" y1="${y}" x2="${f1(x)}" y2="${y}" stroke="var(--sol)" stroke-width="1.6" stroke-dasharray="3 3" opacity=".6"/>`+diam(x,y,6,'var(--sol)',Math.min(1,Math.sin(p*Math.PI)*2));}}
+    else{[262,306].forEach((y,i)=>{const p=(Tm*0.4+i*0.5)%1;s+=diam(296-12*Math.sin(p*Math.PI),y,6,'var(--sol)');});}
+  }
+  s+=`<text x="320" y="362" text-anchor="middle" class="gz" style="font-weight:700;fill:var(--bad)">${di?(run?'✕ amidon retenu':''):(run?'✕ glucose et amidon retenus':'')}</text>`;
+  if(last)s+=`<text x="320" y="34" text-anchor="middle" class="gz" style="font-weight:700;fill:var(--good);font-size:15px">équilibre</text>`;
+  if(arrows&&run){
+    const aw=Math.abs(sw);
+    if(aw>0.06){
+      const left=sw>0,w=3+9*aw;
+      s+=left?arrowH(394,440,236,w,0.95,'var(--o2)')+`<text class="gz" x="228" y="398" text-anchor="end" style="fill:var(--o2);font-weight:700">eau vers A</text>`
+             :arrowH(394,236,440,w,0.95,'var(--o2)')+`<text class="gz" x="448" y="398" text-anchor="start" style="fill:var(--o2);font-weight:700">eau vers B</text>`;
+    }else s+=`<text class="gz" x="320" y="398" style="fill:var(--good);font-weight:700">eau : flux net nul</text>`;
+    if(di&&sf>0.05)s+=arrowH(30,150,300,3+7*sf,0.95,'var(--sol)')+`<text class="gz" x="312" y="34" text-anchor="start" style="fill:var(--sol);font-weight:700;display:none">glucose vers B</text>`;
+  }
+  if(arrows&&run&&di&&sf>0.05)s+=`<text class="gz" x="460" y="34" text-anchor="middle" style="fill:var(--sol);font-weight:700">glucose vers B</text>`;
+  $('#dSvg').innerHTML=s;$('#dSeek').value=Math.round(dT*1000);
+};
+(function(){
+  dChipsBuild();
+  $('#dChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)dGo(+b.dataset.i);});
+  $('#dKind').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;dKind=b.dataset.k;dChipsBuild();dT=0;dSetPlay(false);dShown='';});
+  $('#dPlay').addEventListener('click',()=>{if(dPlaying)dSetPlay(false);else{if(dT>=1)dT=0;dSetPlay(true);}});
+  $('#dSeek').addEventListener('input',e=>{dT=e.target.value/1000;dSetPlay(false);});
+  $('#dPrev').addEventListener('click',()=>{const p=dPh(dT),b=DK[dKind].b;dGo(dT-b[p]>0.03?p:p-1);});
+  $('#dNext').addEventListener('click',()=>dGo(dPh(dT)+1));
+  dFill(0);
+})();
+
+/* ================= CALCULER Π ================= */
+const GPTH=i=>0.32+0.045*Math.log(((i+0.5)/20)/(1-(i+0.5)/20));
+const gpF=c=>100/(1+Math.exp(-(c-0.32)/0.045));
+function gpDraw(){
+  const c=parseFloat($('#gpC').value),x0=48,y0=20,w=346,h=230,xm=0.7;
+  const X=v=>x0+w*v/xm,Y=p=>y0+h-h*p/100;
+  let s=`<rect x="0" y="0" width="420" height="360" fill="var(--stage)"/>`;
+  s+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0+h}" stroke="var(--ink)" stroke-width="2"/><line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="var(--ink)" stroke-width="2"/>`;
+  for(let k=0;k<=4;k++)s+=`<line x1="${x0-4}" y1="${Y(k*25)}" x2="${x0}" y2="${Y(k*25)}" stroke="var(--ink)"/><text class="gz" x="${x0-8}" y="${Y(k*25)+4}" text-anchor="end">${k*25}</text>`;
+  for(let k=0;k<=7;k++){const v=k*0.1;s+=`<line x1="${X(v)}" y1="${y0+h}" x2="${X(v)}" y2="${y0+h+4}" stroke="var(--ink)"/><text class="gz" x="${X(v)}" y="${y0+h+17}">${fr(v,1)}</text>`;}
+  s+=`<text class="gz" x="${x0+w/2}" y="${y0+h+33}">concentration en saccharose (mol/L)</text><text class="gz" x="12" y="${y0+h/2}" transform="rotate(-90 12 ${y0+h/2})">% de cellules plasmolysées</text>`;
+  s+=`<line x1="${x0}" y1="${Y(50)}" x2="${X(0.32)}" y2="${Y(50)}" stroke="var(--good)" stroke-width="1.8" stroke-dasharray="5 4"/><line x1="${X(0.32)}" y1="${Y(50)}" x2="${X(0.32)}" y2="${y0+h}" stroke="var(--good)" stroke-width="1.8" stroke-dasharray="5 4"/><text class="gz" x="${X(0.32)+6}" y="${Y(50)+16}" text-anchor="start" style="fill:var(--good);font-weight:700">0,32</text>`;
+  let d='';for(let i=0;i<=70;i++){const v=xm*i/70;d+=(i?'L':'M')+f1(X(v))+','+f1(Y(gpF(v)));}
+  s+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/>`;
+  s+=`<circle cx="${f1(X(c))}" cy="${f1(Y(gpF(c)))}" r="6" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`;
+  let n=0;
+  for(let i=0;i<20;i++){
+    const pl=c>=GPTH(i);if(pl)n++;
+    const cx=x0+i*17.3;
+    s+=`<rect x="${f1(cx)}" y="322" width="15" height="30" rx="3" fill="var(--vac)" stroke="var(--wall)" stroke-width="2"/>`;
+    s+=pl?`<rect x="${f1(cx+4)}" y="330" width="7" height="14" rx="3" fill="var(--rbcC)" stroke="var(--vacR)" stroke-width="1"/>`:`<rect x="${f1(cx+2)}" y="324" width="11" height="26" rx="2" fill="var(--cyt2)" stroke="var(--cytline)" stroke-width="1"/>`;
+  }
+  s+=`<text class="gz" x="${x0+w/2}" y="314">20 cellules de l'échantillon (rose = plasmolysée)</text>`;
+  $('#gpSvg').innerHTML=s;
+  $('#gpO').textContent=fr(c,2)+' mol/L';
+  const pct=Math.round(gpF(c));
+  const m=$('#gpM');
+  if(Math.abs(c-0.32)<=0.012){m.className='msg good';m.textContent='≈ 50 % de cellules plasmolysées : équilibre osmotique entre l\'échantillon et le milieu. On lit 0,32 mol/L, puis Π = 0,082 × 300 × 1 × 0,32 ≈ 7,9 atm (T = 27 + 273 = 300 K, saccharose : i = 1).';}
+  else{m.className='msg';m.textContent=`${n} cellule${n>1?'s':''} sur 20 plasmolysée${n>1?'s':''} (≈ ${pct} %). Cherche la concentration pour laquelle il y en a la moitié.`;}
+}
+let pc=null;
+function pcNew(){
+  const A=Math.random()<0.5;
+  if(A){const n=[0.1,0.2,0.32,0.4,0.5][Math.floor(Math.random()*5)],tc=[17,20,27,37][Math.floor(Math.random()*4)];
+    pc={A:true,n,i:1,tc,txt:`Solution de saccharose à ${fr(n,2)} mol/L, à ${tc} °C (saccharose : i = 1). Calcule Π.`};}
+  else{const C=[4.5,9,18][Math.floor(Math.random()*3)],tc=[27,37][Math.floor(Math.random()*2)];
+    pc={A:false,C,n:C/58.5,i:2,tc,txt:`Solution de NaCl à ${fr(C,1)} g/L (M = 58,5 g/mol), à ${tc} °C (NaCl : i ≈ 2). Calcule d'abord la concentration molaire, puis Π.`};}
+  pc.Tk=pc.tc+273;pc.P=RGAS*pc.n*pc.i*pc.Tk;
+  $('#pcTxt').textContent=pc.txt;$('#pcNrow').hidden=pc.A;$('#pcPl').textContent=pc.A?'2':'3';
+  ['#pcT','#pcNn','#pcP'].forEach(q=>$(q).value='');$('#pcM').className='msg';$('#pcM').textContent='';
+}
+(function(){
+  $('#gpC').addEventListener('input',gpDraw);gpDraw();
+  $('#pcNew').addEventListener('click',pcNew);
+  $('#pcChk').addEventListener('click',()=>{
+    const T=parseFloat($('#pcT').value),n=parseFloat(($('#pcNn').value||'').replace(',','.')),P=parseFloat(($('#pcP').value||'').replace(',','.')),m=$('#pcM');
+    const full=`Π = 0,082 × ${fr(pc.n,3)} × ${pc.i} × ${pc.Tk} ≈ ${fr(pc.P,1)} atm.`;
+    if(isNaN(T)){m.className='msg bad';m.textContent='Commence par la température en kelvin : T = °C + 273.';return;}
+    if(T!==pc.Tk){m.className='msg bad';m.textContent=`T = ${pc.tc} + 273 = ${pc.Tk} K. La température se met toujours en kelvin.`;return;}
+    if(!pc.A){if(isNaN(n)||Math.abs(n-pc.n)>0.004){m.className='msg bad';m.textContent=`n = C ÷ M = ${fr(pc.C,1)} ÷ 58,5 ≈ ${fr(pc.n,3)} mol/L.`;return;}}
+    if(isNaN(P)){m.className='msg bad';m.textContent='Il reste Π : Π = R · n · i · T.';return;}
+    if(Math.abs(P-pc.P)<=Math.max(0.12,pc.P*0.03)){m.className='msg good';m.textContent='Oui. '+full;}
+    else{m.className='msg bad';m.textContent='Pas tout à fait. Vérifie : '+full;}
+  });
+  pcNew();
+})();
+
+/* ================= JE LIS LE SCHÉMA ================= */
+const CC=[
+ {A:{t:'glucose',d:[['g',8]]},B:{t:'eau pure',d:[]},m:'sp',tx:"A contient une solution de glucose, B de l'eau pure. La membrane laisse passer l'eau seule.",a:'eau',fb:"Compartiments : glucose / eau pure. Membrane : eau seule. Gradient : A est plus concentré. Mouvement : l'eau va de B vers A (osmose) ; le glucose, lui, ne passe pas."},
+ {A:{t:'glucose',d:[['g',8]]},B:{t:'eau pure',d:[]},m:'pe',tx:"A contient une solution de glucose, B de l'eau pure. La membrane laisse passer l'eau et le glucose.",a:'deux',fb:"Membrane perméable à l'eau et au glucose. L'eau va vers A (osmose) et le glucose vers B (dialyse), jusqu'à l'égalité des concentrations."},
+ {A:{t:'amidon + glucose',d:[['a',3],['g',6]]},B:{t:'eau distillée',d:[]},m:'pe',tx:"A contient de l'amidon et du glucose, B de l'eau distillée. La membrane laisse passer l'eau et les petites molécules.",a:'deux',fb:"L'eau (osmose) et le glucose (dialyse) traversent ; l'amidon, grosse molécule, est retenu. C'est le TP 3."},
+ {A:{t:'NaCl 9 g/L',d:[['g',6]]},B:{t:'NaCl 9 g/L',d:[['g',6]]},m:'pe',tx:"A et B contiennent la même solution de NaCl à 9 g/L. La membrane laisse passer l'eau et le NaCl.",a:'rien',fb:"Mêmes concentrations des deux côtés : solutions isotoniques, ΔΠ = 0. Les molécules passent dans les deux sens, mais il n'y a pas de mouvement net."},
+ {A:{t:'saccharose 0,32 mol/L',d:[['g',5]]},B:{t:'saccharose 0,64 mol/L',d:[['g',10]]},m:'sp',tx:"A contient du saccharose à 0,32 mol/L, B à 0,64 mol/L. La membrane laisse passer l'eau seule.",a:'eau',fb:"B est le milieu le plus concentré : l'eau va de A vers B (osmose). Le saccharose ne traverse pas."},
+ {A:{t:'sang : urée + protéines',d:[['g',7],['a',3]]},B:{t:'dialysat sans urée',d:[]},m:'pe',tx:"Rein artificiel : A est le sang (urée et protéines), B le dialysat, isotonique et sans urée. La membrane laisse passer les petits solutés, pas les protéines.",a:'sol',fb:"L'urée passe du sang vers le dialysat (dialyse) ; les protéines sont retenues ; le dialysat étant isotonique, il n'y a pas de mouvement net d'eau."}
+];
+let cI=0,cAns=false,cOrder=[],cHist=[];
+function cDraw(){
+  const c=CC[cOrder[cI]];
+  let s=`<rect width="440" height="240" fill="var(--stage)"/><rect x="20" y="50" width="195" height="160" fill="var(--sol)" opacity="${c.A.d.length?0.14:0.03}"/><rect x="225" y="50" width="195" height="160" fill="var(--sol)" opacity="${c.B.d.length?0.14:0.03}"/>`;
+  s+=`<rect x="20" y="50" width="195" height="160" fill="var(--h2o)" opacity=".1"/><rect x="225" y="50" width="195" height="160" fill="var(--h2o)" opacity=".1"/>`;
+  s+=`<path d="M20,50V210H420V50" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+  s+=`<line x1="220" y1="50" x2="220" y2="210" stroke="var(--glc)" stroke-width="${c.m==='sp'?7:4}" stroke-dasharray="${c.m==='sp'?'3 3':'10 6'}"/>`;
+  s+=`<text class="gz" x="117" y="32" style="font-weight:700">A · ${c.A.t}</text><text class="gz" x="322" y="32" style="font-weight:700">B · ${c.B.t}</text>`;
+  s+=`<text class="gz" x="220" y="232">${c.m==='sp'?'membrane : eau seule':'membrane : eau + petits solutés'}</text>`;
+  [[c.A,40,195],[c.B,245,195]].forEach(([side,x0,w],si)=>{let k=0;side.d.forEach(([ty,n])=>{for(let i=0;i<n;i++,k++){
+    s+=`<circle cx="${f1(x0+14+rnd(k*3+si*50+1)*(w-40))}" cy="${f1(66+rnd(k*7+si*50+2)*128)}" r="${ty==='a'?8:4}" fill="${ty==='a'?'var(--enz)':'var(--sol)'}"/>`;}});});
+  $('#cSvg').innerHTML=s;
+  $('#cTxt').textContent=c.tx;
+  $('#cCount').textContent=`Cas ${cI+1} / ${CC.length}`;$('#cBar').style.width=(cI/CC.length*100)+'%';
+  $('#cMsg').className='msg';$('#cMsg').textContent='';$('#cNext').hidden=true;cAns=false;
+  $$('#cOpts .o').forEach(b=>{b.disabled=false;b.className='o';});
+}
+function cHistDraw(){$('#cHist').innerHTML=cHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');}
+(function(){
+  cOrder=shuffle(CC.map((_,i)=>i));
+  $('#cOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||cAns)return;cAns=true;const c=CC[cOrder[cI]],ok=b.dataset.a===c.a;
+    $$('#cOpts .o').forEach(x=>{x.disabled=true;if(x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#cMsg').className='msg '+(ok?'good':'bad');$('#cMsg').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    cHist.push(ok);cHistDraw();
+    $('#cNext').hidden=false;$('#cNext').textContent=cI+1<CC.length?'Cas suivant':'Recommencer';
+  });
+  $('#cNext').addEventListener('click',()=>{cI++;if(cI>=CC.length){cI=0;cOrder=shuffle(CC.map((_,i)=>i));cHist=[];cHistDraw();}cDraw();});
+  cDraw();
+})();
+
+/* ================= TP 3 ================= */
+const beaker=(x,y,w,h,lvl,col,op)=>`<rect x="${x}" y="${f1(y+h*(1-lvl))}" width="${w}" height="${f1(h*lvl)}" fill="${col}" opacity="${op||0.25}"/><path d="M${x},${y}V${y+h}H${x+w}V${y}" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>`;
+const TPS=`<rect x="4" y="4" width="632" height="432" rx="20" fill="var(--stage)"/>`;
+const potato=(cx,cy,rx,ry,fill)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill||'#D9B777'}" stroke="var(--wall)" stroke-width="3"/>`;
+function sacScene(o,Tm){
+  let s=TPS;const off=o.off||0;
+  s+=beaker(190,190,260,210,0.78,'var(--h2o)',0.2);
+  const gx=o.gOut||0;
+  for(let i=0;i<Math.round(8*gx);i++)s+=`<circle cx="${f1(205+rnd(i+11)*50+5*Math.sin(Tm+i))}" cy="${f1(240+rnd(i+21)*140)}" r="3.6" fill="var(--sol)" opacity=".85"/>`+(i%2?`<circle cx="${f1(395+rnd(i+31)*40+5*Math.sin(Tm+i))}" cy="${f1(240+rnd(i+41)*140)}" r="3.6" fill="var(--sol)" opacity=".85"/>`:'');
+  const sw=o.swell||0,rx=44+14*sw,ry=58+10*sw,cy=300+off;
+  /* tube gradué */
+  const lv=230-110*(o.level||0)+off;
+  s+=`<line x1="320" y1="${f1(cy-ry+4)}" x2="320" y2="${f1(Math.max(24,70+off))}" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><line x1="320" y1="${f1(cy-ry)}" x2="320" y2="${f1(Math.min(lv,cy-ry))}" stroke="var(--sol)" stroke-width="5" opacity=".9"/>`;
+  s+=`<ellipse cx="320" cy="${cy}" rx="${f1(rx)}" ry="${f1(ry)}" fill="var(--surface)" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 4"/>`;
+  const fill=o.fill===undefined?1:o.fill;
+  for(let i=0;i<Math.round(7*fill);i++)s+=`<circle cx="${f1(320+(rnd(i+3)-0.5)*rx*1.1+3*Math.sin(Tm+i))}" cy="${f1(cy+(rnd(i+9)-0.5)*ry*1.1+3*Math.cos(Tm+i))}" r="3.6" fill="var(--sol)"/>`;
+  for(let i=0;i<Math.round(3*fill);i++)s+=`<circle cx="${f1(320+(rnd(i+53)-0.5)*rx*1.0)}" cy="${f1(cy+(rnd(i+59)-0.5)*ry*1.0)}" r="8" fill="var(--enz)"/>`;
+  s+=`<text class="gz" x="320" y="${f1(cy+ry+18)}" style="font-weight:700">sac</text>`;
+  if(o.pipette)s+=`<g><line x1="470" y1="${f1(70+o.pipette*60)}" x2="360" y2="${f1(cy-40)}" stroke="var(--muted)" stroke-width="6" stroke-linecap="round"/></g>`;
+  if(o.glcTest){
+    const tx=o.lugol?480:500,ty=230;
+    s+=`<g transform="translate(${tx},${ty-50*(1-o.glcTest)})"><rect x="-8" y="-10" width="16" height="110" rx="3" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><rect x="-8" y="80" width="16" height="22" fill="var(--good)" opacity="${f1(0.15+0.75*o.glcTest)}"/></g><text class="gz" x="${tx}" y="${ty+120}">${o.lugol?'bandelette':'bandelette glucose'}</text><text class="gz" x="${tx}" y="${ty+138}" style="fill:var(--good);font-weight:700">${o.glcTest>0.7?(o.lugol?'positive':'positive à l\'extérieur'):''}</text>`;
+  }
+  if(o.lugol){
+    const tx=572,ty=210;
+    s+=`<path d="M${tx-18},${ty}V${ty+120}Q${tx-18},${ty+140} ${tx},${ty+140}Q${tx+18},${ty+140} ${tx+18},${ty+120}V${ty}" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M${tx-17},${ty+50}V${ty+120}Q${tx-17},${ty+139} ${tx},${ty+139}Q${tx+17},${ty+139} ${tx+17},${ty+120}V${ty+50}Z" fill="#C98A2B" opacity=".55"/>`;
+    s+=`<text class="gz" x="${tx}" y="${ty+160}">+ lugol</text><text class="gz" x="${tx}" y="${ty+178}" style="fill:var(--good);font-weight:700">${o.lugol>0.7?'négatif':''}</text><text class="gz" x="${tx}" y="${ty+196}" style="fill:var(--good)">${o.lugol>0.7?'pas d\'amidon':''}</text>`;
+  }
+  if(o.arrows){
+    s+=arrowH(240,400,356,9,0.95,'var(--o2)')+`<text class="gz" x="420" y="228" style="fill:var(--o2)">eau entre</text>`;
+    s+=arrowH(350,284,226,6,0.95,'var(--glc)')+`<text class="gz" x="244" y="340" style="fill:var(--glc)">glucose sort</text><text class="gz" x="320" y="${f1(cy+ry+36)}" style="fill:var(--enz)">amidon retenu ✕</text>`;
+  }
+  return s;
+}
+function cupScene(o,Tm){
+  let s=TPS;
+  const flat=o.flat,hx=[230,410];
+  s+=`<line x1="40" y1="390" x2="600" y2="390" stroke="var(--line)" stroke-width="3"/>`;
+  if(o.whole){
+    const cx=320,cy=320,rx=130,ry=58,pe=o.peeled?'#E8CF9C':'#A9814A';
+    s+=potato(cx,cy,rx,ry,pe);
+    if(o.tap){for(let i=0;i<8;i++){const p=(Tm*0.8+i*0.17)%1;s+=`<circle cx="${f1(250+i*20)}" cy="${f1(120+p*180)}" r="4" fill="var(--h2o)" opacity="${f1(1-p*0.6)}"/>`;}s+=`<rect x="240" y="96" width="160" height="14" rx="6" fill="var(--muted)"/>`;}
+    if(o.peel)for(let i=0;i<4;i++){const p=clamp(o.peel*1.4-i*0.12);s+=`<path d="M${250+i*40},${300}q10,${20+i*4} 0,${50*p}" stroke="#A9814A" stroke-width="5" fill="none" stroke-linecap="round" opacity="${f1(p)}"/>`;}
+    if(o.cut!==undefined){s+=`<line x1="320" y1="${f1(240)}" x2="320" y2="${f1(240+ry*2*o.cut*1.2)}" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 4"/>`;}
+    return s;
+  }
+  /* deux moitiés */
+  hx.forEach((x,k)=>{
+    s+=`<path d="M${x-90},390V${flat?330:300}Q${x-90},${flat?290:250} ${x},${flat?290:250}Q${x+90},${flat?290:250} ${x+90},${flat?330:300}V390Z" fill="#E8CF9C" stroke="var(--wall)" stroke-width="3"/>`;
+  });
+  if(o.flatCut){hx.forEach(x=>{s+=`<line x1="${x-90}" y1="390" x2="${x+90}" y2="390" stroke="var(--accent)" stroke-width="4"/>`;});s+=`<text class="gz" x="320" y="412" style="fill:var(--accent);font-weight:700">face inférieure plane</text>`;}
+  if(o.cav!==undefined){
+    hx.forEach((x,k)=>{
+      const d=90*o.cav,wv=100;
+      s+=`<path d="M${x-45},${f1(285)}H${x+45}V${f1(285+d*0.9)}Q${x+45},${f1(285+d)} ${x},${f1(285+d)}Q${x-45},${f1(285+d)} ${x-45},${f1(285+d*0.9)}Z" fill="var(--surface)" stroke="var(--wall)" stroke-width="3"/>`;
+      if(o.cavLab)s+=`<text class="gz" x="${x}" y="414" style="font-weight:700">cupule ${k+1}</text>`;
+    });
+  }
+  const cav=(x,lvl,col,sal,over)=>{
+    let t='';const top=285,dp=90;
+    if(lvl>0)t+=`<path d="M${x-44},${f1(top+dp*(1-lvl))}H${x+44}V${f1(top+dp*0.9)}Q${x+44},${top+dp-1} ${x},${top+dp-1}Q${x-44},${top+dp-1} ${x-44},${f1(top+dp*0.9)}Z" fill="${col}" opacity=".45"/>`;
+    for(let i=0;i<sal;i++)t+=`<rect x="${f1(x-30+rnd(i+5)*56)}" y="${f1(top+dp-8-rnd(i+8)*10)}" width="5" height="5" fill="var(--ink)" opacity=".85"/>`;
+    if(over)t+=`<path d="M${x+45},285q12,20 4,40" fill="none" stroke="var(--h2o)" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
+    return t;
+  };
+  if(o.w1!==undefined)s+=cav(hx[0],o.w1,'var(--h2o)',0,o.over);
+  if(o.w2!==undefined||o.salt)s+=cav(hx[1],o.w2||0,'var(--h2o)',o.salt?7:0,false);
+  if(o.pip!==undefined){const x=hx[0];s+=`<g><rect x="${x+8}" y="${f1(150+o.pip)}" width="9" height="${f1(100)}" rx="3" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><circle cx="${x+12}" cy="${f1(146+o.pip)}" r="8" fill="var(--muted)"/><line x1="${x+12}" y1="${f1(250+o.pip)}" x2="${x+8}" y2="${f1(278+o.pip)}" stroke="var(--muted)" stroke-width="2"/></g>`;}
+  if(o.pinch){const x=hx[1];for(let i=0;i<6;i++){const p=(Tm*0.9+i*0.17)%1;s+=`<rect x="${f1(x-8+i*3)}" y="${f1(230+p*70)}" width="4" height="4" fill="var(--ink)" opacity="${f1(1-p*0.5)}"/>`;}s+=`<text class="gz" x="${x}" y="226">une pincée de sel</text>`;}
+  if(o.obs!==undefined){
+    const p=o.obs;
+    s+=`<text class="zone" x="320" y="76" text-anchor="middle">${p<0.12?'au départ':p<0.55?'à 10 min':'à 1 h'}</text>`;
+    s+=arrowV(hx[0],238,282,8,0.95,false,'var(--o2)')+`<text class="gz" x="${hx[0]}" y="230" style="fill:var(--o2)">l'eau entre dans les cellules</text>`;
+    s+=arrowV(hx[1],284,238,8,0.95,false,'var(--o2)')+`<text class="gz" x="${hx[1]}" y="230" style="fill:var(--o2)">l'eau sort des cellules</text>`;
+  }
+  return s;
+}
+function batScene(o,Tm){
+  let s=TPS;
+  const bx=[60,200,340,480],lab=['1 · eau pure','2 · + 1 pincée','3 · + 2 c. à c.','4 · + 4 c. à c.'];
+  const sc=[1.18,1.07,0.97,0.82];
+  if(o.single){
+    s+=potato(200,250,110,60,'#E8CF9C');
+    for(let i=0;i<4;i++)s+=`<rect x="${380+i*50}" y="${f1(190+(o.cut>i?0:-30*(1-clamp(o.cut-i+1))))}" width="26" height="120" rx="4" fill="#E8CF9C" stroke="var(--wall)" stroke-width="2.5" opacity="${f1(o.cut>=i?1:0.2)}"/>`;
+    s+=`<text class="gz" x="460" y="340">4 bâtonnets identiques</text>`;
+    return s;
+  }
+  if(o.weigh){
+    s+=`<rect x="150" y="300" width="340" height="12" rx="4" fill="var(--muted)"/><path d="M320,300L290,260H350Z" fill="var(--muted)"/>`;
+    for(let i=0;i<4;i++)s+=`<rect x="${210+i*50}" y="${f1(190)}" width="26" height="108" rx="4" fill="#E8CF9C" stroke="var(--wall)" stroke-width="2.5"/>`;
+    s+=`<text class="gz" x="320" y="340">peser, mesurer, noter la rigidité</text><text class="gz" x="320" y="362" style="font-weight:700">m₀ · L₀ · rigidité</text>`;
+    return s;
+  }
+  bx.forEach((x,i)=>{
+    s+=beaker(x,200,100,150,0.72,'var(--h2o)',0.2);
+    if(o.salt){const n=[0,1,2,4][i]*Math.min(1,o.salt*1.2);for(let k=0;k<Math.round(n*2);k++)s+=`<rect x="${f1(x+14+rnd(k+i*9)*68)}" y="${f1(334-rnd(k+3)*8)}" width="5" height="5" fill="var(--ink)" opacity=".8"/>`;}
+    s+=`<text class="gz" x="${x+50}" y="372" style="font-weight:700">${lab[i]}</text>`;
+    if(o.stick!==undefined){
+      const res=o.res||0,k=1+(sc[i]-1)*res,w=20*Math.pow(k,0.5),h=100*k;
+      const drop=o.stick===1?0:-1,yy=o.stick>=1?(300-h*0.5):(160+80*o.stick-0);
+      const bend=(i===3?res*18:0);
+      s+=`<g transform="translate(${x+50},${f1(o.stick>=1?250:130+120*ease(o.stick))}) rotate(${f1(bend)})"><rect x="${-w/2}" y="${f1(-h/2)}" width="${f1(w)}" height="${f1(h)}" rx="4" fill="#E8CF9C" stroke="var(--wall)" stroke-width="2.5" opacity=".95"/></g>`;
+      if(res>0.8){const t=['▲ masse ▲ rigidité','▲ masse','≈ ou ▼','▼ masse · mou'][i];s+=`<text class="gz" x="${x+50}" y="392" style="font-weight:700;fill:${i===3?'var(--bad)':'var(--good)'}">${t}</text>`;}
+    }
+  });
+  return s;
+}
+const TPK={
+ sac:{n:'Sac amidon + glucose',steps:[
+  {t:'Remplir le sac',sub:'Amidon + glucose',bul:["Remplir un sac (boyau de dialyse) avec <b>amidon + glucose</b>.","On le plonge ensuite dans de l'eau distillée."],keep:"<b>À retenir :</b> on mélange une grosse molécule (amidon) et une petite (glucose).",more:["L'amidon est un polymère de glucose : sa molécule est bien plus grosse que celle du glucose, donc retenue par la membrane.","C'est ce contraste de taille qui permet de distinguer osmose et dialyse dans la même expérience."],d:(p,Tm)=>sacScene({off:-110,fill:p,pipette:1-p},Tm)},
+  {t:"Plonger le sac dans l'eau distillée",sub:'Début de l\'expérience',bul:["Le sac est plongé dans le bécher d'<b>eau distillée</b>.","On repère le niveau de départ."],keep:"<b>À retenir :</b> au départ, il n'y a ni glucose ni amidon à l'extérieur.",more:[],d:(p,Tm)=>sacScene({off:-110*(1-ease(p))},Tm)},
+  {t:'Attendre 30 minutes',sub:'Le niveau monte',bul:["Pendant <b>30 min</b>, le niveau monte : l'eau entre dans le sac par <b>osmose</b>.","Le glucose sort peu à peu : <b>dialyse</b>."],keep:"<b>À retenir :</b> le niveau monte, c'est l'osmose ; le glucose qui sort, c'est la dialyse.",more:["Le sac gonfle parce que l'eau y entre : le mélange amidon + glucose est plus concentré que l'eau distillée.","Les flèches montrent les trois comportements : l'eau entre, le glucose sort, l'amidon reste."],d:(p,Tm)=>sacScene({swell:p,level:p,gOut:p,arrows:true},Tm)},
+  {t:"Tester l'eau extérieure : glucose",sub:'Bandelette glucose',bul:["On plonge une <b>bandelette glucose</b> dans l'eau extérieure.","Elle est <b>positive</b> : le glucose a traversé la membrane."],keep:"<b>À retenir :</b> bandelette positive à l'extérieur = le glucose traverse (dialyse).",more:["Le test est qualitatif : il montre que le glucose est présent à l'extérieur, pas combien."],d:(p,Tm)=>sacScene({swell:1,level:1,gOut:1,glcTest:p},Tm)},
+  {t:"Tester l'eau extérieure : amidon",sub:'Lugol',bul:["On ajoute du <b>lugol</b> à l'eau extérieure.","Le test est <b>négatif</b> : l'amidon, grosse molécule, est retenu."],keep:"<b>À retenir :</b> lugol négatif à l'extérieur = l'amidon ne traverse pas.",more:["Le lugol (eau iodée) vire au bleu-noir en présence d'amidon. Si on en met dans le sac, la coloration y apparaît : c'est le test témoin.","Ici, il reste jaune-orangé à l'extérieur."],d:(p,Tm)=>sacScene({swell:1,level:1,gOut:1,glcTest:1,lugol:p},Tm)},
+  {t:'Conclusion',sub:'Osmose et dialyse',bul:["Le niveau monte : l'eau passe par <b>osmose</b>.","Le glucose est présent à l'extérieur : il passe par <b>dialyse</b>.","L'amidon n'est pas présent à l'extérieur : il est retenu."],keep:"<b>À retenir :</b> l'eau passe par osmose, les petits solutés par dialyse.",more:[],d:(p,Tm)=>sacScene({swell:1,level:1,gOut:1,arrows:true},Tm)}
+ ]},
+ cup:{n:'Pomme de terre, 2 cupules',steps:[
+  {t:"Laver à l'eau propre",sub:'Apprêter la pomme de terre (3 pts)',bul:["<b>Laver</b> la pomme de terre à l'eau propre."],keep:"<b>Barème :</b> apprêter la pomme de terre = 3 pts.",more:[],d:(p,Tm)=>cupScene({whole:true,tap:true},Tm)},
+  {t:'Éplucher, rincer',sub:'Apprêter la pomme de terre (3 pts)',bul:["<b>Éplucher</b>, puis <b>rincer</b>."],keep:"<b>À retenir :</b> on garde du tissu vivant : ses cellules vont servir de « sac à eau ».",more:["Les cellules de la pomme de terre sont des cellules végétales : on retrouve, en plus grand, ce que tu as vu à la séance 1."],d:(p,Tm)=>cupScene({whole:true,peeled:p>0.8,peel:p},Tm)},
+  {t:'Couper en deux parties égales',sub:'Au couteau',bul:["<b>Couper en 2 parties égales</b> au couteau."],keep:"<b>Sécurité :</b> couteau dirigé vers l'extérieur.",more:[],d:(p,Tm)=>cupScene({whole:true,peeled:true,cut:p},Tm)},
+  {t:'Couper la face inférieure',sub:'Pour qu\'elle se pose horizontalement',bul:["<b>Couper la face inférieure</b> de chaque partie pour qu'elle se pose <b>horizontalement</b>."],keep:"<b>À retenir :</b> la surface doit être horizontale pour que le niveau d'eau se lise bien.",more:[],d:(p,Tm)=>cupScene({flat:true,flatCut:true},Tm)},
+  {t:'Creuser deux cupules',sub:'De taille et profondeur voisines',bul:["Creuser <b>deux cupules</b> de taille et de profondeur voisines.","<b>Sans percer le fond.</b>"],keep:"<b>Barème :</b> apprêter la pomme de terre = 3 pts.",more:["Deux cupules voisines permettent la comparaison : une seule différence entre elles, le contenu."],d:(p,Tm)=>cupScene({flat:true,cav:ease(p),cavLab:p>0.8},Tm)},
+  {t:"Cupule 1 : eau déminéralisée",sub:'Volume égal à celui de la cupule',bul:["Introduire, à la pipette ou à la seringue, un volume d'<b>eau déminéralisée égal à celui de la cupule</b>."],keep:"<b>À retenir :</b> cupule 1 = milieu hypotonique pour les cellules.",more:["On compare le niveau de départ au niveau final : il faut donc partir du même volume que la cupule."],d:(p,Tm)=>cupScene({flat:true,cav:1,cavLab:true,w1:ease(p),pip:-10*(1-p)},Tm)},
+  {t:'Cupule 2 : une pincée de sel',sub:'Sel de cuisine',bul:["Ajouter une <b>pincée de sel de cuisine</b> dans la cupule 2."],keep:"<b>À retenir :</b> le sel crée un milieu hypertonique.",more:[],d:(p,Tm)=>cupScene({flat:true,cav:1,cavLab:true,w1:1,salt:p>0.6,pinch:p<0.7},Tm)},
+  {t:'Observer à 10 min et à 1 h',sub:'Niveau au départ, à 10 min, à 1 h',bul:["Observer et noter le <b>niveau</b> dans chaque cupule : au départ, à 10 min, à 1 h.","<b>Cupule 1 :</b> le niveau baisse.","<b>Cupule 2 :</b> le niveau augmente progressivement."],keep:"<b>Conclusion :</b> cupule 1 : l'eau va vers les cellules ; cupule 2 : l'eau sort des cellules vers le milieu salé.",more:["Dans la cupule 1, l'eau passe de la cupule (milieu hypotonique) vers les cellules (milieu hypertonique).","Dans la cupule 2, l'eau passe des cellules (hypotonique) vers la cupule, où le sel crée un milieu hypertonique.","Le corrigé accepte un protocole sous forme de schémas commentés ou rédigé."],d:(p,Tm)=>cupScene({flat:true,cav:1,cavLab:false,w1:1-0.5*p,w2:0.1+0.6*p,salt:true,obs:p},Tm),loop:true}
+ ]},
+ bat:{n:'Pomme de terre, 4 bâtonnets',steps:[
+  {t:'Couper 4 bâtonnets identiques',sub:'Dans la même pomme de terre',bul:["Couper <b>4 bâtonnets identiques</b> dans la même pomme de terre."],keep:"<b>À retenir :</b> mêmes bâtonnets = comparaison possible.",more:[],d:(p,Tm)=>batScene({single:true,cut:p*4},Tm)},
+  {t:'Peser, mesurer, noter la rigidité',sub:'Avant l\'expérience',bul:["<b>Peser</b>, <b>mesurer</b>, noter la <b>rigidité</b>."],keep:"<b>À retenir :</b> sans mesures de départ, on ne peut pas conclure.",more:[],d:(p,Tm)=>batScene({weigh:true},Tm)},
+  {t:'Préparer 4 béchers',sub:'Eau pure, puis de plus en plus de sel',bul:["Bécher 1 : eau pure.","Bécher 2 : + 1 pincée de sel.","Bécher 3 : + 2 cuillères à café.","Bécher 4 : + 4 cuillères à café."],keep:"<b>À retenir :</b> un seul facteur varie : la concentration en sel.",more:["Le bécher 1 sert de témoin : il ne contient pas de sel."],d:(p,Tm)=>batScene({salt:p},Tm)},
+  {t:'Immerger un bâtonnet par bécher',sub:'Entièrement immergé, noter l\'heure',bul:["Un bâtonnet par bécher, <b>entièrement immergé</b>.","Noter l'heure."],keep:"<b>À retenir :</b> attendre 2 h.",more:[],d:(p,Tm)=>batScene({salt:1,stick:p},Tm)},
+  {t:'Après 2 h : essuyer, peser, mesurer',sub:'Tester la rigidité, consigner dans un tableau',bul:["Après 2 h : <b>essuyer</b>, <b>repeser</b>, <b>remesurer</b>, tester la <b>rigidité</b>.","<b>Eau pure :</b> masse et rigidité augmentent.","<b>Très salé :</b> masse diminue, bâtonnet mou.","Cas sans variation : milieu <b>isotonique</b>."],keep:"<b>À retenir :</b> l'eau entre dans les cellules en milieu hypotonique, elle sort en milieu hypertonique.",more:["Le dessin est une <b>tendance</b> : plus le sel est concentré, plus la masse diminue. Le bécher où rien ne varie est isotonique ; sa position dépend de la pomme de terre utilisée."],d:(p,Tm)=>batScene({salt:1,stick:1,res:ease(p)},Tm)}
+ ]}
+};
+let tKind='sac',tStep=0,tT0=0,tShown='';
+function tFill(){
+  const k=TPK[tKind],st=k.steps[tStep];
+  $('#tName').textContent=st.t;$('#tSub').textContent=st.sub;
+  $('#tBul').innerHTML=st.bul.map(b=>`<li>${b}</li>`).join('');$('#tKeep').innerHTML=st.keep;
+  $('#tMore').hidden=!st.more||!st.more.length;$('#tMoreT').innerHTML=moreHtml(st.more||[]);
+  $('#tCount').textContent=`${tStep+1} / ${k.steps.length}`;
+  $$('#tKind .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===tKind?'true':'false'));
+  tShown=tKind+tStep;
+}
+renderers.tp=function(Tm,dt){
+  if(tShown!==tKind+tStep){tFill();tT0=Tm;}
+  const st=TPK[tKind].steps[tStep];
+  let p=reduce?1:clamp((Tm-tT0)/3.5);
+  if(st.loop&&!reduce)p=((Tm-tT0)/7)%1;
+  $('#tSvg').innerHTML=st.d(p,Tm);
+};
+(function(){
+  $('#tKind').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){tKind=b.dataset.k;tStep=0;tFill();tT0=T;}});
+  $('#tNext').addEventListener('click',()=>{tStep=Math.min(TPK[tKind].steps.length-1,tStep+1);tFill();tT0=T;});
+  $('#tPrev').addEventListener('click',()=>{tStep=Math.max(0,tStep-1);tFill();tT0=T;});
+  tFill();
+})();
+/* ================= GESTES DU BAC (personnage bonhomme-bâton) ================= */
+const GSX=210,GSY=215,UA=78,FA=78;
+function gk(p,keys){
+  if(p<=keys[0][0])return keys[0].slice(1);
+  for(let i=0;i<keys.length-1;i++){
+    if(p<=keys[i+1][0]){const a=keys[i],b=keys[i+1],q=ease((p-a[0])/(b[0]-a[0]));return a.slice(1).map((v,k)=>v+(b[k+1]-v)*q);}
+  }
+  return keys[keys.length-1].slice(1);
+}
+function gIK(hx,hy){
+  const dx=hx-GSX,dy=hy-GSY,d0=Math.hypot(dx,dy),d=clamp(d0,14,UA+FA-0.5),base=Math.atan2(dy,dx);
+  const A=Math.acos(clamp((UA*UA+d*d-FA*FA)/(2*UA*d),-1,1)),a=base+A;
+  return {ex:GSX+UA*Math.cos(a),ey:GSY+UA*Math.sin(a),hx:GSX+d*Math.cos(base),hy:GSY+d*Math.sin(base)};
+}
+function gFigure(Lh,Rh,expr,Tm){
+  const L=gIK(Lh[0],Lh[1]),R=gIK(Rh[0],Rh[1]);
+  let s=`<g stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+  s+=`<path d="M${GSX},186V315"/><path d="M${GSX},315L${GSX-8},418M${GSX},315L${GSX+8},418"/>`;
+  s+=`<ellipse cx="${GSX-14}" cy="421" rx="16" ry="5" fill="var(--surface)"/><ellipse cx="${GSX+16}" cy="421" rx="16" ry="5" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(L.ex)},${f1(L.ey)}L${f1(L.hx)},${f1(L.hy)}" opacity=".75"/>`;
+  s+=`<circle cx="${GSX}" cy="160" r="26" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(R.ex)},${f1(R.ey)}L${f1(R.hx)},${f1(R.hy)}"/>`;
+  s+=`</g>`;
+  const blink=(Tm%4)>3.85;
+  s+=`<circle cx="${GSX+6}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/><circle cx="${GSX+24}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/>`;
+  if(blink)s+=`<path d="M${GSX+3},160h7M${GSX+17},160h7" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
+  else s+=`<ellipse cx="${GSX+7}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/><ellipse cx="${GSX+21}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/>`;
+  s+=`<path d="M${GSX+2},153q6,-5 12,-1M${GSX+16},152q6,-4 12,1" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(expr==='oops'){
+    s+=`<path d="M${GSX+8},176q3,-4 6,0t6,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    s+=`<path d="M${GSX+34},138q4,7 0,10q-4,-3 0,-10z" fill="var(--o2)"/>`;
+  }else if(expr==='think')s+=`<path d="M${GSX+9},176h10" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`;
+  else s+=`<path d="M${GSX+8},175q6,5 12,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return {svg:s,L:[L.hx,L.hy],R:[R.hx,R.hy]};
+}
+const G_TABLE=`<rect x="245" y="300" width="190" height="9" rx="3" fill="var(--wall)"/><line x1="258" y1="309" x2="258" y2="420" stroke="var(--wall)" stroke-width="6"/><line x1="422" y1="309" x2="422" y2="420" stroke="var(--wall)" stroke-width="6"/>`;
+const gSlide=(x,y,w)=>`<rect x="${f1(x-(w||26))}" y="${f1(y-4)}" width="${(w||26)*2}" height="8" rx="1.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;
+const gKnife=R=>`<g><rect x="${f1(R[0]-3)}" y="${f1(R[1]-16)}" width="6" height="16" rx="2" fill="var(--wall)"/><path d="M${f1(R[0]-3)},${f1(R[1])}h6l-1,26l-5,-4z" fill="var(--muted)"/></g>`;
+const gForceps=(R,fragment,crumple)=>{
+  const tx=R[0]-14,ty=R[1]+22;
+  let o=`<g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"><line x1="${f1(R[0])}" y1="${f1(R[1])}" x2="${f1(tx)}" y2="${f1(ty)}"/><line x1="${f1(R[0]+3)}" y1="${f1(R[1]-1)}" x2="${f1(tx-5)}" y2="${f1(ty-2)}"/></g>`;
+  if(fragment){
+    if(crumple)o+=`<path d="M${f1(tx-5)},${f1(ty-3)}l3,-4l3,4l3,-4l3,4l-2,3l-3,-2l-3,3z" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+    else o+=`<rect x="${f1(tx-6)}" y="${f1(ty-2)}" width="10" height="3" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+  }
+  return o;
+};
+/* gros plan : repère local 184 x 180 */
+const gInset=(title,inner,extra)=>`<g class="gins" transform="translate(448,20)"><rect width="184" height="212" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text class="gz" x="92" y="18">${title}</text><g transform="translate(0,26)" clip-path="url(#gclip)">${inner}</g></g>`;
+
+/* ================= GESTES DU BAC (scènes séance 2) ================= */
+const gBowl=(lvl)=>`<path d="M286,282h98l-12,18h-74z" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><path d="M${f1(290+(1-lvl)*2)},${f1(300-16*lvl)}h${f1(90-(1-lvl)*4)}l-2,${f1(16*lvl)}h-86z" fill="var(--h2o)" opacity=".45"/>`;
+const gFunnel=(off,liq,mem,lig)=>{
+  let s=`<g transform="translate(0,${f1(off)})"><line x1="335" y1="206" x2="335" y2="250" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>`;
+  if(liq>0){s+=`<path d="M335,${f1(292-44*liq*0.95)}L${f1(335-30*(0.02+0.98*liq*0.95))},${f1(292-0*liq)}H${f1(335+30*(0.02+0.98*liq*0.95))}Z" fill="var(--cu)" opacity=".55" clip-path="url(#fcl)"/>`;}
+  s+=`<defs><clipPath id="fcl"><path d="M335,248L304,292H366Z"/></clipPath></defs>`;
+  s+=`<path d="M335,248L304,292H366Z" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>`;
+  if(mem)s+=`<line x1="304" y1="293" x2="366" y2="293" stroke="var(--h2o)" stroke-width="5" opacity=".75"/>`;
+  if(lig)s+=`<path d="M308,288l54,0" stroke="var(--glc)" stroke-width="3" stroke-dasharray="3 2"/>`;
+  return s+`</g>`;
+};
+const gTube=(off,y0,lvl)=>`<g transform="translate(0,${f1(off)})"><line x1="335" y1="${y0}" x2="335" y2="206" stroke="var(--muted)" stroke-width="6" stroke-linecap="round"/>${[0,1,2,3,4,5].map(i=>`<line x1="338" y1="${y0+8+i*8}" x2="343" y2="${y0+8+i*8}" stroke="var(--ink)" stroke-width="1.5"/>`).join('')}<line x1="335" y1="${f1(lvl)}" x2="335" y2="206" stroke="var(--cu)" stroke-width="3.5"/></g>`;
+const gCl=p=>`<g transform="translate(52,92)"><circle r="26" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="-19" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" transform="rotate(${f1(p*720)})"/><circle r="2.5" fill="var(--ink)"/></g>`;
+const gHalf=(x,flat)=>`<path d="M${x-34},299V286Q${x-34},272 ${x},272Q${x+34},272 ${x+34},286V299Z" fill="#E8CF9C" stroke="var(--wall)" stroke-width="2.5"/>`;
+const gCav=(x,lvl,sal,over)=>`<path d="M${x-15},274H${x+15}V288Q${x+15},294 ${x},294Q${x-15},294 ${x-15},288Z" fill="var(--surface)" stroke="var(--wall)" stroke-width="2"/>${lvl>0?`<path d="M${x-14},${f1(294-20*lvl)}H${x+14}V288Q${x+14},293 ${x},293Q${x-14},293 ${x-14},288Z" fill="var(--h2o)" opacity=".55"/>`:''}${sal?`<rect x="${x-8}" y="289" width="4" height="4" fill="var(--ink)"/><rect x="${x+2}" y="290" width="4" height="4" fill="var(--ink)"/>`:''}${over?`<path d="M${x+16},276q8,10 3,22" stroke="var(--h2o)" stroke-width="4" fill="none" opacity=".7"/>`:''}`;
+const GSCENES={
+ dut:{chip:'Osmomètre de Dutrochet',pts:'TP 3 · A',steps:[
+  {t:"Tremper la membrane 10 min",fiche:"Tremper la membrane 10 min dans l'eau distillée, puis la fixer sur l'entonnoir.",
+   more:["La membrane sèche est raide et cassante : le trempage la rend souple et prête à être fixée."],
+   hands:p=>gk(p,[[0,282,284,300,238],[0.35,282,284,314,262],[0.6,282,284,330,284],[1,282,284,330,284]]),
+   props:()=>gBowl(0.8),
+   held:(p,L,R)=>`<rect x="${f1(R[0]-12)}" y="${f1(R[1]-3)}" width="26" height="8" rx="2" fill="var(--h2o)" opacity="${p>0.6?0.45:0.8}" stroke="var(--muted)" stroke-width="1.5"/>`,
+   inset:p=>`<path d="M30,100h124l-14,40h-96z" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><path d="M34,112h116l-10,28h-96z" fill="var(--h2o)" opacity=".4"/><rect x="62" y="120" width="60" height="9" rx="3" fill="var(--h2o)" opacity=".8" stroke="var(--muted)"/><text class="gz" x="92" y="168">10 min : membrane souple</text>`+`<g transform="translate(92,60) scale(.9)"><circle r="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><line y2="-16" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" transform="rotate(${f1(p*720)})"/></g>`},
+  {t:"Fixer la membrane sur l'entonnoir",fiche:"Fixer la membrane sur l'entonnoir (ou fermer le boyau).",
+   more:["La membrane doit être bien tendue et bien ligaturée : sinon le liquide fuit et l'expérience est faussée."],
+   hands:p=>[318,262,350+9*Math.cos(p*12.6),286+5*Math.sin(p*12.6)],
+   props:()=>gFunnel(0,0,true,true),held:null,
+   inset:p=>`<path d="M92,40L40,130H144Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M38,134Q92,${f1(142+4*Math.sin(p*12.6))} 146,134" fill="none" stroke="var(--h2o)" stroke-width="7" opacity=".8"/><path d="M44,126l96,0" stroke="var(--glc)" stroke-width="4" stroke-dasharray="4 3"/><text class="gz" x="92" y="168">membrane tendue + ligature</text>`},
+  {t:"Remplir avec la solution concentrée",fiche:"Remplir avec la solution concentrée (CuSO₄ à 2 %, ou glucose).",
+   more:["Le CuSO₄ colore la solution en bleu : on suivra ainsi sa sortie éventuelle dans l'eau extérieure.","Sulfate de cuivre : on ne le goûte jamais, on se lave les mains après manipulation."],
+   hands:(p,e)=>e?[318,262,lerp(352,236,ease(clamp(p/0.5))),lerp(205,172,ease(clamp(p/0.5)))]:[318,262,352,205],
+   props:p=>gFunnel(0,clamp(p/0.9),true,true),
+   held:(p,L,R,e)=>`<g transform="translate(${f1(R[0])},${f1(R[1])}) rotate(${e?-10:-50*clamp(p/0.25)})"><path d="M-8,0h16l6,22h-28z" fill="var(--cu)" opacity=".7" stroke="var(--ink)" stroke-width="2"/><rect x="-4" y="-8" width="8" height="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/></g>`+(!e&&p>0.25?`<line x1="338" y1="${f1(R[1]+8)}" x2="336" y2="214" stroke="var(--cu)" stroke-width="2.5" stroke-dasharray="3 3"/>`:''),
+   expr:(p,e)=>e&&p>0.5?'oops':'ok',
+   inset:(p,e)=>`<path d="M92,36L40,130H144Z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M${f1(92-52*clamp(p/0.9)*0.9)},${f1(130-94*clamp(p/0.9)*0.9)}H${f1(92+52*clamp(p/0.9)*0.9)}L144,130H40Z" fill="var(--cu)" opacity=".5" clip-path="url(#icl)"/><defs><clipPath id="icl"><path d="M92,36L40,130H144Z"/></clipPath></defs><text class="gz" x="92" y="156">CuSO₄ à 2 %</text>`+(e?`<text class="gz" x="92" y="176" style="fill:var(--bad);font-weight:700">⚠ vers la bouche</text>`:''),
+   err:{q:"Le personnage porte la solution vers sa bouche. Pourquoi est-ce une erreur ?",opts:["On ne goûte jamais les solutions de laboratoire","La solution est trop froide","Il doit utiliser sa main gauche"],a:0,fb:"La fiche l'impose : ne jamais goûter les solutions et se laver les mains. Le sulfate de cuivre est toxique."}},
+  {t:"Ajuster le tube, plonger dans l'eau distillée",fiche:"Ajuster le tube ; plonger l'entonnoir dans l'eau distillée.",
+   more:["Le tube capillaire gradué amplifie la montée du niveau : une petite variation de volume fait une grande variation de hauteur dans un tube fin."],
+   hands:p=>{const o=-46*(1-ease(p));return [318,262+o,344,190+o];},
+   props:p=>gBowl(0.8)+gFunnel(-46*(1-ease(p)),1,true,true)+gTube(-46*(1-ease(p)),150,190),held:null,
+   inset:p=>`<path d="M30,100h124l-14,50h-96z" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><path d="M34,112h116l-12,38h-92z" fill="var(--h2o)" opacity=".4"/><path d="M92,60L72,118H112Z" fill="var(--cu)" opacity=".55" stroke="var(--ink)" stroke-width="3"/><line x1="92" y1="30" x2="92" y2="60" stroke="var(--ink)" stroke-width="4"/><text class="gz" x="92" y="168">entonnoir dans l'eau distillée</text>`},
+  {t:"Repérer le niveau, relever toutes les 5 min",fiche:"Repérer le niveau à t = 0, puis le relever toutes les 5 min pendant 30 min ; tracer h = f(t).",
+   more:["Un témoin avec de l'eau pure dans le sac et dans le bécher doit montrer qu'il n'y a aucune montée."],
+   hands:p=>gk(p,[[0,282,262,352,175],[0.5,282,262,352,185],[1,282,262,352,175]]),
+   props:p=>gBowl(0.8)+gFunnel(0,1,true,true)+gTube(0,150,190-18*ease(p))+`<g transform="translate(278,250)"><circle r="15" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/><line y2="-11" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" transform="rotate(${f1(p*720)})"/></g>`,held:null,
+   inset:p=>`<line x1="70" y1="30" x2="70" y2="150" stroke="var(--ink)" stroke-width="4"/>${[0,1,2,3,4,5,6].map(i=>`<line x1="70" y1="${150-i*18}" x2="${i%2?80:86}" y2="${150-i*18}" stroke="var(--ink)" stroke-width="2"/>`).join('')}<line x1="62" y1="${f1(150-18*0.4-90*ease(p))}" x2="94" y2="${f1(150-18*0.4-90*ease(p))}" stroke="var(--cu)" stroke-width="3.5"/><text class="gz" x="128" y="70">t = 0, 5, 10</text><text class="gz" x="128" y="90">… 30 min</text><text class="gz" x="92" y="172">tracer h = f(t)</text>`}
+ ]},
+ pdt:{chip:'Pomme de terre, 2 cupules',pts:'Bac 2022 · 10 pts',steps:[
+  {t:"Couper en deux au couteau",fiche:"Couper la pomme de terre en 2 parties égales au couteau. Couteau dirigé vers l'extérieur.",
+   more:["Couper en 2 parties égales donne deux demi-pommes de terre comparables : l'une servira de montage 1, l'autre de montage 2."],
+   hands:(p,e)=>{const w=0.5+0.5*Math.sin(p*18);return [300,282,330+(e?-24:0),lerp(238,276,w*clamp(p/0.2))];},
+   props:p=>`<ellipse cx="330" cy="287" rx="44" ry="14" fill="#E8CF9C" stroke="var(--wall)" stroke-width="3"/>`,
+   held:(p,L,R,e)=>`<g transform="translate(${f1(R[0])},${f1(R[1])}) rotate(${e?90:-28})">${gKnife([0,0])}</g>`,
+   expr:(p,e)=>e?'oops':'ok',
+   inset:(p,e)=>`<ellipse cx="92" cy="96" rx="64" ry="38" fill="#E8CF9C" stroke="var(--wall)" stroke-width="3"/><line x1="92" y1="58" x2="92" y2="134" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 4"/><text class="gz" x="92" y="156">2 parties égales</text>`+(e?`<text class="gz" x="92" y="174" style="fill:var(--bad);font-weight:700">⚠ lame vers lui</text>`:''),
+   err:{q:"Le personnage coupe la pomme de terre. Qu'est-ce qui ne va pas ?",opts:["Le couteau est dirigé vers lui, pas vers l'extérieur","Il coupe en trois parties","Il n'a pas lavé le couteau"],a:0,fb:"La précaution de la fiche : couteau dirigé vers l'extérieur. Une lame dirigée vers soi peut blesser."}},
+  {t:"Creuser deux cupules",fiche:"Creuser deux cupules de taille et de profondeur voisines, sans percer le fond.",
+   more:["Des cupules voisines (même taille, même profondeur) rendent la comparaison honnête : une seule chose change entre elles, ce qu'on y met."],
+   hands:(p,e)=>[300,282,318+7*Math.cos(p*14),262+6*Math.sin(p*14)+(e?clamp((p-0.5)/0.5)*22:0)],
+   props:p=>gHalf(312,true)+gHalf(380,true)+gCav(312,0,false,false)+gCav(380,0,false,false),
+   held:(p,L,R)=>`<line x1="${f1(R[0])}" y1="${f1(R[1])}" x2="${f1(R[0]+4)}" y2="${f1(R[1]+30)}" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>`,
+   expr:(p,e)=>e&&p>0.7?'oops':'ok',
+   inset:(p,e)=>`<path d="M30,150V88Q30,60 92,60Q154,60 154,88V150Z" fill="#E8CF9C" stroke="var(--wall)" stroke-width="3"/><path d="M62,64H122V${e?150:128}Q122,${e?150:134} 92,${e?150:134}Q62,${e?150:134} 62,${e?150:128}Z" fill="var(--surface)" stroke="var(--wall)" stroke-width="2.5"/>`+(e?`<path d="M92,150q-3,10 0,20" stroke="var(--h2o)" stroke-width="4" fill="none"/><text class="gz" x="92" y="184" style="fill:var(--bad);font-weight:700">⚠ fond percé</text>`:`<text class="gz" x="92" y="168">le fond reste intact</text>`),
+   err:{q:"En creusant, le personnage a traversé le fond. Pourquoi est-ce une erreur ?",opts:["Le liquide fuirait : on creuse sans percer le fond","La cupule est trop petite","Il faut creuser trois cupules"],a:0,fb:"La fiche demande de creuser les deux cupules sans percer le fond : sinon le liquide s'échappe et on ne peut plus lire le niveau."}},
+  {t:"Cupule 1 : eau déminéralisée",fiche:"Cupule 1 : introduire, à la pipette ou à la seringue, un volume d'eau déminéralisée égal à celui de la cupule.",
+   more:["Partir d'un volume égal à celui de la cupule donne un niveau de départ net, facile à comparer ensuite."],
+   hands:p=>[300,282,320,238],
+   props:(p,e)=>gHalf(312,true)+gHalf(380,true)+gCav(312,e?1:clamp(p),false,e&&p>0.6)+gCav(380,0,false,false),
+   held:(p,L,R)=>`<g><rect x="${f1(R[0]-4)}" y="${f1(R[1]-4)}" width="8" height="34" rx="3" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><circle cx="${f1(R[0])}" cy="${f1(R[1]-9)}" r="6" fill="var(--muted)"/></g>`,
+   expr:(p,e)=>e&&p>0.6?'oops':'ok',
+   inset:(p,e)=>`<path d="M52,70H132V134Q132,148 92,148Q52,148 52,134Z" fill="var(--surface)" stroke="var(--wall)" stroke-width="3"/><path d="M54,${f1(148-70*(e?1:clamp(p)))}H130V134Q130,146 92,146Q54,146 54,134Z" fill="var(--h2o)" opacity=".5"/>`+(e?`<path d="M134,66q14,16 4,40" stroke="var(--h2o)" stroke-width="5" fill="none" opacity=".7"/><text class="gz" x="92" y="176" style="fill:var(--bad);font-weight:700">⚠ trop d'eau</text>`:`<text class="gz" x="92" y="172">volume = volume de la cupule</text>`),
+   err:{q:"L'eau déborde de la cupule 1. Qu'est-ce qui ne va pas ?",opts:["Le volume d'eau dépasse celui de la cupule","Il utilise de l'eau déminéralisée","Il remplit la cupule 1 et non la 2"],a:0,fb:"On introduit un volume d'eau égal à celui de la cupule, ni plus ni moins."}},
+  {t:"Cupule 2 : une pincée de sel",fiche:"Cupule 2 : une pincée de sel de cuisine.",
+   more:["Le sel de cuisine (NaCl) se dissout dans l'eau qui sort des cellules : le milieu devient hypertonique."],
+   hands:p=>[300,282,382,244],
+   props:p=>gHalf(312,true)+gHalf(380,true)+gCav(312,1,false,false)+gCav(380,0,p>0.6,false)+(()=>{let o='';for(let i=0;i<5;i++){const q=(p*2+i*0.2)%1;o+=`<rect x="${f1(378+i*2)}" y="${f1(252+q*28)}" width="3.5" height="3.5" fill="var(--ink)" opacity="${f1(1-q*0.6)}"/>`;}return o;})(),
+   held:null,
+   inset:p=>`<path d="M52,70H132V134Q132,148 92,148Q52,148 52,134Z" fill="var(--surface)" stroke="var(--wall)" stroke-width="3"/>`+[0,1,2,3,4,5,6].map(i=>`<rect x="${58+i*10}" y="${f1(126+rnd(i)*10)}" width="5" height="5" fill="var(--ink)"/>`).join('')+`<text class="gz" x="92" y="172">sel : milieu hypertonique</text>`}
+ ]}
+};
+const GERR=[['dut',2],['pdt',0],['pdt',1],['pdt',2]];
+let gScene='dut',gStep=0,gPlay=true,gT0=0,gMode='watch',gErr=0,gAns=false,gShuf=null,gShown='';
+const gCur=()=>gMode==='err'?GSCENES[GERR[gErr][0]].steps[GERR[gErr][1]]:GSCENES[gScene].steps[gStep];
+const gSc=()=>gMode==='err'?GSCENES[GERR[gErr][0]]:GSCENES[gScene];
+function gFill(){
+  const sc=gSc(),st=gCur(),i=gMode==='err'?GERR[gErr][1]:gStep;
+  $('#gScenes').hidden=gMode==='err';
+  $('#gSteps').innerHTML=gMode==='err'?GERR.map((e,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gErr}">Cas ${k+1}</button>`).join(''):sc.steps.map((s,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gStep}">${k+1} · ${s.t}</button>`).join('');
+  $$('#gScenes .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===gScene?'true':'false'));
+  $$('#gMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===gMode?'true':'false'));
+  const q=$('#gQ');
+  if(gMode==='err'){
+    $('#gName').textContent="Trouve l'erreur du personnage";$('#gSub').textContent=`${sc.chip} · ${sc.pts}`;
+    $('#gBul').innerHTML='<li>Regarde le geste et le gros plan.</li><li>Réponds à la question, puis regarde le bon geste.</li>';
+    $('#gKeep').innerHTML='<b>Astuce :</b> les erreurs de geste et de sécurité coûtent des points au Bac pratique.';
+    $('#gMore').hidden=true;
+    const er=st.err;
+    if(!gAns){gShuf=shuffle(er.opts.map((t,k)=>({t,ok:k===er.a})));}
+    q.hidden=false;
+    q.innerHTML=`<h3>Question</h3><p style="margin:0 0 8px">${er.q}</p><div class="gcase">${gShuf.map((o,k)=>`<button class="o${gAns?(o.ok?' right':''):''}" data-k="${k}"${gAns?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${gAns?' good':''}" id="gFb" style="min-height:0">${gAns?er.fb:''}</p>`;
+  }else{
+    $('#gName').textContent=st.t;$('#gSub').textContent=`${sc.chip} · ${sc.pts} · geste ${i+1} / ${sc.steps.length}`;
+    $('#gBul').innerHTML=`<li><b>Fiche :</b> ${st.fiche}</li>`;
+    $('#gKeep').innerHTML=`<b>Sécurité :</b> couteau dirigé vers l'extérieur, ne jamais goûter les solutions, se laver les mains.`;
+    $('#gMore').hidden=false;$('#gMoreT').innerHTML=moreHtml(st.more);
+    q.hidden=true;
+  }
+  gShown=gMode+gScene+gStep+gErr+gAns;
+}
+renderers.ges=function(Tm,dt){
+  if(gPlay&&!reduce)gT0+=dt*parseFloat($('#gSpeed').value);
+  if(gShown!==gMode+gScene+gStep+gErr+gAns)gFill();
+  const st=gCur(),sc=gSc();
+  const e=gMode==='err'&&!gAns;
+  const p=reduce?0.85:(gT0/4.5)%1;
+  const hs=st.hands(p,e);
+  const fg=gFigure([hs[0],hs[1]],[hs[2],hs[3]],st.expr?st.expr(p,e):'ok',Tm);
+  let s=`<rect x="4" y="4" width="632" height="432" rx="18" fill="var(--stage)"/><defs><clipPath id="gclip"><rect width="184" height="186"/></clipPath></defs>`;
+  s+=`<text class="zone" x="24" y="36">${sc.chip} · ${sc.pts}</text>`;
+  s+=`<line x1="24" y1="421" x2="440" y2="421" stroke="var(--line)" stroke-width="3"/>`;
+  s+=G_TABLE+st.props(p,e)+fg.svg+(st.held?st.held(p,fg.L,fg.R,e):'');
+  s+=gInset('Gros plan',st.inset(p,e));
+  $('#gSvg').innerHTML=s;
+};
+(function(){
+  $('#gScenes').innerHTML=Object.keys(GSCENES).map(k=>`<button class="chip" data-s="${k}" aria-pressed="false">${GSCENES[k].chip}</button>`).join('');
+  $('#gScenes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gScene=b.dataset.s;gStep=0;gT0=0;gFill();});
+  $('#gSteps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(gMode==='err'){gErr=+b.dataset.i;gAns=false;}else gStep=+b.dataset.i;gT0=0;gFill();});
+  $('#gMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gMode=b.dataset.m;gAns=false;gT0=0;gFill();});
+  $('#gPlay').addEventListener('click',()=>{gPlay=!gPlay;$('#gPlay span').textContent=gPlay?'Pause':'Lecture';});
+  $('#gPrev').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+GERR.length-1)%GERR.length;gAns=false;}else gStep=Math.max(0,gStep-1);gT0=0;gFill();});
+  $('#gNext').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+1)%GERR.length;gAns=false;}else gStep=Math.min(GSCENES[gScene].steps.length-1,gStep+1);gT0=0;gFill();});
+  $('#gQ').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||gAns)return;const o=gShuf[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$('#gFb');m.className='msg bad';m.textContent="Pas celui-là. Regarde encore le geste et le gros plan.";return;}
+    gAns=true;gT0=0;gFill();
+  });
+  gFill();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ dut:{chip:'Dutrochet (TP 3 · A)',steps:["Tremper la membrane 10 min dans l'eau distillée","Fixer la membrane sur l'entonnoir (ou fermer le boyau)","Remplir avec la solution concentrée et ajuster le tube","Plonger l'entonnoir dans l'eau distillée","Repérer le niveau à t = 0, puis le relever toutes les 5 min pendant 30 min"]},
+ sac:{chip:'Sac amidon + glucose',steps:["Remplir un sac avec de l'amidon et du glucose","Plonger le sac dans l'eau distillée","Attendre 30 min","Tester l'eau extérieure avec une bandelette glucose","Tester l'eau extérieure avec du lugol"]},
+ cup1:{chip:'Apprêter la pomme de terre (3 pts)',steps:["Laver la pomme de terre à l'eau propre","Éplucher, rincer","Couper en 2 parties égales au couteau","Couper la face inférieure de chaque partie pour qu'elle se pose horizontalement","Creuser deux cupules de taille et profondeur voisines, sans percer le fond"]},
+ cup2:{chip:'Protocole des cupules (7 pts)',steps:["Cupule 1 : introduire un volume d'eau déminéralisée égal à celui de la cupule","Cupule 2 : une pincée de sel de cuisine","Observer et noter le niveau dans chaque cupule au départ","Schéma à 10 min","Schéma et niveau au bout d'une heure"]}
+};
+let oSet='dut',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k==='dut'}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){
+      b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : le protocole est dans le bon ordre.';}
+      else{$('#omsg').className='msg';$('#omsg').textContent='Bien. Quel est le geste suivant ?';}
+    }else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : ce geste vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);
+  oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Quelle phrase définit l'osmose ?",o:["Mouvement passif de l'eau à travers une membrane semi-perméable, du milieu le moins concentré vers le plus concentré","Passage des petits solutés vers le milieu où ils sont le plus concentrés","Mouvement actif de l'eau, avec dépense d'énergie","Passage de l'eau vers le milieu le moins concentré"],a:0,e:"Osmose : l'eau passe vers le milieu le plus concentré en soluté, jusqu'à l'équilibre osmotique."},
+ {q:"Dans l'osmomètre de Dutrochet, pourquoi le niveau monte-t-il puis redescend-il ?",o:["Il monte par osmose ; il redescend car le CuSO₄ sort (dialyse), l'écart de concentration diminue et l'eau ressort","Il monte car le CuSO₄ attire l'eau avec lui ; il redescend par évaporation","Il monte par dialyse ; il redescend par osmose","Il monte puis redescend au hasard"],a:0,e:"Le CuSO₄ qui sort ne « traîne » pas l'eau : si le niveau redescend, c'est que ΔΠ a diminué et que l'eau ressort par osmose."},
+ {q:"Qu'observe-t-on avec l'osmomètre de Pfeiffer ?",o:["Le niveau monte jusqu'à une hauteur h stable ; pas de sucre à l'extérieur","Le niveau monte puis redescend ; l'eau extérieure bleuit","Le niveau reste stable ; le sucre sort","Le niveau descend"],a:0,e:"La membrane de ferrocyanure de cuivre laisse passer l'eau seule : osmose seule, et h est proportionnelle à la pression osmotique."},
+ {q:"Calcule Π pour du saccharose à 0,32 mol/L à 300 K (R = 0,082, i = 1).",o:["≈ 7,9 atm","≈ 0,8 atm","≈ 79 atm","≈ 3,9 atm"],a:0,e:"Π = R·n·i·T = 0,082 × 0,32 × 1 × 300 ≈ 7,9 atm."},
+ {q:"Une température de 27 °C s'écrit, dans la formule de van 't Hoff :",o:["300 K","27 K","246 K","273 K"],a:0,e:"T en kelvin = °C + 273 = 300 K."},
+ {q:"Dans P = R·T·n·C/M (Bac 2023), que représente n ?",o:["Le nombre de particules produites par mole (le i du cours)","La concentration molaire","La masse molaire","Le nombre de moles total"],a:0,e:"Même formule, lettres différentes : C/M est la molarité, n correspond au i du cours. Repère toujours la signification donnée par l'énoncé."},
+ {q:"Pomme de terre à deux cupules (eau déminéralisée / sel). Que deviennent les niveaux ?",o:["Il baisse dans la cupule à l'eau ; il augmente dans la cupule au sel","Il augmente dans la cupule à l'eau ; il baisse dans la cupule au sel","Il ne change dans aucune cupule","Il baisse dans les deux"],a:0,e:"Cupule 1 : l'eau entre dans les cellules. Cupule 2 : l'eau sort des cellules vers le milieu salé."},
+ {q:"Dans le TP 3 (sac amidon + glucose), pourquoi le lugol est-il négatif à l'extérieur ?",o:["L'amidon, grosse molécule, est retenu par la membrane","Le lugol est périmé","L'amidon a été détruit","L'amidon sort mais ne se voit pas"],a:0,e:"Les petits solutés passent par dialyse, pas les grosses molécules comme l'amidon."},
+ {q:"Quand la concentration d'une solution diluée double, que fait Π ?",o:["Elle double","Elle est divisée par deux","Elle ne change pas","Elle est multipliée par quatre"],a:0,e:"Π = R·n·i·T est proportionnelle à la concentration (solutions diluées). Π augmente aussi avec la température."},
+ {q:"Pourquoi toutes les cellules d'un échantillon ne se plasmolysent-elles pas en même temps ?",o:["Elles n'ont pas toutes la même pression osmotique","Certaines n'ont pas de membrane","Les solutions ne sont pas homogènes","Seules certaines cellules sont vivantes"],a:0,e:"Chaque cellule se plasmolyse quand la solution extérieure devient plus concentrée que son contenu. À 50 % de cellules plasmolysées, il y a équilibre osmotique."},
+ {q:"Quel exemple illustre la dialyse ?",o:["Le rein artificiel (hémodialyse)","Une hématie qui gonfle dans l'eau pure","Une cellule d'oignon plasmolysée","Une plante qui flétrit sur sol salé"],a:0,e:"En hémodialyse, les petits déchets dissous (urée, ions) traversent vers le dialysat ; les protéines sont retenues."},
+ {q:"Le lactulose (laxatif osmotique) n'est pas absorbé. Pourquoi fait-il entrer l'eau dans l'intestin ?",o:["Il reste dans l'intestin et le rend hypertonique : l'eau y entre par osmose","Il attire l'eau avec lui à travers la paroi","Il détruit les cellules de l'intestin","Il est dialysé vers le sang"],a:0,e:"Un soluté qui reste dans le milieu le rend plus concentré : l'eau vient vers lui."},
+ {q:"Quel est le mot-clé de l'astuce mémo de la fiche pour la dialyse ?",o:["Les petits Déchets dissous (urée, ions)","L'Eau","Les grosses protéines","Le sel"],a:0,e:"Osmose = l'Eau. Dialyse = les petits Déchets dissous."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){
+    const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises l'osmose et la dialyse.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets Observer et Osmose ou dialyse, puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;
+  }
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+  if(id==='pi')gpDraw();
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();oFill(0);oRender(0);
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":2,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

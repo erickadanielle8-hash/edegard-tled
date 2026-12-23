@@ -1,0 +1,993 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Pedigree</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+.tcH{text-align:center;font-size:1rem;padding:4px;color:var(--muted);line-height:1.2}
+.tcH small{font-size:.72rem}
+.tcC{text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface);line-height:1.25}
+.tcC small{font-size:.75rem;color:var(--muted)}
+.sdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--muted)}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence V · Séance 21</p>
+      <h1>Notion d'arbre généalogique ou pedigree</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-sym" aria-selected="true" data-tab="sym">Symboles</button>
+      <button class="tab" role="tab" id="t-lec" aria-selected="false" data-tab="lec">Lire un pedigree</button>
+      <button class="tab" role="tab" id="t-con" aria-selected="false" data-tab="con">Construire</button>
+      <button class="tab" role="tab" id="t-por" aria-selected="false" data-tab="por">Porteur ou conductrice</button>
+      <button class="tab" role="tab" id="t-tp9" aria-selected="false" data-tab="tp9">Maquette (TP 9)</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+      </div>
+  </header>
+
+  <section id="sym" role="tabpanel" aria-labelledby="t-sym">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="syS" role="group" aria-label="Sexe"></div>
+        <div class="chips k" id="syH" role="group" aria-label="Santé" style="margin-top:6px"></div>
+        <div class="chips k" id="syD" role="group" aria-label="État" style="margin-top:6px"></div>
+        <div class="chips k" id="syP" role="group" aria-label="Propositus" style="margin-top:6px"></div>
+        <div class="stagebox"><svg id="sySvg" viewBox="0 0 640 300" role="img" aria-label="Symbole de pedigree"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="syName"></h2><p class="sub" id="sySub"></p><ul id="syBul"></ul>
+          <div class="retenir" id="syKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="syMoreT"></div></details>
+        </div>
+        <div class="card pad" id="syQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="obs" style="margin-top:14px">
+      <div class="card pad" id="syG"></div>
+      <div class="card pad"><h2>Les autres signes</h2><div class="stagebox"><svg id="syLeg" viewBox="0 0 640 290" role="img" aria-label="Union, enfants, jumeaux, numérotation"></svg></div></div>
+    </div>
+  </section>
+
+  <section id="lec" role="tabpanel" aria-labelledby="t-lec" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="lcSvg" viewBox="0 0 640 400" role="img" aria-label="Pedigree de trois générations"></svg></div>
+        <div class="ctrls"><div class="chips" id="lcChips" role="group" aria-label="Étape"></div>
+          <div class="row"><button class="btn" id="lcReplay">Recommencer</button><button class="btn primary" id="lcNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="lcName"></h2><p class="sub" id="lcSub"></p><ul id="lcBul"></ul>
+          <div class="retenir" id="lcKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="lcMoreT"></div></details>
+        </div>
+        <div class="card pad" id="lcQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Décrire d'abord, interpréter ensuite</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th>Étape</th><th>Je fais</th><th>Exemple de réponse</th></tr></thead><tbody>
+        <tr><th>① générations</th><td>compter les générations</td><td>« 3 générations »</td></tr>
+        <tr><th>② propositus</th><td>repérer l'individu de départ</td><td>« III-2, fléché »</td></tr>
+        <tr><th>③ atteints</th><td>combien ? quel sexe ? quelles générations ?</td><td>« 2 garçons, 1 fille ; générations II et III »</td></tr>
+        <tr><th>④ parents sains</th><td>repérer les parents sains qui ont un enfant atteint</td><td>« I-1 et I-2 : porteurs probables »</td></tr>
+        <tr><th>⑤ hypothèse</th><td>dominant ou récessif ? autosomique ou gonosomique ?</td><td>à écrire après les étapes 1 à 4</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="con" role="tabpanel" aria-labelledby="t-con" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="cnSvg" viewBox="0 0 640 360" role="img" aria-label="Pedigree de la famille Ebong"></svg></div>
+        <div class="ctrls"><p class="lead" style="margin:0" id="cnCount"></p>
+          <div class="chips" id="cnWho" role="group" aria-label="Individu"></div>
+          <div class="chips" id="cnSym" role="group" aria-label="Symbole"></div>
+          <div class="row"><button class="btn" id="cnReset">Recommencer</button><button class="btn primary" id="cnGen" hidden>Afficher les génotypes</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card pad"><h2>Famille de M. Ebong · maladie « m »</h2>
+          <p class="lead"><b>I</b> : les parents de M. Ebong, sains.<br><b>II</b> : Philippe (garçon), malade, frère de M. Ebong ; M. Ebong, sain, uni à son épouse saine ; 2 sœurs saines.<br><b>III</b> : enfants de M. Ebong : Adèle (fille), Paul (garçon), Anne (fille), sains ; Joseph (garçon), malade.</p>
+          <p class="msg" id="cnMsg" aria-live="polite"></p><span id="cnDone" hidden></span></div>
+        <div class="card pad" style="padding:14px"><h3>À retenir</h3><p class="lead" style="margin:0">Deux parents sains qui ont un enfant malade : la maladie est <b>récessive</b>. Joseph : m//m. M. Ebong : M//m (sain, mais père d'un fils malade).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="por" role="tabpanel" aria-labelledby="t-por" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="poT" role="group" aria-label="Type de gène"></div>
+        <div class="chips k" id="poS" role="group" aria-label="Sexe" style="margin-top:6px"></div>
+        <div class="stagebox"><svg id="poSvg" viewBox="0 0 640 360" role="img" aria-label="Porteur sain ou conductrice"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="poName"></h2><p class="sub" id="poSub"></p><ul id="poBul"></ul>
+          <div class="retenir" id="poKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="poMoreT"></div></details>
+        </div>
+        <div class="card pad" id="poQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Porteur sain ou conductrice ?</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th><th>Porteur sain</th><th>Conductrice</th></tr></thead><tbody>
+        <tr><th>Gène</th><td>autosomique récessif</td><td>récessif porté par X</td></tr>
+        <tr><th>Qui</th><td>homme ou femme hétérozygote A//a</td><td>femme hétérozygote X<sup>N</sup>X<sup>d</sup></td></tr>
+        <tr><th>Atteint ?</th><td>non</td><td>non (elle transmet l'allèle à ses fils ou à ses filles)</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="tp9" role="tabpanel" aria-labelledby="t-tp9" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="tpSc" role="group" aria-label="Planche"></div>
+        <div class="stagebox"><svg id="tpSvg" viewBox="0 0 640 430" role="img" aria-label="Planche de chromosomes en vrac et feuille de classement"></svg></div>
+        <div class="ctrls"><p class="lead" style="margin:0" id="tpProg"></p>
+          <div class="chips" id="tpDiag" role="group" aria-label="Formule" hidden></div>
+          <div class="row"><button class="btn" id="tpHint">Indice</button><button class="btn" id="tpReset">Recommencer</button><button class="btn primary" id="tpClass">Classer le reste</button><button class="btn primary" id="tpCount" hidden>Compter</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card pad"><h2>TP 9 : reconstituer un caryotype</h2>
+          <p class="lead">Version virtuelle. Matériel réel : planche photocopiée de chromosomes en vrac, ciseaux, feuille de classement (groupes A à G + ligne des chromosomes sexuels), colle, règle, crayon.</p>
+          <ol style="margin:8px 0 8px 18px;padding:0;line-height:1.5"><li>Découper chaque chromosome, trier par taille.</li><li>Repérer la position du centromère.</li><li><b>Former les paires : touche deux chromosomes qui vont ensemble.</b></li><li>Classer les 22 paires, isoler la paire sexuelle.</li><li>Compter : 46 normal, 47 trisomie, 45 monosomie.</li><li>Identifier l'anomalie et écrire la formule.</li></ol>
+          <p class="msg" id="tpMsg" aria-live="polite"></p></div>
+        <div class="card pad" style="padding:14px"><h3>Complément Bac (pratique 2024, 5 points)</h3><p class="lead" style="margin:0">Classer chaque chromosome (taille, position du centromère, bandes), coller par paires sur une feuille A4 en écrivant le numéro de chaque chromosome (a1 à a47), puis localiser (numéro de la paire) et nommer l'anomalie (une paire à 3 chromosomes = trisomie).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés. La famille Ebong et les 5 étapes de lecture viennent de la fiche 21/77 ; le pedigree de lecture est un exemple construit pour illustrer ces étapes. Les chromosomes du TP virtuel sont illustratifs (tailles et bandes inventées) et ne remplacent pas le TP 9 réel (ciseaux, colle). Les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='sym';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+/* ================= SYMBOLES DE PEDIGREE ================= */
+const SZ=13;
+function sy(cx,cy,sex,st,o){o=o||{};
+  const fill=st==='a'?'var(--ink)':'var(--surface)';
+  let s=sex==='M'?`<rect x="${f1(cx-SZ)}" y="${f1(cy-SZ)}" width="${2*SZ}" height="${2*SZ}" fill="${fill}" stroke="var(--ink)" stroke-width="2.2"/>`:`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${SZ+1}" fill="${fill}" stroke="var(--ink)" stroke-width="2.2"/>`;
+  if(st==='p')s+=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="4.5" fill="var(--ink)"/>`;
+  if(o.dead)s+=`<line x1="${f1(cx-SZ-5)}" y1="${f1(cy+SZ+5)}" x2="${f1(cx+SZ+5)}" y2="${f1(cy-SZ-5)}" stroke="var(--ink)" stroke-width="2.2"/>`;
+  if(o.ring)s+=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${SZ+9}" fill="none" stroke="${o.ring}" stroke-width="3" stroke-dasharray="5 3"/>`;
+  return s;
+}
+function arrowP(cx,cy){const x1=cx-40,y1=cy+34,x2=cx-SZ-5,y2=cy+SZ+5;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--accent)" stroke-width="3"/><polygon points="${x2},${y2} ${x2-9},${y2+2} ${x2-2},${y2+9}" fill="var(--accent)"/><text x="${x1-2}" y="${y1+14}" text-anchor="middle" style="font:800 11px var(--body);fill:var(--accent)">propositus</text>`;}
+function pedLines(P,ID){let s='';const L=(x1,y1,x2,y2,w)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="var(--ink)" stroke-width="${w||2}"/>`;
+  P.cp.forEach(c=>{const a=ID[c[0]],b=ID[c[1]];s+=L(a.x+SZ+1,a.y,b.x-SZ-1,b.y);});
+  P.ch.forEach(c=>{const a=ID[c.p[0]],b=ID[c.p[1]],mx=(a.x+b.x)/2,ky=ID[c.k[0]].y,yb=a.y+(ky-a.y)/2+4;
+    const xs=c.k.map(i=>ID[i].x).concat([mx]);s+=L(mx,a.y,mx,yb)+L(Math.min(...xs),yb,Math.max(...xs),yb);
+    c.k.forEach(i=>{s+=L(ID[i].x,yb,ID[i].x,ky-SZ-2);});});
+  return s;}
+const gtS=t=>t.replace(/\^(\w)/g,'<tspan dy="-5" style="font-size:.72em">$1</tspan><tspan dy="5"></tspan>');
+/* ----- onglet symboles ----- */
+const SY={s:'M',h:'h',d:false,p:false};
+function sySvg(){
+  let s=`<rect width="640" height="300" fill="var(--stage)"/>`;
+  s+=`<g transform="translate(220,120) scale(3.6)">${sy(0,0,SY.s,SY.h,{dead:SY.d})}</g>`;
+  if(SY.p)s+=`<line x1="120" y1="215" x2="168" y2="172" stroke="var(--accent)" stroke-width="4"/><polygon points="172,168 156,170 170,184" fill="var(--accent)"/><text x="112" y="234" text-anchor="middle" style="font:800 13px var(--body);fill:var(--accent)">propositus</text>`;
+  s+=`<text x="320" y="282" text-anchor="middle" style="font:800 15px var(--body);fill:var(--ink)">${syDesc()}</text>`;
+  const T2=(y,t)=>`<text x="470" y="${y+4}" style="font:700 12px var(--body);fill:var(--muted)">${t}</text>`;
+  s+=sy(400,60,'M','h')+sy(432,60,'F','h')+T2(60,'')+`<text x="470" y="64" style="font:700 12px var(--body);fill:var(--muted)">forme = sexe</text>`;
+  s+=sy(400,120,'F','h')+sy(432,120,'F','a')+`<text x="470" y="124" style="font:700 12px var(--body);fill:var(--muted)">fond = santé</text>`;
+  s+=sy(416,180,'M','p')+`<text x="470" y="184" style="font:700 12px var(--body);fill:var(--muted)">point = porteur</text>`;
+  return s;
+}
+function syDesc(){return (SY.s==='M'?'Homme':'Femme')+' '+(SY.h==='h'?(SY.s==='M'?'sain':'saine'):SY.h==='a'?(SY.s==='M'?'atteint':'atteinte'):(SY.s==='M'?'porteur sain':'porteuse saine'))+(SY.d?(SY.s==='M'?', décédé':', décédée'):'')+(SY.p?' · propositus':'');}
+function syFill(){
+  const o={n:syDesc(),sub:'Forme = sexe · fond = santé · point au centre = porteur',keep:'<b>Astuce mémo :</b> Forme = Sexe · Fond = Santé · point au centre = porteur.',more:['Le point au centre (ou symbole à moitié noirci) désigne un hétérozygote non atteint : un porteur sain.','Convention : le symbole barré indique une personne décédée.']};
+  fillInfo('sy',o,['Carré = homme, cercle = femme : la forme donne le sexe.','Vide = sain, plein = atteint : le fond donne la santé.','Point au centre (ou moitié noircie) = porteur sain (hétérozygote).','Barré = décédé · flèche = propositus (individu par lequel l\'enquête commence).']);
+  $('#sySvg').innerHTML=sySvg();
+  [['#syS',SY.s],['#syH',SY.h],['#syD',SY.d?'1':'0'],['#syP',SY.p?'1':'0']].forEach(a=>$$(a[0]+' .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===a[1]?'true':'false')));
+}
+function syLeg(){
+  const ID={a:{x:70,y:50},b:{x:130,y:50}};let s=`<rect width="640" height="290" fill="var(--stage)"/>`;
+  const cap=(x,y,t)=>{const p=t.split(' : ');return `<text x="${x}" y="${y-8}" text-anchor="middle" style="font:700 11px var(--body);fill:var(--muted)">${p.length>1?p[0]+' :<tspan x="'+x+'" dy="15">'+p.slice(1).join(' : ')+'</tspan>':t}</text>`;};
+  // union
+  s+=sy(70,50,'M','h')+sy(130,50,'F','h')+`<line x1="84" y1="50" x2="115" y2="50" stroke="var(--ink)" stroke-width="2"/>`+cap(100,98,'union');
+  // consanguinité
+  s+=sy(250,50,'M','h')+sy(310,50,'F','h')+`<line x1="264" y1="47" x2="295" y2="47" stroke="var(--ink)" stroke-width="2"/><line x1="264" y1="53" x2="295" y2="53" stroke="var(--ink)" stroke-width="2"/>`+cap(280,98,'double trait : apparentés');
+  // enfants
+  const P={cp:[['a','b']],ch:[{p:['a','b'],k:['c','d','e']}]};const I2={a:{x:450,y:32},b:{x:510,y:32},c:{x:440,y:92},d:{x:480,y:92},e:{x:520,y:92}};
+  s+=pedLines(P,I2)+sy(450,32,'M','h')+sy(510,32,'F','h')+sy(440,92,'F','h')+sy(480,92,'M','h')+sy(520,92,'F','h')+cap(480,128,'enfants : du plus âgé au plus jeune, de gauche à droite');
+  // jumeaux
+  s+=`<line x1="70" y1="170" x2="50" y2="206" stroke="var(--ink)" stroke-width="2"/><line x1="70" y1="170" x2="90" y2="206" stroke="var(--ink)" stroke-width="2"/>`+sy(50,222,'M','h')+sy(90,222,'M','h')+cap(70,274,'jumeaux : 2 traits, même point');
+  // fausse couche
+  s+=`<line x1="210" y1="170" x2="210" y2="214" stroke="var(--ink)" stroke-width="2"/><circle cx="210" cy="226" r="6" fill="var(--ink)"/>`+cap(210,274,'fausse couche : petit symbole plein');
+  // décédé
+  s+=sy(350,222,'M','h',{dead:true})+cap(350,274,'décédé : symbole barré');
+  // numérotation
+  s+=`<g style="font:800 12px var(--body);fill:var(--accent)"><text x="470" y="190">I</text><text x="470" y="226">II</text></g>`+sy(520,184,'M','h')+sy(580,184,'F','h')+sy(500,226,'F','h')+sy(540,226,'M','h')+`<g style="font:700 10px var(--body);fill:var(--muted)"><text x="520" y="204" text-anchor="middle">I-1</text><text x="580" y="204" text-anchor="middle">I-2</text><text x="500" y="246" text-anchor="middle">II-1</text><text x="540" y="246" text-anchor="middle">II-2</text></g>`+cap(545,274,'numérotation : I, II… puis 1, 2…');
+  return s;
+}
+(function(){
+  const mk=(id,arr)=>{$(id).innerHTML=arr.map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');};
+  mk('#syS',[['M','Homme (carré)'],['F','Femme (cercle)']]);mk('#syH',[['h','Sain'],['a','Atteint'],['p','Porteur sain']]);mk('#syD',[['0','Vivant'],['1','Décédé']]);mk('#syP',[['0','Sans flèche'],['1','Propositus']]);
+  $('#syS').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SY.s=b.dataset.k;syFill();});
+  $('#syH').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SY.h=b.dataset.k;syFill();});
+  $('#syD').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SY.d=b.dataset.k==='1';syFill();});
+  $('#syP').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SY.p=b.dataset.k==='1';syFill();});
+  $('#syLeg').innerHTML=syLeg();
+  mcq('#syQ',{q:'Prédis : que signifie un carré plein dans un pedigree ?',o:['Un homme atteint','Une femme atteinte','Un homme sain','Un homme porteur sain'],a:0,fb:'La forme donne le sexe (carré = homme) et le fond la santé (plein = atteint).'},()=>{SY.s='M';SY.h='a';syFill();});
+  // jeu : lis le symbole
+  const G={n:0,ok:0,cur:null,ans:false};
+  function gNew(){const s=Math.random()<.5?'M':'F',h=['h','a','p'][Math.floor(Math.random()*3)],d=Math.random()<.25;G.cur={s,h,d};G.ans=false;
+    const txt=(s,h,d)=>(s==='M'?'Homme':'Femme')+' '+(h==='h'?'sain'+(s==='F'?'e':''):h==='a'?'atteint'+(s==='F'?'e':''):'porteur sain'.replace('porteur',s==='F'?'porteuse':'porteur').replace('sain',s==='F'?'saine':'sain'))+(d?', décédé'+(s==='F'?'e':''):'');
+    G.txt=txt;const right=txt(s,h,d);const opts=new Set([right]);
+    while(opts.size<4){opts.add(txt(Math.random()<.5?'M':'F',['h','a','p'][Math.floor(Math.random()*3)],Math.random()<.25));}
+    G.opts=shuffle([...opts]);G.right=right;
+    $('#syG').innerHTML=`<h3>Lis ce symbole · ${G.ok} / ${G.n}</h3><svg viewBox="0 0 120 90" style="width:100%;max-width:200px;display:block;margin:0 auto" role="img" aria-label="Symbole à lire"><rect width="120" height="90" rx="10" fill="var(--stage)"/><g transform="translate(60,45) scale(1.9)">${sy(0,0,s,h,{dead:d})}</g></svg><div class="gcase" style="margin-top:8px">${G.opts.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><p class="msg" id="syGm" aria-live="polite" style="min-height:0"></p><div class="row" style="margin-top:8px"><button class="btn primary" id="syGn" hidden>Symbole suivant</button></div>`;}
+  $('#syG').addEventListener('click',e=>{const b=e.target.closest('.o');if(b&&!G.ans){G.ans=true;G.n++;const ok=G.opts[+b.dataset.i]===G.right;if(ok)G.ok++;
+      $$('#syG .o').forEach(x=>{x.disabled=true;if(G.opts[+x.dataset.i]===G.right)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+      const m=$('#syGm');m.className='msg '+(ok?'good':'bad');m.textContent=ok?'Oui.':'Pas tout à fait : '+G.right+'.';$('#syGn').hidden=false;
+      $('#syG h3').textContent=`Lis ce symbole · ${G.ok} / ${G.n}`;return;}
+    if(e.target.closest('#syGn')){gNew();}});
+  gNew();syFill();
+})();
+/* ================= LIRE UN PEDIGREE ================= */
+const LP=[
+ {id:'I-1',x:230,y:70,sex:'M',st:'h'},{id:'I-2',x:330,y:70,sex:'F',st:'h'},
+ {id:'II-1',x:130,y:180,sex:'M',st:'a'},{id:'II-2',x:230,y:180,sex:'F',st:'h'},{id:'II-3',x:330,y:180,sex:'M',st:'h'},{id:'II-4',x:410,y:180,sex:'F',st:'h'},
+ {id:'III-1',x:300,y:290,sex:'F',st:'h'},{id:'III-2',x:370,y:290,sex:'M',st:'a'},{id:'III-3',x:440,y:290,sex:'F',st:'a'}
+];
+const LID={};LP.forEach(p=>LID[p.id]=p);
+const LPD={cp:[['I-1','I-2'],['II-3','II-4']],ch:[{p:['I-1','I-2'],k:['II-1','II-2','II-3']},{p:['II-3','II-4'],k:['III-1','III-2','III-3']}]};
+const LC={k:0,t0:0};
+const lcAff=LP.filter(p=>p.st==='a');
+const lcGar=lcAff.filter(p=>p.sex==='M').length,lcFil=lcAff.length-lcGar;
+const lcGens=[...new Set(lcAff.map(p=>p.id.split('-')[0]))];
+const lcPar=LPD.ch.filter(c=>LID[c.p[0]].st==='h'&&LID[c.p[1]].st==='h'&&c.k.some(i=>LID[i].st==='a')).map(c=>c.p);
+function lcDraw(Tm){
+  const k=LC.k,e=ease(clamp((Tm-LC.t0)/1.2));
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  s+=pedLines(LPD,LID);
+  const T2=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+  LP.forEach(p=>{let ring=null;
+    if(k>=2&&p.st==='a')ring='var(--accent)';
+    if(k>=3&&lcPar.some(c=>c.indexOf(p.id)>=0))ring='var(--o2)';
+    s+=sy(p.x,p.y,p.sex,p.st,{ring});
+    s+=`<text x="${p.x}" y="${p.y+SZ+23}" text-anchor="middle" style="font:700 10.5px var(--body);fill:var(--muted)">${p.id}</text>`;});
+  if(k>=0){[['I',70],['II',180],['III',290]].forEach((g,i)=>{const op=k===0?(i<Math.ceil(e*3)?1:0):1;s+=`<g opacity="${op}"><rect x="22" y="${g[1]-17}" width="44" height="34" rx="8" fill="var(--accent)" opacity=".15"/><text x="44" y="${g[1]+6}" text-anchor="middle" style="font:800 17px var(--body);fill:var(--accent)">${g[0]}</text></g>`;});}
+  if(k>=1){s+=`<g opacity="${k===1?f1(e):1}"><line x1="${370-46}" y1="${290+40}" x2="${370-SZ-6}" y2="${290+SZ+6}" stroke="var(--accent)" stroke-width="3.5"/><polygon points="${370-SZ-4},${290+SZ+4} ${370-SZ-13},${290+SZ+7} ${370-SZ-6},${290+SZ+14}" fill="var(--accent)"/><text x="${370-48}" y="${290+54}" text-anchor="middle" style="font:800 12px var(--body);fill:var(--accent)">propositus</text></g>`;}
+  const cap=['3 générations (I, II, III)','Propositus : III-2, fléché',`Atteints : ${lcGar} garçons, ${lcFil} fille ; générations ${lcGens.join(' et ')}`,'Parents sains avec enfant atteint : I-1 et I-2 ; II-3 et II-4 (porteurs probables)','Hypothèse à écrire après les étapes ① à ④ : maladie récessive ?'];
+  s+=T2(320,388,cap[k],k===4?'var(--bad)':'var(--ink)',12.5);
+  if(k>=2)s+=`<g style="font:700 11px var(--body)"><circle cx="470" cy="82" r="6" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="3 2"/><text x="482" y="86" style="fill:var(--muted)">atteint</text><circle cx="470" cy="106" r="6" fill="none" stroke="var(--o2)" stroke-width="3" stroke-dasharray="3 2" opacity="${k>=3?1:0}"/><text x="482" y="110" style="fill:var(--muted);opacity:${k>=3?1:0}">parents sains, enfant atteint</text></g>`;
+  return s;
+}
+const LCI=[
+ {n:'① Compter les générations',sub:'Les générations se lisent en chiffres romains',b:['On compte les niveaux du pedigree : I, II, III.','Réponse type : « 3 générations ».'],keep:'<b>Étape ① :</b> compter les générations.',more:['Les ancêtres sont en haut, les descendants en bas : le pedigree est un arbre « à l\'envers ».']},
+ {n:'② Repérer le propositus',sub:'L\'individu par lequel l\'enquête commence',b:['Le propositus est signalé par une flèche.','Réponse type : « III-2, fléché ».'],keep:'<b>Étape ② :</b> repérer le propositus (individu de départ de l\'enquête).',more:['Souvent, c\'est la personne malade qui a consulté et dont l\'histoire familiale est reconstituée.']},
+ {n:'③ Compter les atteints',sub:'Combien ? Quel sexe ? Quelles générations ?',b:[`Les symboles pleins sont les atteints : ${lcAff.length}.`,`Réponse type : « ${lcGar} garçons, ${lcFil} fille ; générations ${lcGens.join(' et ')} ».`],keep:'<b>Étape ③ :</b> la forme donne le sexe, le fond la santé.',more:['On décrit seulement ce que l\'on voit : pas encore d\'hypothèse.']},
+ {n:'④ Parents sains, enfant atteint',sub:'Repérer les couples sains qui ont un enfant atteint',b:['I-1 et I-2, tous deux sains, ont un enfant atteint (II-1).','II-3 et II-4, tous deux sains, ont deux enfants atteints (III-2 et III-3).','Réponse type : « I-1 et I-2 : porteurs probables ».'],keep:'<b>Étape ④ :</b> des parents sains avec un enfant atteint sont des porteurs probables.',more:['« Parents sains » ne veut pas dire « aucun risque » : ils peuvent être porteurs.']},
+ {n:'⑤ Formuler l\'hypothèse',sub:'La description précède toujours l\'interprétation',b:['Deux parents sains qui ont un enfant atteint : la maladie est probablement <b>récessive</b>.','Reste à discuter : autosomique ou gonosomique ?','Un pedigree ne prouve jamais à lui seul un mode de transmission : c\'est une hypothèse.'],keep:'<b>Étape ⑤ :</b> écrire l\'hypothèse seulement après les étapes ① à ④.',more:['Ici, la fille atteinte III-3 a un père sain (II-3) : cet argument va contre une transmission récessive liée à X, car une fille atteinte devrait avoir un père atteint. C\'est le type de raisonnement des séances suivantes.']}
+];
+function lcFill(){const o=LCI[LC.k];fillInfo('lc',o,o.b);$$('#lcChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===LC.k?'true':'false'));}
+renderers.lec=function(Tm){$('#lcSvg').innerHTML=lcDraw(Tm);};
+(function(){
+  $('#lcChips').innerHTML=['① Générations','② Propositus','③ Atteints','④ Parents sains','⑤ Hypothèse'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#lcChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LC.k=+b.dataset.k;LC.t0=T;lcFill();});
+  $('#lcNext').addEventListener('click',()=>{LC.k=(LC.k+1)%5;LC.t0=T;lcFill();});
+  $('#lcReplay').addEventListener('click',()=>{LC.k=0;LC.t0=T;lcFill();});
+  mcq('#lcQ',{q:'Prédis : deux parents sains ont un enfant atteint. Que peut-on dire ?',o:['La maladie est récessive : les parents sont probablement porteurs','La maladie est dominante','Il n\'y a aucun risque pour les autres enfants','L\'enfant n\'a pas les gènes de ses parents'],a:0,fb:'Deux parents sains qui ont un enfant malade : la maladie est récessive. Les parents sont porteurs probables.'},()=>{LC.k=3;LC.t0=T;lcFill();});
+  lcFill();
+})();
+/* ================= CONSTRUIRE UN PEDIGREE (famille Ebong) ================= */
+const CNI=[
+ {id:'p',nm:'Père de M. Ebong',lab:'I-1',x:230,y:60,sex:'M',st:'h'},{id:'m',nm:'Mère de M. Ebong',lab:'I-2',x:330,y:60,sex:'F',st:'h'},
+ {id:'ph',nm:'Philippe',lab:'II-1',x:110,y:170,sex:'M',st:'a'},{id:'s1',nm:'1ʳᵉ sœur',lab:'II-2',x:190,y:170,sex:'F',st:'h'},{id:'s2',nm:'2ᵉ sœur',lab:'II-3',x:270,y:170,sex:'F',st:'h'},
+ {id:'eb',nm:'M. Ebong',lab:'II-4',x:350,y:170,sex:'M',st:'h'},{id:'ep',nm:'Épouse de M. Ebong',lab:'II-5',x:430,y:170,sex:'F',st:'h'},
+ {id:'ad',nm:'Adèle',lab:'III-1',x:290,y:280,sex:'F',st:'h'},{id:'pa',nm:'Paul',lab:'III-2',x:350,y:280,sex:'M',st:'h'},{id:'an',nm:'Anne',lab:'III-3',x:410,y:280,sex:'F',st:'h'},{id:'jo',nm:'Joseph',lab:'III-4',x:470,y:280,sex:'M',st:'a'}
+];
+const CID={};CNI.forEach(p=>CID[p.id]=p);
+const CNP={cp:[['p','m'],['eb','ep']],ch:[{p:['p','m'],k:['ph','s1','s2','eb']},{p:['eb','ep'],k:['ad','pa','an','jo']}]};
+const CNG={eb:'M//m',jo:'m//m',ph:'m//m',ep:'M//m',p:'M//m',m:'M//m'};
+const CN={who:null,pl:{},gen:false};
+function cnDraw(){
+  let s=`<rect width="640" height="360" fill="var(--stage)"/>`+pedLines(CNP,CID);
+  CNI.forEach(p=>{const pl=CN.pl[p.id],sel=CN.who===p.id;
+    if(pl){s+=sy(p.x,p.y,p.sex,p.st);s+=`<text x="${p.x}" y="${p.y+SZ+16}" text-anchor="middle" style="font:700 10.5px var(--body);fill:var(--muted)">${p.lab}</text>`;
+      s+=`<text x="${p.x}" y="${p.y-SZ-6}" text-anchor="middle" style="font:700 10px var(--body);fill:var(--ink)">${p.nm.replace('Père de M. Ebong','père').replace('Mère de M. Ebong','mère').replace('Épouse de M. Ebong','épouse').replace('1ʳᵉ sœur','sœur').replace('2ᵉ sœur','sœur')}</text>`;
+      if(CN.gen){const g=CNG[p.id]||(p.st==='h'?'M//?':'');s+=`<text x="${p.x}" y="${p.y+SZ+30}" text-anchor="middle" style="font:800 11px var(--body);fill:${g==='m//m'?'var(--bad)':'var(--accent)'}">${g}</text>`;}}
+    else s+=`<g><circle cx="${p.x}" cy="${p.y}" r="${SZ+1}" fill="none" stroke="${sel?'var(--accent)':'var(--muted)'}" stroke-width="${sel?3:1.5}" stroke-dasharray="4 4"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" style="font:700 11px var(--body);fill:var(--muted)">?</text></g>`;});
+  [['I',60],['II',170],['III',280]].forEach(g=>{s+=`<text x="36" y="${g[1]+6}" text-anchor="middle" style="font:800 16px var(--body);fill:var(--accent)">${g[0]}</text>`;});
+  return s;
+}
+const SYB={Msh:['M','h','Homme sain'],Fsh:['F','h','Femme saine'],Msa:['M','a','Homme malade'],Fsa:['F','a','Femme malade']};
+function cnFill(){
+  $('#cnSvg').innerHTML=cnDraw();
+  $('#cnWho').innerHTML=CNI.map(p=>`<button class="chip" data-k="${p.id}" aria-pressed="${CN.who===p.id}" style="${CN.pl[p.id]?'opacity:.5':''}">${CN.pl[p.id]?'✓ ':''}${p.nm}</button>`).join('');
+  const n=Object.keys(CN.pl).length;$('#cnCount').textContent=`${n} / ${CNI.length} individus placés`;
+  $('#cnGen').hidden=n<CNI.length;$('#cnGen').textContent=CN.gen?'Masquer les génotypes':'Afficher les génotypes';
+  $('#cnDone').hidden=n<CNI.length;
+}
+function cnMsg(t,c){const m=$('#cnMsg');m.className='msg '+(c||'');m.textContent=t;}
+(function(){
+  $('#cnSym').innerHTML=Object.keys(SYB).map(k=>{const b=SYB[k];return `<button class="chip" data-k="${k}" style="display:inline-flex;align-items:center;gap:6px"><svg width="22" height="22" viewBox="-14 -14 28 28" aria-hidden="true">${sy(0,0,b[0],b[1])}</svg>${b[2]}</button>`;}).join('');
+  $('#cnWho').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;CN.who=b.dataset.k;cnFill();cnMsg(CN.pl[CN.who]?'Déjà placé.':`Quel symbole pour « ${CID[CN.who].nm} » ?`);});
+  $('#cnSym').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+    if(!CN.who){cnMsg('Choisis d\'abord un individu dans la liste.','bad');return;}
+    const p=CID[CN.who],c=SYB[b.dataset.k];
+    if(CN.pl[p.id]){cnMsg('Cet individu est déjà placé.');return;}
+    if(c[0]!==p.sex){cnMsg(`Pas la bonne forme : ${p.nm} est ${p.sex==='M'?'un homme : carré':'une femme : cercle'}. La forme donne le sexe.`,'bad');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);return;}
+    if(c[1]!==p.st){cnMsg(`Pas le bon fond : ${p.nm} est ${p.st==='a'?'malade : symbole plein':'sain : symbole vide'}. Le fond donne la santé.`,'bad');b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);return;}
+    CN.pl[p.id]=true;const nxt=CNI.find(q=>!CN.pl[q.id]);CN.who=nxt?nxt.id:null;cnFill();
+    const n=Object.keys(CN.pl).length;
+    cnMsg(n===CNI.length?'Pedigree complet : numérotation faite. Deux parents sains (M. Ebong et son épouse) ont un enfant malade (Joseph) : la maladie est récessive.':`Bien : ${p.nm} placé(e). Suivant : ${nxt.nm}.`,'good');});
+  $('#cnGen').addEventListener('click',()=>{CN.gen=!CN.gen;cnFill();if(CN.gen)cnMsg('Joseph m//m (malade) ; M. Ebong M//m (sain, mais père d\'un fils malade). Les enfants sains : M//m ou M//M, on ne peut pas trancher.','good');});
+  $('#cnReset').addEventListener('click',()=>{CN.pl={};CN.who=null;CN.gen=false;cnMsg('Choisis un individu, puis son symbole.');cnFill();});
+  cnMsg('Choisis un individu, puis son symbole.');cnFill();
+})();
+/* ================= PORTEUR SAIN OU CONDUCTRICE ================= */
+const PO={t:'aut',s:'f',t0:0};
+const xs=(a,b)=>`X<tspan dy="-5" style="font-size:.72em">${a}</tspan><tspan dy="5" style="font-size:.0em"> </tspan>`;
+function chrBar(x,y,len,w,bands,hl){
+  let s=`<rect x="${x-w/2}" y="${y-len/2}" width="${w}" height="${len}" rx="${w/2}" fill="var(--nuc)" opacity=".35" stroke="var(--nuc)" stroke-width="2"/>`;
+  s+=`<rect x="${x-w/2-2}" y="${y-2}" width="${w+4}" height="4" fill="var(--stage)"/>`;
+  bands.forEach(b=>{s+=`<rect x="${x-w/2}" y="${y+b.dy-4}" width="${w}" height="8" fill="${b.c}"/><text x="${x+(b.side||1)*(w/2+8)}" y="${y+b.dy+4}" text-anchor="${(b.side||1)>0?'start':'end'}" style="font:800 13px var(--body);fill:${b.c}">${b.t}</text>`;});
+  return s;
+}
+function poDraw(Tm){
+  const e=ease(clamp((Tm-PO.t0)/1.2)),aut=PO.t==='aut',f=PO.s==='f';
+  const st=(aut||f)?'p':'a';
+  let s=`<rect width="640" height="360" fill="var(--stage)"/>`;
+  s+=`<g transform="translate(130,120) scale(3.4)">${sy(0,0,f?'F':'M',st)}</g>`;
+  const lab=aut?'porteur sain':f?'conductrice':'atteint (pas porteur sain)';
+  s+=`<text x="130" y="215" text-anchor="middle" style="font:800 14px var(--body);fill:${st==='a'?'var(--bad)':'var(--accent)'}">${lab}</text>`;
+  const G=C=>'var(--good)',B='var(--bad)',len=130;
+  const y=lerp(260,120,e);
+  s+=`<g opacity="${f1(e)}">`;
+  let gam=[];
+  if(aut){s+=chrBar(330,y,len,20,[{dy:-30,c:'var(--good)',t:'A',side:-1}])+chrBar(400,y,len,20,[{dy:-30,c:'var(--bad)',t:'a'}]);
+    s+=`<text x="365" y="${f1(y+len/2+22)}" text-anchor="middle" style="font:800 14px var(--body);fill:var(--ink)">A//a</text><text x="365" y="${f1(y-len/2-10)}" text-anchor="middle" class="gz">paire de chromosomes homologues</text>`;gam=[['A','var(--good)'],['a','var(--bad)']];}
+  else if(f){s+=chrBar(330,y,len,20,[{dy:-30,c:'var(--good)',t:'N',side:-1}])+chrBar(400,y,len,20,[{dy:-30,c:'var(--bad)',t:'d'}]);
+    s+=`<text x="365" y="${f1(y+len/2+22)}" text-anchor="middle" style="font:800 14px var(--body);fill:var(--ink)">X${'ᴺ'.length?'':''}<tspan dy="-5" style="font-size:.72em">N</tspan><tspan dy="5"> X</tspan><tspan dy="-5" style="font-size:.72em">d</tspan></text><text x="365" y="${f1(y-len/2-10)}" text-anchor="middle" class="gz">2 chromosomes X</text>`;gam=[['X^N','var(--good)'],['X^d','var(--bad)']];}
+  else{s+=chrBar(330,y,len,20,[{dy:-30,c:'var(--bad)',t:'d',side:-1}])+chrBar(400,y+30,len*.6,16,[]);
+    s+=`<text x="365" y="${f1(y+len/2+22)}" text-anchor="middle" style="font:800 14px var(--body);fill:var(--ink)">X<tspan dy="-5" style="font-size:.72em">d</tspan><tspan dy="5"> Y</tspan></text><text x="365" y="${f1(y-len/2-10)}" text-anchor="middle" class="gz">un X et un Y</text><text x="400" y="${f1(y+30-len*.3-8)}" text-anchor="middle" class="gz">Y</text>`;gam=[['X^d','var(--bad)'],['Y','var(--muted)']];}
+  s+=`</g>`;
+  if(e>.9){s+=`<text x="520" y="150" text-anchor="middle" class="gz">gamètes</text>`;gam.forEach((g,i)=>{const cx=490+i*60;s+=`<circle cx="${cx}" cy="190" r="22" fill="var(--solR)" fill-opacity=".55" stroke="${g[1]}" stroke-width="3"/><text x="${cx}" y="195" text-anchor="middle" style="font:800 13px var(--body);fill:var(--ink)">${gtS(g[0])}</text>`;});
+    s+=`<text x="520" y="240" text-anchor="middle" class="gz">moitié des gamètes : allèle muté</text>`;}
+  s+=`<text x="320" y="338" text-anchor="middle" style="font:800 13px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:4px">${aut?'Non atteint : l\'allèle A masque l\'allèle a':f?'Non atteinte : elle transmet l\'allèle à ses fils ou à ses filles':'Un seul X : l\'allèle d s\'exprime, l\'homme est atteint'}</text>`;
+  return s;
+}
+function poFill(){
+  const aut=PO.t==='aut',f=PO.s==='f',k=aut?'aut':f?'xf':'xm';
+  const I={aut:{n:'Porteur sain',sub:'Gène autosomique récessif · homme ou femme hétérozygote A//a',b:['L\'individu a un allèle normal A et un allèle muté a.','Il n\'est pas atteint : le symbole a un point au centre.','Il peut transmettre l\'allèle a à ses enfants, qu\'il soit homme ou femme.'],keep:'<b>Porteur sain :</b> hétérozygote A//a d\'un gène autosomique récessif, homme ou femme.',more:['Beaucoup de personnes portent sans le savoir un allèle récessif muté : c\'est ce qui explique que des parents sains puissent avoir un enfant malade.']},
+    xf:{n:'Conductrice',sub:'Gène récessif porté par X · femme hétérozygote (un X normal, un X muté)',b:['Elle a un chromosome X normal (N) et un chromosome X muté (d).','Elle n\'est pas atteinte.','Elle transmet l\'allèle d à ses fils ou à ses filles.'],keep:'<b>Conductrice :</b> femme hétérozygote X^N X^d pour un gène récessif porté par X.',more:['Le mot « conductrice » s\'emploie seulement pour une femme et pour un gène lié à X.']},
+    xm:{n:'Un homme ne peut pas être conducteur',sub:'Complément : l\'homme n\'a qu\'un seul X',b:['La conductrice est toujours une femme hétérozygote X^N X^d.','Un homme n\'a qu\'un seul X : s\'il porte l\'allèle d, il est atteint (X^d Y).','Son symbole est donc plein, pas pointé.'],keep:'<b>Conductrice = femme</b> ; l\'homme porteur de l\'allèle d est atteint.',more:['Ce complément annonce l\'hérédité liée au sexe : l\'homme a un seul chromosome X, donc un seul allèle pour les gènes portés par X.']}}[k];
+  I.keep=gtS2(I.keep);fillInfo('po',I,I.b.map(gtS2));
+  $$('#poT .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===PO.t?'true':'false'));$$('#poS .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===PO.s?'true':'false'));
+}
+const gtS2=t=>t.replace(/X\^(\w)/g,'X<sup>$1</sup>');
+renderers.por=function(Tm){$('#poSvg').innerHTML=poDraw(Tm);};
+(function(){
+  $('#poT').innerHTML=[['aut','Autosomique récessif'],['x','Récessif lié à X']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#poS').innerHTML=[['f','Femme'],['m','Homme']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#poT').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;PO.t=b.dataset.k;PO.t0=T;poFill();});
+  $('#poS').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;PO.s=b.dataset.k;PO.t0=T;poFill();});
+  mcq('#poQ',{q:'Prédis : quelle est la différence entre porteur sain et conductrice ?',o:['Porteur sain : hétérozygote d\'un gène autosomique, homme ou femme ; conductrice : femme hétérozygote pour un gène porté par X','Les deux mots sont synonymes','La conductrice est atteinte, pas le porteur sain','Le porteur sain est toujours une femme'],a:0,fb:'Porteur sain : A//a, homme ou femme. Conductrice : femme X^N X^d. Aucun des deux n\'est atteint.'.replace('X^N X^d','Xᴺ Xᵈ')},()=>{PO.t='x';PO.s='f';PO.t0=T;poFill();});
+  poFill();
+})();
+/* ================= TP 9 : RECONSTITUER UN CARYOTYPE ================= */
+const CHL=id=>id==='X'?36:id==='Y'?19:46-id*1.1;
+const CHR=id=>id==='X'?.42:id==='Y'?.4:.22+.55*rnd(+id*3+1);
+function chromo(cx,cy,id,o){o=o||{};const L=CHL(id),w=10,cr=CHR(id);
+  const col='var(--nuc)';
+  let s=`<g transform="translate(${f1(cx)},${f1(cy)}) rotate(${o.rot||0})" opacity="${o.ghost?.55:1}">`;
+  s+=`<rect x="${-w/2}" y="${f1(-L/2)}" width="${w}" height="${f1(L)}" rx="5" fill="${col}" fill-opacity=".28" stroke="${o.sel?'var(--accent)':col}" stroke-width="${o.sel?3:1.6}" ${o.dash?'stroke-dasharray="3 2"':''}/>`;
+  if(id!=='Y'){const nb=id==='X'?3:3;for(let k=0;k<nb;k++){const nid=id==='X'?23:+id,t=(id==='X'?[.18,.55,.8][k]:.12+.76*rnd(nid*11+k)),h=2.2+2.4*rnd(nid*5+k);s+=`<rect x="${-w/2}" y="${f1(-L/2+t*L-h/2)}" width="${w}" height="${f1(h)}" fill="var(--ink)" opacity=".6"/>`;}}
+  s+=`<rect x="${-w/2-1}" y="${f1(-L/2+cr*L-1.3)}" width="${w+2}" height="2.6" fill="var(--stage)"/>`;
+  return s+'</g>';
+}
+const TPS={
+ 1:{n:'Planche 1',key:'46,XX',sex:['X','X'],extra:[]},
+ 2:{n:'Planche 2',key:'47,XX,+21',sex:['X','X'],extra:[21]},
+ 3:{n:'Planche 3',key:'45,X',sex:['X'],extra:[]},
+ 4:{n:'Planche 4',key:'47,XXY',sex:['X','X','Y'],extra:[]},
+ 5:{n:'Planche 5',key:'46,XY',sex:['X','Y'],extra:[]}
+};
+const TP={sc:1,pool:[],sel:null,sheet:{},stage:0,diag:null,np:0,hint:false};
+function tpNew(sc){
+  TP.sc=sc;TP.sel=null;TP.sheet={};TP.stage=0;TP.diag=null;TP.np=0;const S=TPS[sc];let u=0,arr=[];
+  for(let id=1;id<=22;id++){arr.push({u:u++,id});arr.push({u:u++,id});}
+  S.extra.forEach(id=>arr.push({u:u++,id}));
+  S.sex.forEach(t=>arr.push({u:u++,id:t}));
+  TP.pool=shuffle(arr).map((c,i)=>{c.c=i%12;c.r=Math.floor(i/12);c.j=(rnd(c.u*3+1)-.5)*12;c.jy=(rnd(c.u*3+2)-.5)*8;c.rot=(rnd(c.u*3+3)-.5)*40;return c;});
+}
+const isSex=id=>id==='X'||id==='Y';
+function slotPos(id){if(id==='S')return[30+10*50,372];const n=+id;return n<=12?[30+(n-1)*50,296]:[30+(n-13)*50,372];}
+function tpDraw(){
+  let s=`<rect width="640" height="430" fill="var(--stage)"/>`;
+  s+=`<text x="12" y="16" style="font:800 11px var(--body);fill:var(--muted)">PLANCHE EN VRAC · ${TP.pool.length} chromosome${TP.pool.length>1?'s':''}</text>`;
+  TP.pool.forEach(c=>{const x=30+c.c*50+c.j,y=50+c.r*62+c.jy;
+    s+=`<g class="tpc" data-u="${c.u}" data-id="${c.id}" style="cursor:pointer">${chromo(x,y,c.id,{rot:c.rot,sel:TP.sel===c.u})}${(TP.hint&&TP.sel!==null&&TP.sel!==c.u&&tpCanPair(TP.pool.find(q=>q.u===TP.sel),c))?`<circle cx="${f1(x)}" cy="${f1(y)}" r="26" fill="none" stroke="var(--o2)" stroke-width="3" stroke-dasharray="4 3"/>`:''}<rect x="${x-22}" y="${y-30}" width="44" height="60" fill="transparent"/></g>`;});
+  if(TP.sel!==null){const q=TP.pool.find(z=>z.u===TP.sel);if(q)s+=`<rect x="560" y="26" width="72" height="104" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/><text x="596" y="42" text-anchor="middle" style="font:800 10px var(--body);fill:var(--accent)">loupe</text><g transform="translate(596,86) scale(2)">${chromo(0,0,q.id,{})}</g>`;}
+  s+=`<line x1="10" y1="262" x2="630" y2="262" stroke="var(--line)" stroke-width="2"/><text x="12" y="278" style="font:800 11px var(--body);fill:var(--muted)">FEUILLE DE CLASSEMENT</text>`;
+  const ids=[];for(let i=1;i<=22;i++)ids.push(i);ids.push('S');
+  ids.forEach(id=>{const [x,y]=slotPos(id),g=TP.sheet[id]||[];
+    s+=`<text x="${x}" y="${y+36}" text-anchor="middle" style="font:700 10px var(--body);fill:var(--muted)">${id==='S'?'XY':id}</text>`;
+    if(!g.length)s+=`<rect x="${x-18}" y="${y-24}" width="36" height="52" rx="6" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+    const n=g.length,sp=n>2?13:16;
+    g.forEach((c,i)=>{s+=chromo(x+(i-(n-1)/2)*sp,y,c.id,{dash:c.third,ghost:false,rot:0}).replace(/stroke-width="1.6"/,'stroke-width="1.6"');});});
+  return s;
+}
+function tpCanPair(a,b){if(a.id===b.id)return true;if(isSex(a.id)&&isSex(b.id))return true;return false;}
+function tpAnyPair(){const p=TP.pool;for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)if(tpCanPair(p[i],p[j]))return true;return false;}
+function tpMsg(t,c){const m=$('#tpMsg');m.className='msg '+(c||'');m.textContent=t;}
+function tpFill(){
+  $('#tpSvg').innerHTML=tpDraw();
+  $$('#tpSc .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===TP.sc?'true':'false'));
+  $('#tpClass').hidden=TP.stage!==0;$('#tpCount').hidden=TP.stage!==1;$('#tpDiag').hidden=TP.stage!==2;
+  $('#tpDiag').innerHTML=['46,XX','46,XY','47,XX,+21','45,X','47,XXY'].map(k=>`<button class="chip" data-k="${k}">${k}</button>`).join('');
+  $('#tpProg').textContent=`${TP.np} paire${TP.np>1?'s':''} formée${TP.np>1?'s':''}`;
+}
+(function(){
+  $('#tpSc').innerHTML=[1,2,3,4,5].map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${TPS[k].n}</button>`).join('');
+  $('#tpSc').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tpNew(+b.dataset.k);tpMsg('Touche deux chromosomes de même taille, de même centromère et de mêmes bandes pour former une paire.');tpFill();});
+  $('#tpSvg').addEventListener('click',e=>{if(TP.stage!==0)return;const g=e.target.closest('.tpc');if(!g)return;const u=+g.dataset.u;
+    if(TP.sel===null){TP.sel=u;tpMsg('Choisis maintenant son homologue (même taille, même centromère, mêmes bandes).');tpFill();return;}
+    if(TP.sel===u){TP.sel=null;tpMsg('Sélection annulée.');tpFill();return;}
+    const a=TP.pool.find(c=>c.u===TP.sel),b=TP.pool.find(c=>c.u===u);
+    if(tpCanPair(a,b)){const key=isSex(a.id)?'S':a.id;TP.sheet[key]=(TP.sheet[key]||[]).concat([a,b]);TP.pool=TP.pool.filter(c=>c.u!==a.u&&c.u!==b.u);TP.np++;TP.sel=null;
+      tpMsg(isSex(a.id)?'Paire des chromosomes sexuels isolée (23ᵉ paire).':`Paire ${a.id} formée et classée à sa place.`,'good');
+      if(!tpAnyPair())tpMsg('Plus aucune paire possible. Touche « Classer le reste » pour placer les chromosomes isolés.','good');}
+    else{tpMsg('Ces deux chromosomes ne forment pas une paire : compare la taille, la position du centromère et les bandes.','bad');TP.sel=null;}
+    tpFill();});
+  $('#tpClass').addEventListener('click',()=>{
+    TP.pool.forEach(c=>{const key=isSex(c.id)?'S':c.id;TP.sheet[key]=(TP.sheet[key]||[]).concat([Object.assign({},c,{third:!isSex(c.id)})]);});
+    TP.pool=[];TP.stage=1;tpMsg('Reste classé. Compte maintenant les chromosomes.');tpFill();});
+  $('#tpCount').addEventListener('click',()=>{const n=Object.values(TP.sheet).reduce((a,g)=>a+g.length,0);TP.stage=2;
+    tpMsg(`${n} chromosomes : ${n===46?'nombre normal (46)':n===47?'47 : trisomie (un chromosome en trop)':'45 : monosomie (un chromosome en moins)'}. Identifie l'anomalie et écris la formule.`,n===46?'good':'bad');tpFill();});
+  $('#tpDiag').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k,ok=k===TPS[TP.sc].key;
+    if(ok){tpMsg(`Oui : ${k}. `+({'46,XX':'Caryotype féminin normal.','46,XY':'Caryotype masculin normal.','47,XX,+21':'Trois chromosomes dans la paire 21 : trisomie 21.','45,X':'Un seul X : syndrome de Turner.','47,XXY':'X, X, Y : syndrome de Klinefelter.'})[k],'good');}
+    else tpMsg('Pas tout à fait : recompte les chromosomes, regarde la paire à 3 chromosomes ou les chromosomes sexuels.','bad');});
+  $('#tpHint').addEventListener('click',()=>{TP.hint=!TP.hint;$('#tpHint').textContent=TP.hint?'Indice : activé':'Indice';tpFill();});
+  $('#tpReset').addEventListener('click',()=>{tpNew(TP.sc);tpMsg('Touche deux chromosomes de même taille, de même centromère et de mêmes bandes pour former une paire.');tpFill();});
+  tpNew(1);tpMsg('Touche deux chromosomes de même taille, de même centromère et de mêmes bandes pour former une paire.');tpFill();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"Dans un pedigree, un carré plein représente une femme atteinte.",a:0,fb:"Piège : la forme donne le sexe (carré = homme), le fond la santé (plein = atteint) : c'est un homme atteint."},
+ {t:"Un cercle vide est une femme saine.",a:1,fb:"Vrai : forme = sexe, fond = santé."},
+ {t:"Un point au centre du symbole indique un porteur sain.",a:1,fb:"Vrai : hétérozygote non atteint (ou symbole à moitié noirci)."},
+ {t:"Dans un pedigree, les enfants sont placés du plus jeune au plus âgé de gauche à droite.",a:0,fb:"Piège : du plus âgé au plus jeune, de gauche à droite."},
+ {t:"Les générations se numérotent en chiffres romains et les individus en chiffres arabes.",a:1,fb:"Vrai : par exemple III-2."},
+ {t:"On peut proposer « dominant ou récessif » dès le premier regard sur le pedigree.",a:0,fb:"Piège : la description (étapes ① à ④) précède toujours l'interprétation (étape ⑤)."},
+ {t:"Le propositus est l'individu par lequel l'enquête commence, signalé par une flèche.",a:1,fb:"Vrai."},
+ {t:"Deux parents sains ne peuvent pas avoir d'enfant atteint.",a:0,fb:"Piège : s'ils sont porteurs, c'est possible : la maladie est alors récessive."},
+ {t:"Un pedigree peut prouver à lui seul le mode de transmission.",a:0,fb:"Piège : il ne prouve jamais à lui seul un mode de transmission ; une petite famille peut cacher la vérité."},
+ {t:"Un double trait entre deux parents signale une union entre apparentés (consanguinité).",a:1,fb:"Vrai."},
+ {t:"Un porteur sain est forcément une femme.",a:0,fb:"Piège : le porteur sain d'un gène autosomique récessif peut être un homme ou une femme."},
+ {t:"La conductrice est une femme hétérozygote pour un gène récessif porté par X.",a:1,fb:"Vrai : elle n'est pas atteinte."},
+ {t:"Pour reconstituer un caryotype (TP 9), on forme les paires d'après la taille, la position du centromère et les bandes.",a:1,fb:"Vrai : puis on classe les 22 paires d'autosomes et on isole la paire sexuelle."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ lec:{chip:'Lire un pedigree',steps:["Compter les générations","Repérer le propositus","Compter les atteints : combien, quel sexe, quelles générations","Repérer les parents sains qui ont un enfant atteint","Formuler l'hypothèse : dominant ou récessif, autosomique ou gonosomique"]},
+ con:{chip:'Construire un pedigree',steps:["Tracer les générations, ancêtres en haut","Placer les symboles : carré = homme, cercle = femme","Remplir selon la santé : vide = sain, plein = atteint","Relier les unions et les enfants (du plus âgé au plus jeune)","Numéroter : générations en chiffres romains, individus en chiffres arabes","Flécher le propositus"]},
+ tp9:{chip:'TP 9 : caryotype',steps:["Découper chaque chromosome au plus près du contour","Trier par taille décroissante","Repérer la position du centromère","Former les paires : même taille, même centromère (poser sans coller)","Classer les 22 paires d'autosomes, puis isoler la paire sexuelle","Compter : 46 normal, 47 trisomie, 45 monosomie","Identifier l'anomalie et écrire la formule"]},
+ bac:{chip:'Complément Bac 2024',steps:["Classer chaque chromosome (taille, centromère, bandes)","Coller les chromosomes par paires sur une feuille A4","Écrire le numéro de chaque chromosome (a1 à a47)","Localiser l'anomalie : numéro de la paire concernée","Nommer l'anomalie (3 chromosomes dans une paire = trisomie)"]}
+};
+let oSet='lec',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Que signifient un carré plein et un cercle vide ?",o:["Carré plein : homme atteint ; cercle vide : femme saine","Carré plein : femme atteinte ; cercle vide : homme sain","Carré plein : homme sain ; cercle vide : femme atteinte","Carré plein : homme décédé ; cercle vide : femme porteuse"],a:0,e:"La forme donne le sexe, le fond la santé."},
+ {q:"Comment représente-t-on un porteur sain ?",o:["Un point au centre du symbole ou un symbole à moitié noirci","Un symbole plein","Un symbole barré","Un symbole fléché"],a:0,e:"Le porteur sain est un hétérozygote non atteint."},
+ {q:"Comment numérote-t-on un pedigree ?",o:["Générations en chiffres romains, individus en chiffres arabes","Générations en chiffres arabes, individus en lettres","Tout en chiffres romains","Sans numérotation"],a:0,e:"Exemple : III-2 est le 2ᵉ individu de la 3ᵉ génération."},
+ {q:"Qui est le propositus ?",o:["L'individu par lequel l'enquête commence, signalé par une flèche","Le plus âgé de la famille","Le premier atteint de la famille","L'ancêtre en haut du pedigree"],a:0,e:"Exemple de réponse : « III-2, fléché »."},
+ {q:"Cite dans l'ordre les 5 étapes de lecture d'un pedigree.",o:["Générations, propositus, atteints, parents sains avec enfant atteint, hypothèse","Hypothèse, générations, atteints, propositus, parents","Atteints, hypothèse, propositus, générations, parents","Propositus, hypothèse, générations, parents, atteints"],a:0,e:"La description précède toujours l'interprétation."},
+ {q:"Deux parents sains ont un enfant atteint. Que conclut-on ?",o:["La maladie est récessive ; les parents sont porteurs probables","La maladie est dominante","Les parents ne sont pas les vrais parents","Il n'y a aucun risque pour les autres enfants"],a:0,e:"Ce sont des hypothèses à confirmer."},
+ {q:"Dans la famille Ebong, quel est le génotype de Joseph ? De M. Ebong ?",o:["Joseph m//m ; M. Ebong M//m","Joseph M//m ; M. Ebong m//m","Joseph M//M ; M. Ebong M//M","Joseph m//m ; M. Ebong m//m"],a:0,e:"M. Ebong est sain mais père d'un fils malade : il porte l'allèle m."},
+ {q:"Quelle différence entre porteur sain et conductrice ?",o:["Porteur sain : hétérozygote autosomique, homme ou femme ; conductrice : femme hétérozygote pour un gène porté par X","Aucune différence","La conductrice est atteinte","Le porteur sain est toujours un homme"],a:0,e:"Ni l'un ni l'autre n'est atteint."},
+ {q:"Un pedigree peut-il prouver à lui seul un mode de transmission ?",o:["Non : une petite famille peut cacher la vérité","Oui, toujours","Oui, s'il a 3 générations","Oui, s'il a des jumeaux"],a:0,e:"On formule une hypothèse."},
+ {q:"Que signifie un double trait entre deux parents ?",o:["Une union entre apparentés (consanguinité)","Un divorce","Des jumeaux","Un enfant décédé"],a:0,e:"Un trait simple signale une union ordinaire."},
+ {q:"Au TP 9, sur quoi se base-t-on pour former les paires ?",o:["La taille et la position du centromère (et les bandes)","La couleur du papier","Le numéro écrit au dos","Le nombre de chromosomes"],a:0,e:"Puis on classe les 22 paires d'autosomes par taille décroissante."},
+ {q:"Un caryotype montre 3 chromosomes dans la paire 21. Quelle formule ?",o:["47,XX,+21 (ou 47,XY,+21) : trisomie 21","45,X : Turner","47,XXY : Klinefelter","46,XY : normal"],a:0,e:"Une paire à 3 chromosomes = trisomie."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu sais construire et lire un pedigree.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Lire un pedigree » et « Construire », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":21,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

@@ -1,0 +1,1450 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Structures et rôles des gonades</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séance 11</p>
+      <h1>Structures et rôles des gonades chez les Mammifères et les Spermaphytes</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-app" aria-selected="true" data-tab="app">Appareil génital</button>
+      <button class="tab" role="tab" id="t-fle" aria-selected="false" data-tab="fle">La fleur</button>
+      <button class="tab" role="tab" id="t-gam" aria-selected="false" data-tab="gam">Les gamètes</button>
+      <button class="tab" role="tab" id="t-pol" aria-selected="false" data-tab="pol">Pollinisation</button>
+      <button class="tab" role="tab" id="t-ges" aria-selected="false" data-tab="ges">Gestes du TP</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="app" role="tabpanel" aria-labelledby="t-app">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="aSex" role="group" aria-label="Sexe"><button class="chip" data-k="m" aria-pressed="true">Mâle ♂</button><button class="chip" data-k="f" aria-pressed="false">Femelle ♀</button></div>
+        <div class="stagebox"><svg id="aSvg" viewBox="0 0 640 400" role="img" aria-label="Schéma de l'appareil génital d'un Mammifère"></svg></div>
+        <div class="key"><span><i class="sw" style="background:var(--nuc)"></i>gonades</span><span><i class="sw" style="background:var(--o2)"></i>voies génitales</span><span><i class="sw" style="background:var(--sta)"></i>glandes annexes</span><span><i class="sw" style="background:var(--pet)"></i>organe copulateur</span></div>
+        <div class="ctrls"><div class="chips" id="aParts" role="group" aria-label="Partie"></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="aName"></h2><p class="sub" id="aSub"></p><ul id="aBul"></ul>
+          <div class="retenir" id="aKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="aMoreT"></div></details>
+        </div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Comparer ♂ et ♀</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th><th>Mâle</th><th>Femelle</th></tr></thead><tbody>
+        <tr><th>Gonades</th><td>testicules</td><td>ovaires</td></tr>
+        <tr><th>Voies génitales</th><td>épididyme, spermiductes, urètre</td><td>oviductes (trompes), utérus, vagin</td></tr>
+        <tr><th>Glandes annexes</th><td>vésicules séminales, prostate, glandes de Cowper</td><td>glandes de Bartholin</td></tr>
+        <tr><th>Organe copulateur</th><td>pénis</td><td>vagin</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="fle" role="tabpanel" aria-labelledby="t-fle" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="fSvg" viewBox="0 0 640 400" role="img" aria-label="Fleur complète en coupe longitudinale"></svg></div>
+        <div class="ctrls"><div class="chips" id="fChips" role="group" aria-label="Verticille"></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="fName"></h2><p class="sub" id="fSub"></p><ul id="fBul"></ul>
+          <div class="retenir" id="fKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="fMoreT"></div></details>
+        </div>
+        <div class="card pad" id="fQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gam" role="tabpanel" aria-labelledby="t-gam" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips" id="mChips" role="group" aria-label="Gamète"></div>
+        <div class="stagebox"><svg id="mSvg" viewBox="0 0 640 400" role="img" aria-label="Gamètes des Mammifères et des Spermaphytes"></svg></div>
+        <div class="ctrls" id="mGermBox" hidden><div class="row"><button class="btn primary" id="mGerm"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg><span>Voir la germination du pollen</span></button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="mName"></h2><p class="sub" id="mSub"></p><ul id="mBul"></ul>
+          <div class="retenir" id="mKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="mMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Type</small><strong class="t" id="mR1">—</strong></div>
+          <div class="card read"><small>Caractères</small><strong class="t" id="mR2">—</strong></div>
+          <div class="card read"><small>Lieu / durée</small><strong class="t" id="mR3">—</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pol" role="tabpanel" aria-labelledby="t-pol" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="poSvg" viewBox="0 0 640 400" role="img" aria-label="Types de plantes et pollinisation"></svg></div>
+        <div class="key"><span><i class="sw" style="background:var(--good)"></i>pollinisation automatique (même pied)</span><span><i class="sw" style="background:var(--o2)"></i>pollinisation croisée (autre pied)</span></div>
+        <div class="ctrls"><div class="chips" id="poChips" role="group" aria-label="Type de plante"></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="poName"></h2><p class="sub" id="poSub"></p><ul id="poBul"></ul>
+          <div class="retenir" id="poKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="poMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Fleurs</small><strong class="t" id="poR1">—</strong></div>
+          <div class="card read"><small>Pollinisation</small><strong class="t" id="poR2">—</strong></div>
+          <div class="card read"><small>Exemples</small><strong class="t" id="poR3">—</strong></div>
+        </div>
+        <div class="card pad" id="poQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Gymnospermes et Angiospermes</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th><th>Gymnospermes</th><th>Angiospermes</th></tr></thead><tbody>
+        <tr><th>Ovules</th><td>nus</td><td>protégés par les carpelles</td></tr>
+        <tr><th>Graines</th><td>pas de fruit</td><td>dans un fruit</td></tr>
+        <tr><th>Exemples</th><td>pins, cycadées</td><td>haricot, manioc, maïs</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="ges" role="tabpanel" aria-labelledby="t-ges" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="gMode" role="group" aria-label="Mode">
+          <button class="chip" data-m="watch" aria-pressed="true">Regarde</button>
+          <button class="chip" data-m="err" aria-pressed="false">Trouve l'erreur</button>
+        </div>
+        <div class="chips k" id="gScenes" role="group" aria-label="Épreuve"></div>
+        <div class="stagebox"><svg id="gSvg" viewBox="0 0 640 440" role="img" aria-label="Personnage qui réalise les gestes du TP, avec un gros plan"></svg></div>
+        <div class="ctrls">
+          <div class="chips" id="gSteps" role="group" aria-label="Geste"></div>
+          <div class="row">
+            <button class="btn" id="gPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="gPlay"><svg viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><span>Pause</span></button>
+            <button class="btn" id="gNext">Suivant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+            <label class="opt">Vitesse
+              <select id="gSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="gName"></h2><p class="sub" id="gSub"></p><ul id="gBul"></ul>
+          <div class="retenir" id="gKeep"></div>
+          <details class="more" id="gMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="gMoreT"></div></details>
+        </div>
+        <div class="card pad" id="gQ" hidden style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="lSet" role="group" aria-label="Schéma"></div>
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 400" role="img" aria-label="Schéma à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount"></span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les dessins du rat, des organes et des gestes sont illustratifs. Contenu tiré de la fiche 11/77 (structures et rôles des gonades, TP 4 et TP 5) ; les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='app';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= COULEURS DES PARTIES ================= */
+const PCOL={gon:'var(--nuc)',voi:'var(--o2)',ann:'var(--sta)',org:'var(--pet)'};
+const PNAME={gon:'Gonades',voi:'Voies génitales',ann:'Glandes annexes',org:'Organe copulateur'};
+const polyAt=(pts,s)=>{let L=0;const seg=[];for(let i=0;i<pts.length-1;i++){const d=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(d);L+=d;}
+  let t=s*L;for(let i=0;i<seg.length;i++){if(t<=seg[i]){const q=t/seg[i];return [lerp(pts[i][0],pts[i+1][0],q),lerp(pts[i][1],pts[i+1][1],q)];}t-=seg[i];}return pts[pts.length-1];};
+
+/* ================= APPAREIL GÉNITAL (dessins) ================= */
+function maleItems(){
+  /* redessiné d'après le manuel (doc. 3A, coupe frontale) — Claude, déc. 2026 */
+  const it=[],S=(p,s)=>it.push([p,s]);
+  const G=PCOL;
+  // organe copulateur : pénis (corps érectiles + gland)
+  S('org',`<rect x="-18" y="196" width="36" height="146" rx="15" fill="${G.org}" fill-opacity=".22" stroke="${G.org}" stroke-width="3"/><rect x="-13" y="204" width="10" height="132" rx="5" fill="${G.org}" fill-opacity=".35"/><rect x="3" y="204" width="10" height="132" rx="5" fill="${G.org}" fill-opacity=".35"/><path d="M-20,338Q-24,372 0,374Q24,372 20,338Z" fill="${G.org}" fill-opacity=".45" stroke="${G.org}" stroke-width="3"/>`);
+  for(const m of [-1,1]){
+    // gonades : testicules
+    S('gon',`<ellipse cx="${m*72}" cy="300" rx="25" ry="35" transform="rotate(${-m*8} ${m*72} 300)" fill="${G.gon}" fill-opacity=".32" stroke="${G.gon}" stroke-width="3"/><path d="M${m*62},278Q${m*72},300 ${m*62},322M${m*76},272Q${m*84},300 ${m*76},328" fill="none" stroke="${G.gon}" stroke-width="1.4" opacity=".6"/>`);
+    // voies : épididyme (coiffe le testicule) + spermiducte qui remonte, passe au-dessus de la vessie et rejoint l'urètre dans la prostate
+    S('voi',`<path d="M${m*76},262Q${m*104},270 ${m*100},302Q${m*98},328 ${m*86},336" fill="none" stroke="${G.voi}" stroke-width="10" stroke-linecap="round" opacity=".85"/>`);
+    S('voi',`<path d="M${m*88},334Q${m*112},300 ${m*106},240Q${m*100},150 ${m*72},110Q${m*52},90 ${m*36},112Q${m*24},132 ${m*10},162" fill="none" stroke="${G.voi}" stroke-width="4.5" stroke-linecap="round"/>`);
+    // glandes annexes : vésicules séminales (lobées) et glandes de Cowper
+    S('ann',`<path d="M${m*20},150Q${m*26},116 ${m*48},112Q${m*64},116 ${m*58},132Q${m*50},140 ${m*54},150Q${m*44},164 ${m*24},160Z" fill="${G.ann}" fill-opacity=".45" stroke="${G.ann}" stroke-width="2.5"/>`);
+    S('ann',`<circle cx="${m*22}" cy="198" r="6.5" fill="${G.ann}" fill-opacity=".55" stroke="${G.ann}" stroke-width="2.5"/><path d="M${m*16},201L${m*3},207" stroke="${G.ann}" stroke-width="2.5"/>`);
+  }
+  // prostate autour de l'urètre
+  S('ann',`<path d="M-26,168Q-26,150 0,150Q26,150 26,168Q26,188 0,190Q-26,188 -26,168Z" fill="${G.ann}" fill-opacity=".45" stroke="${G.ann}" stroke-width="2.5"/>`);
+  // urètre : du col de la vessie au bout du pénis
+  S('voi',`<path d="M0,128V370" stroke="${G.voi}" stroke-width="4.5" stroke-linecap="round"/>`);
+  return it;
+}
+function femaleItems(){
+  /* redessiné d'après le manuel (doc. 2A, coupe frontale) — Claude, déc. 2026 */
+  const it=[],S=(p,s)=>it.push([p,s]);
+  const G=PCOL;
+  for(const m of [-1,1]){
+    S('gon',`<ellipse cx="${m*90}" cy="160" rx="22" ry="14" transform="rotate(${m*12} ${m*90} 160)" fill="${G.gon}" fill-opacity=".32" stroke="${G.gon}" stroke-width="3"/><circle cx="${m*84}" cy="158" r="4" fill="none" stroke="${G.gon}" stroke-width="1.5"/><circle cx="${m*97}" cy="163" r="3" fill="none" stroke="${G.gon}" stroke-width="1.5"/><path d="M${m*68},164L${m*42},170" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 2"/>`);
+    // trompe : de la corne utérine au pavillon frangé qui coiffe l'ovaire
+    S('voi',`<path d="M${m*38},146Q${m*60},116 ${m*86},116Q${m*108},118 ${m*112},136" fill="none" stroke="${G.voi}" stroke-width="7" stroke-linecap="round"/>`+[[0,0],[5,8],[-2,10],[9,4]].map(([dx,dy])=>`<path d="M${m*112},136l${m*(6+dx)},${8+dy}" stroke="${G.voi}" stroke-width="2.5" stroke-linecap="round"/>`).join(''));
+    S('ann',`<circle cx="${m*16}" cy="340" r="6.5" fill="${G.ann}" fill-opacity=".55" stroke="${G.ann}" stroke-width="2.5"/>`);
+  }
+  // utérus en poire : fond, corps, col ; cavité utérine triangulaire, endomètre
+  S('voi',`<path d="M-44,150Q-46,134 -30,132Q0,126 30,132Q46,134 44,150Q42,200 14,232L14,248Q0,252 -14,248L-14,232Q-42,200 -44,150Z" fill="${G.voi}" fill-opacity=".22" stroke="${G.voi}" stroke-width="3"/><path d="M-30,146L30,146L4,214L-4,214Z" fill="var(--pet)" fill-opacity=".35" stroke="var(--pet)" stroke-width="1.5"/><path d="M-3,214V248M3,214V248" stroke="${G.voi}" stroke-width="1.5"/>`);
+  // vagin
+  S('voi',`<path d="M-14,248Q-18,300 -16,352L16,352Q18,300 14,248Z" fill="${G.voi}" fill-opacity=".22" stroke="${G.voi}" stroke-width="3"/>`);
+  S('org',`<path d="M-19,252Q-23,300 -21,356L21,356Q23,300 19,252" fill="none" stroke="${G.org}" stroke-width="3.5" stroke-dasharray="7 5"/>`);
+  return it;
+}
+const FL_LABELS=[
+ {k:'anthère',part:'and',side:'L',y:50,px:280,py:112},{k:'pétale',part:'cor',side:'L',y:100,px:238,py:126},
+ {k:'filet',part:'and',side:'L',y:150,px:285,py:160},{k:'sépale',part:'cal',side:'L',y:205,px:268,py:198},
+ {k:'pédoncule',part:'sup',side:'L',y:330,px:316,py:300},
+ {k:'stigmate',part:'gyn',side:'R',y:44,px:324,py:74},{k:'style',part:'gyn',side:'R',y:98,px:320,py:120},
+ {k:'ovule',part:'gyn',side:'R',y:190,px:326,py:176},{k:'ovaire',part:'gyn',side:'R',y:235,px:337,py:196},
+ {k:'réceptacle',part:'sup',side:'R',y:285,px:338,py:218}
+];
+const M_LABELS=[
+ {k:'vessie (repère)',part:'-',side:'L',y:100,px:292,py:104},
+ {k:'testicule',part:'gon',side:'L',y:345,px:240,py:318},{k:'épididyme',part:'voi',side:'L',y:300,px:234,py:296},
+ {k:'spermiducte',part:'voi',side:'L',y:240,px:219,py:253},
+ {k:'vésicule séminale',part:'ann',side:'R',y:105,px:358,py:128},{k:'prostate',part:'ann',side:'R',y:165,px:334,py:166},
+ {k:'glande de Cowper',part:'ann',side:'R',y:215,px:342,py:196},{k:'urètre',part:'voi',side:'R',y:268,px:320,py:268},
+ {k:'pénis',part:'org',side:'R',y:330,px:332,py:330}
+];
+const F_LABELS=[
+ {k:'oviducte (trompe)',part:'voi',side:'L',y:95,px:248,py:122},{k:'ovaire',part:'gon',side:'L',y:160,px:228,py:150},
+ {k:'utérus',part:'voi',side:'R',y:190,px:330,py:190},{k:'vagin',part:'voi org',side:'R',y:300,px:326,py:300},
+ {k:'glande de Bartholin',part:'ann',side:'R',y:350,px:336,py:338}
+];
+function labText(L,vis){
+  if(!vis)return '';
+  return lab(L.k,L.side==='L'?180:460,L.y,L.px,L.py,L.side==='L'?'end':'start');
+}
+function orgDraw(kind,sel,Tm,withLabels){
+  const items=kind==='m'?maleItems():femaleItems();
+  const pulse=0.78+0.22*Math.sin(Tm*4);
+  const op=p=>sel==='all'?1:(sel===p?pulse:0.2);
+  let s='';
+  if(kind==='m')s+=`<path d="M288,100Q286,68 320,66Q354,68 352,100Q350,124 330,128L310,128Q290,124 288,100Z" fill="var(--line)" opacity=".45" stroke="var(--muted)" stroke-dasharray="4 3"/><path d="M226,262Q214,350 252,350Q300,352 304,330M416,262Q428,350 388,350Q340,352 336,330" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" opacity=".7"/><text class="gz" x="226" y="372" style="font-size:12px;fill:var(--muted)">bourse (scrotum)</text>`;
+  const order=['org','gon','ann','voi'];
+  order.forEach(p=>{
+    const g=items.filter(i=>i[0]===p).map(i=>i[1]).join('');
+    if(g)s+=`<g transform="translate(320,0)" opacity="${op(p).toFixed(2)}">${g}</g>`;
+  });
+  if(sel==='voi'){
+    const route=kind==='m'?[[-72,288],[-90,268],[-100,302],[-88,334],[-108,290],[-104,220],[-86,140],[-60,100],[-36,112],[-10,162],[0,180],[0,260],[0,370]]:[[-92,150],[-98,134],[-72,121],[-50,128],[-22,158],[0,200],[0,300],[0,352]];
+    for(let k=0;k<5;k++){const q=polyAt(route,((Tm*0.12)+k/5)%1);
+      s+=kind==='m'?`<g transform="translate(${f1(320+q[0])},${f1(q[1])})"><ellipse rx="4" ry="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/></g>`
+        :`<circle cx="${f1(320+q[0])}" cy="${f1(q[1])}" r="${k===0?6:0}" fill="var(--ovu)" stroke="var(--ink)" stroke-width="1.5"/>`;
+    }
+  }
+  if(withLabels){const L=kind==='m'?M_LABELS:F_LABELS;L.forEach(l=>{s+=labText(l,sel==='all'||l.part.split(' ').includes(sel)||l.part==='-'&&sel==='all');});}
+  return s;
+}
+
+/* ================= FLEUR (dessin en coupe longitudinale) ================= */
+function flowerG(o,x){
+  x=x||{};
+  const sup=o.sup===undefined?1:o.sup;
+  let s='';
+  const sepal=m=>`<path d="M${m*22},240Q${m*62},236 ${m*78},206Q${m*50},222 ${m*16},232Z" fill="var(--sep)" stroke="var(--cytline)" stroke-width="2"/>`;
+  const petal=m=>`<path d="M${m*20},232Q${m*90},200 ${m*100},120Q${m*60},170 ${m*12},214Z" fill="var(--pet)" fill-opacity=".8" stroke="var(--pet)" stroke-width="2"/><path d="M${m*30},214Q${m*70},180 ${m*86},140" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`;
+  const stamen=m=>`<path d="M${m*30},238Q${m*40},200 ${m*40},152" fill="none" stroke="var(--cytline)" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="${m*40}" cy="140" rx="9" ry="15" fill="var(--sta)" stroke="var(--sol)" stroke-width="2"/>`
+    +[[-3,132],[3,138],[-2,146],[3,148],[0,140]].map(q=>`<circle cx="${m*40+q[0]}" cy="${q[1]}" r="2.3" fill="var(--solR)" stroke="var(--sol)" stroke-width=".8"/>`).join('');
+  s+=`<g opacity="${o.cal}">${sepal(-1)+sepal(1)}</g>`;
+  s+=`<g opacity="${o.cor}">${petal(-1)+petal(1)}</g>`;
+  s+=`<g opacity="${o.and}">${stamen(-1)+stamen(1)}</g>`;
+  const closed=x.closed;
+  s+=`<g opacity="${o.gyn}"><rect x="-3" y="112" width="6" height="86" fill="var(--sep)" stroke="var(--cytline)" stroke-width="1.5"/>`
+    +`<ellipse cx="0" cy="214" rx="18" ry="24" fill="${closed?'var(--sep)':'var(--ovu)'}" stroke="var(--cytline)" stroke-width="2.5"/>`
+    +(closed?'':[[-7,205],[7,205],[-7,223],[7,223]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="var(--pet)" fill-opacity=".55" stroke="var(--pet)" stroke-width="1.5"/>`).join(''))
+    +`<ellipse cx="0" cy="106" rx="11" ry="7" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/></g>`;
+  s+=`<g opacity="${sup}"><rect x="-9" y="258" width="18" height="142" fill="var(--sep)" stroke="var(--cytline)" stroke-width="2"/><path d="M-24,236Q-24,258 -9,264H9Q24,258 24,236Z" fill="var(--sep)" stroke="var(--cytline)" stroke-width="2.5"/></g>`;
+  return s;
+}
+const FSEL={all:{cal:1,cor:1,and:1,gyn:1,sup:1},cal:{cal:1},cor:{cor:1},and:{and:1},gyn:{gyn:1},pol:{cal:1,cor:1,and:1,gyn:1,sup:1}};
+function fleurRender(sel,Tm,withLabels){
+  const on=FSEL[sel],pulse=0.8+0.2*Math.sin(Tm*4);
+  const o={};['cal','cor','and','gyn','sup'].forEach(k=>{o[k]=sel==='all'||sel==='pol'?1:(on[k]?pulse:(k==='sup'?0.18:0.2));});
+  let s=`<g transform="translate(320,-30)">${flowerG(o)}</g>`;
+  if(sel==='pol'){
+    for(let k=0;k<3;k++){
+      const q=((Tm*0.22)+k/3)%1,e=ease(q);
+      const x=lerp(360,322,e),y=lerp(112,80,e)-26*Math.sin(Math.PI*e);
+      s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="4" fill="var(--sta)" stroke="var(--sol)" stroke-width="1.5"/>`;
+    }
+    s+=`<path d="M352,92Q338,62 328,70" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>`;
+  }
+  if(withLabels){
+    const show=l=>sel==='all'||l.part===sel||sel==='pol'&&(l.part==='and'&&l.k==='anthère'||l.k==='stigmate');
+    FL_LABELS.forEach(l=>{if(show(l))s+=labText(l,true);});
+  }
+  return s;
+}
+
+/* ================= TAB : APPAREIL GÉNITAL ================= */
+const APPI={
+ all:{n:'Les 4 parties de l\'appareil génital',sub:'Chez les Mammifères, mâle comme femelle',
+  b:['<b>Gonades</b> : produisent les gamètes','<b>Voies génitales</b> : transportent les gamètes','<b>Glandes annexes</b> : sécrètent des liquides','<b>Organe copulateur</b> : permet de déposer les gamètes mâles dans les voies femelles'],
+  keep:'<b>À retenir :</b> 4 parties chez le mâle comme chez la femelle. Touche une partie pour la voir s\'allumer.',
+  more:['Les parties sont les mêmes chez le rat et chez l\'Homme : c\'est pourquoi on peut disséquer un rat pour comprendre l\'appareil génital humain.']},
+ gon:{n:'Les gonades',sub:'Elles produisent les gamètes',
+  m:['<b>Testicules</b> (2), dans les bourses','Produisent les <b>spermatozoïdes</b>'],f:['<b>Ovaires</b> (2)','Produisent les <b>ovocytes</b>'],
+  keep:'<b>Piège :</b> cryptorchidie = testicules non descendus dans les bourses (stérilité possible).',
+  more:['Les gonades ont deux fonctions : produire les gamètes et sécréter des hormones sexuelles (testostérone chez le mâle ; œstrogènes et progestérone chez la femelle).','Les testicules sont dans les bourses car la production des spermatozoïdes demande une température inférieure de quelques degrés à celle du corps : voilà pourquoi la cryptorchidie peut rendre stérile.']},
+ voi:{n:'Les voies génitales',sub:'Elles transportent les gamètes',
+  m:['<b>Épididyme</b>','<b>Spermiductes</b>','<b>Urètre</b>','Les spermatozoïdes suivent cet ordre'],f:['<b>Oviductes</b> (trompes)','<b>Utérus</b>','<b>Vagin</b>','Le vagin est aussi l\'organe copulateur'],
+  keep:'<b>Piège :</b> les voies génitales <i>transportent</i> ; les glandes annexes <i>sécrètent</i>. Le vagin est à la fois voie génitale et organe copulateur.',
+  more:['L\'épididyme est le lieu où les spermatozoïdes finissent leur maturation et deviennent mobiles ; le spermiducte les conduit ensuite vers l\'urètre, commun aux voies urinaires et génitales chez le mâle.','Chez la femelle, la fécondation a lieu dans l\'oviducte ; l\'utérus accueille ensuite l\'embryon.']},
+ ann:{n:'Les glandes annexes',sub:'Elles sécrètent des liquides',
+  m:['<b>Vésicules séminales</b>','<b>Prostate</b>','<b>Glandes de Cowper</b>'],f:['<b>Glandes de Bartholin</b>','À l\'entrée du vagin'],
+  keep:'<b>Piège :</b> une glande annexe ne transporte pas les gamètes : elle sécrète.',
+  more:['Chez le mâle, les sécrétions de ces glandes s\'ajoutent aux spermatozoïdes et forment le sperme : elles les nourrissent (fructose) et leur donnent un milieu de déplacement.','Les glandes de Bartholin lubrifient l\'entrée du vagin.']},
+ org:{n:'L\'organe copulateur',sub:'Il rapproche les gamètes',
+  m:['<b>Pénis</b>','Dépose les spermatozoïdes dans le vagin'],f:['<b>Vagin</b>','Reçoit le pénis : voie génitale <b>et</b> organe copulateur'],
+  keep:'<b>À retenir :</b> le vagin joue deux rôles : voie génitale et organe copulateur.',
+  more:['Chez les Mammifères la fécondation est interne : la copulation dépose les spermatozoïdes dans les voies génitales femelles, où ils vivent 2 à 4 jours.']}
+};
+const APP={sex:'m',part:'all'};
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function appFill(){
+  const o=APPI[APP.part];
+  fillInfo('a',o,APP.part==='all'?o.b:(APP.sex==='m'?o.m:o.f));
+  $$('#aParts .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===APP.part?'true':'false'));
+  $$('#aSex .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===APP.sex?'true':'false'));
+}
+renderers.app=function(Tm){
+  const m=APP.sex==='m';
+  $('#aSvg').innerHTML=`<rect width="640" height="400" fill="var(--stage)"/><text class="zone" x="320" y="26" text-anchor="middle">${m?'Appareil génital mâle (schéma de face)':'Appareil génital femelle (schéma de face)'}</text>`+orgDraw(APP.sex,APP.part,Tm,true);
+};
+(function(){
+  $('#aParts').innerHTML=['all','gon','voi','ann','org'].map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${k==='all'?'Tout':PNAME[k]}</button>`).join('');
+  $('#aParts').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;APP.part=b.dataset.k;appFill();});
+  $('#aSex').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;APP.sex=b.dataset.k;appFill();});
+  appFill();
+})();
+
+/* ================= TAB : FLEUR ================= */
+const FLI={
+ all:{n:'La fleur complète',sub:'Coupe longitudinale, de l\'extérieur vers l\'intérieur',
+  b:['<b>Calice</b> (sépales) et <b>corolle</b> (pétales) : le périanthe, stérile','<b>Androcée</b> (étamines) : partie fertile mâle','<b>Gynécée</b> (pistil) : partie fertile femelle','Le tout porté par le <b>réceptacle</b> au bout du <b>pédoncule</b>'],
+  keep:'<b>Astuce mémo :</b> Calice · Corolle · Androcée · Gynécée (C-C-A-G, de l\'extérieur vers le centre).',
+  more:['Une fleur complète possède les quatre verticilles. Il existe aussi des fleurs sans pétales ou sans sépales, ou unisexuées (voir l\'onglet « Pollinisation »).']},
+ cal:{n:'Le calice',sub:'Verticille le plus externe, stérile',
+  b:['Formé des <b>sépales</b>','Rôle : <b>protéger</b> la fleur (surtout en bouton)'],keep:'<b>À retenir :</b> calice + corolle = périanthe (stérile : il ne produit pas de gamètes).',
+  more:['Les sépales sont souvent verts et ressemblent à de petites feuilles : ce sont des feuilles transformées.']},
+ cor:{n:'La corolle',sub:'Deuxième verticille, stérile',
+  b:['Formée des <b>pétales</b>','Rôle : <b>protéger</b> et <b>attirer</b> les insectes et les oiseaux'],keep:'<b>À retenir :</b> les couleurs et les parfums attirent les pollinisateurs.',
+  more:['Beaucoup de fleurs ont des guides colorés sur les pétales qui conduisent l\'insecte vers le nectar, donc près des étamines et du pistil.']},
+ and:{n:'L\'androcée',sub:'Partie fertile mâle',
+  b:['Ensemble des <b>étamines</b>','Une étamine = <b>filet</b> + <b>anthère</b>','Produit le <b>pollen</b>','Anthère → grains de pollen → anthérozoïdes'],
+  keep:'<b>Piège :</b> étamine ≠ anthère. L\'anthère n\'est qu\'une partie de l\'étamine.',
+  more:['L\'anthère contient en général 4 sacs polliniques qui s\'ouvrent par des fentes (déhiscence) pour libérer le pollen.']},
+ gyn:{n:'Le gynécée (pistil)',sub:'Partie fertile femelle',
+  b:['<b>Stigmate</b> : reçoit le pollen','<b>Style</b> : relie le stigmate à l\'ovaire','<b>Ovaire</b> : abrite les <b>ovules</b>','Ovaire → ovules → sac embryonnaire → oosphère'],
+  keep:'<b>Piège :</b> pistil ≠ ovaire. L\'ovaire n\'est que la base du pistil. Ovule (organe) ≠ oosphère (gamète).',
+  more:['L\'ovule contient aussi des tissus diploïdes (enveloppes et tissu nourricier) : seul le sac embryonnaire contient les cellules haploïdes, dont l\'oosphère.']},
+ pol:{n:'La pollinisation',sub:'Du pollen de l\'anthère jusqu\'au stigmate',
+  b:['<b>Pollinisation</b> = transport du pollen de l\'anthère au stigmate','Le vent, les insectes ou les oiseaux assurent ce transport','<b>Autopollinisation</b> (même pied) ou pollinisation <b>croisée</b> (autre pied)'],
+  keep:'<b>Piège :</b> pollinisation ≠ fécondation. Ici le pollen arrive seulement sur le stigmate.',
+  more:['Après la pollinisation, le grain de pollen germe sur le stigmate et forme un tube pollinique qui descend dans le style jusqu\'à l\'ovule.']}
+};
+const FL={sel:'all',ans:false};
+function flFill(){
+  fillInfo('f',FLI[FL.sel],FLI[FL.sel].b);
+  $$('#fChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===FL.sel?'true':'false'));
+}
+renderers.fle=function(Tm){
+  $('#fSvg').innerHTML=`<rect width="640" height="400" fill="var(--stage)"/>`+fleurRender(FL.sel,Tm,true);
+};
+(function(){
+  const N={all:'Tout',cal:'1 · Calice',cor:'2 · Corolle',and:'3 · Androcée',gyn:'4 · Gynécée',pol:'Pollinisation'};
+  $('#fChips').innerHTML=Object.keys(N).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${N[k]}</button>`).join('');
+  $('#fChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;FL.sel=b.dataset.k;flFill();});
+  const Q={q:'Prédis : pour que la pollinisation ait lieu, où doit arriver le grain de pollen ?',o:['Sur le stigmate du pistil','Directement dans l\'ovule','Sur un sépale','Sur la corolle'],a:0,fb:'Sur le stigmate. Le pollen produit en haut de l\'étamine (anthère) est transporté jusqu\'au stigmate, au sommet du pistil.'};
+  let sh=null;
+  function drawQ(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $('#fQ').innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${FL.ans&&o.ok?' right':''}" data-k="${k}"${FL.ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${FL.ans?' good':''}" id="fFb" style="min-height:0">${FL.ans?Q.fb:''}</p>`;
+  }
+  $('#fQ').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||FL.ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$('#fFb');m.className='msg bad';m.textContent='Pas celui-là. Où se trouvent les cellules qui reçoivent le pollen ?';return;}
+    FL.ans=true;FL.sel='pol';flFill();drawQ();});
+  flFill();drawQ();
+})();
+/* ================= TAB : GAMÈTES ================= */
+const GAM={sel:'spz',germ:false,g0:0};
+const GAMI={
+ spz:{n:'Le spermatozoïde (♂ Mammifères)',sub:'Gamète mâle, haploïde',
+  b:['<b>Petit</b> et <b>mobile</b> grâce au flagelle (après l\'épididyme)','<b>Aucune réserve</b>','Tête : <b>acrosome</b> + <b>noyau</b>','Pièce intermédiaire : <b>mitochondries</b> + centriole proximal','Queue : <b>flagelle</b>'],
+  keep:'<b>Idée-clé :</b> gamète haploïde, petit, mobile, sans réserve. Vie de 2 à 4 jours dans les voies génitales femelles.',
+  more:['Les mitochondries de la pièce intermédiaire fournissent l\'ATP qui fait battre le flagelle.','L\'acrosome contient des enzymes qui aideront le spermatozoïde à traverser les enveloppes de l\'ovocyte lors de la fécondation.'],
+  r:['Mammifère ♂','Petit · mobile · sans réserve','2 à 4 jours (voies ♀)']},
+ ovo:{n:'L\'ovocyte II (♀ Mammifères)',sub:'Gamète femelle, haploïde',
+  b:['<b>Volumineux</b> et <b>immobile</b>','Riche en réserves : le <b>vitellus</b>','<b>Bloqué en métaphase II</b>','Noyau · cytoplasme (vitellus, granules corticaux)','<b>Zone pellucide</b> · <b>corona radiata</b> · 1ᵉʳ globule polaire'],
+  keep:'<b>Idée-clé :</b> gamète haploïde, gros, immobile, avec réserves. Il vit 24 à 36 h après l\'ovulation.',
+  more:['À l\'ovulation, c\'est un ovocyte II entouré de sa zone pellucide et de la corona radiata qui est libéré. Il ne termine sa deuxième division qu\'après la fécondation.','Les granules corticaux participent à empêcher l\'entrée d\'un deuxième spermatozoïde.'],
+  r:['Mammifère ♀','Gros · immobile · vitellus','24 à 36 h']},
+ pol:{n:'Le grain de pollen (♂ Spermaphytes)',sub:'Gamétophyte mâle, pas encore le gamète',
+  b:['Se forme dans l\'<b>anthère</b>','<b>Double membrane</b>','<b>2 noyaux</b> : végétatif + reproducteur','Le gamète, l\'<b>anthérozoïde</b>, se forme dans le <b>tube pollinique</b>'],
+  keep:'<b>Piège :</b> le grain de pollen n\'est pas le gamète mâle. C\'est le gamétophyte mâle ; l\'anthérozoïde apparaît dans le tube pollinique.',
+  more:['Le noyau reproducteur se divise dans le tube pollinique et donne deux anthérozoïdes. Chez les Angiospermes, l\'un féconde l\'oosphère, l\'autre les noyaux polaires : c\'est la double fécondation.'],
+  r:['Gamétophyte ♂','Double membrane · 2 noyaux','Dans l\'anthère']},
+ sac:{n:'Le sac embryonnaire (♀ Spermaphytes)',sub:'Gamétophyte femelle, dans l\'ovule',
+  b:['Se forme dans l\'<b>ovule</b>, dans l\'ovaire','<b>8 noyaux</b>','<b>Oosphère</b> + 2 synergides','3 antipodes · 2 noyaux polaires','Le gamète, l\'<b>oosphère</b>, se forme dans le sac embryonnaire'],
+  keep:'<b>Piège :</b> ovule (organe) ≠ oosphère (gamète). L\'ovule contient aussi des tissus diploïdes.',
+  more:['Les synergides guident le tube pollinique vers l\'oosphère. Les deux noyaux polaires fusionnent avant la fécondation et donneront l\'albumen après la double fécondation.'],
+  r:['Gamétophyte ♀','8 noyaux dont l\'oosphère','Dans l\'ovule']}
+};
+function gamFill(){
+  const o=GAMI[GAM.sel];fillInfo('m',o,o.b);
+  $('#mR1').textContent=o.r[0];$('#mR2').textContent=o.r[1];$('#mR3').textContent=o.r[2];
+  $$('#mChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===GAM.sel?'true':'false'));
+  $('#mGermBox').hidden=GAM.sel!=='pol';
+  $('#mGerm span').textContent=GAM.germ?'Revenir au grain de pollen':'Voir la germination du pollen';
+}
+function drawSpz(Tm){
+  const sw=7*Math.sin(Tm*1.4);
+  let s=`<g transform="translate(${f1(sw)},0)">`;
+  // queue
+  let pts=[];for(let i=0;i<=40;i++){const x=330+i*6.2,a=1.5+i*0.18;pts.push(`${f1(x)},${f1(205+a*Math.sin(i*0.42-Tm*7))}`);}
+  s+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<rect x="248" y="193" width="84" height="24" rx="10" fill="var(--mito)" fill-opacity=".35" stroke="var(--mito)" stroke-width="2.5"/>`;
+  for(let i=0;i<6;i++)s+=`<path d="M${258+i*13},196Q${264+i*13},205 ${258+i*13},214" fill="none" stroke="var(--mito)" stroke-width="2.5"/>`;
+  s+=`<circle cx="246" cy="205" r="4.5" fill="var(--ink)"/>`;
+  s+=`<ellipse cx="200" cy="205" rx="48" ry="32" fill="var(--nuc)" fill-opacity=".3" stroke="var(--nuc)" stroke-width="3"/>`;
+  s+=`<path d="M160,190Q158,205 160,220Q176,226 178,205Q176,184 160,190Z" fill="var(--surface)" stroke="var(--nuc)" stroke-width="2.5"/>`;
+  s+=`<ellipse cx="206" cy="205" rx="22" ry="20" fill="var(--nuc)" fill-opacity=".75"/>`;
+  s+=`</g>`;
+  const o=sw;
+  s+=lab('acrosome',90,130,f1(170+o),198,'end')+lab('noyau',200,130,f1(206+o),198)+lab('centriole proximal',330,334,f1(246+o),209)+lab('mitochondries',330,130,f1(290+o),196);
+  s+=`<path d="M${f1(150+o)},248h${f1(96)}" stroke="var(--accent)" stroke-width="2.5"/><text class="gz" x="${f1(198+o)}" y="268">tête</text>`;
+  s+=`<path d="M${f1(250+o)},248h${f1(80)}" stroke="var(--accent)" stroke-width="2.5"/>`;
+  s+=`<text class="gz" x="${f1(292+o)}" y="298" style="display:none"></text>`;
+  s+=`<path d="M${f1(338+o)},248h${f1(240)}" stroke="var(--accent)" stroke-width="2.5"/><text class="gz" x="${f1(458+o)}" y="268">queue (flagelle)</text>`;
+  s+=`<text class="gz" x="${f1(290+o)}" y="268">pièce</text><text class="gz" x="${f1(290+o)}" y="288">intermédiaire</text>`+lab('membrane plasmique',30,346,f1(166+o),226,'start')+lab('filament axial',488,130,f1(470+o),205);
+  return s;
+}
+function drawOvo(Tm){
+  const cx=320,cy=208;let s='';
+  const gl=-72*Math.PI/180;
+  for(let i=0;i<22;i++){const a=i/22*Math.PI*2;if(Math.abs(((a-gl+Math.PI*3)%(Math.PI*2))-Math.PI)<0.3)continue;
+    s+=`<ellipse cx="${f1(cx+126*Math.cos(a))}" cy="${f1(cy+126*Math.sin(a))}" rx="13" ry="9" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(cx+126*Math.cos(a))} ${f1(cy+126*Math.sin(a))})" fill="var(--pet)" fill-opacity=".3" stroke="var(--pet)" stroke-width="2"/>`;}
+  s+=`<circle cx="${cx}" cy="${cy}" r="112" fill="var(--ovu)" stroke="var(--wall)" stroke-width="4"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="96" fill="var(--stage)"/><circle cx="${cx}" cy="${cy}" r="87" fill="var(--solR)" stroke="var(--sol)" stroke-width="2.5"/>`;
+  for(let i=0;i<50;i++){const a=rnd(i)*6.283,r=Math.sqrt(rnd(i+90))*78;s+=`<circle cx="${f1(cx+r*Math.cos(a)-8)}" cy="${f1(cy+r*Math.sin(a)+6)}" r="${2.5+rnd(i+7)*2.5}" fill="var(--sol)" opacity=".4"/>`;}
+  for(let i=0;i<30;i++){const a=i/30*6.283;s+=`<circle cx="${f1(cx+81*Math.cos(a))}" cy="${f1(cy+81*Math.sin(a))}" r="2.6" fill="var(--o2)"/>`;}
+  s+=`<g transform="translate(284,190) rotate(-18)"><ellipse rx="28" ry="12" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>`
+    +[-14,-7,0,7,14].map(x=>`<ellipse cx="${x}" cy="0" rx="2.6" ry="6.5" fill="var(--nuc)"/>`).join('')+`</g>`;
+  s+=`<circle cx="${f1(cx+91*Math.cos(gl))}" cy="${f1(cy+91*Math.sin(gl))}" r="8" fill="var(--solR)" stroke="var(--sol)" stroke-width="2.5"/>`;
+  s+=lab('1ᵉʳ globule polaire',500,76,f1(cx+91*Math.cos(gl)+6),f1(cy+91*Math.sin(gl)-4))+lab('espace périovocytaire',452,150,cx+80,cy-50)+lab('noyau (métaphase II)',215,120,276,184,'end');
+  s+=lab('vitellus',150,232,262,230,'end')+lab('granules corticaux',150,292,cx-84,cy+30,'end');
+  s+=lab('zone pellucide',500,238,cx+104,cy+30)+lab('corona radiata',500,300,cx+120,cy+66);
+  return s;
+}
+function drawPollen(Tm){
+  const p=GAM.germ?clamp((Tm-GAM.g0)/9):0;
+  const gx=p>0?170:320,gy=p>0?205:205,rx=p>0?84:130,ry=p>0?64:96;
+  let s='';
+  const tp=clamp((p-0.12)/0.6);
+  if(p>0){
+    const L=tp*320,w=24;
+    s+=`<path d="M${gx+rx-14},${gy-w/2}H${gx+rx-14+L}a${w/2},${w/2} 0 0 1 0,${w}H${gx+rx-14}Z" fill="var(--cyt2)" stroke="var(--wall)" stroke-width="3.5"/>`;
+  }
+  s+=`<ellipse cx="${gx}" cy="${gy}" rx="${rx}" ry="${ry}" fill="var(--cyt2)" stroke="var(--wall)" stroke-width="6"/>`;
+  s+=`<ellipse cx="${gx}" cy="${gy}" rx="${rx-9}" ry="${ry-9}" fill="none" stroke="var(--cytline)" stroke-width="2"/>`;
+  for(let i=0;i<22;i++){const a=i/22*6.283;s+=`<line x1="${f1(gx+(rx+1)*Math.cos(a))}" y1="${f1(gy+(ry+1)*Math.sin(a))}" x2="${f1(gx+(rx+9)*Math.cos(a))}" y2="${f1(gy+(ry+9)*Math.sin(a))}" stroke="var(--wall)" stroke-width="3" stroke-linecap="round"/>`;}
+  let vx=gx-(p>0?10:30),vy=gy+(p>0?0:4),rxn=gx+(p>0?30:52),rxy=gy-(p>0?8:12);
+  if(p>0.12){const q=ease(tp);vx=Math.min(lerp(gx-10,gx+rx+22+tp*250,q),gx+rx-14+tp*320-52);vy=gy;rxn=vx+34;rxy=gy;}
+  const vr=p>0?20:34;
+  s+=`<circle cx="${f1(vx)}" cy="${f1(vy)}" r="${vr}" fill="var(--nuc)" fill-opacity=".5" stroke="var(--nuc)" stroke-width="2.5"/>`;
+  if(p<0.82){s+=`<ellipse cx="${f1(rxn)}" cy="${f1(rxy)}" rx="${p>0?12:22}" ry="${p>0?8:14}" fill="var(--nuc)" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  else{const q=(p-0.82)/0.18;s+=`<ellipse cx="${f1(rxn-q*4)}" cy="${f1(rxy-q*6)}" rx="10" ry="7" fill="var(--rbc)" stroke="var(--ink)" stroke-width="1.5"/><ellipse cx="${f1(rxn+q*12+2)}" cy="${f1(rxy+q*6)}" rx="10" ry="7" fill="var(--rbc)" stroke="var(--ink)" stroke-width="1.5"/>`;}
+  if(p===0){
+    s+=lab('paroi (exine + intine)',170,92,200,134,'end')+lab('noyau végétatif',190,330,290,222,'end')+lab('noyau reproducteur',450,330,372,200)+lab('cytoplasme',470,92,420,150);
+    s+=`<text class="gz" x="320" y="378">Grain de pollen : 2 noyaux. Il n'y a pas encore d'anthérozoïde.</text>`;
+  }else{
+    if(tp>0.3)s+=lab('tube pollinique',470,128,430,gy-2);
+    if(p>0.82)s+=lab('2 anthérozoïdes',560,300,vx+40,gy+8,'end')+`<text class="gz" x="320" y="378">Le noyau reproducteur s'est divisé : les anthérozoïdes sont formés.</text>`;
+    else s+=`<text class="gz" x="320" y="378">${tp<0.1?'Le grain de pollen germe.':'Le tube pollinique s\'allonge ; les noyaux y migrent.'}</text>`;
+  }
+  return s;
+}
+function drawSac(Tm){
+  let s=`<ellipse cx="320" cy="205" rx="110" ry="150" fill="var(--solR)" fill-opacity=".55" stroke="var(--wall)" stroke-width="4"/>`;
+  s+=`<ellipse cx="320" cy="205" rx="66" ry="118" fill="var(--ovu)" stroke="var(--cytline)" stroke-width="3"/>`;
+  const N=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".85" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=N(320,132,15,'var(--pet)')+N(292,120,9,'var(--nuc)')+N(348,120,9,'var(--nuc)');
+  s+=N(309,208,8,'var(--sta)')+N(331,208,8,'var(--sta)');
+  s+=N(296,290,8,'var(--cytline)')+N(320,298,8,'var(--cytline)')+N(344,290,8,'var(--cytline)');
+  s+=lab('oosphère',500,150,336,136)+lab('synergides',200,96,284,118,'end')+lab('noyaux polaires',500,214,340,208)+lab('antipodes',200,300,290,292,'end');
+  s+=lab('sac embryonnaire',200,200,262,200,'end')+lab('tissus diploïdes',480,306,416,274);
+  s+=`<text class="gz" x="320" y="388">8 noyaux : 1 + 2 + 2 + 3</text>`;
+  return s;
+}
+renderers.gam=function(Tm){
+  const k=GAM.sel;
+  $('#mSvg').innerHTML=`<rect width="640" height="400" fill="var(--stage)"/>`+(k==='spz'?drawSpz(Tm):k==='ovo'?drawOvo(Tm):k==='pol'?drawPollen(Tm):drawSac(Tm));
+};
+(function(){
+  const N={spz:'Spermatozoïde ♂',ovo:'Ovocyte II ♀',pol:'Grain de pollen ♂',sac:'Sac embryonnaire ♀'};
+  $('#mChips').innerHTML=Object.keys(N).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${N[k]}</button>`).join('');
+  $('#mChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;GAM.sel=b.dataset.k;GAM.germ=false;gamFill();});
+  $('#mGerm').addEventListener('click',()=>{GAM.germ=!GAM.germ;GAM.g0=T;gamFill();});
+  gamFill();
+})();
+
+/* ================= TAB : POLLINISATION ================= */
+const POL={sel:'her'};
+const POLI={
+ her:{n:'Fleurs bisexuées : plante hermaphrodite',sub:'Étamines et pistil dans la même fleur',
+  b:['Exemples : <b>légumineuses</b>, <b>agrumes</b>','Pollinisation <b>automatique ou croisée</b>'],keep:'<b>Piège :</b> hermaphrodite ≠ monoïque.',
+  more:['Même quand la fleur contient étamines et pistil, beaucoup d\'espèces favorisent la pollinisation croisée, qui brasse les gènes de deux plantes différentes.'],
+  r:['Bisexuées','Auto ou croisée','Légumineuses, agrumes']},
+ mon:{n:'Fleurs unisexuées sur le même pied : plante monoïque',sub:'Une « maison » : fleurs mâles et femelles sur la même plante',
+  b:['Exemples : <b>maïs</b>, <b>palmier</b>','Pollinisation <b>automatique ou croisée</b>'],keep:'<b>Astuce :</b> monoïque = une « maison ». Monoïque ≠ hermaphrodite : ici chaque fleur est mâle OU femelle.',
+  more:['Chez le maïs, les fleurs mâles forment la panicule au sommet et les fleurs femelles forment les épis plus bas sur la tige.']},
+ dio:{n:'Fleurs unisexuées sur des pieds différents : plante dioïque',sub:'Deux « maisons » : un pied mâle et un pied femelle',
+  b:['Exemple : <b>papayer</b>','Pollinisation <b>croisée seulement</b>'],keep:'<b>Astuce :</b> dioïque = deux « maisons ». L\'autopollinisation est impossible.',
+  more:['Pour obtenir des fruits chez un papayer dioïque, il faut qu\'un pied mâle soit assez proche pour que le pollen arrive sur les fleurs du pied femelle.']}
+};
+POLI.mon.r=['Unisexuées, même pied','Auto ou croisée','Maïs, palmier'];POLI.dio.r=['Unisexuées, pieds différents','Croisée seulement','Papayer'];
+function flIcon(x,y,t,Tm){
+  const r=20;let s='';
+  for(let i=0;i<5;i++){const a=i/5*6.283-1.57;s+=`<circle cx="${f1(x+r*0.75*Math.cos(a))}" cy="${f1(y+r*0.75*Math.sin(a))}" r="${r*0.5}" fill="var(--pet)" fill-opacity=".7" stroke="var(--pet)" stroke-width="1.5"/>`;}
+  s+=`<circle cx="${x}" cy="${y}" r="${r*0.45}" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  if(t==='bi'||t==='m')s+=`<circle cx="${x-4}" cy="${y+2}" r="3.2" fill="var(--sta)" stroke="var(--sol)"/><circle cx="${x+4}" cy="${y-1}" r="3.2" fill="var(--sta)" stroke="var(--sol)"/>`;
+  if(t==='bi'||t==='f')s+=`<rect x="${x-1.5}" y="${y-8}" width="3" height="9" fill="var(--sep)"/><circle cx="${x}" cy="${y-9}" r="3" fill="var(--accent)"/>`;
+  return s;
+}
+function plantIcon(x,top,flowers,Tm){
+  let s=`<path d="M${x},378V${top+20}" stroke="var(--cytline)" stroke-width="6" stroke-linecap="round"/><ellipse cx="${x-30}" cy="330" rx="26" ry="10" transform="rotate(-25 ${x-30} 330)" fill="var(--sep)" opacity=".8"/><ellipse cx="${x+30}" cy="300" rx="26" ry="10" transform="rotate(25 ${x+30} 300)" fill="var(--sep)" opacity=".8"/>`;
+  flowers.forEach(f=>{s+=`<path d="M${x},${f.y+30}L${f.x},${f.y+14}" stroke="var(--cytline)" stroke-width="3"/>`+flIcon(f.x,f.y,f.t,Tm)+(f.t==='m'?`<text class="gz" x="${f.x}" y="${f.y-30}">♂</text>`:f.t==='f'?`<text class="gz" x="${f.x}" y="${f.y-30}">♀</text>`:'');});
+  return s;
+}
+function grain(x,y){return `<circle cx="${f1(x)}" cy="${f1(y)}" r="4.5" fill="var(--sta)" stroke="var(--sol)" stroke-width="1.5"/>`;}
+function arcPt(a,b,s,h){const e=ease(s);return [lerp(a[0],b[0],e),lerp(a[1],b[1],e)-h*Math.sin(Math.PI*e)];}
+renderers.pol=function(Tm){
+  const k=POL.sel;let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  const P1=170,P2=470;
+  const cross=(a,b,col,off)=>{for(let i=0;i<3;i++){const q=((Tm*0.2)+i/3+off)%1,pt=arcPt(a,b,q,60);s+=grain(pt[0],pt[1]);}s+=`<path d="M${a[0]},${a[1]-14}Q${(a[0]+b[0])/2},${Math.min(a[1],b[1])-90} ${b[0]},${b[1]-14}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="6 5"/>`;};
+  const auto=(a,b,col)=>{for(let i=0;i<2;i++){const q=((Tm*0.25)+i/2)%1,pt=arcPt(a,b,q,22);s+=grain(pt[0],pt[1]);}s+=`<path d="M${a[0]},${a[1]-12}Q${(a[0]+b[0])/2},${Math.min(a[1],b[1])-36} ${b[0]},${b[1]-12}" fill="none" stroke="${col}" stroke-width="2.5"/>`;};
+  if(k==='her'){
+    s+=plantIcon(P1,120,[{x:P1-34,y:140,t:'bi'},{x:P1+34,y:140,t:'bi'}],Tm)+plantIcon(P2,120,[{x:P2-34,y:140,t:'bi'},{x:P2+34,y:140,t:'bi'}],Tm);
+    auto([P1-34,140],[P1+34,140],'var(--good)');
+    cross([P1+34,140],[P2-34,140],'var(--o2)',0);
+    s+=`<text class="zone" x="${P1}" y="40" text-anchor="middle">Pied 1</text><text class="zone" x="${P2}" y="40" text-anchor="middle">Pied 2</text>`;
+  }else if(k==='mon'){
+    s+=plantIcon(P1,100,[{x:P1,y:112,t:'m'},{x:P1+40,y:210,t:'f'}],Tm)+plantIcon(P2,100,[{x:P2,y:112,t:'m'},{x:P2+40,y:210,t:'f'}],Tm);
+    auto([P1,112],[P1+40,210],'var(--good)');
+    cross([P1,112],[P2+40,210],'var(--o2)',0.3);
+    s+=`<text class="zone" x="${P1}" y="40" text-anchor="middle">Pied 1</text><text class="zone" x="${P2}" y="40" text-anchor="middle">Pied 2</text>`;
+  }else{
+    s+=plantIcon(P1,110,[{x:P1-30,y:130,t:'m'},{x:P1+30,y:130,t:'m'}],Tm)+plantIcon(P2,110,[{x:P2-30,y:130,t:'f'},{x:P2+30,y:130,t:'f'}],Tm);
+    cross([P1+30,130],[P2-30,130],'var(--o2)',0);
+    s+=`<text class="zone" x="${P1}" y="40" text-anchor="middle">Pied mâle</text><text class="zone" x="${P2}" y="40" text-anchor="middle">Pied femelle</text>`;
+    s+=`<g><path d="M${P1-52},${130-22}A40,40 0 0 1 ${P1+52},${130-22}" fill="none" stroke="var(--bad)" stroke-width="0"/></g>`;
+  }
+  $('#poSvg').innerHTML=s;
+};
+function poFill(){
+  const o=POLI[POL.sel];fillInfo('po',o,o.b);
+  $('#poR1').textContent=o.r[0];$('#poR2').textContent=o.r[1];$('#poR3').textContent=o.r[2];
+  $$('#poChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===POL.sel?'true':'false'));
+}
+const POQ=[
+ {t:'Un haricot : chaque fleur porte étamines et pistil.',a:0,fb:'Hermaphrodite (fleurs bisexuées, légumineuse) : pollinisation automatique ou croisée.'},
+ {t:'Un pied de maïs porte des fleurs mâles au sommet et des fleurs femelles sur les épis.',a:1,fb:'Monoïque : fleurs unisexuées sur le même pied.'},
+ {t:'Un papayer ne porte que des fleurs femelles.',a:2,fb:'C\'est un pied femelle d\'une espèce dioïque : il lui faut un pied mâle (pollinisation croisée).'},
+ {t:'Prédis : un papayer femelle est isolé, loin de tout autre papayer. Peut-il être pollinisé ?',a:3,fb:'Non, pas par autopollinisation : il n\'a pas d\'étamines. Il faut du pollen d\'un pied mâle.',custom:['Oui, par autopollinisation','Oui, grâce à ses étamines','Non : il faut du pollen d\'un pied mâle','Oui, avec ses propres anthères']}
+];
+(function(){
+  $('#poChips').innerHTML=[['her','Hermaphrodite'],['mon','Monoïque'],['dio','Dioïque']].map(x=>`<button class="chip" data-k="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('');
+  $('#poChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;POL.sel=b.dataset.k;poFill();});
+  poFill();
+  let qi=0,ans=false,sh=null;
+  const T3=['Hermaphrodite','Monoïque','Dioïque'];
+  function draw(){
+    const c=POQ[qi];
+    if(!ans)sh=c.custom?shuffle(c.custom.map((t,i)=>({t,ok:i===2}))):shuffle(T3.map((t,i)=>({t,ok:i===c.a})));
+    $('#poQ').innerHTML=`<h3>Quel type ? (${qi+1} / ${POQ.length})</h3><p style="margin:0 0 8px">${c.t}</p><div class="gcase">${sh.map((o,k)=>`<button class="o" data-k="${k}">${o.t}</button>`).join('')}</div><p class="msg" id="poFb" style="min-height:0"></p><div class="row" style="margin-top:8px"><button class="btn primary" id="poN" hidden>Suivant</button></div>`;
+  }
+  $('#poQ').addEventListener('click',e=>{
+    const n=e.target.closest('#poN');if(n){qi=(qi+1)%POQ.length;ans=false;draw();return;}
+    const b=e.target.closest('.o');if(!b||b.disabled||ans)return;const o=sh[+b.dataset.k],m=$('#poFb');
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;m.className='msg bad';m.textContent='Pas celui-là. Où sont les étamines et le pistil : dans une fleur, sur un pied, sur deux pieds ?';return;}
+    ans=true;b.classList.add('right');$$('#poQ .o').forEach(x=>x.disabled=true);m.className='msg good';m.textContent=POQ[qi].fb;$('#poN').hidden=false;
+  });
+  draw();
+})();
+/* ================= GESTES DU BAC (personnage bonhomme-bâton) ================= */
+const GSX=210,GSY=215,UA=78,FA=78;
+function gk(p,keys){
+  if(p<=keys[0][0])return keys[0].slice(1);
+  for(let i=0;i<keys.length-1;i++){
+    if(p<=keys[i+1][0]){const a=keys[i],b=keys[i+1],q=ease((p-a[0])/(b[0]-a[0]));return a.slice(1).map((v,k)=>v+(b[k+1]-v)*q);}
+  }
+  return keys[keys.length-1].slice(1);
+}
+function gIK(hx,hy){
+  const dx=hx-GSX,dy=hy-GSY,d0=Math.hypot(dx,dy),d=clamp(d0,14,UA+FA-0.5),base=Math.atan2(dy,dx);
+  const A=Math.acos(clamp((UA*UA+d*d-FA*FA)/(2*UA*d),-1,1)),a=base+A;
+  return {ex:GSX+UA*Math.cos(a),ey:GSY+UA*Math.sin(a),hx:GSX+d*Math.cos(base),hy:GSY+d*Math.sin(base)};
+}
+function gFigure(Lh,Rh,expr,Tm){
+  const L=gIK(Lh[0],Lh[1]),R=gIK(Rh[0],Rh[1]);
+  let s=`<g stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+  s+=`<path d="M${GSX},186V315"/><path d="M${GSX},315L${GSX-8},418M${GSX},315L${GSX+8},418"/>`;
+  s+=`<ellipse cx="${GSX-14}" cy="421" rx="16" ry="5" fill="var(--surface)"/><ellipse cx="${GSX+16}" cy="421" rx="16" ry="5" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(L.ex)},${f1(L.ey)}L${f1(L.hx)},${f1(L.hy)}" opacity=".75"/>`;
+  s+=`<circle cx="${GSX}" cy="160" r="26" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(R.ex)},${f1(R.ey)}L${f1(R.hx)},${f1(R.hy)}"/>`;
+  s+=`</g>`;
+  const blink=(Tm%4)>3.85;
+  s+=`<circle cx="${GSX+6}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/><circle cx="${GSX+24}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/>`;
+  if(blink)s+=`<path d="M${GSX+3},160h7M${GSX+17},160h7" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
+  else s+=`<ellipse cx="${GSX+7}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/><ellipse cx="${GSX+21}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/>`;
+  s+=`<path d="M${GSX+2},153q6,-5 12,-1M${GSX+16},152q6,-4 12,1" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(expr==='oops'){
+    s+=`<path d="M${GSX+8},176q3,-4 6,0t6,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    s+=`<path d="M${GSX+34},138q4,7 0,10q-4,-3 0,-10z" fill="var(--o2)"/>`;
+  }else if(expr==='think')s+=`<path d="M${GSX+9},176h10" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`;
+  else s+=`<path d="M${GSX+8},175q6,5 12,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return {svg:s,L:[L.hx,L.hy],R:[R.hx,R.hy]};
+}
+const G_TABLE=`<rect x="245" y="300" width="190" height="9" rx="3" fill="var(--wall)"/><line x1="258" y1="309" x2="258" y2="420" stroke="var(--wall)" stroke-width="6"/><line x1="422" y1="309" x2="422" y2="420" stroke="var(--wall)" stroke-width="6"/>`;
+const gSlide=(x,y,w)=>`<rect x="${f1(x-(w||26))}" y="${f1(y-4)}" width="${(w||26)*2}" height="8" rx="1.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;
+const gKnife=R=>`<g><rect x="${f1(R[0]-3)}" y="${f1(R[1]-16)}" width="6" height="16" rx="2" fill="var(--wall)"/><path d="M${f1(R[0]-3)},${f1(R[1])}h6l-1,26l-5,-4z" fill="var(--muted)"/></g>`;
+const gForceps=(R,fragment,crumple)=>{
+  const tx=R[0]-14,ty=R[1]+22;
+  let o=`<g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"><line x1="${f1(R[0])}" y1="${f1(R[1])}" x2="${f1(tx)}" y2="${f1(ty)}"/><line x1="${f1(R[0]+3)}" y1="${f1(R[1]-1)}" x2="${f1(tx-5)}" y2="${f1(ty-2)}"/></g>`;
+  if(fragment){
+    if(crumple)o+=`<path d="M${f1(tx-5)},${f1(ty-3)}l3,-4l3,4l3,-4l3,4l-2,3l-3,-2l-3,3z" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+    else o+=`<rect x="${f1(tx-6)}" y="${f1(ty-2)}" width="10" height="3" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+  }
+  return o;
+};
+/* gros plan : repère local 184 x 180 */
+const gInset=(title,inner,extra)=>`<g class="gins" transform="translate(448,20)"><rect width="184" height="212" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text class="gz" x="92" y="18">${title}</text><g transform="translate(0,26)" clip-path="url(#gclip)">${inner}</g></g>`;
+/* ---------- accessoires TP 4 / TP 5 ---------- */
+const RT={cx:304,cy:272};
+const gScis=(R,op)=>`<g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"><line x1="${f1(R[0])}" y1="${f1(R[1])}" x2="${f1(R[0]-22)}" y2="${f1(R[1]+9-op*4)}"/><line x1="${f1(R[0])}" y1="${f1(R[1])}" x2="${f1(R[0]-22)}" y2="${f1(R[1]+9+op*4)}"/></g>`;
+const gTray=`<rect x="248" y="282" width="112" height="18" rx="4" fill="var(--cyt2)" stroke="var(--wall)" stroke-width="3"/>`;
+function gPin(x,y,out,sgn){const dx=sgn*out*5;return `<line x1="${f1(x-dx)}" y1="${y-10}" x2="${f1(x+dx)}" y2="${y+4}" stroke="var(--co2)" stroke-width="2.4" stroke-linecap="round"/><circle cx="${f1(x-dx)}" cy="${y-11}" r="2.8" fill="var(--rbc)"/>`;}
+function ratSide(o){
+  const cx=o.cx!==undefined?o.cx:RT.cx,cy=o.cy!==undefined?o.cy:RT.cy,belly=o.belly!==false;
+  let s=`<path d="M${cx+38},${cy+2}q20,6 32,-8" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<g stroke="#9B8A76" stroke-width="4" stroke-linecap="round"><line x1="${cx-26}" y1="${cy+6}" x2="${cx-34}" y2="${cy+14}"/><line x1="${cx-14}" y1="${cy+8}" x2="${cx-18}" y2="${cy+16}"/><line x1="${cx+18}" y1="${cy+8}" x2="${cx+22}" y2="${cy+16}"/><line x1="${cx+30}" y1="${cy+5}" x2="${cx+38}" y2="${cy+14}"/></g>`;
+  s+=`<ellipse cx="${cx}" cy="${cy}" rx="40" ry="12" fill="#B3A18A" stroke="var(--muted)" stroke-width="1.5"/>`;
+  s+=belly?`<ellipse cx="${cx}" cy="${cy-5}" rx="32" ry="5.5" fill="var(--ovu)"/>`:`<path d="M${cx-34},${cy-6}Q${cx},${cy-14} ${cx+34},${cy-6}" fill="none" stroke="#6E5E4A" stroke-width="2"/>`;
+  const hx=cx-46,tilt=o.head?-18:0;
+  s+=`<g transform="rotate(${tilt} ${cx-36} ${cy})"><ellipse cx="${hx}" cy="${cy-2}" rx="13" ry="9.5" fill="#B3A18A" stroke="var(--muted)" stroke-width="1.5"/><circle cx="${hx+4}" cy="${cy-10}" r="4.2" fill="#C7A9A0" stroke="var(--muted)"/><circle cx="${hx-11}" cy="${cy-2}" r="2.2" fill="var(--ink)"/></g>`;
+  if(o.cut>0)s+=`<line x1="${cx+30}" y1="${cy-6}" x2="${f1(cx+30-62*o.cut)}" y2="${cy-6}" stroke="var(--rbc)" stroke-width="2.6" stroke-linecap="round"/>`;
+  if(o.mus>0)s+=`<line x1="${cx+30}" y1="${cy-7}" x2="${f1(cx+30-62*o.mus)}" y2="${cy-7}" stroke="var(--bad)" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.organs)s+=`<ellipse cx="${cx-18}" cy="${cy-9}" rx="9" ry="6" fill="var(--rbc)"/><ellipse cx="${cx-2}" cy="${cy-10}" rx="9" ry="5" fill="var(--vacR)"/><ellipse cx="${cx+16}" cy="${cy-9}" rx="11" ry="5" fill="var(--rbcC)" stroke="var(--rbc)"/>`;
+  const feet=[[cx-34,cy+14,-1],[cx-18,cy+16,-1],[cx+22,cy+16,1],[cx+38,cy+14,1]];
+  for(let i=0;i<(o.pins||0);i++)s+=gPin(feet[i][0],feet[i][1],o.dir||1,feet[i][2]);
+  if(o.headPin)s+=`<line x1="${cx-64}" y1="${cy-12}" x2="${cx-56}" y2="${cy+2}" stroke="var(--co2)" stroke-width="2.4"/><circle cx="${cx-64}" cy="${cy-13}" r="2.8" fill="var(--rbc)"/>`;
+  return s;
+}
+/* gros plan : rat vu de dessus */
+function ratTop(o){
+  const bg=`<rect x="0" y="0" width="184" height="186" fill="var(--cyt2)" opacity=".55"/>`;
+  let s=bg;
+  const belly=o.belly!==false;
+  s+=`<path d="M92,156Q96,176 122,182" fill="none" stroke="var(--muted)" stroke-width="3.5" stroke-linecap="round"/>`;
+  s+=`<g stroke="#9B8A76" stroke-width="6" stroke-linecap="round"><line x1="70" y1="66" x2="38" y2="48"/><line x1="114" y1="66" x2="146" y2="48"/><line x1="70" y1="128" x2="38" y2="148"/><line x1="114" y1="128" x2="146" y2="148"/></g>`;
+  s+=`<ellipse cx="92" cy="100" rx="30" ry="58" fill="${belly?'var(--ovu)':'#8C7B68'}" stroke="var(--muted)" stroke-width="2"/>`;
+  if(!belly)s+=`<line x1="92" y1="44" x2="92" y2="154" stroke="#5C4E3E" stroke-width="2.5"/>`;
+  const tilt=o.head?-8:0;
+  s+=`<g transform="rotate(${tilt} 92 44)"><ellipse cx="92" cy="30" rx="15" ry="18" fill="${belly?'#C9B8A2':'#8C7B68'}" stroke="var(--muted)" stroke-width="2"/><circle cx="80" cy="18" r="5.5" fill="#C7A9A0" stroke="var(--muted)"/><circle cx="104" cy="18" r="5.5" fill="#C7A9A0" stroke="var(--muted)"/><circle cx="92" cy="12" r="2.6" fill="var(--ink)"/></g>`;
+  if(belly){
+    s+=`<ellipse cx="92" cy="104" rx="13" ry="30" fill="none"/>`;
+    if(o.flaps)s+=`<path d="M92,148L92,70" stroke="none"/><rect x="76" y="70" width="32" height="78" fill="var(--rbcC)" stroke="var(--rbc)" stroke-width="1.5"/>`;
+    if(o.cut>0&&!o.flaps)s+=`<line x1="92" y1="148" x2="92" y2="${f1(148-78*o.cut)}" stroke="var(--rbc)" stroke-width="2.8" stroke-linecap="round"/>`;
+    if(o.cut>0)s+=`<circle cx="92" cy="147" r="3" fill="var(--bad)"/>`;
+    if(o.flaps){
+      s+=`<line x1="76" y1="70" x2="76" y2="148" stroke="var(--muted)" stroke-width="2"/><line x1="108" y1="70" x2="108" y2="148" stroke="var(--muted)" stroke-width="2"/>`;
+      [[72,80],[72,138],[112,80],[112,138]].forEach(q=>{const sg=q[0]<92?-1:1;s+=`<line x1="${q[0]-sg*4}" y1="${q[1]-3}" x2="${q[0]+sg*4}" y2="${q[1]+3}" stroke="var(--co2)" stroke-width="2"/><circle cx="${q[0]-sg*4}" cy="${q[1]-4}" r="2.4" fill="var(--rbc)"/>`;});
+    }
+    if(o.mus>0)s+=`<line x1="92" y1="148" x2="92" y2="${f1(148-78*o.mus)}" stroke="var(--bad)" stroke-width="3.4" stroke-linecap="round"/>`;
+    if(o.sonde){const y=148-78*o.mus-18;s+=`<line x1="92" y1="${f1(y)}" x2="92" y2="${f1(y-26)}" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/><line x1="92" y1="${f1(y)}" x2="92" y2="${f1(y-26)}" stroke="var(--surface)" stroke-width="1" stroke-dasharray="3 3"/>`;}
+    if(o.plastron)s+=`<path d="M70,70L70,98L114,98L114,70" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>`;
+    if(o.organs){
+      s+=`<path d="M92,74L92,150M92,100L74,126M92,100L110,126M92,110L80,140" stroke="var(--rbcC)" stroke-width="1" fill="none"/>`;
+      s+=`<ellipse cx="78" cy="82" rx="8" ry="11" fill="var(--rbcC)" stroke="var(--rbc)"/><ellipse cx="106" cy="82" rx="8" ry="11" fill="var(--rbcC)" stroke="var(--rbc)"/><path d="M92,70q8,6 0,18q-8,-12 0,-18z" fill="var(--rbc)"/>`;
+      s+=`<ellipse cx="82" cy="104" rx="14" ry="8" fill="#8A4B2B" stroke="var(--wall)"/><ellipse cx="104" cy="108" rx="9" ry="7" fill="var(--solR)" stroke="var(--sol)"/>`;
+      s+=`<path d="M78,122q14,-10 28,0q8,10 -6,16q-14,6 -22,-2q-6,-6 0,-14z" fill="var(--vacR)" stroke="var(--rbc)" stroke-width="1.5"/>`;
+    }
+  }
+  const pts=[[38,48,-1,-1],[146,48,1,-1],[38,148,-1,1],[146,148,1,1]];
+  const dir=o.dir||1;
+  for(let i=0;i<(o.pins||0);i++){const q=pts[i];const hx=q[0]-q[2]*dir*5,hy=q[1]-q[3]*dir*4,tx=q[0]+q[2]*dir*6,ty=q[1]+q[3]*dir*5;
+    s+=`<line x1="${hx}" y1="${hy}" x2="${tx}" y2="${ty}" stroke="var(--co2)" stroke-width="2.4" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="3" fill="var(--rbc)"/>`;}
+  if(o.headPin)s+=`<line x1="92" y1="2" x2="92" y2="12" stroke="var(--co2)" stroke-width="2.4"/><circle cx="92" cy="2" r="3" fill="var(--rbc)"/>`;
+  if(o.cap)s+=`<text class="gz" x="92" y="180">${o.cap}</text>`;
+  if(o.organs)s+=`<text class="gz" x="92" y="166" style="font-size:10px">cœur · poumons · foie</text><text class="gz" x="92" y="180" style="font-size:10px">estomac · intestins</text>`;
+  return s;
+}
+/* ---------- fleur sur la table ---------- */
+const FX=315,FS=0.6,FY0=56;
+const flowerTable=(o,x)=>`<rect x="296" y="292" width="38" height="8" rx="3" fill="var(--wall)"/><g transform="translate(${FX},${FY0}) scale(${FS})">${flowerG(o,x)}</g>`;
+const dSep=(x,y,a)=>`<path d="M${x-9},${y}q9,-11 18,0q-9,5 -18,0z" fill="var(--sep)" stroke="var(--cytline)" stroke-width="1.5" opacity="${a}"/>`;
+const dPet=(x,y,a)=>`<path d="M${x-8},${y}q8,-14 16,0q-8,6 -16,0z" fill="var(--pet)" fill-opacity=".8" stroke="var(--pet)" stroke-width="1.5" opacity="${a}"/>`;
+const dSta=(x,y,a)=>`<g opacity="${a}"><line x1="${x-6}" y1="${y}" x2="${x+4}" y2="${y-5}" stroke="var(--cytline)" stroke-width="2"/><ellipse cx="${x+7}" cy="${y-6}" rx="4" ry="2.6" fill="var(--sta)" stroke="var(--sol)"/></g>`;
+const debris=(n,fade,e)=>{let s='';
+  if(n>=1)s+=(e?dPet(262,292,fade[0]):dSep(262,292,fade[0]));
+  if(n>=2)s+=dPet(280,292,fade[1]);
+  if(n>=3)s+=dSta(298,292,fade[2]);return s;};
+const gLoupe=L=>`<g><line x1="${f1(L[0]+12)}" y1="${f1(L[1]+12)}" x2="${f1(L[0]+30)}" y2="${f1(L[1]+30)}" stroke="var(--wall)" stroke-width="6" stroke-linecap="round"/><circle cx="${f1(L[0])}" cy="${f1(L[1])}" r="17" fill="var(--surface)" fill-opacity=".35" stroke="var(--ink)" stroke-width="3"/></g>`;
+const fadeP=(p,a,b)=>clamp((p-a)/(b-a));
+function cIns(ttl,items){return items;}
+const petalRing=(n,r,col,miss,ln)=>{let s='';for(let i=0;i<n;i++){if(i===miss)continue;const a=i/n*6.283-1.57;s+=`<ellipse cx="${f1(92+r*Math.cos(a))}" cy="${f1(86+r*Math.sin(a))}" rx="${ln?ln[0]:20}" ry="${ln?ln[1]:32}" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(92+r*Math.cos(a))} ${f1(86+r*Math.sin(a))})" fill="${col}" fill-opacity=".7" stroke="${col}" stroke-width="2"/>`;}return s;};
+
+const GSCENES={
+ rat:{chip:'TP 4 · Dissection du rat',pts:'Bac pratique',keep:'<b>Sécurité :</b> gants ; éther manipulé avec précaution ; outils tranchants dirigés vers l\'extérieur ; se laver les mains après.',steps:[
+  {t:'Anesthésier, placer sur le dos',fiche:'Anesthésier le rat à l\'éther, puis le placer sur le dos dans le bac, face ventrale vers soi, membres écartés.',
+   more:['Le rat est placé en décubitus dorsal : la face ventrale (où se trouvent les organes à observer) est tournée vers l\'opérateur.'],
+   hands:(p,e)=>{const y=p<.35?218:lerp(218,272,ease((p-.35)/.4)),x=lerp(292,304,ease(p));const r=fadeP(p,.78,1);return [lerp(x-22,276,r),lerp(y+10,222,r),lerp(x+22,298,r),lerp(y+10,226,r)];},
+   props:()=>gTray,held:(p,L,R,e)=>{const y=p<.35?218:lerp(218,272,ease((p-.35)/.4)),x=lerp(292,304,ease(p));return ratSide({cx:x,cy:p>.8?272:y,belly:!e});},
+   expr:(p,e)=>e&&p>.5?'oops':'ok',
+   inset:(p,e)=>ratTop({belly:!e,cap:e?'dos vers soi':'ventre vers soi'}),
+   err:{q:'Le personnage pose le rat sur le ventre. Pourquoi est-ce une erreur ?',opts:['Il faut le placer sur le dos, face ventrale vers soi','Il faut le poser sur le côté','Le rat doit rester debout'],a:0,fb:'Le rat est placé sur le dos (décubitus dorsal) : la face ventrale, où sont les organes, est tournée vers l\'opérateur.'}},
+  {t:'Fixer les 4 membres',fiche:'Fixer les membres en croix avec 4 épingles, orientées obliquement vers l\'extérieur.',
+   more:['Des épingles vers l\'extérieur tiennent bien les membres écartés et laissent la place pour travailler.'],
+   hands:(p,e)=>{const T=[[270,276],[286,284],[326,284],[342,276]],i=Math.min(3,Math.floor(p*4)),q=p*4-i,pv=i?[T[i-1][0],T[i-1][1]-26]:[300,240],k=ease(Math.min(1,q*1.5));return [296,246,lerp(pv[0],T[i][0],k),lerp(pv[1],T[i][1],k)];},
+   props:(p,e)=>{const i=Math.min(3,Math.floor(p*4)),q=p*4-i;return gTray+ratSide({pins:i+(q>.6?1:0),dir:e?-1:1});},
+   held:(p,L,R)=>`<line x1="${f1(R[0])}" y1="${f1(R[1]-14)}" x2="${f1(R[0])}" y2="${f1(R[1])}" stroke="var(--co2)" stroke-width="2.4"/><circle cx="${f1(R[0])}" cy="${f1(R[1]-15)}" r="2.8" fill="var(--rbc)"/>`,
+   expr:(p,e)=>e&&p>.4?'oops':'ok',
+   inset:(p,e)=>{const i=Math.min(3,Math.floor(p*4)),q=p*4-i;return ratTop({pins:Math.min(4,i+(q>.6?1:0)),dir:e?-1:1,cap:e?'épingles vers l\'intérieur':'épingles vers l\'extérieur'});},
+   err:{q:'Les épingles sont inclinées vers l\'intérieur, vers le corps. Qu\'est-ce qui ne va pas ?',opts:['Elles doivent être obliques vers l\'extérieur','Elles doivent être plantées à plat','Il en faut huit'],a:0,fb:'La fiche demande 4 épingles orientées obliquement vers l\'extérieur pour bien écarter et fixer les membres.'}},
+  {t:'Fixer la tête',fiche:'Renverser la tête en arrière et la fixer par une épingle dans la pointe du museau.',
+   more:['La tête renversée dégage le cou et le thorax : ils seront plus faciles à ouvrir.'],
+   hands:p=>gk(p,[[0,300,240,330,230],[0.5,278,250,262,258],[1,278,250,262,270]]),
+   props:p=>gTray+ratSide({pins:4,head:true,headPin:p>.6}),
+   held:(p,L,R)=>p<.6?`<line x1="${f1(R[0])}" y1="${f1(R[1]-14)}" x2="${f1(R[0])}" y2="${f1(R[1])}" stroke="var(--co2)" stroke-width="2.4"/><circle cx="${f1(R[0])}" cy="${f1(R[1]-15)}" r="2.8" fill="var(--rbc)"/>`:'',
+   inset:p=>ratTop({pins:4,head:true,headPin:p>.6,cap:'tête renversée'})},
+  {t:'Boutonnière et incision de la peau',fiche:'Faire une boutonnière, puis une incision médiane de la peau seule.',
+   more:['On soulève la peau avec la pince pour couper la peau seulement, sans abîmer la paroi musculaire en dessous.'],
+   hands:p=>{const x=lerp(334,282,ease(fadeP(p,.25,1)));return [lerp(330,318,ease(Math.min(1,p*3))),258,x,256-5*Math.sin(p*20)];},
+   props:p=>gTray+ratSide({pins:4,head:true,headPin:true,cut:fadeP(p,.2,1)}),
+   held:(p,L,R)=>gForceps(L,false)+(p<.25?gKnife(R):gScis(R,0.5+0.5*Math.sin(p*30))),
+   inset:p=>ratTop({pins:4,head:true,headPin:true,cut:fadeP(p,.2,1),cap:'incision de la peau'})},
+  {t:'Écarter et épingler les volets de peau',fiche:'Écarter les deux volets avec la pince forte et les épingler.',
+   more:['Les volets épinglés laissent à découvert la paroi musculaire, qui va être ouverte à son tour.'],
+   hands:p=>{const q=ease(p);return [lerp(292,286,q),lerp(266,284,q),lerp(316,330,q),lerp(266,286,q)];},
+   props:p=>gTray+ratSide({pins:4,head:true,headPin:true,cut:1})+(p>.7?gPin(290,286,1,-1)+gPin(326,286,1,1):''),
+   held:(p,L,R)=>gForceps(L,false)+gForceps(R,false),
+   inset:p=>ratTop({pins:4,head:true,headPin:true,flaps:p>.4,cut:p>.4?0:1,cap:'volets de peau épinglés'})},
+  {t:'Ouvrir la paroi avec la sonde cannelée',fiche:'Ouvrir la paroi musculaire en suivant la sonde cannelée, qui protège les organes.',
+   more:['La sonde cannelée est glissée sous la paroi, pointe vers le haut : elle écarte et protège les viscères tandis que les ciseaux fins suivent sa cannelure jusqu\'au sternum.'],
+   hands:(p,e)=>{const x=lerp(334,276,ease(p));return [e?300:Math.max(270,x-24),e?250:260,x,e?270:262];},
+   props:(p,e)=>gTray+ratSide({pins:4,head:true,headPin:true,cut:1,mus:ease(p),organs:e&&p>.55}),
+   held:(p,L,R,e)=>(e?'':`<line x1="${f1(L[0]-10)}" y1="${f1(L[1]+2)}" x2="${f1(L[0]+26)}" y2="${f1(L[1]+2)}" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/>`)+gScis(R,0.5+0.5*Math.sin(p*30)),
+   expr:(p,e)=>e&&p>.5?'oops':'ok',
+   inset:(p,e)=>ratTop({pins:4,head:true,headPin:true,flaps:true,mus:ease(p),sonde:!e,cap:e?'sans sonde : danger':'ciseaux le long de la sonde'}),
+   err:{q:'Le personnage ouvre la paroi aux ciseaux sans sonde. Quel est le risque ?',opts:['Couper les organes sous la paroi','Abîmer la peau','Rien : la sonde ne sert à rien'],a:0,fb:'La sonde cannelée protège les organes : les ciseaux suivent la cannelure, orientée vers le haut, jusqu\'au sternum.'}},
+  {t:'Découper le plastron thoracique',fiche:'Couper les côtes puis la partie supérieure du plastron en arrosant régulièrement d\'eau distillée.',
+   more:['L\'eau distillée garde les organes humides et facilite la coupe ; on découpe le plastron, puis on le retire.'],
+   hands:p=>{const r=gk(p,[[0,292,252],[0.3,276,244],[0.55,268,252],[0.8,278,262],[1,292,254]]);return [312,232,r[0],r[1]];},
+   props:p=>gTray+ratSide({pins:4,head:true,headPin:true,cut:1,mus:1})+[0,1,2].map(k=>{const q=((p*2+k/3)%1);return `<circle cx="${f1(318+3*k)}" cy="${f1(246+q*20)}" r="2.4" fill="var(--h2o)" opacity="${f1(1-q)}"/>`;}).join(''),
+   held:(p,L,R)=>`<g><rect x="${f1(L[0]-6)}" y="${f1(L[1]-16)}" width="12" height="20" rx="3" fill="var(--surface)" stroke="var(--h2o)" stroke-width="2.5"/><path d="M${f1(L[0])},${f1(L[1]+4)}l-4,8" stroke="var(--h2o)" stroke-width="2.5"/></g>`+gScis(R,0.5+0.5*Math.sin(p*30)),
+   inset:p=>ratTop({pins:4,head:true,headPin:true,flaps:true,mus:1,plastron:true,cap:'plastron + eau distillée'})},
+  {t:'Écarter les organes et observer',fiche:'Écarter les organes à la pince fine sans les couper, essuyer, puis observer l\'appareil uro-génital.',
+   more:['Les viscères (cœur, poumons, estomac, intestins, foie) sont tous reliés par le mésentère. L\'observation se termine par le schéma annoté.'],
+   hands:(p,e)=>e?[322,262,292+6*Math.sin(p*14),256+10*Math.abs(Math.sin(p*10))]:[322,260,296+6*Math.sin(p*5),258],
+   props:(p,e)=>gTray+ratSide({pins:4,head:true,headPin:true,cut:1,mus:1,organs:true}),
+   held:(p,L,R,e)=>(e?gKnife(R):gForceps(R,false))+`<rect x="${f1(L[0]-10)}" y="${f1(L[1]-3)}" width="20" height="8" rx="2" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`,
+   expr:(p,e)=>e?'oops':'ok',
+   inset:(p,e)=>ratTop({pins:4,head:true,headPin:true,flaps:true,mus:1,organs:true}),
+   err:{q:'Le personnage coupe les organes pour mieux voir. Qu\'est-ce qui ne va pas ?',opts:['On écarte les organes à la pince fine, sans les couper','Il faut les arracher','Il faut tout enlever'],a:0,fb:'La fiche demande d\'écarter les organes à la pince fine sans les couper, d\'essuyer, puis d\'observer.'}}
+ ]},
+ fleur:{chip:'TP 5 · Dissection de la fleur',pts:'hibiscus',keep:'<b>Sécurité :</b> lame de rasoir et scalpel : couper en s\'éloignant de soi ; poser la fleur sur le support.',steps:[
+  {t:'Ôter les sépales',fiche:'Ôter les sépales : on commence par l\'extérieur.',
+   more:['On démonte la fleur de l\'extérieur vers l\'intérieur : calice, corolle, androcée, gynécée.'],
+   hands:(p,e)=>{const T=e?[264,146]:[273,191],r=gk(fadeP(p,0,1),[[0,300,262,T[0]+4,T[1]-6],[0.35,300,262,T[0],T[1]],[0.6,300,262,T[0],T[1]],[1,300,262,262,286]]);return [306,240,r[2],r[3]];},
+   props:(p,e)=>flowerTable({cal:e?1:1-fadeP(p,.45,.7),cor:e?1-fadeP(p,.45,.7):1,and:1,gyn:1,sup:1})+(e?dPet(262,292,fadeP(p,.7,.95)):dSep(262,292,fadeP(p,.7,.95))),
+   held:(p,L,R)=>gForceps(R,false),
+   expr:(p,e)=>e&&p>.4?'oops':'ok',
+   inset:(p,e)=>`<g>${petalRing(5,30,e?'var(--pet)':'var(--sep)',e?-1:Math.floor(p*5)%5,[16,30])}<circle cx="92" cy="86" r="12" fill="var(--sta)" stroke="var(--sol)" stroke-width="2"/></g><text class="gz" x="92" y="176">${e?'pétales : trop tôt':'les sépales (calice)'}</text>`,
+   err:{q:'Le personnage enlève d\'abord les pétales. Quel est l\'ordre correct ?',opts:['Sépales d\'abord, puis pétales, puis étamines','Étamines d\'abord','Pétales, puis sépales'],a:0,fb:'On démonte de l\'extérieur vers l\'intérieur : sépales, pétales, étamines, puis on ouvre le pistil.'}},
+  {t:'Ôter les pétales',fiche:'Ôter les pétales.',
+   more:['Les pétales forment la corolle : on les enlève après les sépales.'],
+   hands:p=>{const r=gk(p,[[0,300,262,266,150],[0.35,300,262,264,146],[0.6,300,262,264,146],[1,300,262,280,286]]);return [306,240,r[2],r[3]];},
+   props:p=>flowerTable({cal:0,cor:1-fadeP(p,.45,.7),and:1,gyn:1,sup:1})+debris(2,[1,fadeP(p,.7,.95),0],false),
+   held:(p,L,R)=>gForceps(R,false),
+   inset:p=>`<g>${petalRing(5,30,'var(--pet)',Math.floor(p*5)%5,[16,30])}<circle cx="92" cy="86" r="12" fill="var(--sta)" stroke="var(--sol)" stroke-width="2"/></g><text class="gz" x="92" y="176">les pétales (corolle)</text>`},
+  {t:'Prélever les étamines',fiche:'Prélever les étamines.',
+   more:['Une étamine = un filet qui porte une anthère. On coupe à la base du filet.'],
+   hands:p=>{const r=gk(p,[[0,300,262,291,141],[0.4,300,262,291,141],[0.6,300,262,291,150],[1,300,262,298,284]]);return [306,240,r[2],r[3]];},
+   props:p=>flowerTable({cal:0,cor:0,and:1-fadeP(p,.5,.75),gyn:1,sup:1})+debris(3,[1,1,fadeP(p,.75,.95)],false),
+   held:(p,L,R)=>gForceps(R,false),
+   inset:p=>`<g>`+[0,1,2,3,4].map(i=>{const x=44+i*24;return `<line x1="${x}" y1="140" x2="${x}" y2="${60+(i===2?-14*Math.sin(Math.min(1,p*2)*1.5):0)}" stroke="var(--cytline)" stroke-width="3"/><ellipse cx="${x}" cy="${50+(i===2?-14*Math.sin(Math.min(1,p*2)*1.5):0)}" rx="8" ry="12" fill="var(--sta)" stroke="var(--sol)" stroke-width="2"/>`;}).join('')+`</g><text class="gz" x="92" y="168">filet + anthère = étamine</text>`},
+  {t:'Observer l\'anthère à la loupe',fiche:'Observer l\'anthère et le pollen à la loupe.',
+   more:['À la loupe, on voit sur l\'anthère de nombreux grains de pollen : l\'anthère produit le pollen.'],
+   hands:p=>[290+4*Math.sin(p*6),258,310,268],
+   props:p=>flowerTable({cal:0,cor:0,and:0,gyn:1,sup:1})+debris(3,[1,1,1],false)+`<ellipse cx="298" cy="291" rx="18" ry="5" fill="var(--surface)" fill-opacity=".6" stroke="var(--muted)"/>`,
+   held:(p,L,R)=>gLoupe(L),
+   inset:p=>`<circle cx="92" cy="84" r="74" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><ellipse cx="92" cy="84" rx="40" ry="56" fill="var(--sta)" stroke="var(--sol)" stroke-width="3"/>`+Array.from({length:26},(_,i)=>`<circle cx="${f1(92+(rnd(i)-.5)*54)}" cy="${f1(84+(rnd(i+40)-.5)*84)}" r="4.5" fill="var(--solR)" stroke="var(--sol)" stroke-width="1.4"/>`).join('')+`<text class="gz" x="92" y="176">anthère et grains de pollen</text>`},
+  {t:'Ouvrir le pistil en long',fiche:'Ouvrir le pistil en long, observer l\'ovaire et les ovules.',
+   more:['La coupe longitudinale montre l\'ovaire et les ovules : elle sert au schéma annoté de la fleur, avec titre.'],
+   hands:(p,e)=>{const q=ease(fadeP(p,.15,.85));return [312,232,e?lerp(292,338,q):318,e?190:lerp(120,196,q)];},
+   props:(p,e)=>flowerTable({cal:0,cor:0,and:0,gyn:1,sup:1},{closed:e?true:p<.6})+(e&&p>.5?`<line x1="${f1(FX-14)}" y1="${f1(FY0+FS*214)}" x2="${f1(FX+14)}" y2="${f1(FY0+FS*214)}" stroke="var(--bad)" stroke-width="2"/>`:'')+debris(3,[1,1,1],false),
+   held:(p,L,R)=>gKnife(R),
+   expr:(p,e)=>e&&p>.5?'oops':'ok',
+   inset:(p,e)=>e?`<circle cx="92" cy="86" r="52" fill="var(--ovu)" stroke="var(--cytline)" stroke-width="4"/>`+[0,1,2,3,4].map(i=>{const a=i/5*6.283;return `<circle cx="${f1(92+26*Math.cos(a))}" cy="${f1(86+26*Math.sin(a))}" r="7" fill="var(--pet)" fill-opacity=".6" stroke="var(--pet)" stroke-width="1.5"/>`;}).join('')+`<text class="gz" x="92" y="176">coupe transversale</text>`
+     :`<g transform="translate(92,-36) scale(.82)">${flowerG({cal:0,cor:0,and:0,gyn:1,sup:0},{closed:p<.6})}</g><text class="gz" x="92" y="176">coupe longitudinale</text>`,
+   err:{q:'Le personnage coupe le pistil en travers. Qu\'est-ce qui ne va pas ?',opts:['On ouvre le pistil en long pour voir ovaire et ovules','Il doit couper la fleur entière en tranches','Il faut le couper en petits morceaux'],a:0,fb:'La fiche demande d\'ouvrir le pistil en long : on observe l\'ovaire et ses ovules, comme sur le schéma de la fleur en coupe longitudinale.'}}
+ ]}
+};
+const GERR=[['rat',0],['rat',1],['rat',5],['rat',7],['fleur',0],['fleur',4]];
+
+let gScene='rat',gStep=0,gPlay=true,gT0=0,gMode='watch',gErr=0,gAns=false,gShuf=null,gShown='';
+const gCur=()=>gMode==='err'?GSCENES[GERR[gErr][0]].steps[GERR[gErr][1]]:GSCENES[gScene].steps[gStep];
+const gSc=()=>gMode==='err'?GSCENES[GERR[gErr][0]]:GSCENES[gScene];
+function gFill(){
+  const sc=gSc(),st=gCur(),i=gMode==='err'?GERR[gErr][1]:gStep;
+  $('#gScenes').hidden=gMode==='err';
+  $('#gSteps').innerHTML=gMode==='err'?GERR.map((e,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gErr}">Cas ${k+1}</button>`).join(''):sc.steps.map((s,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gStep}">${k+1} · ${s.t}</button>`).join('');
+  $$('#gScenes .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===gScene?'true':'false'));
+  $$('#gMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===gMode?'true':'false'));
+  const q=$('#gQ');
+  if(gMode==='err'){
+    $('#gName').textContent="Trouve l'erreur du personnage";$('#gSub').textContent=`${sc.chip} · ${sc.pts}`;
+    $('#gBul').innerHTML='<li>Regarde le geste et le gros plan.</li><li>Réponds à la question, puis regarde le bon geste.</li>';
+    $('#gKeep').innerHTML=sc.keep;
+    $('#gMore').hidden=true;
+    const er=st.err;
+    if(!gAns){gShuf=shuffle(er.opts.map((t,k)=>({t,ok:k===er.a})));}
+    q.hidden=false;
+    q.innerHTML=`<h3>Question</h3><p style="margin:0 0 8px">${er.q}</p><div class="gcase">${gShuf.map((o,k)=>`<button class="o${gAns?(o.ok?' right':''):''}" data-k="${k}"${gAns?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${gAns?' good':''}" id="gFb" style="min-height:0">${gAns?er.fb:''}</p>`;
+  }else{
+    $('#gName').textContent=st.t;$('#gSub').textContent=`${sc.chip} · ${sc.pts} · geste ${i+1} / ${sc.steps.length}`;
+    $('#gBul').innerHTML=`<li><b>Fiche :</b> ${st.fiche}</li>`;
+    $('#gKeep').innerHTML=sc.keep;
+    $('#gMore').hidden=false;$('#gMoreT').innerHTML=moreHtml(st.more);
+    q.hidden=true;
+  }
+  gShown=gMode+gScene+gStep+gErr+gAns;
+}
+renderers.ges=function(Tm,dt){
+  if(gPlay&&!reduce)gT0+=dt*parseFloat($('#gSpeed').value);
+  if(gShown!==gMode+gScene+gStep+gErr+gAns)gFill();
+  const st=gCur(),sc=gSc();
+  const e=gMode==='err'&&!gAns;
+  const p=reduce?0.85:(gT0/4.5)%1;
+  const hs=st.hands(p,e);
+  const fg=gFigure([hs[0],hs[1]],[hs[2],hs[3]],st.expr?st.expr(p,e):'ok',Tm);
+  let s=`<rect x="4" y="4" width="632" height="432" rx="18" fill="var(--stage)"/><defs><clipPath id="gclip"><rect width="184" height="186"/></clipPath></defs>`;
+  s+=`<text class="zone" x="24" y="36">${sc.chip} · ${sc.pts}</text>`;
+  s+=`<line x1="24" y1="421" x2="440" y2="421" stroke="var(--line)" stroke-width="3"/>`;
+  s+=G_TABLE+st.props(p,e)+fg.svg+(st.held?st.held(p,fg.L,fg.R,e):'');
+  s+=gInset('Gros plan',st.inset(p,e));
+  $('#gSvg').innerHTML=s;
+};
+(function(){
+  $('#gScenes').innerHTML=Object.keys(GSCENES).map(k=>`<button class="chip" data-s="${k}" aria-pressed="false">${GSCENES[k].chip}</button>`).join('');
+  $('#gScenes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gScene=b.dataset.s;gStep=0;gT0=0;gFill();});
+  $('#gSteps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(gMode==='err'){gErr=+b.dataset.i;gAns=false;}else gStep=+b.dataset.i;gT0=0;gFill();});
+  $('#gMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gMode=b.dataset.m;gAns=false;gT0=0;gFill();});
+  $('#gPlay').addEventListener('click',()=>{gPlay=!gPlay;$('#gPlay span').textContent=gPlay?'Pause':'Lecture';});
+  $('#gPrev').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+GERR.length-1)%GERR.length;gAns=false;}else gStep=Math.max(0,gStep-1);gT0=0;gFill();});
+  $('#gNext').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+1)%GERR.length;gAns=false;}else gStep=Math.min(GSCENES[gScene].steps.length-1,gStep+1);gT0=0;gFill();});
+  $('#gQ').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||gAns)return;const o=gShuf[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$('#gFb');m.className='msg bad';m.textContent="Pas celui-là. Regarde encore le geste et le gros plan.";return;}
+    gAns=true;gT0=0;gFill();
+  });
+  gFill();
+})();
+
+/* ================= JE LÉGENDE ================= */
+const LGS={
+ fl:{chip:'Fleur (coupe longitudinale)',L:FL_LABELS,draw:()=>`<g transform="translate(320,-30)">${flowerG({cal:1,cor:1,and:1,gyn:1,sup:1})}</g>`,
+  ok:'Schéma complet : calice, corolle, androcée (filet + anthère), gynécée (stigmate, style, ovaire, ovules), réceptacle et pédoncule.'},
+ m:{chip:'Appareil ♂',L:M_LABELS.filter(l=>l.part!=='-'),draw:()=>orgDraw('m','all',0,false),ok:'Schéma complet : gonades (testicules), voies génitales (épididyme, spermiductes, urètre), glandes annexes (vésicules séminales, prostate, glandes de Cowper), organe copulateur (pénis).'},
+ f:{chip:'Appareil ♀',L:F_LABELS,draw:()=>orgDraw('f','all',0,false),ok:'Schéma complet : gonades (ovaires), voies génitales (oviductes, utérus, vagin), glandes annexes (Bartholin), organe copulateur (vagin).'}
+};
+const LG={set:'fl',sel:null,done:{},opts:[]};
+function lDraw(){
+  const S=LGS[LG.set];
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`+S.draw();
+  S.L.forEach((m,i)=>{const id=i+1,ok=LG.done[id],sel=LG.sel===id,mx=m.side==='L'?195:445;
+    s+=`<path class="leader" d="M${mx},${m.y}L${m.px},${m.py}"/><circle cx="${m.px}" cy="${m.py}" r="3" fill="var(--accent)"/>`;
+    s+=`<g class="mkb" data-id="${id}"><circle cx="${mx}" cy="${m.y}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${mx}" y="${m.y+5}" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--accent)'};text-anchor:middle">${id}</text></g>`;
+    if(ok)s+=`<text class="lab" x="${m.side==='L'?mx-20:mx+20}" y="${m.y+4}" text-anchor="${m.side==='L'?'end':'start'}">${m.k}</text>`;});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${S.L.length}`;
+  $$('#lSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===LG.set?'true':'false'));
+}
+function lNew(){LG.done={};LG.sel=null;LG.opts=shuffle(LGS[LG.set].L.map(m=>m.k));$('#lMsg').className='msg';$('#lMsg').textContent='';lDraw();}
+(function(){
+  $('#lSet').innerHTML=Object.keys(LGS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${LGS[k].chip}</button>`).join('');
+  $('#lSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LG.set=b.dataset.k;lNew();});
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const S=LGS[LG.set],m=S.L[LG.sel-1];
+    if(b.dataset.t===m.k){LG.done[LG.sel]=m.k;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.k}.`;lDraw();
+      if(Object.keys(LG.done).length===S.L.length)$('#lMsg').textContent=S.ok;}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : regarde la position et le rôle de la structure.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',lNew);lNew();
+})();
+
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"Une étamine et une anthère, c'est la même chose.",a:0,fb:"Piège : l'étamine = filet + anthère. L'anthère n'est que sa partie terminale."},
+ {t:"Le pistil est formé du stigmate, du style et de l'ovaire.",a:1,fb:"Vrai : le pistil (gynécée) = stigmate + style + ovaire."},
+ {t:"Pistil et ovaire sont synonymes.",a:0,fb:"Piège : l'ovaire n'est que la base du pistil."},
+ {t:"Les voies génitales transportent les gamètes ; les glandes annexes sécrètent.",a:1,fb:"Vrai : transporter ≠ sécréter."},
+ {t:"Les glandes annexes transportent les spermatozoïdes.",a:0,fb:"Piège : elles sécrètent des liquides ; ce sont les voies génitales qui transportent."},
+ {t:"Le vagin est à la fois une voie génitale et un organe copulateur.",a:1,fb:"Vrai : c'est une particularité à retenir."},
+ {t:"Monoïque et hermaphrodite veulent dire la même chose.",a:0,fb:"Piège : hermaphrodite = fleurs bisexuées ; monoïque = fleurs unisexuées sur le même pied."},
+ {t:"Chez une plante dioïque, l'autopollinisation est impossible.",a:1,fb:"Vrai : fleurs mâles et femelles sont sur des pieds différents ; la pollinisation est croisée seulement."},
+ {t:"Le grain de pollen est le gamète mâle des Spermaphytes.",a:0,fb:"Piège : c'est le gamétophyte mâle (2 noyaux). L'anthérozoïde se forme dans le tube pollinique."},
+ {t:"L'ovule est le gamète femelle des Angiospermes.",a:0,fb:"Piège : l'ovule est un organe ; le gamète est l'oosphère, dans le sac embryonnaire."},
+ {t:"La plante feuillée que l'on voit est le sporophyte, pas le gamétophyte.",a:1,fb:"Vrai : le sporophyte est la plante diploïde ; les gamétophytes sont minuscules."},
+ {t:"Le spermatozoïde porte des réserves pour nourrir l'embryon.",a:0,fb:"Piège : il n'a aucune réserve. Les réserves (vitellus) sont dans l'ovocyte."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ fleur:{chip:'Dissection de la fleur',steps:["Ôter les sépales","Ôter les pétales","Prélever les étamines","Observer l'anthère et le pollen à la loupe","Ouvrir le pistil en long, observer l'ovaire et les ovules"]},
+ rat:{chip:'Dissection du rat (Doc 2)',steps:["Préparation : rat sur le dos, 4 épingles obliques, tête fixée","Boutonnière dans la paroi, en avant de l'orifice anal, sonde cannelée orientée vers le haut","Ouvrir la paroi aux ciseaux fins en suivant la cannelure jusqu'au sternum, épingler les parois","Découper le plastron thoracique en arrosant d'eau distillée","Observer les viscères, tous reliés par le mésentère"]},
+ spz:{chip:'Trajet des spermatozoïdes',steps:["Testicule : production des spermatozoïdes","Épididyme","Spermiducte","Urètre"]},
+ pol:{chip:'Du pollen à l\'anthérozoïde',steps:["L'anthère produit les grains de pollen","Le pollen est transporté jusqu'au stigmate (pollinisation)","Le grain de pollen forme un tube pollinique","L'anthérozoïde se forme dans le tube pollinique"]}
+};
+let oSet='fleur',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Quelles sont les 4 parties de l'appareil génital des Mammifères ?",o:["Gonades, voies génitales, glandes annexes, organe copulateur","Gonades, vessie, reins, organe copulateur","Testicules, ovaires, utérus, pénis","Voies génitales, glandes, hormones, gamètes"],a:0,e:"Gonades · voies génitales · glandes annexes · organe copulateur."},
+ {q:"Quelles pièces de la fleur complète, du centre vers l'extérieur ?",o:["Gynécée, androcée, corolle, calice","Calice, corolle, androcée, gynécée","Androcée, gynécée, calice, corolle","Corolle, calice, gynécée, androcée"],a:0,e:"Du centre vers l'extérieur : gynécée, androcée, corolle, calice (l'inverse de C-C-A-G)."},
+ {q:"Le grain de pollen est-il le gamète mâle ?",o:["Non : c'est le gamétophyte mâle ; l'anthérozoïde se forme dans le tube pollinique","Oui, c'est le gamète","Non : c'est l'ovule","Oui, il est haploïde à 1 noyau"],a:0,e:"Grain de pollen : 2 noyaux (végétatif + reproducteur)."},
+ {q:"Quel est l'ordre de la dissection du rat (Doc 2) ?",o:["D–B–A–E–C–F","A–B–C–D–E–F","F–E–D–C–B–A","B–D–A–C–E–F"],a:0,e:"Ordre chronologique du Doc 2 : D–B–A–E–C–F."},
+ {q:"Quel est le rôle de la sonde cannelée ?",o:["Protéger les organes : les ciseaux suivent la cannelure","Mesurer le rat","Endormir l'animal","Épingler la peau"],a:0,e:"Elle est orientée vers le haut sous la paroi, et protège les viscères."},
+ {q:"Quelle est la différence entre voies génitales et glandes annexes ?",o:["Les voies transportent, les glandes sécrètent","Les voies sécrètent, les glandes transportent","Aucune","Les glandes produisent les gamètes"],a:0,e:"Transporter ≠ sécréter."},
+ {q:"Une plante dioïque :",o:["Porte les fleurs mâles et femelles sur des pieds différents","A des fleurs bisexuées","Porte les deux sortes de fleurs sur le même pied","Ne se reproduit pas"],a:0,e:"Exemple : le papayer ; pollinisation croisée seulement."},
+ {q:"Le maïs est :",o:["Monoïque","Hermaphrodite","Dioïque","Gymnosperme"],a:0,e:"Fleurs unisexuées sur le même pied."},
+ {q:"Quelle partie du pistil reçoit le pollen ?",o:["Le stigmate","L'ovaire","Le filet","Le sépale"],a:0,e:"Stigmate → style → ovaire."},
+ {q:"Quelle est la différence entre ovule et oosphère ?",o:["L'ovule est un organe ; l'oosphère est le gamète femelle","C'est la même chose","L'oosphère est l'organe, l'ovule le gamète","Ils sont mâles tous les deux"],a:0,e:"L'ovule contient le sac embryonnaire, où se forme l'oosphère."},
+ {q:"Quelle caractéristique est vraie pour le spermatozoïde ?",o:["Petit, mobile, sans réserve","Gros, immobile, avec vitellus","Bloqué en métaphase II","Entouré de la corona radiata"],a:0,e:"Ce sont les caractéristiques de l'ovocyte II qui sont inverses."},
+ {q:"Quelle est la particularité du vagin ?",o:["Voie génitale et organe copulateur","Glande annexe","Gonade","Organe sans rôle de reproduction"],a:0,e:"À la fois voie génitale et organe copulateur."},
+ {q:"Les Gymnospermes se distinguent des Angiospermes par :",o:["Des ovules nus, non protégés par des carpelles","Des graines dans un fruit","L'absence de pollen","Des fleurs bisexuées uniquement"],a:0,e:"Gymnospermes : pins, cycadées. Angiospermes : haricot, manioc, maïs."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises les gonades et les structures reproductrices.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Appareil génital », « Fleur » et « Gamètes », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":11,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

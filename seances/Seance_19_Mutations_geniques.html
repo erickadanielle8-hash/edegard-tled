@@ -1,0 +1,1078 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Mutations géniques</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+.tcH{text-align:center;font-size:1rem;padding:4px;color:var(--muted);line-height:1.2}
+.tcH small{font-size:.72rem}
+.tcC{text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface);line-height:1.25}
+.tcC small{font-size:.75rem;color:var(--muted)}
+.sdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--muted)}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence IV · Séance 19</p>
+      <h1>Origine de nouveaux allèles : les mutations géniques</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-typ" aria-selected="true" data-tab="typ">Types de mutations</button>
+      <button class="tab" role="tab" id="t-dre" aria-selected="false" data-tab="dre">Drépanocytose</button>
+      <button class="tab" role="tab" id="t-ori" aria-selected="false" data-tab="ori">Origine et transmission</button>
+      <button class="tab" role="tab" id="t-tra" aria-selected="false" data-tab="tra">Maladies géniques</button>
+      <button class="tab" role="tab" id="t-maq" aria-selected="false" data-tab="maq">Maquette (TP 7 et 8)</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+      </div>
+  </header>
+
+  <section id="typ" role="tabpanel" aria-labelledby="t-typ">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="mtMode" role="group" aria-label="Type de mutation"></div>
+        <div class="stagebox"><svg id="mtSvg" viewBox="0 0 640 340" role="img" aria-label="Séquence d'ADN, ARNm et protéine"></svg></div>
+        <div class="ctrls"><div class="chips" id="mtChips" role="group" aria-label="Étape"></div>
+          <div class="row"><button class="btn" id="mtReplay">Rejouer</button><button class="btn primary" id="mtNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="mtName"></h2><p class="sub" id="mtSub"></p><ul id="mtBul"></ul>
+          <div class="retenir" id="mtKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="mtMoreT"></div></details>
+        </div>
+        <div class="card pad" id="mtQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>SADI : retenir les types</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th>Mutation</th><th>Ce qui se passe</th><th>Conséquence sur la protéine</th></tr></thead><tbody>
+        <tr><th>Substitution silencieuse</th><td>un nucléotide en remplace un autre</td><td>même acide aminé : rien ne change</td></tr>
+        <tr><th>Substitution faux-sens</th><td>un nucléotide en remplace un autre</td><td>un autre acide aminé</td></tr>
+        <tr><th>Substitution non-sens</th><td>le codon devient un codon stop</td><td>protéine tronquée, non fonctionnelle</td></tr>
+        <tr><th>Addition · Délétion</th><td>un nucléotide s'insère ou est perdu</td><td>cadre décalé : tout l'aval change (sauf multiple de 3)</td></tr>
+        <tr><th>Inversion</th><td>un groupe de nucléotides est retourné</td><td>l'ordre des acides aminés change</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="dre" role="tabpanel" aria-labelledby="t-dre" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="drChips" role="group" aria-label="Étape"></div>
+        <div class="stagebox"><svg id="drSvg" viewBox="0 0 640 420" role="img" aria-label="Drépanocytose"></svg></div>
+        <div class="ctrls"><div class="chips" id="drO2" role="group" aria-label="Oxygène" hidden></div>
+          <div class="row"><button class="btn" id="drReplay">Recommencer</button><button class="btn primary" id="drNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="drName"></h2><p class="sub" id="drSub"></p><ul id="drBul"></ul>
+          <div class="retenir" id="drKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="drMoreT"></div></details>
+        </div>
+        <div class="card pad" id="drQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ori" role="tabpanel" aria-labelledby="t-ori" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="orMode" role="group" aria-label="Cellule touchée"></div>
+        <div class="chips k" id="orOrg" role="group" aria-label="Origine" style="margin-top:6px"></div>
+        <div class="stagebox"><svg id="orSvg" viewBox="0 0 640 400" role="img" aria-label="Mutation germinale ou somatique"></svg></div>
+        <div class="ctrls"><div class="chips" id="orChips" role="group" aria-label="Étape"></div>
+          <div class="row"><button class="btn" id="orReplay">Rejouer</button><button class="btn primary" id="orNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="orName"></h2><p class="sub" id="orSub"></p><ul id="orBul"></ul>
+          <div class="retenir" id="orKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="orMoreT"></div></details>
+        </div>
+        <div class="card pad" id="orQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Origine et transmission</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th><th>Origine</th><th>Transmission</th></tr></thead><tbody>
+        <tr><th>Spontanée</th><td>erreur de réplication de l'ADN</td><td></td></tr>
+        <tr><th>Induite</th><td>agents mutagènes : rayons UV, rayons X, substances chimiques</td><td></td></tr>
+        <tr><th>Germinale</th><td>cellule qui forme les gamètes</td><td>transmise à la descendance</td></tr>
+        <tr><th>Somatique</th><td>autre cellule du corps</td><td>non transmise</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="tra" role="tabpanel" aria-labelledby="t-tra" hidden>
+    <div class="obs">
+      <div class="card pad">
+        <h2>Transmission autosomique récessive</h2>
+        <p class="lead">Exemple de la drépanocytose : A = allèle normal, S = allèle muté. Choisis le génotype de chaque parent.</p>
+        <p style="margin:6px 0 4px;font-weight:700">Parent 1</p><div class="chips k" id="trP1" role="group" aria-label="Parent 1"></div>
+        <p style="margin:8px 0 4px;font-weight:700">Parent 2</p><div class="chips k" id="trP2" role="group" aria-label="Parent 2"></div>
+        <div id="trBoard" style="margin-top:12px"></div>
+        <p class="msg" id="trRes" aria-live="polite" style="margin-top:10px"></p>
+      </div>
+      <div class="info">
+        <div class="card pad"><h2>Autres anomalies géniques</h2>
+          <div class="chips k" id="mlChips" role="group" aria-label="Maladie"></div>
+          <div id="mlCard" style="margin-top:10px"></div></div>
+        <div class="card pad" id="trQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="maq" role="tabpanel" aria-labelledby="t-maq" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="mqMode" role="group" aria-label="TP"></div>
+        <div class="stagebox"><svg id="mqSvg" viewBox="0 0 640 400" role="img" aria-label="Maquette de la molécule d'ADN"></svg></div>
+        <div class="ctrls"><div class="chips" id="mqSeeds" role="group" aria-label="Graines"></div>
+          <div id="mq8" hidden><div class="chips" id="mq8c" role="group" aria-label="Étape"></div><div class="row" style="margin-top:8px"><button class="btn primary" id="mq8n">Étape suivante</button></div></div>
+          <div class="row"><button class="btn" id="mqTw" hidden>Torsader</button><button class="btn" id="mqReset">Recommencer</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card pad" id="mqInfo"></div>
+        <div class="card pad" style="padding:14px"><h3>Message</h3><p class="msg" id="mqMsg" aria-live="polite"></p>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt"><span class="tagp">Pour comprendre</span><p>La réplication est dite semi-conservative : chaque molécule fille garde un brin ancien. Cela a été démontré expérimentalement en 1958 (expérience de Meselson et Stahl).</p><p>Les vraies erreurs de copie sont très rares, car la cellule en corrige presque toutes. Une erreur non corrigée reste dans la molécule et passe à toutes les cellules filles.</p></div></details></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés. Les séquences des types de mutations sont celles de l'exemple du manuel (fiche 19/77) ; les additions et délétions de 3 nucléotides sont des exemples illustratifs. La maquette virtuelle remplace les manipulations des TP 7 et 8 (graines, fils de fer, pailles), qui restent à faire en classe. Les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='typ';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+/* ================= CODE GÉNÉTIQUE ================= */
+const AA1='FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG';
+const A3={F:'Phe',L:'Leu',S:'Ser',Y:'Tyr',C:'Cys',W:'Trp',P:'Pro',H:'His',Q:'Gln',R:'Arg',I:'Ile',M:'Met',T:'Thr',N:'Asn',K:'Lys',V:'Val',A:'Ala',D:'Asp',E:'Glu',G:'Gly','*':'STOP'};
+const RB4='UCAG';
+const aaOf=c=>A3[AA1[RB4.indexOf(c[0])*16+RB4.indexOf(c[1])*4+RB4.indexOf(c[2])]];
+const CMP={A:'U',T:'A',G:'C',C:'G'};
+const toR=s=>s.split('').map(x=>CMP[x]).join('');
+function prot(r){const o=[];for(let i=0;i+3<=r.length;i+=3){const a=aaOf(r.substr(i,3));o.push(a);if(a==='STOP')break;}return o;}
+const ink=c=>`fill:${c}`;
+/* ================= TYPES DE MUTATIONS ================= */
+const B0='AAGGCTAGTGTATGG';
+const MT={
+ n:{c:'Gène normal',s:B0,bm:[],mm:[]},
+ sil:{c:'Substitution silencieuse',s:'AAGGCTAGGGTATGG',bm:[8],mm:[8]},
+ fs:{c:'Substitution faux-sens',s:'AAGGCTGGTGTATGG',bm:[6],mm:[6]},
+ ns:{c:'Substitution non-sens',s:'AAGACTAGTGTATGG',bm:[3],mm:[3]},
+ add:{c:'Addition',s:'AAGTGCTAGTGTATGG',bm:[],mm:[3]},
+ del:{c:'Délétion',s:'AAGCTAGTGTATGG',bm:[3],mm:[]},
+ inv:{c:'Inversion',s:'AAGGTAGCTAGTTGG',bm:[3,4,5,6,7,8,9,10,11],mm:[3,4,5,6,7,8,9,10,11]},
+ add3:{c:'Addition de 3',s:'AAGGGGGCTAGTGTATGG',bm:[],mm:[3,4,5]},
+ del3:{c:'Délétion de 3',s:'AAGAGTGTATGG',bm:[3,4,5],mm:[]}
+};
+(function(){ // marques de l'inversion : seulement les lettres qui diffèrent
+  const a=B0,b=MT.inv.s;MT.inv.bm=[];MT.inv.mm=[];for(let i=0;i<15;i++)if(a[i]!==b[i]){MT.inv.bm.push(i);MT.inv.mm.push(i);}
+})();
+const MTI={
+ n:{sub:'Point de départ : ADN → ARNm → protéine',d0:'Brin transcrit de l\'exemple du manuel : AAG GCT AGT GTA TGG.',d2:'Phe – Arg – Ser – His – Thr : la protéine normale.',keep:'<b>Gène normal :</b> chaque codon (3 nucléotides) donne un acide aminé.',more:['Le code génétique compte 64 codons pour 20 acides aminés, plus 3 codons stop (UAA, UAG, UGA). Plusieurs codons peuvent donc donner le même acide aminé : c\'est la redondance.','La transcription lit le brin transcrit : l\'ARNm est son complément (A→U, T→A, G→C, C→G).']},
+ sil:{sub:'AGT → AGG : UCA → UCC',d0:'Un nucléotide en remplace un autre (T → G).',d2:'Ser – Ser : rien ne change, car UCA et UCC codent le même acide aminé.',keep:'<b>Silencieuse :</b> l\'ADN a changé, pas la protéine (redondance du code).',more:['La plupart des codons synonymes ne diffèrent que par la 3ᵉ lettre : beaucoup de substitutions à cette position sont silencieuses.','« Silencieuse » ne veut pas dire « pas de mutation » : la séquence d\'ADN est bien modifiée.']},
+ fs:{sub:'AGT → GGT : UCA → CCA',d0:'Un nucléotide en remplace un autre (A → G).',d2:'Ser → Pro : un acide aminé est remplacé par un autre.',keep:'<b>Faux-sens :</b> un acide aminé change ; la protéine est modifiée, parfois neutre, parfois non fonctionnelle.',more:['Selon l\'endroit touché dans la protéine, le changement d\'un seul acide aminé passe inaperçu ou détruit la fonction. La drépanocytose (onglet suivant) en est l\'exemple.']},
+ ns:{sub:'GCT → ACT : CGA → UGA (codon stop)',d0:'Un nucléotide en remplace un autre (G → A) et crée un codon stop.',d2:'Phe – stop : la traduction s\'arrête, la protéine est tronquée et non fonctionnelle.',keep:'<b>Non-sens :</b> le codon devient un codon stop, la protéine est tronquée.',more:['Plus le codon stop apparaît tôt dans le gène, plus la protéine produite est courte et inutilisable.']},
+ add:{sub:'Insertion d\'un nucléotide (T)',d0:'Un nucléotide supplémentaire s\'insère après AAG.',d2:'Phe – Thr – Ile – Thr – Tyr : tout l\'aval change.',keep:'<b>Addition :</b> le cadre de lecture est décalé, tous les codons suivants sont modifiés (mutation décalante).',more:['Les codons sont lus de 3 en 3 à partir du début : un nucléotide de plus décale toutes les « coupures » des codons en aval, comme une phrase dont on décale les espaces.']},
+ del:{sub:'Perte d\'un nucléotide (G)',d0:'Un nucléotide est perdu : G (barré en rouge sur la ligne du haut).',d2:'Phe – Asp – His – Ile : tout l\'aval change.',keep:'<b>Délétion :</b> le cadre de lecture est décalé, c\'est une mutation décalante, parmi les plus graves.',more:['Un décalage du cadre fait souvent apparaître assez vite un codon stop : la protéine est alors courte et non fonctionnelle.']},
+ inv:{sub:'Exemple du manuel : AAG GTA GCT AGT TGG',d0:'Des nucléotides changent de place dans la séquence : les codons n\'apparaissent plus dans le même ordre.',d2:'Phe – His – Arg – Ser – Thr : l\'ordre des acides aminés change.',keep:'<b>Inversion :</b> le groupe de nucléotides est retourné, l\'ordre des acides aminés change.',more:['Remarque de la fiche : dans l\'« inversion » du manuel, les codons changent de place ; une inversion stricte retourne un segment de nucléotides.']},
+ add3:{sub:'Complément : addition de 3 nucléotides (exemple)',d0:'Trois nucléotides s\'insèrent (GGG), un nombre multiple de 3.',d2:'Phe – Pro – Arg – Ser – His – Thr : un acide aminé en plus, le reste est conservé.',keep:'<b>Multiple de 3 :</b> le cadre de lecture est conservé ; il y a seulement un acide aminé en plus ou en moins.',more:['La séquence insérée (GGG) est un exemple illustratif choisi pour montrer la règle de la fiche.']},
+ del3:{sub:'Complément : perte de 3 nucléotides (exemple)',d0:'Trois nucléotides sont perdus (GCT), un nombre multiple de 3.',d2:'Phe – Ser – His – Thr : un acide aminé en moins (Arg), le reste est conservé.',keep:'<b>Même principe que la mucoviscidose :</b> délétion de 3 nucléotides (gène CFTR), une phénylalanine en moins.',more:['La séquence de ce schéma est un exemple illustratif ; dans la mucoviscidose, c\'est le codon d\'une phénylalanine qui est perdu dans CFTR.']}
+};
+const MV={n:'Protéine normale : Phe – Arg – Ser – His – Thr',sil:'Ser – Ser : aucune conséquence',fs:'Ser → Pro : protéine modifiée',ns:'Phe – stop : protéine tronquée',add:'Cadre décalé : tout l\'aval change',del:'Cadre décalé : tout l\'aval change',inv:'L\'ordre des acides aminés change',add3:'Cadre conservé : un acide aminé en plus',del3:'Cadre conservé : un acide aminé en moins'};
+const MTS={m:'n',k:0,t0:0};
+const X0=66,CW=25,GPW=10;
+const px=i=>X0+i*CW+Math.floor(i/3)*GPW+CW/2;
+const cxC=i=>X0+3*i*CW+i*GPW+1.5*CW;
+const LS="font:800 17px ui-monospace,Menlo,Consolas,monospace;";
+function mtDraw(Tm){
+  const m=MTS.m,M=MT[m],k=MTS.k,e=ease(clamp((Tm-MTS.t0)/2.4)),nor=m==='n';
+  const r1=toR(M.s),p0=prot(toR(B0)),p1=prot(r1);
+  const lt=(x,y,t,c)=>`<text x="${x}" y="${y}" style="font:700 10.5px var(--body);fill:${c||'var(--muted)'}">${t}</text>`;
+  let s=`<rect width="640" height="340" fill="var(--stage)"/>`;
+  const boxes=(n,y)=>{let o='';for(let i=0;i*3<n;i++)o+=`<rect x="${f1(px(3*i)-CW/2-1)}" y="${y-18}" width="${3*CW+2}" height="26" rx="6" fill="var(--surface)" opacity=".7"/>`;return o;};
+  const row=(str,y,marks,cnt,del)=>{let o=boxes(str.length,y);
+    for(let i=0;i<str.length&&i<cnt;i++){const mk=marks.indexOf(i)>=0;
+      if(mk)o+=`<rect x="${f1(px(i)-CW/2+1)}" y="${y-18}" width="${CW-2}" height="26" rx="4" fill="var(--bad)" opacity=".2"/>`;
+      o+=`<text x="${f1(px(i))}" y="${y}" text-anchor="middle" style="${LS}fill:${mk?'var(--bad)':'var(--ink)'}">${str[i]}</text>`;
+      if(mk&&del)o+=`<line x1="${f1(px(i)-9)}" y1="${y-6}" x2="${f1(px(i)+9)}" y2="${y-6}" stroke="var(--bad)" stroke-width="2.5"/>`;}
+    return o;};
+  const N0=B0.length;
+  if(!nor){s+=lt(6,45,'ADN')+lt(6,56,'normal');s+=row(B0,50,M.bm,N0,M.mm.length===0);}
+  s+=nor?lt(6,96,'ADN'):lt(6,92,'ADN')+lt(6,103,'muté');
+  s+=row(M.s,nor?96:92,M.mm,M.s.length,false);
+  if(M.mm.length&&!nor&&m==='add'){s+=`<text x="${f1(px(3))}" y="122" text-anchor="middle" class="gz" style="fill:var(--bad)">▲ inséré</text>`;}
+  if(k>=1){
+    const cnt=k===1?Math.floor(e*(r1.length+1)):r1.length;
+    s+=lt(6,150,'ARNm')+lt(6,128,'transcription ↓');
+    for(let i=0;i<r1.length&&i<cnt;i++)s+=`<line x1="${f1(px(i))}" y1="${nor?104:100}" x2="${f1(px(i))}" y2="132" stroke="var(--muted)" stroke-dasharray="2 3" opacity=".4"/>`;
+    s+=boxes(r1.length,156);
+    for(let i=0;i<r1.length&&i<cnt;i++){const mk=M.mm.indexOf(i)>=0,left=i>=Math.floor(r1.length/3)*3;
+      s+=`<text x="${f1(px(i))}" y="156" text-anchor="middle" style="${LS}fill:${mk?'var(--bad)':'var(--ink)'};opacity:${left?.4:1}">${r1[i]}</text>`;}
+  }
+  if(k>=2){
+    const chip=(i,y,a,ok,ghost)=>{const cx=cxC(i),stop=a==='STOP';
+      return `<g opacity="${ghost?1:1}"><rect x="${f1(cx-35)}" y="${y}" width="70" height="26" rx="7" fill="${stop?'var(--bad)':'var(--surface)'}" stroke="${ok===null?'var(--muted)':ok?'var(--good)':'var(--bad)'}" stroke-width="2.5"/><text x="${f1(cx)}" y="${y+18}" text-anchor="middle" style="font:800 13px var(--body);fill:${stop?'#fff':'var(--ink)'}">${a}</text></g>`;};
+    const yp0=nor?0:215,yp1=nor?215:268;
+    if(!nor){s+=lt(6,yp0+12,'Protéine')+lt(6,yp0+23,'normale');p0.forEach((a,i)=>{s+=chip(i,yp0,a,null);});}
+    s+=nor?lt(6,yp1+17,'Protéine'):lt(6,yp1+12,'Protéine')+lt(6,yp1+23,'mutée');
+    const cnt=Math.max(0,Math.min(p1.length,Math.floor(e*(p1.length+0.999))));
+    const lim=k===2?cnt:p1.length;
+    for(let i=0;i<lim;i++){s+=chip(i,yp1,p1[i],nor?null:(p0[i]===p1[i]));}
+    if(!nor&&p1.length<p0.length&&p1[p1.length-1]!=='STOP'&&lim>=p1.length)s+=`<text x="${f1(cxC(p1.length)+10)}" y="${yp1+18}" style="font:700 12px var(--body);fill:var(--muted)">…</text>`;
+    if(e>.85||k>2)s+=`<text x="320" y="326" text-anchor="middle" style="font:800 13.5px var(--body);fill:${nor?'var(--ink)':(m==='sil'?'var(--good)':'var(--bad)')};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${MV[m]}</text>`;
+  }
+  return s;
+}
+function mtFill(){const o=MTI[MTS.m],M=MT[MTS.m],k=MTS.k;
+  const b=[[o.d0,MTS.m==='n'?'Les mutations seront repérées en rouge.':'Les nucléotides touchés sont en rouge.'],['La transcription copie le brin transcrit : A→U, T→A, G→C, C→G.','L\'ARNm se lit par groupes de 3 nucléotides (le cadre de lecture).'],[o.d2,'Traduction avec le tableau du code génétique.']];
+  fillInfo('mt',{n:M.c,sub:o.sub,keep:o.keep,more:o.more},b[k]);
+  $$('#mtMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===MTS.m?'true':'false'));
+  $$('#mtChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===k?'true':'false'));}
+renderers.typ=function(Tm){$('#mtSvg').innerHTML=mtDraw(Tm);};
+(function(){
+  $('#mtMode').innerHTML=Object.keys(MT).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${MT[k].c}</button>`).join('');
+  $('#mtChips').innerHTML=['① ADN','② ARNm','③ Protéine'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#mtMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;MTS.m=b.dataset.k;if(MTS.k===0&&MTS.m!=='n'){}MTS.t0=T;mtFill();});
+  $('#mtChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;MTS.k=+b.dataset.k;MTS.t0=T;mtFill();});
+  $('#mtNext').addEventListener('click',()=>{MTS.k=(MTS.k+1)%3;MTS.t0=T;mtFill();});
+  $('#mtReplay').addEventListener('click',()=>{MTS.t0=T;});
+  mcq('#mtQ',{q:'Prédis : un nucléotide est remplacé et le codon UCA devient UCC. Quelle est la conséquence sur la protéine ?',o:['Aucune : Ser reste Ser (mutation silencieuse)','Un autre acide aminé (faux-sens)','Un codon stop (non-sens)','Tout l\'aval change (décalage)'],a:0,fb:'UCA et UCC codent tous deux la sérine : le code est redondant. L\'ADN a changé, pas la protéine.'},()=>{MTS.m='sil';MTS.k=2;MTS.t0=T;mtFill();});
+  mtFill();
+})();
+/* ================= DRÉPANOCYTOSE ================= */
+const HBN=['AUG','GUG','CAC','CUG','ACU','GAG','CCU','GAG','AAG','UCU','GCC','GUU'];
+const HBM=HBN.slice();HBM[5]='GUG';
+const DR={k:0,o2:'n',p:0,t0:0};
+const DRI=[
+ {n:'① Aligner les codons',sub:'Doc. 2 du manuel : ARNm normal et ARNm de la personne malade',b:['On écrit les deux ARNm l\'un sous l\'autre, codon par codon.','Normal : AUG GUG CAC CUG ACU <b>GAG</b> CCU GAG AAG UCU GCC GUU.'],keep:'<b>Méthode :</b> toujours aligner les codons avant de comparer.',more:['Ces séquences sont celles du début de la chaîne bêta de l\'hémoglobine, d\'après le Doc. 2 du manuel.']},
+ {n:'② Repérer la différence',sub:'Le 6ᵉ codon',b:['Un seul codon diffère : le 6ᵉ, GAG → GUG.','Sur l\'ARNm, A est remplacé par U ; sur le brin d\'ADN transcrit, T est remplacé par A.'],keep:'<b>Une seule lettre change</b> sur douze codons.',more:['Un changement d\'un seul nucléotide suffit à créer un allèle nouveau : l\'allèle S (le « A » désigne l\'allèle normal).']},
+ {n:'③ Nommer le type',sub:'Substitution',b:['Un nucléotide en remplace un autre : c\'est une <b>substitution</b>.','Les autres nucléotides sont intacts : le cadre de lecture n\'est pas décalé.'],keep:'<b>Type :</b> substitution (A remplacé par U sur l\'ARNm).',more:['Un décalage du cadre (addition ou délétion d\'un seul nucléotide) aurait changé tous les acides aminés en aval, ce qui n\'est pas le cas ici.']},
+ {n:'④ Traduire avec le code',sub:'GAG = acide glutamique · GUG = valine',b:['GAG donne l\'acide glutamique (Glu) ; GUG donne la valine (Val).','Tous les autres acides aminés restent identiques.'],keep:'<b>Un seul acide aminé change :</b> Glu → Val.',more:['L\'acide glutamique est polaire (chargé) ; la valine est hydrophobe. Ce changement de propriété à la surface de l\'hémoglobine favorise l\'accrochage des molécules entre elles.']},
+ {n:'⑤ Conséquence',sub:'Substitution faux-sens',b:['C\'est un <b>faux-sens</b> : l\'hémoglobine S forme des fibres quand l\'oxygénation baisse.','Les hématies prennent la forme de faucilles, dures, qui circulent mal dans les capillaires : anémie et mauvaise oxygénation des tissus.','La crise est déclenchée par une baisse d\'oxygène (altitude, effort intense, infection, déshydratation).'],keep:'<b>Conséquence :</b> hémoglobine S → fibres → hématies en faucille.',more:['Les fibres se forment surtout lorsque l\'hémoglobine S a libéré son oxygène. Au repos et bien oxygénées, les hématies S gardent leur forme normale.']},
+ {n:'⑥ Conclure',sub:'L\'allèle S vient d\'une mutation',b:['L\'allèle S vient d\'une mutation du gène de la bêta-globine (chromosome 11).','Transmission autosomique récessive : seul le génotype S//S est malade.'],keep:'<b>Conclusion :</b> allèle S = allèle muté du gène de la bêta-globine (chromosome 11).',more:['L\'hétérozygote A//S est porteur sain et résiste mieux au paludisme (plusieurs mécanismes ; le manuel cite la perte de K⁺ des hématies parasitées) : cela explique la fréquence élevée de l\'allèle S là où sévit le paludisme.']}
+];
+function cellShape(cx,cy,r,p,rot,fib){
+  const w=r*(1+.3*p),hx=w*lerp(1,.6,p),up=lerp(-1.13*r,-1.1*r,p),lo=lerp(1.13*r,-.15*r,p);
+  let s=`<g transform="translate(${f1(cx)},${f1(cy)}) rotate(${f1(rot*p)})"><path d="M${f1(-w)},0 C${f1(-hx)},${f1(up)} ${f1(hx)},${f1(up)} ${f1(w)},0 C${f1(hx)},${f1(lo)} ${f1(-hx)},${f1(lo)} ${f1(-w)},0Z" fill="var(--rbc)" stroke="var(--ink)" stroke-opacity=".35" stroke-width="1.5"/>`;
+  if(p<.6)s+=`<ellipse cx="0" cy="0" rx="${f1(r*.38)}" ry="${f1(r*.2)}" fill="var(--ink)" opacity="${f1(.2*(1-p))}"/>`;
+  if(fib&&p>.4)s+=`<g stroke="var(--ink)" stroke-width="1.2" opacity="${f1(p*.6)}"><line x1="${f1(-w*.6)}" y1="-2" x2="${f1(w*.6)}" y2="-2"/><line x1="${f1(-w*.55)}" y1="-6" x2="${f1(w*.55)}" y2="-6"/></g>`;
+  return s+'</g>';
+}
+function drDraw(Tm){
+  const k=DR.k,e=ease(clamp((Tm-DR.t0)/1.5)),X=32,W=48;
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  const lt=(x,y,t,c)=>`<text x="${x}" y="${y}" style="font:700 10.5px var(--body);fill:${c||'var(--muted)'}">${t}</text>`;
+  const codon=(arr,y,hl)=>{let o='';arr.forEach((c,i)=>{const h=hl&&i===5;
+    o+=`<rect x="${X+i*W}" y="${y}" width="44" height="26" rx="6" fill="var(--surface)" stroke="${h?'var(--bad)':'var(--line)'}" stroke-width="${h?2.5:1}"/>`;
+    o+=`<text x="${X+i*W+22}" y="${y+18}" text-anchor="middle" style="${"font:800 13px ui-monospace,Menlo,Consolas,monospace;"}fill:var(--ink)">${c[0]}<tspan style="fill:${i===5&&k>=1?(hl?'var(--bad)':'var(--accent)'):'var(--ink)'}">${c[1]}</tspan>${c[2]}</text>`;});return o;};
+  const aas=(arr,y,hl)=>arr.map((c,i)=>{const a=aaOf(c),h=i===5;return `<g opacity="${f1(k>=3?(k===3?e:1):0)}"><rect x="${X+i*W}" y="${y}" width="44" height="20" rx="6" fill="${h&&hl?'var(--bad)':'var(--solR)'}" fill-opacity="${h&&hl?1:.55}"/><text x="${X+i*W+22}" y="${y+14}" text-anchor="middle" style="font:800 11.5px var(--body);fill:${h&&hl?'#fff':'var(--ink)'}">${a}</text></g>`;}).join('');
+  s+=lt(X,22,'ARNm · personne normale (A//A)')+codon(HBN,28,false)+aas(HBN,60,false);
+  s+=lt(X,104,'ARNm · personne malade (S//S)')+codon(HBM,110,true)+aas(HBM,142,true);
+  if(k>=1){const cx=X+5*W+22,pulse=k===1?1+.18*Math.sin(Tm*6):1;
+    s+=`<rect x="${X+5*W-3}" y="${24}" width="50" height="${f1(140*0+138)}" rx="9" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 4" opacity="${f1(.6*pulse)}"/>`;}
+  if(k>=2)s+=`<text x="${X+5*W+22}" y="98" text-anchor="middle" style="font:800 12px var(--body);fill:var(--bad);paint-order:stroke;stroke:var(--stage);stroke-width:4px">A → U : substitution</text>`;
+  if(k>=4)s+=`<text x="320" y="186" text-anchor="middle" style="font:800 13px var(--body);fill:var(--bad)">Faux-sens : Glu → Val, un seul acide aminé change</text>`;
+  if(k<4){
+    const B=['Gène de la bêta-globine|chromosome 11','ARNm|transcription','Chaîne bêta|traduction','Hémoglobine|dans l\'hématie','Hématie|transporte l\'O₂'];
+    B.forEach((t,i)=>{const [a,b]=t.split('|'),x=14+i*125,hot=(k>=3&&i===2)||(k<3&&i===1&&false);
+      s+=`<rect x="${x}" y="236" width="108" height="56" rx="10" fill="var(--surface)" stroke="${hot?'var(--bad)':'var(--line)'}" stroke-width="${hot?2.5:1}"/><text x="${x+54}" y="260" text-anchor="middle" style="font:800 11.5px var(--body);fill:var(--ink)">${a}</text><text x="${x+54}" y="278" text-anchor="middle" style="font:600 10.5px var(--body);fill:var(--muted)">${b}</text>`;
+      if(i<4)s+=`<text x="${x+116}" y="269" text-anchor="middle" style="font:800 16px var(--body);fill:var(--muted)">→</text>`;});
+    s+=`<text x="320" y="330" text-anchor="middle" class="gz">Le gène code la chaîne bêta de l'hémoglobine, présente dans les hématies.</text>`;
+  }else{
+    const p=DR.p;
+    [[20,'Hématies A//A : toujours en disque',0],[330,'Hématies S//S',1]].forEach(([x0,t,sick])=>{
+      const pp=sick?p:0,cid='c'+sick;
+      s+=`<text x="${x0+145}" y="222" text-anchor="middle" style="font:800 12px var(--body);fill:var(--ink)">${t}</text>`;
+      s+=`<clipPath id="${cid}"><rect x="${x0}" y="236" width="290" height="84" rx="42"/></clipPath><rect x="${x0}" y="236" width="290" height="84" rx="42" fill="var(--solR)" fill-opacity=".35" stroke="var(--line)" stroke-width="2"/><g clip-path="url(#${cid})">`;
+      const sp=60*(1-.9*pp);
+      for(let i=0;i<5;i++){const off=((i*62+Tm*sp)%310+310)%310-10,cy=278+4*Math.sin(Tm*2+i*1.7);
+        s+=cellShape(x0+off,cy,17,pp,-25+i*8,sick);}
+      s+='</g>';
+    });
+    s+=`<text x="320" y="352" text-anchor="middle" class="gz" style="${ink('var(--muted)')}">capillaire sanguin · O₂ ${DR.o2==='n'?'normal':'bas (altitude, effort, infection, déshydratation)'}</text>`;
+    if(p>.7)s+=`<text x="475" y="378" text-anchor="middle" style="font:800 12.5px var(--body);fill:var(--bad)">faucilles dures : circulent mal, anémie</text>`;
+    else if(DR.o2==='n')s+=`<text x="475" y="378" text-anchor="middle" style="font:700 12px var(--body);fill:var(--good)">O₂ normal : pas de crise</text>`;
+    if(k>=5)s+=`<text x="320" y="404" text-anchor="middle" style="font:800 12.5px var(--body);fill:var(--accent)">Allèle S : mutation du gène de la bêta-globine (chromosome 11)</text>`;
+  }
+  return s;
+}
+function drFill(){const o=DRI[DR.k];fillInfo('dr',o,o.b);
+  $$('#drChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===DR.k?'true':'false'));
+  $$('#drO2 .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===DR.o2?'true':'false'));
+  $('#drO2').hidden=DR.k<4;}
+renderers.dre=function(Tm,dt){const tg=DR.o2==='n'?0:1;DR.p+=clamp(tg-DR.p,-dt*.7,dt*.7);$('#drSvg').innerHTML=drDraw(Tm);};
+(function(){
+  $('#drChips').innerHTML=DRI.map((o,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${o.n.slice(0,1)} ${['Aligner','Repérer','Type','Traduire','Conséquence','Conclure'][i]}</button>`).join('');
+  $('#drO2').innerHTML=[['n','O₂ normal'],['b','O₂ bas']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#drChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;DR.k=+b.dataset.k;DR.t0=T;drFill();});
+  $('#drO2').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;DR.o2=b.dataset.k;drFill();});
+  $('#drNext').addEventListener('click',()=>{DR.k=(DR.k+1)%6;DR.t0=T;drFill();});
+  $('#drReplay').addEventListener('click',()=>{DR.k=0;DR.t0=T;drFill();});
+  mcq('#drQ',{q:'Prédis : à la 6ᵉ position, GAG devient GUG. Quel type de mutation est-ce, et quelle conséquence ?',o:['Substitution faux-sens : Glu devient Val','Substitution silencieuse : aucun changement','Substitution non-sens : codon stop','Délétion : tout l\'aval change'],a:0,fb:'GAG = acide glutamique, GUG = valine : un seul acide aminé change, c\'est un faux-sens.'},()=>{DR.k=3;DR.t0=T;drFill();});
+  drFill();
+})();
+/* ================= ORIGINE ET TRANSMISSION ================= */
+const OR={m:'g',o:'sp',k:0,t0:0};
+function starT(x,y,sz){return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" style="font:800 ${sz||16}px var(--body);fill:var(--bad)">★</text>`;}
+function cellO(cx,cy,r,star,opt){
+  opt=opt||{};
+  return `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${r}" fill="${opt.soma?'var(--rbcC,var(--solR))':'var(--solR)'}" fill-opacity="${opt.soma?.35:.55}" stroke="${opt.soma?'var(--muted)':'var(--sol)'}" stroke-width="${r>20?3:2}"/><line x1="${f1(cx)}" y1="${f1(cy-r*.5)}" x2="${f1(cx)}" y2="${f1(cy+r*.5)}" stroke="var(--nuc)" stroke-width="${r>20?4:2.5}" stroke-linecap="round"/>`+(star?starT(cx+r*.45,cy-r*.25,r>20?18:10):'');
+}
+function cluster(cx,cy,star,r,cols){
+  let s='';const pts=[];for(let i=0;i<9;i++)pts.push([cx+((i%3)-1)*(r*2+3),cy+(Math.floor(i/3)-1)*(r*2+3)]);
+  pts.forEach(p=>{s+=cellO(p[0],p[1],r,star,{soma:true});});return s;
+}
+function orDraw(Tm){
+  const g=OR.m==='g',k=OR.k,e=ease(clamp((Tm-OR.t0)/1.6)),al=i=>i<k?1:i===k?e:0;
+  const T2=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--muted)" stroke-width="2.5"/><polygon points="${x2},${y2} ${x2-9*Math.sign(x2-x1||1)},${y2-5} ${x2-9*Math.sign(x2-x1||1)},${y2+5}" fill="var(--muted)"/>`;
+  // étape 0
+  s+=`<g opacity="${f1(al(0))}">`;
+  if(OR.o==='in'){for(let i=0;i<3;i++)s+=arrowV(66+i*34,26,76,2.5,.9,false,'var(--o2)');s+=T2(116,18,'UV, rayons X, substances chimiques',null,11);}
+  else s+=T2(110,40,'erreur lors de la réplication de l\'ADN',null,11);
+  s+=cellO(116,128,46,true,{soma:!g})+T2(116,196,g?'cellule germinale':'cellule somatique',null,12)+`</g>`;
+  // étape 1
+  s+=`<g opacity="${f1(al(1))}">`;
+  if(g){s+=ar(168,128,244,128);
+    for(let i=0;i<4;i++)s+=cellO(290,60+i*72,22,i<2);
+    s+=T2(290,332,'4 gamètes : 2 avec la mutation, 2 sans',null,11);}
+  else{s+=ar(168,128,236,128);s+=cluster(300,128,true,15);s+=T2(300,206,'clone de cellules mutées',null,12);s+=T2(300,222,'dans un seul tissu',null,11);}
+  s+=`</g>`;
+  // étape 2
+  s+=`<g opacity="${f1(al(2))}">`;
+  if(g){s+=ar(320,60,402,100);s+=cellO(450,118,34,true);s+=T2(424,176,'zygote',null,12,'end');
+    s+=cellO(450,236,20,false);s+=T2(450,274,'gamète de l\'autre parent',null,10.5);s+=ar(450,214,450,158);
+    s+=ar(490,118,534,150);s+=cluster(572,222,true,13);s+=T2(560,300,'enfant : toutes ses cellules',null,11);s+=T2(560,316,'portent la mutation',null,11,'middle');
+    s+=T2(450,370,'Mutation germinale : transmise à la descendance','var(--bad)',12.5);}
+  else{for(let i=0;i<4;i++)s+=cellO(80+i*58,320,18,false);s+=T2(196,364,'gamètes normaux (cellules germinales intactes)',null,11);
+    s+=ar(318,320,420,320);s+=cluster(500,300,false,13);s+=T2(500,372,'enfant : pas de mutation',null,12);
+    s+=T2(320,392,'Mutation somatique : non transmise','var(--bad)',12.5);}
+  s+=`</g>`;
+  return s;
+}
+const ORI={
+ g:{n:'Mutation germinale',sub:'La mutation touche une cellule qui forme les gamètes',keep:'<b>Germinale :</b> dans une cellule qui forme les gamètes → transmise à la descendance.',b:[
+   ['La mutation apparaît dans une cellule germinale.','Origine : <b>spontanée</b> (erreur de réplication de l\'ADN) ou <b>induite</b> (agents mutagènes : rayons UV, rayons X, substances chimiques).'],
+   ['La cellule germinale donne des gamètes : une partie d\'entre eux porte la mutation.'],
+   ['Un gamète muté fécondé donne un zygote qui porte la mutation.','Toutes les cellules de l\'enfant, issues du zygote, la portent : elle est <b>transmise</b>.']],
+   more:['Le brassage et la fécondation redistribuent des allèles existants ; seule la mutation, ici germinale, introduit un allèle nouveau dans la lignée.']},
+ s:{n:'Mutation somatique',sub:'La mutation touche une autre cellule du corps',keep:'<b>Somatique :</b> dans une autre cellule du corps → non transmise.',b:[
+   ['La mutation apparaît dans une cellule du corps, pas dans une cellule germinale.','Origine : <b>spontanée</b> (erreur de réplication) ou <b>induite</b> (rayons UV, rayons X, substances chimiques).'],
+   ['La cellule se divise : la mutation passe à toutes ses cellules filles, mais seulement dans ce tissu.'],
+   ['Les cellules germinales, elles, sont intactes : les gamètes sont normaux.','L\'enfant ne reçoit pas la mutation : elle n\'est <b>pas transmise</b>.']],
+   more:['Une mutation somatique peut avoir un effet sur la personne elle-même (par exemple après une forte exposition aux UV), mais pas sur ses enfants.','Spontanées, les erreurs de réplication sont rares : de l\'ordre d\'une pour un milliard de nucléotides copiés, après correction par la cellule.']}
+};
+function orFill(){const o=ORI[OR.m];fillInfo('or',{n:o.n,sub:o.sub,keep:o.keep,more:o.more},o.b[OR.k]);
+  $$('#orMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===OR.m?'true':'false'));
+  $$('#orOrg .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===OR.o?'true':'false'));
+  $$('#orChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===OR.k?'true':'false'));}
+renderers.ori=function(Tm){$('#orSvg').innerHTML=orDraw(Tm);};
+(function(){
+  $('#orMode').innerHTML=[['g','Germinale'],['s','Somatique']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#orOrg').innerHTML=[['sp','Origine spontanée'],['in','Origine induite']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#orChips').innerHTML=['① Mutation','② Cellules filles','③ Descendance'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#orMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;OR.m=b.dataset.k;OR.t0=T;orFill();});
+  $('#orOrg').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;OR.o=b.dataset.k;OR.t0=T;orFill();});
+  $('#orChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;OR.k=+b.dataset.k;OR.t0=T;orFill();});
+  $('#orNext').addEventListener('click',()=>{OR.k=(OR.k+1)%3;OR.t0=T;orFill();});
+  $('#orReplay').addEventListener('click',()=>{OR.t0=T;});
+  mcq('#orQ',{q:'Prédis : une mutation apparaît dans une cellule de la peau (cellule somatique). Est-elle transmise à l\'enfant ?',o:['Non : seule une mutation germinale est transmise','Oui, toutes les mutations sont transmises','Oui, si elle est induite par les UV','Seulement si elle est silencieuse'],a:0,fb:'Une mutation somatique reste dans le corps de la personne ; seule une mutation touchant une cellule germinale peut être transmise.'},()=>{OR.m='s';OR.k=2;OR.t0=T;orFill();});
+  orFill();
+})();
+/* ================= MALADIES ET TRANSMISSION ================= */
+const ML=[
+ {k:'dre',n:'Drépanocytose',g:'bêta-globine (chromosome 11)',a:'substitution : Glu → Val',t:'autosomique récessive',x:'L\'hétérozygote A//S est porteur sain et résiste mieux au paludisme.'},
+ {k:'muc',n:'Mucoviscidose',g:'CFTR (chromosome 7)',a:'le plus souvent délétion de 3 nucléotides : une phénylalanine en moins ; canal à chlorure défectueux, mucus épais',t:'autosomique récessive',x:'Même principe que le complément « délétion de 3 » : le cadre est conservé, un acide aminé manque.'},
+ {k:'phe',n:'Phénylcétonurie',g:'enzyme du métabolisme de la phénylalanine (chromosome 12)',a:'enzyme déficiente',t:'autosomique récessive',x:''},
+ {k:'hem',n:'Hémophilie',g:'gène d\'un facteur de coagulation (chromosome X)',a:'coagulation altérée',t:'récessive liée à X : surtout les garçons',x:'Un garçon n\'a qu\'un seul X : l\'allèle récessif suffit à le rendre malade.'},
+ {k:'duc',n:'Myopathie de Duchenne',g:'dystrophine (chromosome X)',a:'souvent délétion',t:'récessive liée à X',x:''}
+];
+const TRC={AA:{t:'A//A',l:'sain',c:'var(--good)'},AS:{t:'A//S',l:'porteur sain',c:'var(--accent)'},SS:{t:'S//S',l:'malade',c:'var(--bad)'}};
+const TRS={p1:'AS',p2:'AS',ml:'dre'};
+function trDraw(){
+  const g1=TRS.p1.split(''),g2=TRS.p2.split('');let nM=0,nP=0,nS=0;
+  let h=`<div style="display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:stretch"><div></div>${g1.map(a=>`<div class="tcH"><b>${a}</b><br><small>gamète du parent 1</small></div>`).join('')}`;
+  g2.forEach(b=>{h+=`<div class="tcH"><b>${b}</b><br><small>gamète du parent 2</small></div>`;g1.forEach(a=>{const gt=[a,b].sort().join(''),c=TRC[gt];if(gt==='SS')nM++;else if(gt==='AS')nP++;else nS++;
+    h+=`<div class="tcC" style="border:2px solid ${c.c}"><b>${c.t}</b><br><small>${c.l}</small></div>`;});});
+  h+='</div>';$('#trBoard').innerHTML=h;
+  const fr4=n=>n===0?'0':n===4?'4/4':n+'/4';
+  $('#trRes').className='msg '+(nM?'bad':'good');
+  $('#trRes').textContent=`Enfant malade (S//S) : ${fr4(nM)} · porteur sain (A//S) : ${fr4(nP)} · sain (A//A) : ${fr4(nS)}.`+(nM&&TRS.p1!=='SS'&&TRS.p2!=='SS'?' Les deux parents sont sains, mais hétérozygotes : un enfant malade est possible.':'');
+  $$('#trP1 .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===TRS.p1?'true':'false'));
+  $$('#trP2 .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===TRS.p2?'true':'false'));
+}
+function mlDraw(){const o=ML.find(x=>x.k===TRS.ml);
+  $('#mlCard').innerHTML=`<h3 style="margin:0 0 6px">${o.n}</h3><div style="overflow-x:auto"><table class="cmp" style="min-width:0;width:100%"><tbody><tr><th>Gène</th><td>${o.g}</td></tr><tr><th>Anomalie</th><td>${o.a}</td></tr><tr><th>Transmission</th><td>${o.t}</td></tr></tbody></table></div>${o.x?`<p class="lead" style="margin:8px 0 0"><span class="tagp">Pour comprendre</span> ${o.x}</p>`:''}`;
+  $$('#mlChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===TRS.ml?'true':'false'));}
+(function(){
+  const ch=['AA','AS','SS'].map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${TRC[k].t}</button>`).join('');
+  $('#trP1').innerHTML=ch;$('#trP2').innerHTML=ch;
+  $('#trP1').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;TRS.p1=b.dataset.k;trDraw();});
+  $('#trP2').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;TRS.p2=b.dataset.k;trDraw();});
+  $('#mlChips').innerHTML=ML.map(o=>`<button class="chip" data-k="${o.k}" aria-pressed="false">${o.n}</button>`).join('');
+  $('#mlChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;TRS.ml=b.dataset.k;mlDraw();});
+  mcq('#trQ',{q:'Prédis : deux parents sains, tous deux hétérozygotes A//S. Quelle probabilité d\'avoir un enfant malade (S//S) ?',o:['1 sur 4','0 : ils sont sains','1 sur 2','4 sur 4'],a:0,fb:'Chaque parent donne S avec une probabilité de 1/2 : 1/2 × 1/2 = 1/4. Des parents sains peuvent avoir un enfant malade s\'ils sont hétérozygotes.'},()=>{TRS.p1='AS';TRS.p2='AS';trDraw();});
+  trDraw();mlDraw();
+})();
+/* ================= MAQUETTE TP 7 / TP 8 ================= */
+const SQ='AATGCATTGC';
+const SC={A:'#c0392b',T:'#ffffff',G:'#e8b923',C:'#1d1d1f'},SL={A:'#fff',T:'#222',G:'#222',C:'#fff'};
+const CP={A:'T',T:'A',G:'C',C:'G'};
+const SN={A:'haricot rouge',T:'haricot blanc',G:'maïs jaune',C:'niébé noir'};
+const MQ={mode:'t7',pl:[],tw:false,k8:0,t0:0,anim:false,err:{}};
+function seedG(cx,cy,b,opt){opt=opt||{};const r=opt.r||13;
+  return `<g class="${opt.cls||''}" ${opt.data||''}><circle cx="${f1(cx)}" cy="${f1(cy)}" r="${r}" fill="${SC[b]}" stroke="${opt.bad?'var(--bad)':opt.nw?'var(--accent)':'var(--muted)'}" stroke-width="${opt.bad||opt.nw?3:1.5}"/><text x="${f1(cx)}" y="${f1(cy+4.5)}" text-anchor="middle" style="font:800 13px var(--body);fill:${SL[b]};pointer-events:none">${b}</text></g>`;
+}
+const MXi=i=>70+i*54;
+function strandBar(y,col){return `<line x1="48" y1="${f1(y)}" x2="592" y2="${f1(y)}" stroke="${col}" stroke-width="5" stroke-linecap="round" opacity=".75"/>`;}
+function mq7Draw(){
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  s+=`<text x="320" y="30" text-anchor="middle" style="font:800 14px var(--body);fill:var(--accent)">Règle : A ↔ T et G ↔ C</text>`;
+  const done=MQ.pl.length===10,hx=i=>MXi(i);
+  const y1=MQ.tw&&done?null:130,y2=MQ.tw&&done?null:270;
+  const sub=(i)=>MQ.err[i];
+  if(!(MQ.tw&&done)){
+    s+=strandBar(y1-26,'var(--muted)')+strandBar(y2+26,'var(--muted)');
+    for(let i=0;i<10;i++){
+      s+=`<text x="${hx(i)}" y="${y1-36}" text-anchor="middle" style="font:700 10px var(--body);fill:var(--muted)">${i+1}</text>`;
+      s+=seedG(hx(i),y1,SQ[i]);
+      if(i<MQ.pl.length){const b=MQ.pl[i];const bad=b!==CP[SQ[i]];
+        s+=seedG(hx(i),y2,b,{cls:done?'mqs':'',data:`data-i="${i}"`,bad:bad&&done});
+        if(done)s+=`<line x1="${hx(i)}" y1="${y1+14}" x2="${hx(i)}" y2="${y2-14}" stroke="${bad?'var(--bad)':'var(--muted)'}" stroke-width="2" stroke-dasharray="${bad?'3 4':'5 3'}"/>`;
+      }else s+=`<circle cx="${hx(i)}" cy="${y2}" r="13" fill="none" stroke="var(--muted)" stroke-dasharray="3 4" stroke-width="1.5"/>`;
+    }
+    s+=`<text x="40" y="${y1+4}" text-anchor="end" style="font:700 11px var(--body);fill:var(--muted)">brin 1</text><text x="40" y="${y2+4}" text-anchor="end" style="font:700 11px var(--body);fill:var(--muted)">brin 2</text>`;
+    if(done)s+=`<text x="320" y="${(y1+y2)/2+4}" text-anchor="middle" style="font:700 11px var(--body);fill:var(--muted);paint-order:stroke;stroke:var(--stage);stroke-width:4px">liaisons hydrogène</text>`;
+  }else{
+    const ph=i=>Math.sin((hx(i)-70)/486*Math.PI*2.6);
+    let pa='',pb='';for(let x=48;x<=592;x+=6){const v=Math.sin((x-70)/486*Math.PI*2.6);pa+=(pa?'L':'M')+x+','+f1(200-62*v);pb+=(pb?'L':'M')+x+','+f1(200+62*v);}
+    s+=`<path d="${pa}" fill="none" stroke="var(--muted)" stroke-width="5" opacity=".7" stroke-linecap="round"/><path d="${pb}" fill="none" stroke="var(--muted)" stroke-width="5" opacity=".45" stroke-linecap="round"/>`;
+    for(let i=0;i<10;i++){const v=ph(i),ya=200-62*v,yb=200+62*v,bad=MQ.pl[i]!==CP[SQ[i]];
+      s+=`<line x1="${hx(i)}" y1="${f1(ya)}" x2="${hx(i)}" y2="${f1(yb)}" stroke="${bad?'var(--bad)':'var(--muted)'}" stroke-width="2" stroke-dasharray="4 3"/>`;
+      s+=seedG(hx(i),ya,SQ[i],{r:11})+seedG(hx(i),yb,MQ.pl[i],{r:11,cls:'mqs',data:`data-i="${i}"`,bad});}
+    s+=`<text x="320" y="364" text-anchor="middle" class="gz">double hélice (schématique)</text>`;
+  }
+  return s;
+}
+function mq8Draw(Tm){
+  const k=MQ.k,e=ease(clamp((Tm-MQ.t0)/(k===1?1.6:3)));
+  const comp=SQ.split('').map(b=>CP[b]).join(''); // ancien brin 2 = nouveau pour brin 1
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  const sp=k===0?0:k===1?e:1;
+  const yo1=lerp(150,86,sp),yo2=lerp(210,326,sp),yn1=lerp(150,158,sp),yn2=lerp(210,254,sp);
+  const col=(new_)=>new_?'var(--accent)':'var(--ink)';
+  s+=strandBar(yo1-26,'var(--ink)')+strandBar(yo2+26,'var(--ink)');
+  const lt=(x,y,t,c)=>`<text x="${x}" y="${y}" text-anchor="end" style="font:700 11px var(--body);fill:${c||'var(--muted)'}">${t}</text>`;
+  s+=lt(40,yo1+4,'brin 1')+lt(40,yo2+4,'brin 2');
+  const n1=k<2?0:k===2?Math.floor(e*10.999):10,n2=k<3?0:k===3?Math.floor(e*10.999):10;
+  const cnt=k<2?-1:0;
+  for(let i=0;i<10;i++){
+    const x=MXi(i);
+    s+=seedG(x,yo1,SQ[i])+seedG(x,yo2,comp[i]);
+    if(k===0)continue;
+    if(i<n1){const b=MQ.err['a'+i]||CP[SQ[i]],bad=b!==CP[SQ[i]];
+      s+=seedG(x,yn1,b,{nw:true,bad,cls:k>=5?'mqs':'',data:`data-i="a${i}"`});
+      s+=`<line x1="${x}" y1="${yo1+14}" x2="${x}" y2="${yn1-14}" stroke="${bad?'var(--bad)':'var(--muted)'}" stroke-dasharray="${bad?'3 4':'5 3'}" stroke-width="2" opacity="${k>=4?1:.5}"/>`;}
+    if(i<n2){const b=MQ.err['b'+i]||CP[comp[i]],bad=b!==CP[comp[i]];
+      s+=seedG(x,yn2,b,{nw:true,bad,cls:k>=5?'mqs':'',data:`data-i="b${i}"`});
+      s+=`<line x1="${x}" y1="${yo2-14}" x2="${x}" y2="${yn2+14}" stroke="${bad?'var(--bad)':'var(--muted)'}" stroke-dasharray="${bad?'3 4':'5 3'}" stroke-width="2" opacity="${k>=4?1:.5}"/>`;}
+  }
+  if(k===0)for(let i=0;i<10;i++)s+=`<line x1="${MXi(i)}" y1="${yo1+14}" x2="${MXi(i)}" y2="${yo2-14}" stroke="var(--muted)" stroke-dasharray="5 3" stroke-width="2"/>`;
+  if(k>=2){s+=strandBar(yn1+26,'var(--accent)');s+=lt(40,yn1+4,'neuf','var(--accent)');}
+  if(k>=3){s+=strandBar(yn2-26,'var(--accent)');s+=lt(40,yn2+4,'neuf','var(--accent)');}
+  const T2=(x,y,t,c,sz)=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+  if(k===1)s+=T2(320,206,'les 2 brins se séparent');
+  if(k===2)s+=T2(320,200,'brin 1 = matrice : le nouveau brin lui est complémentaire','var(--accent)',11);
+  if(k===3)s+=T2(320,200,'brin 2 = matrice : le nouveau brin lui est complémentaire','var(--accent)',11);
+  if(k>=4){s+=T2(320,122,'molécule 1 : 1 brin ancien + 1 brin nouveau','var(--good)',11.5);s+=T2(320,290,'molécule 2 : 1 brin ancien + 1 brin nouveau','var(--good)',11.5);}
+  if(k>=4)s+=T2(320,208,'réplication semi-conservative','var(--accent)',12.5);
+  const nb=Object.keys(MQ.err).length;
+  if(k>=5&&nb)s+=T2(320,376,'erreur de copie = mutation, transmise aux cellules filles','var(--bad)',12);
+  return s;
+}
+const MQ7I=`<h2>TP 7 · maquette de la molécule d'ADN</h2><p class="lead">Matériel : graines de 4 couleurs, 2 fils de fer d'environ 1 m, pailles coupées en segments de 3 cm, carton, colle, étiquettes. Ici, la version virtuelle.</p><ol style="margin:8px 0 8px 18px;padding:0;line-height:1.5"><li>2 fils avec des segments de paille : les 2 brins (squelette sucre-phosphate).</li><li>Brin 1 : 10 bases, déjà fixées (A-A-T-G-C-A-T-T-G-C).</li><li><b>Brin 2 : choisis une graine pour chaque base, en respectant A ↔ T et G ↔ C.</b></li><li>Liaisons hydrogène, puis torsade : double hélice.</li><li>Fin : remplace une graine = mutation par substitution.</li></ol>`;
+const MQ8I=`<h2>TP 8 · maquette de la réplication de l'ADN</h2><p class="lead">Matériel : la maquette du TP 7, un second jeu d'environ 40 graines, 2 fils de fer d'environ 50 cm, pailles supplémentaires.</p><ol style="margin:8px 0 8px 18px;padding:0;line-height:1.5"><li>Séparer les 2 brins.</li><li>Brin 1 = matrice : nouveau brin complémentaire.</li><li>Brin 2 = matrice : nouveau brin complémentaire.</li><li>Comparer : 2 molécules, chacune avec 1 brin ancien + 1 brin nouveau.</li><li>(Recommandé) Intervertir une graine dans un brin neuf : erreur de copie.</li></ol>`;
+function mqFill(){
+  $('#mqInfo').innerHTML=MQ.mode==='t7'?MQ7I:MQ8I;
+  $$('#mqMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===MQ.mode?'true':'false'));
+  $('#mqSeeds').hidden=MQ.mode!=='t7'||MQ.pl.length>=10;
+  $('#mqTw').hidden=!(MQ.mode==='t7'&&MQ.pl.length===10);
+  $('#mqTw').textContent=MQ.tw?'Défaire la torsade':'Torsader';
+  $('#mq8').hidden=MQ.mode!=='t8';
+  $$('#mq8c .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===MQ.k?'true':'false'));
+}
+function mqMsg(t,c){const m=$('#mqMsg');m.className='msg '+(c||'');m.textContent=t;}
+function mqDraw(Tm){$('#mqSvg').innerHTML=MQ.mode==='t7'?mq7Draw():mq8Draw(Tm);}
+renderers.maq=function(Tm){if(MQ.anim){mqDraw(Tm);if(Tm>MQ.t0+3.2){MQ.anim=false;mqDraw(Tm);}}};
+function mqGo(){mqFill();mqDraw(T);}
+(function(){
+  $('#mqMode').innerHTML=[['t7','TP 7 : molécule d\'ADN'],['t8','TP 8 : réplication']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#mqSeeds').innerHTML=['A','T','G','C'].map(b=>`<button class="chip" data-b="${b}"><span class="sdot" style="background:${SC[b]}"></span>${SN[b]} = ${b}</button>`).join('');
+  $('#mq8c').innerHTML=['① Molécule mère','② Séparer','③ Brin 1 matrice','④ Brin 2 matrice','⑤ Comparer','⑥ Erreur'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#mqMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;MQ.mode=b.dataset.k;MQ.err={};MQ.k=0;MQ.anim=false;mqMsg(MQ.mode==='t7'?'Touche la graine qui correspond à la base du brin 1 (de gauche à droite).':'Fais défiler les étapes ① à ⑥.');mqGo();});
+  $('#mqSeeds').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||MQ.pl.length>=10)return;const i=MQ.pl.length,x=b.dataset.b;
+    if(x!==CP[SQ[i]]){b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);mqMsg(`Pas celle-là : en face de ${SQ[i]}, il faut ${CP[SQ[i]]} (A ↔ T et G ↔ C).`,'bad');return;}
+    MQ.pl.push(x);
+    if(MQ.pl.length===10)mqMsg('Brin complémentaire terminé. Touche une graine du brin 2 pour la remplacer : une seule « lettre » change = mutation par substitution. Ou torsade les brins.','good');
+    else mqMsg(`Bien. Base suivante : ${SQ[MQ.pl.length]}.`,'good');
+    mqGo();});
+  $('#mqTw').addEventListener('click',()=>{MQ.tw=!MQ.tw;mqGo();});
+  $('#mqSvg').addEventListener('click',e=>{const g=e.target.closest('.mqs');if(!g)return;const id=g.dataset.i;
+    if(MQ.mode==='t7'){const i=+id,cur=MQ.pl[i],o='ATGC';MQ.pl[i]=o[(o.indexOf(cur)+1)%4];
+      const same=MQ.pl.every((b,j)=>b===CP[SQ[j]]);
+      mqMsg(same?'Retour à la séquence complémentaire exacte.':`Substitution en position ${i+1} : ${CP[SQ[i]]} remplacé par ${MQ.pl[i]}. La base n'est plus complémentaire de ${SQ[i]} : l'ADN est muté.`,same?'good':'bad');mqGo();}
+    else{const strand=id[0],i=+id.slice(1),o='ATGC',tm=strand==='a'?CP[SQ[i]]:SQ[i];const cur=MQ.err[id]||tm;const nx=o[(o.indexOf(cur)+1)%4];
+      if(nx===tm)delete MQ.err[id];else MQ.err[id]=nx;
+      mqMsg(nx===tm?'Copie correcte.':`Erreur de copie en position ${i+1} : ${nx} au lieu de ${tm}. Elle sera transmise à toutes les cellules issues de cette molécule.`,nx===tm?'good':'bad');mqGo();}});
+  $('#mq8c').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;MQ.k=+b.dataset.k;MQ.t0=T;MQ.anim=true;
+    mqMsg(['Molécule mère : 2 brins complémentaires.','Les 2 brins se séparent.','Le brin 1 sert de matrice : chaque base reçoit sa complémentaire.','Le brin 2 sert de matrice à son tour.','2 molécules identiques, chacune avec 1 brin ancien + 1 brin nouveau.','Touche une graine d\'un brin neuf pour simuler une erreur de copie.'][MQ.k]);mqGo();});
+  $('#mq8n').addEventListener('click',()=>{MQ.k=Math.min(5,MQ.k+1);MQ.t0=T;MQ.anim=true;$$('#mq8c .chip')[MQ.k].click();});
+  $('#mqReset').addEventListener('click',()=>{MQ.pl=[];MQ.tw=false;MQ.err={};MQ.k=0;MQ.anim=false;mqMsg(MQ.mode==='t7'?'Touche la graine qui correspond à la base du brin 1 (de gauche à droite).':'Fais défiler les étapes ① à ⑥.');mqGo();});
+  mqMsg('Touche la graine qui correspond à la base du brin 1 (de gauche à droite).');mqGo();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"Une mutation est toujours une maladie.",a:0,fb:"Piège : beaucoup de mutations sont silencieuses ou neutres."},
+ {t:"Seule la mutation crée de nouveaux allèles.",a:1,fb:"Vrai : le brassage redistribue des allèles existants et n'en crée aucun."},
+ {t:"Une mutation silencieuse ne change pas l'ADN.",a:0,fb:"Piège : l'ADN a changé, la protéine non (redondance du code génétique)."},
+ {t:"Une substitution non-sens crée un codon stop : la protéine est tronquée.",a:1,fb:"Vrai : exemple CGA → UGA, Phe – stop."},
+ {t:"L'addition ou la délétion d'un seul nucléotide décale le cadre de lecture.",a:1,fb:"Vrai : tout l'aval change (mutation décalante)."},
+ {t:"Ajouter 3 nucléotides décale toujours le cadre de lecture.",a:0,fb:"Piège : un multiple de 3 conserve le cadre ; il y a seulement un acide aminé en plus."},
+ {t:"Une mutation somatique est transmise à l'enfant.",a:0,fb:"Piège : seule une mutation germinale (cellule qui forme les gamètes) est transmise."},
+ {t:"Des parents en bonne santé ne peuvent pas avoir un enfant drépanocytaire.",a:0,fb:"Piège : s'ils sont hétérozygotes A//S, le risque est de 1 sur 4."},
+ {t:"Dans la drépanocytose, GAG devient GUG : Glu est remplacé par Val.",a:1,fb:"Vrai : substitution faux-sens, un seul acide aminé change."},
+ {t:"Un hétérozygote A//S est malade.",a:0,fb:"Piège : il est porteur sain (et résiste mieux au paludisme)."},
+ {t:"La mucoviscidose est le plus souvent une délétion de 3 nucléotides dans le gène CFTR.",a:1,fb:"Vrai : une phénylalanine en moins, canal à chlorure défectueux."},
+ {t:"L'hémophilie est récessive liée à X : elle touche surtout les garçons.",a:1,fb:"Vrai : un garçon n'a qu'un seul X."},
+ {t:"Une mutation provoquée par les rayons UV est une mutation spontanée.",a:0,fb:"Piège : spontanée = erreur de réplication ; induite = agents mutagènes (UV, rayons X, substances chimiques)."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ sadi:{chip:'Lire une mutation',steps:["Comparer les deux séquences (ADN ou ARNm)","Repérer le nucléotide qui change, s'ajoute ou manque","Nommer le type : substitution, addition, délétion ou inversion","Traduire avec le tableau du code génétique","Nommer la conséquence : silencieuse, faux-sens, non-sens ou décalage"]},
+ dre:{chip:'Drépanocytose pas à pas',steps:["Aligner les codons (normal et malade)","Repérer la différence : 6ᵉ codon, GAG → GUG","Nommer le type : substitution","Traduire avec le code : Glu → Val","Conséquence : faux-sens, hémoglobine S, hématies en faucille","Conclure : l'allèle S vient d'une mutation du gène de la bêta-globine"]},
+ tp7:{chip:'TP 7 : molécule d\'ADN',steps:["Enfiler des segments de paille sur 2 fils de fer : les 2 brins","Choisir 10 bases sur le brin 1 et les fixer dans l'ordre","Construire le brin complémentaire (A ↔ T, G ↔ C)","Relier les 2 brins par des segments transversaux (liaisons hydrogène)","Torsader légèrement : double hélice","Fixer sur le carton et noter la séquence des 2 brins"]},
+ tp8:{chip:'TP 8 : réplication',steps:["Séparer les 2 brins de la maquette du TP 7","Garder le brin 1 : il sert de matrice","Construire un nouveau brin complémentaire au brin 1","Faire de même avec le brin 2 comme matrice","Comparer : 2 molécules, chacune avec 1 brin ancien + 1 brin nouveau","Intervertir une graine dans un brin neuf : erreur de copie = mutation"]}
+};
+let oSet='sadi',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Quelle est la seule source de nouveaux allèles ?",o:["La mutation","Le brassage interchromosomique","Le crossing-over","La fécondation"],a:0,e:"Le brassage redistribue des allèles existants."},
+ {q:"Distingue mutation silencieuse, faux-sens et non-sens.",o:["Silencieuse : aucune conséquence ; faux-sens : un acide aminé change ; non-sens : codon stop prématuré","Silencieuse : codon stop ; faux-sens : aucun changement ; non-sens : décalage","Les trois changent tous les acides aminés","Les trois sont des délétions"],a:0,e:"Ce sont trois substitutions aux conséquences différentes."},
+ {q:"AGT devient AGG sur l'ADN : UCA devient UCC. Quelle mutation ?",o:["Substitution silencieuse (Ser reste Ser)","Substitution faux-sens","Substitution non-sens","Addition"],a:0,e:"UCA et UCC codent la sérine : le code est redondant."},
+ {q:"Un nucléotide est ajouté dans un gène. Quelle conséquence ?",o:["Le cadre de lecture est décalé : tout l'aval change","Un seul acide aminé change","Rien ne change","La protéine est toujours normale"],a:0,e:"Addition et délétion sont des mutations décalantes."},
+ {q:"Dans quel cas l'addition de nucléotides conserve-t-elle le cadre de lecture ?",o:["Quand leur nombre est un multiple de 3","Quand ils sont des A","Jamais","Quand ils sont à la fin du gène"],a:0,e:"On a alors un acide aminé en plus ou en moins."},
+ {q:"Quelle mutation est transmise à la descendance ?",o:["Une mutation germinale","Une mutation somatique","Aucune","Toutes les mutations de la peau"],a:0,e:"Elle touche une cellule qui forme les gamètes."},
+ {q:"Citez l'origine d'une mutation induite.",o:["Un agent mutagène : rayons UV, rayons X, substances chimiques","Une erreur de réplication de l'ADN","Le brassage des allèles","La fécondation"],a:0,e:"Une erreur de réplication donne une mutation spontanée."},
+ {q:"Dans la drépanocytose, quelle mutation et quelle conséquence ?",o:["Substitution GAG → GUG : Glu → Val, hémoglobine S, hématies en faucille","Délétion de 3 nucléotides : Phe en moins","Substitution non-sens : protéine tronquée","Addition d'un nucléotide : cadre décalé"],a:0,e:"Gène de la bêta-globine, chromosome 11."},
+ {q:"Pourquoi l'allèle S est-il fréquent là où sévit le paludisme ?",o:["L'hétérozygote A//S résiste mieux au paludisme","Le paludisme crée l'allèle S","Les malades S//S sont protégés","L'allèle S est dominant"],a:0,e:"Le manuel cite la perte de K⁺ des hématies parasitées."},
+ {q:"Deux parents sains sont A//S. Quel risque d'enfant S//S ?",o:["1 sur 4","0","1 sur 2","Tous les enfants"],a:0,e:"Des parents sains hétérozygotes peuvent avoir un enfant malade."},
+ {q:"Quelle anomalie touche le gène CFTR (chromosome 7) ?",o:["Le plus souvent une délétion de 3 nucléotides : mucoviscidose","Une substitution Glu → Val","Une translocation","Une trisomie"],a:0,e:"Une phénylalanine en moins ; canal à chlorure défectueux, mucus épais."},
+ {q:"Quelle maladie est récessive liée à X ?",o:["L'hémophilie","La drépanocytose","La mucoviscidose","La phénylcétonurie"],a:0,e:"Elle touche surtout les garçons ; la myopathie de Duchenne aussi."},
+ {q:"Dans la réplication, que contient chaque molécule fille ?",o:["1 brin ancien et 1 brin nouveau (semi-conservative)","2 brins anciens","2 brins nouveaux","Un seul brin"],a:0,e:"Chaque brin sert de matrice à un nouveau brin complémentaire."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises les mutations géniques.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Types de mutations » et « Drépanocytose », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":19,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

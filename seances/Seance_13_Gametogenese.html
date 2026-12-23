@@ -1,0 +1,1032 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>La gamétogenèse</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence III · Séance 13</p>
+      <h1>La gamétogenèse chez les Mammifères et chez les Spermaphytes</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-sp" aria-selected="true" data-tab="sp">Spermato- et ovogenèse</button>
+      <button class="tab" role="tab" id="t-fol" aria-selected="false" data-tab="fol">Follicule et blocages</button>
+      <button class="tab" role="tab" id="t-adn" aria-selected="false" data-tab="adn">ADN et ploïdie</button>
+      <button class="tab" role="tab" id="t-gen" aria-selected="false" data-tab="gen">Chez les Spermaphytes</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="sp" role="tabpanel" aria-labelledby="t-sp">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="spSvg" viewBox="0 0 640 420" role="img" aria-label="Spermatogenèse et ovogenèse en parallèle"></svg></div>
+        <div class="key"><span><i class="sw" style="background:var(--o2)"></i>cellules ♂</span><span><i class="sw" style="background:var(--pet)"></i>cellules ♀</span><span>| = 1 chromatide · X = 2 chromatides</span></div>
+        <div class="ctrls"><div class="chips" id="spChips" role="group" aria-label="Phase"></div>
+          <div class="row"><button class="btn" id="spReplay">Rejouer</button><button class="btn primary" id="spNext">Phase suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="spName"></h2><p class="sub" id="spSub"></p><ul id="spBul"></ul>
+          <div class="retenir" id="spKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="spMoreT"></div></details>
+        </div>
+        <div class="card pad" id="spQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>Comparer ♂ et ♀</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th></th><th>♂ Spermatogenèse (tubes séminifères)</th><th>♀ Ovogenèse (cortex de l'ovaire)</th></tr></thead><tbody>
+        <tr><th>Multiplication</th><td>spermatogonies (2n), de la puberté à la fin de la vie</td><td>ovogonies (2n), vie fœtale seulement</td></tr>
+        <tr><th>Accroissement</th><td>spermatocyte I (2n)</td><td>ovocyte I (2n), bloqué en prophase I jusqu'à la puberté</td></tr>
+        <tr><th>Maturation</th><td>2 spermatocytes II (n), puis 4 spermatides (n) ; continue</td><td>ovocyte II (n) + 1ᵉʳ globule polaire, bloqué en métaphase II ; méiose II si fécondation ; cyclique</td></tr>
+        <tr><th>Différenciation</th><td>spermiogenèse</td><td>aucune</td></tr>
+        <tr><th>Bilan</th><td>1 spermatocyte I → 4 spermatozoïdes</td><td>1 ovocyte I → 1 ovule + 2 globules polaires</td></tr>
+        <tr><th>Durée</th><td>environ 70 à 74 jours</td><td>très longue</td></tr>
+        <tr><th>Arrêt</th><td>jamais</td><td>ménopause</td></tr></tbody></table></div></div>
+  </section>
+
+  <section id="fol" role="tabpanel" aria-labelledby="t-fol" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="foSvg" viewBox="0 0 640 420" role="img" aria-label="Follicule ovarien et calendrier de l'ovocyte"></svg></div>
+        <div class="ctrls"><div class="chips" id="foChips" role="group" aria-label="Stade du follicule"></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="foName"></h2><p class="sub" id="foSub"></p><ul id="foBul"></ul>
+          <div class="retenir" id="foKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="foMoreT"></div></details>
+        </div>
+        <div class="card pad" id="foQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="adn" role="tabpanel" aria-labelledby="t-adn" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="adSex" role="group" aria-label="Sexe"><button class="chip" data-k="m" aria-pressed="true">Spermatogenèse ♂</button><button class="chip" data-k="f" aria-pressed="false">Ovogenèse ♀</button></div>
+        <div class="stagebox"><svg id="adSvg" viewBox="0 0 640 420" role="img" aria-label="Quantité d'ADN au cours de la gamétogenèse"></svg></div>
+        <div class="ctrls"><div class="chips" id="adChips" role="group" aria-label="Stade"></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="adName"></h2><p class="sub" id="adSub"></p><ul id="adBul"></ul>
+          <div class="retenir" id="adKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="adMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Ploïdie</small><strong class="t" id="adR1">—</strong></div>
+          <div class="card read"><small>ADN</small><strong class="t" id="adR2">—</strong></div>
+          <div class="card read"><small>Chromosomes</small><strong class="t" id="adR3">—</strong></div>
+        </div>
+        <div class="card pad" id="adQ" style="padding:14px"></div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px"><h2>États chromosomiques (complément Bac, QCM 2024)</h2>
+      <div style="overflow-x:auto"><table class="cmp"><thead><tr><th>Cellule</th><th>Chromosomes</th><th>Chromatides</th></tr></thead><tbody>
+        <tr><th>spermatocyte I / ovocyte I</th><td>2n</td><td>bichromatidiens</td></tr>
+        <tr><th>spermatocyte II</th><td>n</td><td>bichromatidiens</td></tr>
+        <tr><th>spermatide, spermatozoïde</th><td>n</td><td>monochromatidiens</td></tr>
+        <tr><th>ovocyte II et 1ᵉʳ globule polaire</th><td>n</td><td>bichromatidiens</td></tr>
+        <tr><th>ovule et 2ᵉ globule polaire</th><td>n</td><td>monochromatidiens</td></tr></tbody></table></div>
+      <p class="lead" style="margin-top:8px">Réponse au QCM 2024 : le 2ᵉ globule polaire est une cellule à n chromosomes monochromatidiens.</p></div>
+  </section>
+
+  <section id="gen" role="tabpanel" aria-labelledby="t-gen" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="geSex" role="group" aria-label="Sexe"><button class="chip" data-k="m" aria-pressed="true">Pollinogenèse ♂</button><button class="chip" data-k="f" aria-pressed="false">Mégasporogenèse ♀</button></div>
+        <div class="stagebox"><svg id="geSvg" viewBox="0 0 640 420" role="img" aria-label="Pollinogenèse et mégasporogenèse"></svg></div>
+        <div class="ctrls"><div class="chips" id="geSteps" role="group" aria-label="Étape"></div><div class="row"><button class="btn" id="geReplay">Rejouer</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="geName"></h2><p class="sub" id="geSub"></p><ul id="geBul"></ul>
+          <div class="retenir" id="geKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="geMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Lieu</small><strong class="t" id="geR1">—</strong></div>
+          <div class="card read"><small>Départ</small><strong class="t" id="geR2">—</strong></div>
+          <div class="card read"><small>Résultat</small><strong class="t" id="geR3">—</strong></div>
+        </div>
+        <div class="card pad" id="geQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="lSet" role="group" aria-label="Schéma"></div>
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 420" role="img" aria-label="Schéma à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount"></span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les formes des cellules et les positions sur la frise sont illustratives. Les quantités d'ADN du mâle sont celles de l'exemple du manuel (×10⁻¹² g) ; celles de la femelle suivent la même logique (en Q). Contenu tiré de la fiche 13/77 (Séquence III, séance 3) ; les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='sp';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche : combien de cellules, et à quel stade ?';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+const NU='var(--nuc)',RB='var(--rbc)';
+function chrG(x,y,len,kind,col){
+  const a=`stroke="${col}" stroke-width="2.6" stroke-linecap="round"`;
+  if(kind==='m')return `<line x1="${f1(x)}" y1="${f1(y-len/2)}" x2="${f1(x)}" y2="${f1(y+len/2)}" ${a}/>`;
+  return `<line x1="${f1(x-len*.28)}" y1="${f1(y-len/2)}" x2="${f1(x+len*.28)}" y2="${f1(y+len/2)}" ${a}/><line x1="${f1(x+len*.28)}" y1="${f1(y-len/2)}" x2="${f1(x-len*.28)}" y2="${f1(y+len/2)}" ${a}/>`;
+}
+function cellG(x,y,r,pl,kind,sex,o){
+  o=o||{};
+  const sc=sex==='f'?'var(--pet)':'var(--o2)';
+  let s=`<g opacity="${o.a===undefined?1:f1(o.a)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="var(--surface)" stroke="${sc}" stroke-width="${o.dash?2:3}"${o.dash?' stroke-dasharray="4 3"':''}/>`;
+  const len=Math.min(r*0.8,16);
+  const pos=pl===2?[[-.42,-.32],[.42,-.32],[-.42,.38],[.42,.38]]:[[-.38,0],[.38,0]];
+  const cols=[NU,RB,NU,RB];
+  pos.forEach((q,i)=>{if(r>=10)s+=chrG(x+q[0]*r,y+q[1]*r,len,kind,cols[i]);else s+=`<circle cx="${f1(x+q[0]*r)}" cy="${f1(y+q[1]*r)}" r="1.8" fill="${cols[i]}"/>`;});
+  if(o.t)s+=`<text class="gz" x="${f1(x)}" y="${f1(y+r+12)}" style="font-size:11px">${o.t}</text>`;
+  if(o.n)s+=`<text class="gz" x="${f1(x)}" y="${f1(y+r+24)}" style="font-size:11px;fill:var(--ink)">${o.n}</text>`;
+  return s+'</g>';
+}
+function zoaG(x,y,Tm){
+  let pts=[];for(let i=0;i<=8;i++)pts.push(`${f1(x+2.5*Math.sin(i*0.9-Tm*6))},${f1(y+8+i*4)}`);
+  return `<ellipse cx="${f1(x)}" cy="${f1(y-6)}" rx="4.5" ry="7" fill="var(--nuc)" fill-opacity=".7" stroke="var(--nuc)" stroke-width="2"/><rect x="${f1(x-2.5)}" y="${f1(y)}" width="5" height="8" fill="var(--mito)" fill-opacity=".6"/><polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
+}
+
+/* ================= TAB : SPERMATOGENÈSE / OVOGENÈSE ================= */
+const SR=[54,122,204,300,366];
+const SP={step:0,t0:0};
+const SPI=[
+ {n:'1 · Multiplication',sub:'Mitoses des gonies, 2n',b:['<b>♂</b> spermatogonies (2n), de la puberté à la fin de la vie','<b>♀</b> ovogonies (2n), pendant la vie fœtale seulement'],
+  keep:'<b>Idée-clé :</b> même plan chez le ♂ et la ♀ : mitoses → croissance → méiose → (différenciation).',more:['Les gonies sont les cellules souches de la lignée germinale. Chaque mitose conserve 2n : les cellules filles sont identiques à la cellule mère.']},
+ {n:'2 · Accroissement',sub:'La cellule grossit et réplique son ADN',b:['<b>♂</b> spermatocyte I (2n)','<b>♀</b> ovocyte I (2n), formé pendant la vie fœtale : stock complet à la naissance','L\'ovocyte I est <b>bloqué en prophase I</b> jusqu\'à la puberté ; beaucoup dégénèrent (atrésie folliculaire) ; il grandit ensuite dans le follicule'],
+  keep:'<b>Piège :</b> c\'est le spermatocyte I (et non la spermatogonie) qui donne 4 spermatozoïdes.',more:['La réplication de l\'ADN a lieu pendant l\'accroissement : à la fin, les chromosomes sont bichromatidiens (voir l\'onglet « ADN et ploïdie »).']},
+ {n:'3 · Maturation (méiose)',sub:'La cellule passe de 2n à n',b:['<b>♂</b> méiose I → 2 spermatocytes II (n) ; méiose II → 4 spermatides (n) ; continue dès la puberté','<b>♀</b> méiose I (achevée juste avant l\'ovulation) → ovocyte II (n) + 1ᵉʳ globule polaire, <b>bloqué en métaphase II</b>','<b>♀</b> méiose II seulement si fécondation → ovule + 2ᵉ globule polaire ; cyclique'],
+  keep:'<b>Piège :</b> deux blocages en ovogenèse : prophase I (vie fœtale → puberté), puis métaphase II (jusqu\'à la fécondation). Le 2ᵉ globule polaire n\'apparaît qu\'à la fécondation.',more:['Les globules polaires sont de petites cellules sans réserves : elles emportent un lot de chromosomes, mais le cytoplasme et les réserves restent dans l\'ovule.']},
+ {n:'4 · Différenciation',sub:'Seulement chez le mâle',b:['<b>♂</b> spermiogenèse : spermatide → spermatozoïde (acrosome ← Golgi, flagelle ← centriole, cytoplasme réduit)','<b>♀</b> aucune différenciation'],
+  keep:'<b>À retenir :</b> les spermatides sont déjà haploïdes ; la spermiogenèse ne change pas la ploïdie, seulement la forme.',more:['Le cytoplasme est presque entièrement éliminé : le spermatozoïde est petit, léger et mobile, sans réserve.']},
+ {n:'Bilan : 4 contre 1',sub:'Nombre de cellules, durée, arrêt',b:['<b>♂</b> 1 spermatocyte I → <b>4 spermatozoïdes</b> ; durée d\'environ 70 à 74 jours ; jamais d\'arrêt (l\'ampleur diminue avec l\'âge)','<b>♀</b> 1 ovocyte I → <b>1 ovule + 2 globules polaires</b> (le 1ᵉʳ peut se diviser : 3 au total) ; durée très longue ; ménopause : stock épuisable'],
+  keep:'<b>Astuce mémo :</b> Spermatogenèse : 1 → 4. Ovogenèse : 1 + les « poubelles » (globules polaires) ; les réserves restent dans l\'ovule.',more:['Pourquoi un seul ovule ? Les divisions inégales concentrent tout le cytoplasme dans une seule cellule : elle aura assez de réserves pour nourrir l\'embryon au début.']}
+];
+function spDraw(Tm,step,labels,tt){
+  const p=tt===undefined?clamp((Tm-SP.t0)/1.6):1;
+  const f=(row)=>{ // facteur d'apparition par rangée
+    const k=step===4?5:step+1; // nb de phases visibles
+    return 1;
+  };
+  const vis=r=>step===4?1:(r<=[0,1,3,4][step]?1:0);
+  const rowFor=r=>r; 
+  // apparition animée de la dernière rangée
+  const last=step===4?-1:[0,1,3,4][step];
+  const prog=r=>{if(step===4)return 1;if(r<last)return 1;if(r>last)return 0;return ease(p);};
+  const prog2=r=>{ // maturation : R2 puis R3
+    if(step===2){if(r===2)return ease(clamp(p*2));if(r===3)return ease(clamp(p*2-1));}
+    return prog(r);};
+  const cur=r=>step===4?0.45+0.55:(r===last||(step===2&&(r===2||r===3))?1:0.5);
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  s+=`<text class="zone" x="160" y="22" text-anchor="middle">♂ Spermatogenèse</text><text class="zone" x="480" y="22" text-anchor="middle">♀ Ovogenèse</text>`;
+  const ph=['1 · Multiplication','2 · Accroissement','3 · Maturation','','4 · Différenciation'];
+  [[0,'1 · Multiplication'],[1,'2 · Accroissement'],[2,'3 · Maturation'],[3,''],[4,'4 · Différenciation']].forEach(([r,t])=>{
+    if(t)s+=`<text class="gz" x="320" y="${SR[r]+4}" style="fill:${(step===4||step===[0,1,2,2,3][r])?'var(--accent)':'var(--muted)'};font-size:12.5px">${t}</text>`;});
+  s+=`<text class="gz" x="320" y="${SR[2]+22}" style="font-size:11px">méiose I</text><text class="gz" x="320" y="${SR[3]+4}" style="font-size:11px">méiose II</text>`;
+  const sh=(a,b,x)=>lerp(a,b,x);
+  const A=(x,y,k)=>k;
+  // ---- mâle ----
+  {let k=prog2(0);if(k>0)s+=cellG(160,SR[0],17,2,'m','m',{a:k,t:'2n',n:'spermatogonie'});
+   if(k>0&&step===0)s+=`<path d="M178,50q22,-4 20,10q-2,12 -20,8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3" opacity="${f1(.5+.5*Math.sin(Tm*4))}"/><text class="gz" x="196" y="40" text-anchor="start" style="font-size:11px">mitoses</text>`;
+   k=prog2(1);if(k>0)s+=`<line x1="160" y1="${SR[0]+20}" x2="160" y2="${SR[1]-23}" stroke="var(--line)" stroke-width="2"/>`+cellG(160,SR[0]+(SR[1]-SR[0])*k,17+5*k,2,k>.6?'b':'m','m',{a:k,t:'2n',n:'spermatocyte I'});
+   k=prog2(2);if(k>0){[112,208].forEach(x=>{s+=cellG(lerp(160,x,k),lerp(SR[1],SR[2],k),17,1,'b','m',{a:k,t:'n',n:'spermatocyte II'});});}
+   k=prog2(3);if(k>0){[88,136,184,232].forEach((x,i)=>{const px=i<2?112:208;s+=cellG(lerp(px,x,k),lerp(SR[2],SR[3],k),12,1,'m','m',{a:k,t:'n',n:i===0?'spermatides':''});});}
+   k=prog2(4);if(k>0){[88,136,184,232].forEach((x,i)=>{s+=`<g opacity="${f1(k)}">${zoaG(x,SR[4]-6+(1-k)*-20,Tm)}</g>`;});s+=`<text class="gz" x="160" y="${SR[4]+46}" style="font-size:11px;fill:var(--ink)">1 → 4 spermatozoïdes (n)</text>`;}
+  }
+  // ---- femelle ----
+  {let k=prog2(0);if(k>0)s+=cellG(480,SR[0],17,2,'m','f',{a:k,t:'2n',n:'ovogonie'});
+   if(k>0&&step===0)s+=`<path d="M498,50q22,-4 20,10q-2,12 -20,8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3" opacity="${f1(.5+.5*Math.sin(Tm*4))}"/><text class="gz" x="528" y="56" text-anchor="start" style="font-size:11px">vie fœtale</text>`;
+   k=prog2(1);if(k>0)s+=cellG(480,SR[0]+(SR[1]-SR[0])*k,17+5*k,2,k>.6?'b':'m','f',{a:k,t:'2n',n:'ovocyte I'});
+   if(k>0&&step===1)s+=`<text class="gz" x="512" y="${SR[1]+4}" text-anchor="start" style="font-size:11px;fill:var(--bad)">bloqué en prophase I</text>`;
+   k=prog2(2);if(k>0){s+=cellG(lerp(480,450,k),lerp(SR[1],SR[2],k),22,1,'b','f',{a:k,t:'n',n:'ovocyte II'})+cellG(lerp(480,522,k),lerp(SR[1],SR[2],k),9,1,'b','f',{a:k,t:'n'})+`<text class="gz" x="522" y="${SR[2]+22}" style="font-size:11px">1ᵉʳ GP</text>`;
+     if(step===2&&p>.5)s+=`<text class="gz" x="450" y="${SR[2]+60}" style="font-size:11px;fill:var(--bad)">bloqué en métaphase II</text>`;}
+   k=prog2(3);if(k>0){
+     s+=cellG(lerp(450,440,k),lerp(SR[2],SR[3],k),22,1,'m','f',{a:k*0.9,dash:true,t:'n',n:'ovule'})+cellG(lerp(450,498,k),lerp(SR[2],SR[3],k),9,1,'m','f',{a:k*0.9,dash:true})+`<text class="gz" x="498" y="${SR[3]+22}" style="font-size:11px">2ᵉ GP</text>`;
+     s+=cellG(lerp(522,544,k),lerp(SR[2],SR[3],k),7,1,'m','f',{a:k*0.7,dash:true})+cellG(lerp(522,566,k),lerp(SR[2],SR[3],k),7,1,'m','f',{a:k*0.7,dash:true})+`<text class="gz" x="555" y="${SR[3]+22}" style="font-size:11px">1ᵉʳ GP divisé</text>`;
+     s+=`<text class="gz" x="500" y="388" style="font-size:11px;fill:var(--bad)">pointillés : seulement si fécondation</text>`;}
+   k=prog2(4);if(k>0)s+=`<text class="gz" x="480" y="372" style="font-size:12px;opacity:${f1(k)}">aucune différenciation</text>`;
+  }
+  if(step===4)s+=`<text class="gz" x="480" y="404" style="fill:var(--ink)">1 ovule + 2 ou 3 globules polaires</text>`;
+  return s;
+}
+renderers.sp=function(Tm){$('#spSvg').innerHTML=spDraw(Tm,SP.step,true);};
+function spFill(){
+  fillInfo('sp',SPI[SP.step],SPI[SP.step].b);
+  $$('#spChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===SP.step?'true':'false'));
+}
+(function(){
+  const N=['1 · Multiplication','2 · Accroissement','3 · Maturation','4 · Différenciation','Bilan'];
+  $('#spChips').innerHTML=N.map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#spChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SP.step=+b.dataset.k;SP.t0=T;spFill();});
+  $('#spNext').addEventListener('click',()=>{SP.step=(SP.step+1)%5;SP.t0=T;spFill();});
+  $('#spReplay').addEventListener('click',()=>{SP.t0=T;});
+  mcq('#spQ',{q:'Un spermatocyte I donne combien de spermatozoïdes ? Un ovocyte I donne combien d\'ovule(s) ?',o:['4 spermatozoïdes ; 1 ovule','4 spermatozoïdes ; 4 ovules','1 spermatozoïde ; 1 ovule','2 spermatozoïdes ; 2 ovules'],a:0,fb:'4 spermatozoïdes ; 1 ovule (et 2 globules polaires dans le bilan simplifié).'},()=>{SP.step=4;SP.t0=T;spFill();});
+  spFill();
+})();
+
+/* ================= TAB : FOLLICULE ET BLOCAGES ================= */
+const FO={k:0};
+const FOI=[
+ {n:'Follicule primordial',sub:'Stock constitué avant la naissance',b:['<b>Ovocyte I</b> en <b>prophase I</b>','Entouré d\'une seule couche de cellules plates','Tout le stock est présent à la naissance'],keep:'<b>Blocage 1 :</b> prophase I, de la vie fœtale jusqu\'à la puberté.',more:['Beaucoup de follicules dégénèrent avant la puberté : c\'est l\'atrésie folliculaire. Il n\'en reste qu\'une petite fraction du stock initial.'],pos:130},
+ {n:'Follicule primaire',sub:'L\'ovocyte I commence à grandir',b:['<b>Ovocyte I</b> qui grandit','Les cellules folliculaires deviennent cubiques'],keep:'<b>À retenir :</b> l\'ovocyte I grandit dans le follicule, il est toujours en prophase I.',more:['La croissance de l\'ovocyte est en grande partie une accumulation de réserves (vitellus) et de molécules pour l\'embryon.'],pos:305},
+ {n:'Follicule secondaire',sub:'Plusieurs couches de cellules',b:['<b>Ovocyte I</b> qui grandit','Les cellules folliculaires forment plusieurs couches'],keep:'<b>À retenir :</b> primaire, secondaire et cavitaire : l\'ovocyte I grandit.',more:['Autour de l\'ovocyte se dépose la zone pellucide, que l\'on retrouvera sur l\'ovocyte II.'],pos:335},
+ {n:'Follicule cavitaire',sub:'Une cavité (antrum) apparaît',b:['<b>Ovocyte I</b> qui grandit','Une cavité remplie de liquide se forme dans le follicule'],keep:'<b>À retenir :</b> l\'ovocyte I est encore en prophase I.',more:['Parmi les follicules cavitaires, un seul poursuit en général jusqu\'à l\'ovulation ; les autres dégénèrent.'],pos:365},
+ {n:'Follicule de De Graaf',sub:'Juste avant l\'ovulation',b:['<b>Ovocyte II</b> (n) : la méiose I est achevée juste avant l\'ovulation','Le 1ᵉʳ globule polaire est expulsé','Ovocyte II <b>bloqué en métaphase II</b>'],keep:'<b>Blocage 2 :</b> métaphase II, jusqu\'à la fécondation. La méiose II n\'a lieu que si fécondation.',more:['Le follicule mûr éclate à l\'ovulation et libère l\'ovocyte II entouré de ses enveloppes (zone pellucide et corona radiata).'],pos:410}
+];
+function folDraw(Tm,k){
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  const R=[48,60,76,96,112][k],cx=320,cy=150,orr=[14,18,22,26,26][k];
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R+8}" fill="var(--ovu)" stroke="var(--wall)" stroke-width="3"/>`;
+  const layers=[1,1,2,3,3][k];
+  for(let L=0;L<layers;L++){const rr=R-L*7-3,n=Math.round(rr*0.5);for(let i=0;i<n;i++){const a=i/n*6.283,ps=k===0?[0,0]:[0,0];s+=`<ellipse cx="${f1(cx+rr*Math.cos(a))}" cy="${f1(cy+rr*Math.sin(a))}" rx="${k===0?5:4}" ry="${k===0?2.5:4}" transform="rotate(${f1(a*180/Math.PI+90)} ${f1(cx+rr*Math.cos(a))} ${f1(cy+rr*Math.sin(a))})" fill="var(--pet)" fill-opacity=".35" stroke="var(--pet)" stroke-width="1"/>`;}}
+  let ox=cx,oy=cy;
+  if(k>=3){const ar=R-layers*7-6;s+=`<circle cx="${cx}" cy="${cy}" r="${ar}" fill="var(--vac)" stroke="var(--h2o)" stroke-width="1.5"/>`;ox=cx-ar*0.45;oy=cy-ar*0.2;s+=`<circle cx="${f1(ox)}" cy="${f1(oy)}" r="${orr+8}" fill="var(--pet)" fill-opacity=".3" stroke="var(--pet)" stroke-width="1.5"/>`;}
+  s+=`<circle cx="${f1(ox)}" cy="${f1(oy)}" r="${orr}" fill="var(--solR)" stroke="var(--sol)" stroke-width="2.5"/>`;
+  if(k>=2)s+=`<circle cx="${f1(ox)}" cy="${f1(oy)}" r="${orr+3}" fill="none" stroke="var(--wall)" stroke-width="2"/>`;
+  s+=k===4?`<ellipse cx="${f1(ox-4)}" cy="${f1(oy-2)}" rx="8" ry="4" transform="rotate(-20 ${f1(ox-4)} ${f1(oy-2)})" fill="none" stroke="var(--muted)" stroke-dasharray="2 2"/>`+[-6,-2,2,6].map(x=>`<ellipse cx="${f1(ox-4+x)}" cy="${f1(oy-2-x*0.35)}" rx="1.6" ry="4" fill="var(--nuc)"/>`).join('')+`<circle cx="${f1(ox+orr+6)}" cy="${f1(oy-orr+4)}" r="5" fill="var(--solR)" stroke="var(--sol)" stroke-width="2"/>`
+   :`<circle cx="${f1(ox)}" cy="${f1(oy)}" r="${orr*0.4}" fill="var(--nuc)" fill-opacity=".7"/>`;
+  s+=lab(k===4?'ovocyte II':'ovocyte I',90,60,ox-orr*0.6,oy-orr*0.5,'end')+lab('cellules folliculaires',470,70,cx+R*0.72,cy-R*0.7);
+  if(k>=3)s+=lab('cavité (antrum)',470,236,cx+R*0.3,cy+R*0.3);
+  // frise
+  const y=330,x0=40,x1=600;
+  s+=`<text class="gz" x="320" y="${y-44}" style="fill:var(--ink)">Calendrier de l\'ovocyte</text>`;
+  const segs=[[40,120,'Vie fœtale','var(--vacR)'],[120,280,'Naissance → puberté','var(--solR)'],[280,420,'Cycles après la puberté','var(--cyt2)'],[420,600,'Ovulation → fécondation','var(--ovu)']];
+  const W2={'Vie fœtale':['Vie','fœtale'],'Naissance → puberté':['Naissance →','puberté'],'Cycles après la puberté':['Cycles après','la puberté'],'Ovulation → fécondation':['Ovulation →','fécondation']};segs.forEach(g=>{const w=W2[g[2]]||[g[2],''];s+=`<rect x="${g[0]}" y="${y-26}" width="${g[1]-g[0]}" height="46" fill="${g[3]}" stroke="var(--line)"/><text x="${(g[0]+g[1])/2}" y="${y-7}" style="font:700 17px var(--body);fill:var(--ink);text-anchor:middle">${w[0]}</text><text x="${(g[0]+g[1])/2}" y="${y+13}" style="font:700 17px var(--body);fill:var(--ink);text-anchor:middle">${w[1]}</text>`;});
+  s+=`<path d="M40,${y+24}H280" stroke="var(--bad)" stroke-width="4"/><text class="gz" x="160" y="${y+44}" style="font-size:11.5px;fill:var(--bad)">blocage 1 : prophase I</text>`;
+  s+=`<path d="M420,${y+24}H580" stroke="var(--bad)" stroke-width="4"/><text class="gz" x="500" y="${y+44}" style="font-size:11.5px;fill:var(--bad)">blocage 2 : métaphase II</text>`;
+  s+=`<text x="600" y="${y+70}" style="font:700 16px var(--body);fill:var(--muted);text-anchor:end">méiose II achevée seulement si fécondation</text>`;
+  const mx=FOI[k].pos+3*Math.sin(Tm*4);
+  s+=`<path d="M${f1(mx)},${y-24}l-8,-13h16z" fill="var(--accent)"/>`;
+  return s;
+}
+renderers.fol=function(Tm){$('#foSvg').innerHTML=folDraw(Tm,FO.k);};
+function foFill(){fillInfo('fo',FOI[FO.k],FOI[FO.k].b);$$('#foChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===FO.k?'true':'false'));}
+(function(){
+  $('#foChips').innerHTML=['Primordial','Primaire','Secondaire','Cavitaire','De De Graaf'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${i+1} · ${t}</button>`).join('');
+  $('#foChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;FO.k=+b.dataset.k;foFill();});
+  mcq('#foQ',{q:'Prédis : à quel stade l\'ovogenèse s\'arrête-t-elle avant la fécondation ?',o:['Ovocyte II (méiose II bloquée en métaphase II)','Ovule (méiose II achevée)','Ovocyte I en prophase I','Ovogonie'],a:0,fb:'Au stade ovocyte II : la méiose II ne s\'achève que si un spermatozoïde féconde l\'ovocyte.'},()=>{FO.k=4;foFill();});
+  foFill();
+})();
+/* ================= TAB : ADN ET PLOÏDIE ================= */
+const AD={sex:'m',k:0,mk:0};
+const ADS={
+ m:{names:['Spermatogonie','Spermatocyte I','Spermatocyte II','Spermatide'],dna:[7.3,14.6,7.3,3.65],lab:['Q (7,3)','2Q (14,6)','Q (7,3)','Q/2 (3,6)'],pl:[2,2,1,1],kind:['m','b','b','m'],pt:['2n','2n','n','n'],ch:['monochromatidiens','bichromatidiens','bichromatidiens','monochromatidiens'],
+  tr:['réplication','fin méiose I','fin méiose II'],
+  why:['Cellule souche : 2n, ADN = Q.','Après la réplication de l\'accroissement : 2n, ADN = 2Q.','Fin de la méiose I : n, ADN = Q (chromosomes encore à 2 chromatides).','Fin de la méiose II : n, ADN = Q/2 (chromosomes à 1 chromatide).']},
+ f:{names:['Ovogonie','Ovocyte I','Ovocyte II','Ovule'],dna:[7.3,14.6,7.3,3.65],lab:['Q','2Q','Q','Q/2'],pl:[2,2,1,1],kind:['m','b','b','m'],pt:['2n','2n','n','n'],ch:['monochromatidiens','bichromatidiens','bichromatidiens','monochromatidiens'],
+  tr:['réplication','fin méiose I','fécondation'],
+  why:['Cellule souche : 2n, ADN = Q.','Après la réplication : 2n, ADN = 2Q ; bloqué en prophase I.','Fin de la méiose I : n, ADN = Q, bloqué en métaphase II.','Seulement si fécondation, à la fin de la méiose II : n, ADN = Q/2.']}
+};
+function adDraw(Tm){
+  const S=ADS[AD.sex];
+  AD.mk+=(AD.k-AD.mk)*0.08;
+  const X=[120,240,360,480],yv=v=>330-v/14.6*230;
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  s+=`<line x1="70" y1="330" x2="560" y2="330" stroke="var(--muted)" stroke-width="2"/><line x1="70" y1="330" x2="70" y2="80" stroke="var(--muted)" stroke-width="2"/>`;
+  s+=`<text class="gz" x="12" y="76" text-anchor="start" style="font-size:11px">Quantité d'ADN</text>`;
+  [[0,'0'],[7.3,'Q'],[14.6,'2Q']].forEach(g=>{s+=`<line x1="66" y1="${f1(yv(g[0]))}" x2="74" y2="${f1(yv(g[0]))}" stroke="var(--muted)" stroke-width="2"/><text class="gz" x="60" y="${f1(yv(g[0])+4)}" text-anchor="end">${g[1]}</text>`;});
+  s+=`<line x1="70" y1="${f1(yv(7.3))}" x2="560" y2="${f1(yv(7.3))}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+  let pts='M70,'+f1(yv(S.dna[0]));
+  X.forEach((x,i)=>{pts+=` L${x-45},${f1(yv(S.dna[i]))} L${x+45},${f1(yv(S.dna[i]))}`;if(i<3)pts+=` L${x+45},${f1(yv(S.dna[i+1]))}`;});
+  s+=`<path d="${pts}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>`;
+  for(let i=0;i<3;i++){const xm=X[i]+45,ya=yv(S.dna[i]),yb=yv(S.dna[i+1]);
+    s+=`<text class="gz" x="${xm+4}" y="${f1((ya+yb)/2+4)}" text-anchor="start" style="font-size:11px;fill:${i===0?'var(--good)':'var(--bad)'}">${S.tr[i]}</text>`;}
+  X.forEach((x,i)=>{s+=`<text class="gz" x="${x}" y="${i%2?378:354}" style="fill:${i===AD.k?'var(--accent)':'var(--muted)'}">${S.names[i]}</text><text class="gz" x="${x}" y="404" style="font-size:11px">${S.pt[i]}</text>`;});
+  const fk=Math.floor(AD.mk),fr=AD.mk-fk,k2=Math.min(3,fk+1);
+  const mx=lerp(X[fk],X[k2],fr),my=lerp(yv(S.dna[fk]),yv(S.dna[k2]),fr);
+  s+=`<circle cx="${f1(mx)}" cy="${f1(my)}" r="${f1(9+2*Math.sin(Tm*5))}" fill="var(--accent)" fill-opacity=".35" stroke="var(--accent)" stroke-width="2.5"/>`;
+  s+=cellG(560,64,34,S.pl[AD.k],S.kind[AD.k],AD.sex,{}); 
+  s+=`<text class="gz" x="560" y="116" style="font-size:11px">${S.ch[AD.k]}</text>`;
+  return s;
+}
+renderers.adn=function(Tm){$('#adSvg').innerHTML=adDraw(Tm);};
+function adFill(){
+  const S=ADS[AD.sex],k=AD.k;
+  const o={n:S.names[k],sub:S.pt[k]+' · ADN '+S.lab[k],keep:AD.sex==='m'?'<b>À retenir :</b> la montée 7,3 → 14,6 = réplication (accroissement) ; deux chutes : fin des méioses I et II.':'<b>À retenir :</b> en ovogenèse, la 2ᵉ chute n\'a lieu qu\'à la fécondation.',
+   more:['Pourquoi la quantité d\'ADN chute à la fin de la méiose I ? Les deux chromosomes de chaque paire se séparent dans deux cellules : chaque cellule fille a la moitié de l\'ADN.','Pourquoi elle chute encore à la fin de la méiose II ? Les deux chromatides de chaque chromosome se séparent : la quantité d\'ADN est de nouveau divisée par deux.']};
+  fillInfo('ad',o,[S.why[k]]);
+  $('#adR1').textContent=S.pt[k];$('#adR2').textContent=S.lab[k];$('#adR3').textContent=S.ch[k];
+  $$('#adChips .chip').forEach((c,i)=>{c.textContent=S.names[i];c.setAttribute('aria-pressed',i===k?'true':'false');});
+  $$('#adSex .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===AD.sex?'true':'false'));
+}
+(function(){
+  $('#adChips').innerHTML=[0,1,2,3].map(i=>`<button class="chip" data-k="${i}" aria-pressed="false"></button>`).join('');
+  $('#adChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;AD.k=+b.dataset.k;adFill();});
+  $('#adSex').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;AD.sex=b.dataset.k;adFill();});
+  mcq('#adQ',{q:'Prédis : un spermatocyte I contient 14,6 (×10⁻¹² g) d\'ADN. Combien en contient un spermatocyte II ?',o:['7,3 (la moitié)','14,6 (pareil)','3,65 (le quart)','29,2 (le double)'],a:0,fb:'7,3 : la méiose I sépare les chromosomes de chaque paire, donc l\'ADN est divisé par deux. Les chromosomes ont encore 2 chromatides.'},()=>{AD.sex='m';AD.k=2;adFill();});
+  adFill();
+})();
+
+/* ================= TAB : POLLINOGENÈSE / MÉGASPOROGENÈSE ================= */
+function drawSacG(Tm){
+  let s=`<ellipse cx="320" cy="205" rx="110" ry="150" fill="var(--solR)" fill-opacity=".55" stroke="var(--wall)" stroke-width="4"/>`;
+  s+=`<ellipse cx="320" cy="205" rx="66" ry="118" fill="var(--ovu)" stroke="var(--cytline)" stroke-width="3"/>`;
+  const N=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".85" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=N(320,132,15,'var(--pet)')+N(292,120,9,'var(--nuc)')+N(348,120,9,'var(--nuc)');
+  s+=N(309,208,8,'var(--sta)')+N(331,208,8,'var(--sta)');
+  s+=N(296,290,8,'var(--cytline)')+N(320,298,8,'var(--cytline)')+N(344,290,8,'var(--cytline)');
+  return s;
+}
+const GE={sex:'m',k:0,t0:0};
+const GEI={
+ m:[
+  {n:'Cellule-mère du pollen (2n)',sub:'Dans les sacs polliniques de l\'anthère',b:['Lieu : <b>sacs polliniques</b> de l\'anthère','Cellule de départ : <b>cellule-mère du pollen</b> (2n)'],keep:'<b>Piège :</b> ici la méiose forme des cellules haploïdes qui deviennent des gamétophytes, pas des gamètes.',more:['Une anthère contient en général 4 sacs polliniques : chacun renferme de nombreuses cellules-mères du pollen.']},
+  {n:'Méiose : 4 microspores (n)',sub:'Les tétraspores',b:['Après la méiose : <b>4 microspores</b> (tétraspores, n)'],keep:'<b>À retenir :</b> 1 cellule-mère (2n) → 4 cellules haploïdes (n).',more:['Comme en spermatogenèse, une cellule diploïde donne 4 cellules haploïdes : la méiose suit le même plan.']},
+  {n:'Une mitose inégale : 4 grains de pollen',sub:'Cellule végétative + cellule reproductrice',b:['<b>1 mitose inégale</b> par microspore → cellule végétative + cellule reproductrice','Résultat : <b>4 grains de pollen</b> (noyau végétatif + noyau reproducteur)'],keep:'<b>Piège :</b> le grain de pollen est un gamétophyte mâle, pas le gamète.',more:['La petite cellule reproductrice est logée dans la grande cellule végétative. L\'anthérozoïde (le gamète) ne se formera que plus tard, dans le tube pollinique.']}],
+ f:[
+  {n:'Cellule-mère du sac embryonnaire (2n)',sub:'Dans le nucelle de l\'ovule',b:['Lieu : <b>nucelle</b> de l\'ovule, près du <b>micropyle</b>','Cellule de départ : <b>cellule-mère du sac embryonnaire</b> (2n)'],keep:'<b>Piège :</b> ovule (organe) ≠ oosphère (gamète).',more:['Le micropyle est le petit orifice de l\'ovule par lequel le tube pollinique arrivera.']},
+  {n:'Méiose : 4 mégaspores (n)',sub:'Dont 3 dégénèrent',b:['Après la méiose : <b>4 mégaspores</b> (n), <b>dont 3 dégénèrent</b>'],keep:'<b>À retenir :</b> comme pour l\'ovogenèse : une seule cellule survit, les autres sont perdues.',more:['Les 3 mégaspores qui dégénèrent jouent le même rôle que les globules polaires : une seule cellule garde les réserves.']},
+  {n:'3 endomitoses : 8 noyaux',sub:'1 → 2 → 4 → 8 noyaux',b:['<b>3 mitoses nucléaires</b> (endomitoses) → <b>8 noyaux</b>'],keep:'<b>Mot-clé :</b> endomitose = mitose du noyau sans division de la cellule.',more:['Les noyaux se répartissent ensuite aux deux pôles de la cellule (4 et 4) avant de s\'organiser en cellules.']},
+  {n:'Le sac embryonnaire',sub:'8 noyaux, 7 cellules',b:['<b>1 sac embryonnaire</b> : 8 noyaux, 7 cellules','Oosphère, 2 synergides, 3 antipodes, cellule centrale à 2 noyaux polaires'],keep:'<b>Astuce mémo :</b> 1 + 2 + 3 + 2 = 8 : <b>O</b>osphère, <b>S</b>ynergides, <b>A</b>ntipodes, noyaux <b>P</b>olaires.',more:['Il y a 7 cellules pour 8 noyaux car la cellule centrale contient deux noyaux polaires.']}]
+};
+const GER={m:['Anthère','Cellule-mère du pollen (2n)','4 grains de pollen'],f:['Nucelle de l\'ovule','Cellule-mère du sac (2n)','1 sac embryonnaire (8 noyaux)']};
+function geDraw(Tm){
+  const p=clamp((Tm-GE.t0)/2.2),k=GE.k;let s=`<rect width="640" height="420" fill="var(--stage)"/>`;
+  const e=ease(p);
+  if(GE.sex==='m'){
+    s+=`<ellipse cx="320" cy="205" rx="170" ry="130" fill="var(--sta)" fill-opacity=".25" stroke="var(--sol)" stroke-width="3"/><text class="gz" x="320" y="62">sac pollinique de l'anthère</text>`;
+    if(k===0){s+=cellG(320,205,58,2,'b','m',{})+lab('cellule-mère du pollen (2n)',430,120,368,170);}
+    else if(k===1){[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>{s+=cellG(lerp(320,320+q[0]*42,e),lerp(205,205+q[1]*42,e),36,1,'b','m',{});});if(p>.7)s+=lab('4 microspores (n)',440,120,362,163)+`<text class="gz" x="320" y="380">1 cellule-mère (2n) → 4 cellules (n)</text>`;}
+    else{[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(q=>{const x=320+q[0]*42,y=205+q[1]*42;
+        s+=`<circle cx="${x}" cy="${y}" r="36" fill="var(--cyt2)" stroke="var(--wall)" stroke-width="4"/><circle cx="${x-4}" cy="${y+3}" r="15" fill="var(--nuc)" fill-opacity=".5" stroke="var(--nuc)" stroke-width="2"/><ellipse cx="${f1(lerp(x-4,x+14,e))}" cy="${f1(lerp(y+3,y-13,e))}" rx="${f1(lerp(3,9,e))}" ry="${f1(lerp(3,6,e))}" fill="var(--nuc)" stroke="var(--ink)" stroke-width="1.5"/>`;});
+      s+=lab('noyau végétatif',170,320,278,256,'end')+lab('noyau reproducteur',440,120,376,174);
+      s+=`<text class="gz" x="320" y="380">4 grains de pollen : 2 noyaux chacun</text>`;}
+  }else{
+    s+=`<ellipse cx="320" cy="215" rx="120" ry="160" fill="var(--solR)" fill-opacity=".5" stroke="var(--wall)" stroke-width="4"/><path d="M300,57Q320,48 340,57" fill="none" stroke="var(--stage)" stroke-width="8"/>`;
+    s+=`<text class="gz" x="320" y="412">ovule (nucelle)</text>`;
+    if(k===0){s+=cellG(320,120,40,2,'b','f',{})+lab('micropyle',448,50,332,56)+lab('cellule-mère (2n)',448,170,350,130);}
+    else if(k===1){
+      const ys=[90,150,210,270];ys.forEach((y,i)=>{const dead=i<3;s+=cellG(320,lerp(120,y,e),24,1,'b','f',{a:dead?lerp(1,0.4,e):1,dash:dead&&p>.6});});
+      if(p>.7){s+=lab('3 dégénèrent',448,150,344,150)+lab('1 survit (n)',448,290,344,270);}
+    }else if(k===2){
+      const q=p<.34?0:p<.67?1:2,cnt=[2,4,8][q];
+      s+=`<ellipse cx="320" cy="215" rx="62" ry="118" fill="var(--ovu)" stroke="var(--cytline)" stroke-width="3"/>`;
+      const per=cnt/2;for(let i=0;i<per;i++)for(const top of [1,0]){const y=top?(140+i*20):(290-i*20);const x=320+(per>1?((i%2)?14:-14):0)*(per>2?1:1);
+        s+=`<circle cx="${x}" cy="${y}" r="8" fill="var(--nuc)" fill-opacity=".7" stroke="var(--ink)" stroke-width="1.5"/>`;}
+      s+=`<text class="gz" x="320" y="380" style="fill:var(--ink)">${cnt} noyaux (${[1,2,3][q]} endomitose${q?'s':''})</text>`;
+    }else{s+=drawSacG(Tm)+lab('oosphère',460,150,336,136)+lab('synergides',150,96,284,118,'end')+lab('noyaux polaires',460,214,340,208)+lab('antipodes',150,300,290,292,'end')+`<text class="gz" x="320" y="380" style="fill:var(--ink)">8 noyaux : 1 + 2 + 2 + 3</text>`;}
+  }
+  return s;
+}
+renderers.gen=function(Tm){$('#geSvg').innerHTML=geDraw(Tm);};
+function geFill(){
+  const L=GEI[GE.sex];if(GE.k>=L.length)GE.k=L.length-1;
+  fillInfo('ge',L[GE.k],L[GE.k].b);
+  const r=GER[GE.sex];$('#geR1').textContent=r[0];$('#geR2').textContent=r[1];$('#geR3').textContent=r[2];
+  $('#geSteps').innerHTML=L.map((o,i)=>`<button class="chip" data-k="${i}" aria-pressed="${i===GE.k}">${i+1} · ${['Cellule-mère','Méiose','Mitoses','Sac'][GE.sex==='m'?[0,1,2][i]:i]}</button>`).join('');
+  $$('#geSex .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===GE.sex?'true':'false'));
+}
+(function(){
+  $('#geSex').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;GE.sex=b.dataset.k;GE.k=0;GE.t0=T;geFill();});
+  $('#geSteps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;GE.k=+b.dataset.k;GE.t0=T;geFill();});
+  $('#geReplay').addEventListener('click',()=>{GE.t0=T;});
+  mcq('#geQ',{q:'Prédis : une cellule-mère du sac embryonnaire (2n) donne combien de mégaspores, et combien dégénèrent ?',o:['4 mégaspores, dont 3 dégénèrent','4 mégaspores qui se développent toutes','1 mégaspore, aucune ne dégénère','2 mégaspores, dont 1 dégénère'],a:0,fb:'4 mégaspores (n), dont 3 dégénèrent : une seule donnera le sac embryonnaire.'},()=>{GE.sex='f';GE.k=1;GE.t0=T;geFill();});
+  geFill();
+})();
+/* ================= JE LÉGENDE ================= */
+const stripNames=s=>s.replace(/<text class="gz"[^>]*>([^<]*)<\/text>/g,(m,t)=>/^(2n|n)$/.test(t)?m:'');
+const LGS={
+ spm:{chip:'Lignée ♂',L:[{k:'spermatogonie',px:160,py:58,mx:196,my:58},{k:'spermatocyte I',px:160,py:130,mx:206,my:130},{k:'spermatocyte II',px:112,py:218,mx:112,my:186},{k:'spermatide',px:88,py:304,mx:88,my:274},{k:'spermatozoïde',px:88,py:372,mx:88,my:346}],
+  draw:()=>stripNames(spDraw(0,4,false,1)),ok:'Lignée ♂ complète : spermatogonie (2n) → spermatocyte I (2n) → spermatocytes II (n) → spermatides (n) → spermatozoïdes (n).'},
+ ovg:{chip:'Lignée ♀',L:[{k:'ovogonie',px:480,py:58,mx:516,my:58},{k:'ovocyte I',px:480,py:130,mx:522,my:130},{k:'ovocyte II',px:450,py:218,mx:450,my:176},{k:'1ᵉʳ globule polaire',px:522,py:218,mx:522,my:188},{k:'ovule',px:440,py:304,mx:440,my:262},{k:'2ᵉ globule polaire',px:498,py:304,mx:500,my:272}],
+  draw:()=>stripNames(spDraw(0,4,false,1)),ok:'Lignée ♀ complète : ovogonie → ovocyte I → ovocyte II + 1ᵉʳ globule polaire → ovule + 2ᵉ globule polaire (à la fécondation).'},
+ sac:{chip:'Sac embryonnaire',L:[{k:'synergides',side:'L',y:96,px:284,py:118},{k:'oosphère',side:'R',y:150,px:336,py:136},{k:'noyaux polaires',side:'R',y:214,px:340,py:208},{k:'antipodes',side:'L',y:300,px:290,py:292}],
+  draw:()=>drawSacG(0),ok:'Sac embryonnaire : oosphère + 2 synergides · 2 noyaux polaires · 3 antipodes = 8 noyaux.'}
+};
+const LG={set:'spm',sel:null,done:{},opts:[]};
+function lDraw(){
+  const S=LGS[LG.set];
+  let s=`<rect width="640" height="420" fill="var(--stage)"/>`+S.draw();
+  S.L.forEach((m,i)=>{const id=i+1,ok=LG.done[id],sel=LG.sel===id;
+    const mx=m.mx!==undefined?m.mx:(m.side==='L'?195:445),my=m.my!==undefined?m.my:m.y;
+    s+=`<path class="leader" d="M${mx},${my}L${m.px},${m.py}"/><circle cx="${m.px}" cy="${m.py}" r="3" fill="var(--accent)"/>`;
+    s+=`<g class="mkb" data-id="${id}"><circle cx="${mx}" cy="${my}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${mx}" y="${my+5}" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--accent)'};text-anchor:middle">${id}</text></g>`;
+    if(ok){const l=m.mx!==undefined;s+=`<text class="lab" x="${l?mx+18:(m.side==='L'?mx-20:mx+20)}" y="${my+4}" text-anchor="${l?'start':(m.side==='L'?'end':'start')}" style="paint-order:stroke;stroke:var(--stage);stroke-width:4px">${m.k}</text>`;}});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${S.L.length}`;
+  $$('#lSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===LG.set?'true':'false'));
+}
+function lNew(){LG.done={};LG.sel=null;LG.opts=shuffle(LGS[LG.set].L.map(m=>m.k));$('#lMsg').className='msg';$('#lMsg').textContent='';lDraw();}
+(function(){
+  $('#lSet').innerHTML=Object.keys(LGS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${LGS[k].chip}</button>`).join('');
+  $('#lSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LG.set=b.dataset.k;lNew();});
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const S=LGS[LG.set],m=S.L[LG.sel-1];
+    if(b.dataset.t===m.k){LG.done[LG.sel]=m.k;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.k}.`;lDraw();
+      if(Object.keys(LG.done).length===S.L.length)$('#lMsg').textContent=S.ok;}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : regarde la taille de la cellule, sa ploïdie (2n ou n) et sa place dans la lignée.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',lNew);lNew();
+})();
+
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"L'ovogenèse produit 4 ovules.",a:0,fb:"Piège : elle produit 1 ovule et 2 globules polaires (le 1ᵉʳ peut se diviser : 3 au total)."},
+ {t:"C'est le spermatocyte I qui donne 4 spermatozoïdes.",a:1,fb:"Vrai : 1 spermatocyte I → 4 spermatozoïdes."},
+ {t:"La spermatogonie donne directement 4 spermatozoïdes.",a:0,fb:"Piège : c'est le spermatocyte I qui donne 4 spermatozoïdes ; la spermatogonie se multiplie par mitoses."},
+ {t:"Le stock d'ovocytes I est complet dès la naissance.",a:1,fb:"Vrai : les ovocytes I se forment pendant la vie fœtale ; beaucoup dégénèrent (atrésie folliculaire)."},
+ {t:"La spermatogenèse s'arrête à la ménopause.",a:0,fb:"Piège : la ménopause concerne la femme. La spermatogenèse ne s'arrête jamais (son ampleur diminue avec l'âge)."},
+ {t:"L'ovocyte II reste bloqué en métaphase II jusqu'à la fécondation.",a:1,fb:"Vrai : la méiose II ne s'achève que si fécondation."},
+ {t:"Le 2ᵉ globule polaire apparaît à l'ovulation.",a:0,fb:"Piège : il n'apparaît qu'à la fécondation, à la fin de la méiose II."},
+ {t:"La spermiogenèse change la ploïdie des spermatides.",a:0,fb:"Piège : les spermatides sont déjà haploïdes (n) ; la spermiogenèse change seulement leur forme."},
+ {t:"Le grain de pollen et le sac embryonnaire sont des gamétophytes, pas des gamètes.",a:1,fb:"Vrai : la méiose y forme des cellules haploïdes qui deviennent des gamétophytes."},
+ {t:"La méiose de la cellule-mère du sac embryonnaire donne 4 mégaspores dont 3 dégénèrent.",a:1,fb:"Vrai : une seule mégaspore donnera le sac embryonnaire."},
+ {t:"Le sac embryonnaire a 8 noyaux et 7 cellules.",a:1,fb:"Vrai : les 2 noyaux polaires sont dans la même cellule centrale."},
+ {t:"Le spermatocyte II a des chromosomes monochromatidiens.",a:0,fb:"Piège : il est haploïde (n) mais ses chromosomes ont encore 2 chromatides ; ils deviennent monochromatidiens à la fin de la méiose II."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ spg:{chip:'Spermatogenèse',steps:["Spermatogonie (2n) : mitoses","Spermatocyte I (2n) : accroissement","Méiose I : 2 spermatocytes II (n)","Méiose II : 4 spermatides (n)","Spermiogenèse : 4 spermatozoïdes"]},
+ ovg:{chip:'Ovogenèse',steps:["Ovogonies (2n) : mitoses pendant la vie fœtale","Ovocyte I (2n) bloqué en prophase I jusqu'à la puberté","Méiose I achevée juste avant l'ovulation : ovocyte II + 1ᵉʳ globule polaire","Ovocyte II bloqué en métaphase II","Fécondation : méiose II → ovule + 2ᵉ globule polaire"]},
+ pol:{chip:'Pollinogenèse',steps:["Cellule-mère du pollen (2n) dans le sac pollinique","Méiose : 4 microspores (n)","Mitose inégale dans chaque microspore","4 grains de pollen (noyau végétatif + noyau reproducteur)"]},
+ meg:{chip:'Mégasporogenèse',steps:["Cellule-mère du sac embryonnaire (2n) dans le nucelle","Méiose : 4 mégaspores (n)","3 mégaspores dégénèrent","3 endomitoses : 8 noyaux","Sac embryonnaire : 8 noyaux, 7 cellules"]},
+ adn:{chip:'ADN en spermatogenèse',steps:["Spermatogonie : Q","Spermatocyte I : 2Q (réplication)","Spermatocyte II : Q","Spermatide : Q/2"]}
+};
+let oSet='spg',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Combien de spermatozoïdes donne un spermatocyte I ? Et combien d'ovule(s) un ovocyte I ?",o:["4 spermatozoïdes ; 1 ovule","4 ; 4","1 ; 1","2 ; 2"],a:0,e:"4 spermatozoïdes ; 1 ovule (et 2 globules polaires dans le bilan simplifié)."},
+ {q:"À quel stade l'ovogenèse s'arrête-t-elle avant la fécondation ?",o:["Ovocyte II (méiose II bloquée en métaphase II)","Ovule","Ovocyte I en prophase I","Ovogonie"],a:0,e:"La méiose II ne s'achève que si fécondation."},
+ {q:"Compte les noyaux du sac embryonnaire et nomme-les.",o:["8 : 1 oosphère, 2 synergides, 3 antipodes, 2 noyaux polaires","7 : 1 oosphère, 2 synergides, 4 antipodes","4 : 2 synergides, 2 antipodes","8 : 4 oosphères, 4 antipodes"],a:0,e:"1 + 2 + 3 + 2 = 8 noyaux ; ils forment 7 cellules (les noyaux polaires sont dans la cellule centrale)."},
+ {q:"Le 2ᵉ globule polaire est une cellule à combien de chromosomes, mono- ou bichromatidiens ?",o:["n chromosomes monochromatidiens","n chromosomes bichromatidiens","2n chromosomes monochromatidiens","2n chromosomes bichromatidiens"],a:0,e:"Il est issu de la méiose II : n chromosomes monochromatidiens."},
+ {q:"Quelle est la quantité d'ADN du spermatocyte I (exemple du manuel) ?",o:["2Q (14,6 ×10⁻¹² g)","Q (7,3)","Q/2 (3,6)","4Q"],a:0,e:"Elle double par réplication pendant l'accroissement."},
+ {q:"Quelle phase n'existe pas en ovogenèse ?",o:["La différenciation","La multiplication","L'accroissement","La maturation"],a:0,e:"Chez le mâle, la spermiogenèse transforme les spermatides ; chez la femelle, aucune différenciation."},
+ {q:"Combien de temps dure la spermatogenèse ?",o:["Environ 70 à 74 jours","Quelques heures","Toute la vie fœtale","28 jours exactement"],a:0,e:"Elle est continue dès la puberté ; l'ovogenèse, elle, est très longue (vie fœtale → fécondation) et cyclique."},
+ {q:"Où se déroule la pollinogenèse ?",o:["Dans les sacs polliniques de l'anthère","Dans le nucelle de l'ovule","Dans le stigmate","Dans le tube pollinique"],a:0,e:"La mégasporogenèse, elle, a lieu dans le nucelle de l'ovule, près du micropyle."},
+ {q:"Que donne la méiose d'une cellule-mère du sac embryonnaire ?",o:["4 mégaspores (n), dont 3 dégénèrent","4 gamètes","1 mégaspore","8 noyaux"],a:0,e:"Les 8 noyaux viennent ensuite de 3 endomitoses de la mégaspore restante."},
+ {q:"Qu'est-ce qu'une endomitose ?",o:["Une mitose du noyau sans division de la cellule","Une mitose avec division de la cellule","Une méiose incomplète","Une division du globule polaire"],a:0,e:"C'est ce qui forme les 8 noyaux dans le sac embryonnaire."},
+ {q:"Quel est le stade du follicule de De Graaf ?",o:["Ovocyte II, juste avant l'ovulation","Ovocyte I en prophase I","Ovogonie","Ovule"],a:0,e:"Du follicule primordial (ovocyte I en prophase I) au follicule de De Graaf (ovocyte II)."},
+ {q:"Grain de pollen et sac embryonnaire sont :",o:["Des gamétophytes, pas des gamètes","Des gamètes","Des cellules diploïdes","Des globules polaires"],a:0,e:"Les gamètes (anthérozoïde, oosphère) se forment plus tard."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises la gamétogenèse.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Spermato- et ovogenèse » et « ADN et ploïdie », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+
+/* ===== Séance 13 — schéma comparatif refait en tableau (d'après le manuel, doc. 5) — Claude, déc. 2026 ===== */
+function spDraw2(Tm,step){
+  const p=clamp((Tm-SP.t0)/1.6);
+  const last=step===4?-1:[0,1,3,4][step];
+  const prog=r=>{if(step===4)return 1;if(r<last)return 1;if(r>last)return 0;return ease(p);};
+  const prog2=r=>{if(step===2){if(r===2)return ease(clamp(p*2));if(r===3)return ease(clamp(p*2-1));}return prog(r);};
+  const R=[86,196,306,410,520],MX=200,FX=470;
+  const T=(x,y,t,col,anc,sz)=>`<text x="${f1(x)}" y="${f1(y)}" style="font:700 ${sz||17}px var(--body);fill:${col||'var(--ink)'};text-anchor:${anc||'middle'}">${t}</text>`;
+  let s=`<rect width="640" height="600" fill="var(--stage)"/>`;
+  const PH=['1 · Multiplication (mitoses)','2 · Accroissement','3 · Maturation (méiose)','','4 · Différenciation'];
+  [0,1,2,4].forEach((r,i)=>{const y0=r===2?R[2]-56:R[r]-56,h=r===2?(R[3]+50)-(R[2]-56):106;const on=step===4||step===[0,1,2,3][i];
+    s+=`<rect x="4" y="${y0}" width="632" height="${h}" rx="10" fill="${on?'var(--accent-soft)':'var(--surface)'}" opacity="${on?.7:.6}"/>`+T(14,y0+22,PH[r],on?'var(--accent)':'var(--muted)','start',16);});
+  s+=T(MX,22,'♂ Spermatogenèse','var(--o2)','middle',19)+T(FX,22,'♀ Ovogenèse','var(--pet)','middle',19);
+  s+=`<line x1="335" y1="34" x2="335" y2="590" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>`;
+  s+=T(335,(R[1]+R[2])/2+6,'méiose I','var(--muted)','middle',15)+T(335,(R[2]+R[3])/2+6,'méiose II','var(--muted)','middle',15);
+  const C=(x,y,r,pl,kind,sex,o)=>cellG(x,y,r,pl,kind,sex,o||{});
+  // ---- mâle ----
+  let k=prog2(0);if(k>0){s+=C(MX,R[0],18,2,'m','m',{a:k})+T(MX+30,R[0]+6,'2n','var(--muted)','start',15)+`<g opacity="${f1(k)}">`+T(MX,R[0]+40,'spermatogonie')+`</g>`;
+    if(step===0)s+=`<path d="M${MX+20},${R[0]-8}q26,-6 24,12q-2,14 -24,8" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 3" opacity="${f1(.5+.5*Math.sin(Tm*4))}"/>`;}
+  k=prog2(1);if(k>0)s+=`<line x1="${MX}" y1="${R[0]+46}" x2="${MX}" y2="${R[1]-28}" stroke="var(--line)" stroke-width="2"/>`+C(MX,lerp(R[0],R[1],k),18+5*k,2,k>.6?'b':'m','m',{a:k})+`<g opacity="${f1(k)}">`+T(MX+32,R[1]+6,'2n','var(--muted)','start',15)+T(MX,R[1]+46,'spermatocyte I')+`</g>`;
+  k=prog2(2);if(k>0){[MX-62,MX+62].forEach(x=>{s+=C(lerp(MX,x,k),lerp(R[1],R[2],k),18,1,'b','m',{a:k});});s+=`<g opacity="${f1(k)}">`+T(MX,R[2]+6,'n','var(--muted)','middle',15)+T(MX,R[2]+44,'2 spermatocytes II')+`</g>`;}
+  k=prog2(3);if(k>0){[MX-92,MX-31,MX+31,MX+92].forEach((x,i)=>{const px=i<2?MX-62:MX+62;s+=C(lerp(px,x,k),lerp(R[2],R[3],k),13,1,'m','m',{a:k});});s+=`<g opacity="${f1(k)}">`+T(MX,R[3]+40,'4 spermatides (n)')+`</g>`;}
+  k=prog2(4);if(k>0){[MX-92,MX-31,MX+31,MX+92].forEach(x=>{s+=`<g opacity="${f1(k)}" transform="translate(${x},${R[4]-12}) scale(1.6) translate(${-x},${-(R[4]-12)})">${zoaG(x,R[4]-12,Tm)}</g>`;});s+=`<g opacity="${f1(k)}">`+T(MX,R[4]+60,'1 → 4 spermatozoïdes (n)','var(--ink)','middle',16)+`</g>`;}
+  // ---- femelle ----
+  k=prog2(0);if(k>0){s+=C(FX,R[0],18,2,'m','f',{a:k})+T(FX+30,R[0]+6,'2n','var(--muted)','start',15)+`<g opacity="${f1(k)}">`+T(FX,R[0]+40,'ovogonie')+`</g>`;
+    if(step===0)s+=`<path d="M${FX+20},${R[0]-8}q26,-6 24,12q-2,14 -24,8" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 3" opacity="${f1(.5+.5*Math.sin(Tm*4))}"/>`+T(FX+56,R[0]-2,'vie fœtale','var(--accent)','start',15);}
+  k=prog2(1);if(k>0){s+=C(FX,lerp(R[0],R[1],k),18+5*k,2,k>.6?'b':'m','f',{a:k})+`<g opacity="${f1(k)}">`+T(FX+32,R[1]+6,'2n','var(--muted)','start',15)+T(FX,R[1]+46,'ovocyte I')+`</g>`;
+    if(step===1||step===4)s+=T(630,R[1]-30,'bloqué en prophase I','var(--bad)','end',14);}
+  k=prog2(2);if(k>0){s+=C(lerp(FX,FX-20,k),lerp(R[1],R[2],k),22,1,'b','f',{a:k})+C(lerp(FX,FX+52,k),lerp(R[1],R[2],k),9,1,'b','f',{a:k})+`<g opacity="${f1(k)}">`+T(FX+52,R[2]+30,'1ᵉʳ GP','var(--muted)','middle',14)+T(FX-20,R[2]+46,'ovocyte II (n)')+`</g>`;
+    if((step===2&&p>.5)||step===4)s+=T(FX+76,R[2]-12,'bloqué en métaphase II','var(--bad)','start',14).replace('text-anchor:start','text-anchor:end').replace(`x="${f1(FX+76)}"`,`x="${f1(630)}"`);}
+  k=prog2(3);if(k>0){s+=C(lerp(FX-20,FX-30,k),lerp(R[2],R[3],k),22,1,'m','f',{a:k*.9,dash:true})+C(lerp(FX-20,FX+30,k),lerp(R[2],R[3],k),9,1,'m','f',{a:k*.9,dash:true});
+    s+=C(lerp(FX+52,FX+78,k),lerp(R[2],R[3],k),7,1,'m','f',{a:k*.7,dash:true})+C(lerp(FX+52,FX+100,k),lerp(R[2],R[3],k),7,1,'m','f',{a:k*.7,dash:true});
+    s+=`<g opacity="${f1(k)}">`+T(FX-30,R[3]+44,'ovule','var(--ink)')+T(FX+30,R[3]+28,'2ᵉ GP','var(--muted)','middle',14)+T(FX+89,R[3]-16,'1ᵉʳ GP divisé','var(--muted)','middle',14)+T(FX,R[3]+70,'pointillés : seulement si fécondation','var(--bad)','middle',14)+`</g>`;}
+  k=prog2(4);if(k>0)s+=`<g opacity="${f1(k)}">`+T(FX,R[4]+4,'aucune différenciation','var(--ink)','middle',16)+(step===4?T(FX,R[4]+60,'1 ovule + 2 ou 3 globules polaires','var(--ink)','middle',16):'')+`</g>`;
+  return s;
+}
+$('#spSvg').setAttribute('viewBox','0 0 640 600');
+renderers.sp=function(Tm){$('#spSvg').innerHTML=spDraw2(Tm,SP.step);};
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":13,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

@@ -1,0 +1,1206 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Réflexes médullaires</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+.tcH{text-align:center;font-size:1rem;padding:4px;color:var(--muted);line-height:1.2}
+.tcH small{font-size:.72rem}
+.tcC{text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface);line-height:1.25}
+.tcC small{font-size:.75rem;color:var(--muted)}
+.sdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--muted)}
+.cmp td.hl,.cmp th.hl{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.pcell{display:inline-block}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence VI · Séance 2</p>
+      <h1>Les réflexes médullaires chez un batracien : les lois de Pflüger</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-arc" aria-selected="true" data-tab="arc">Arc réflexe</button>
+      <button class="tab" role="tab" id="t-pfl" aria-selected="false" data-tab="pfl">Lois de Pflüger</button>
+      <button class="tab" role="tab" id="t-bm" aria-selected="false" data-tab="bm">Bell et Magendie</button>
+      <button class="tab" role="tab" id="t-wal" aria-selected="false" data-tab="wal">Waller</button>
+      <button class="tab" role="tab" id="t-bac" aria-selected="false" data-tab="bac">Complément Bac</button>
+      <button class="tab" role="tab" id="t-ges" aria-selected="false" data-tab="ges">Gestes du TP 12</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+      </div>
+  </header>
+
+  <section id="arc" role="tabpanel" aria-labelledby="t-arc">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="arSvg" viewBox="0 0 640 400" role="img" aria-label="Arc réflexe médullaire"></svg></div>
+        <div class="ctrls"><div class="chips" id="arChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="arNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="arName"></h2><p class="sub" id="arSub"></p><ul id="arBul"></ul>
+          <div class="retenir" id="arKeep"></div>
+          <details class="more" id="arMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="arMoreT"></div></details>
+        </div>
+        <div class="card pad" id="arQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pfl" role="tabpanel" aria-labelledby="t-pfl" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="pfSvg" viewBox="0 0 640 400" role="img" aria-label="Lois de Pflüger sur la grenouille spinale"></svg></div>
+        <div class="ctrls"><div class="chips" id="pfChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="pfNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="pfName"></h2><p class="sub" id="pfSub"></p><ul id="pfBul"></ul>
+          <div class="retenir" id="pfKeep"></div>
+          <details class="more" id="pfMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="pfMoreT"></div></details>
+        </div>
+        <div class="card pad" id="pfQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bm" role="tabpanel" aria-labelledby="t-bm" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="bmSvg" viewBox="0 0 640 400" role="img" aria-label="Expériences de Bell et Magendie"></svg></div>
+        <div class="ctrls"><div class="chips" id="bmChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="bmNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="bmName"></h2><p class="sub" id="bmSub"></p><ul id="bmBul"></ul>
+          <div class="retenir" id="bmKeep"></div>
+          <details class="more" id="bmMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="bmMoreT"></div></details>
+        </div>
+        <div class="card pad" id="bmQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wal" role="tabpanel" aria-labelledby="t-wal" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="waSvg" viewBox="0 0 640 400" role="img" aria-label="Dégénérescence wallérienne"></svg></div>
+        <div class="ctrls"><div class="chips" id="waChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="waNext">Étape suivante</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="waName"></h2><p class="sub" id="waSub"></p><ul id="waBul"></ul>
+          <div class="retenir" id="waKeep"></div>
+          <details class="more" id="waMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="waMoreT"></div></details>
+        </div>
+        <div class="card pad" id="waQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bac" role="tabpanel" aria-labelledby="t-bac" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="bcMode" role="group" aria-label="Activité"></div>
+        <div class="stagebox" style="margin-top:8px"><svg id="bcSvg" viewBox="0 0 640 400" role="img" aria-label="Montage d'arc réflexe et expériences de Magendie"></svg></div>
+        <div id="bcDocBox"><p style="margin:8px 0 4px;font-weight:700">Expérience</p><div class="chips k" id="bcEx" role="group" aria-label="Expérience"></div></div>
+        <div id="bcMonBox" hidden>
+          <p style="margin:8px 0 4px;font-weight:700">Où stimule-t-on ?</p><div class="chips k" id="bcSt" role="group" aria-label="Point de stimulation"></div>
+          <p style="margin:8px 0 4px;font-weight:700">Quelle section ?</p><div class="chips k" id="bcCut" role="group" aria-label="Section"></div>
+          <div class="chips k" style="margin-top:8px"><button class="chip" id="bcMoe" aria-pressed="false">Moelle détruite</button><button class="chip" id="bcCur" aria-pressed="false">Curare avant le muscle</button></div>
+        </div>
+        <p class="msg good" id="bcMsg" aria-live="polite" style="margin-top:8px"></p>
+      </div>
+      <div class="info">
+        <div class="card pad"><h2>Règles pour résoudre un montage</h2>
+          <ul><li>L'influx suit toujours récepteur → centre → effecteur.</li><li>Stimuler un bout ne produit un effet que s'il reste relié au centre dans le bon sens.</li><li>BC = bout central (côté centre) ; BP = bout périphérique (côté organe). Le bout séparé de son corps cellulaire dégénère.</li><li>Une substance bloquante (type curare) entre la fibre motrice et l'effecteur : l'influx arrive, pas de contraction.</li><li>Un trait barrant la fibre matérialise une section.</li></ul>
+          <p class="lead">Le simulateur applique ces règles de la fiche. C'est un modèle simplifié, pas une mesure.</p></div>
+        <div class="card pad"><h2>Trois démarches de mise en évidence (Bac 2024)</h2>
+          <ul><li><b>Fibre sensitive :</b> section de la racine dorsale ; bout central stimulé : réponse ; bout périphérique : pas de réponse.</li><li><b>Fibre motrice :</b> section de la racine ventrale ; bout périphérique stimulé : contraction.</li><li><b>Centre nerveux :</b> destruction de la moelle : le réflexe disparaît.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ges" role="tabpanel" aria-labelledby="t-ges" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="gMode" role="group" aria-label="Mode">
+          <button class="chip" data-m="watch" aria-pressed="true">Regarde</button>
+          <button class="chip" data-m="err" aria-pressed="false">Trouve l'erreur</button>
+        </div>
+        <div class="stagebox"><svg id="gSvg" viewBox="0 0 640 440" role="img" aria-label="Personnage qui réalise les gestes du TP, avec un gros plan"></svg></div>
+        <div class="ctrls">
+          <div class="chips" id="gSteps" role="group" aria-label="Geste"></div>
+          <div class="row">
+            <button class="btn" id="gPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="gPlay"><svg viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><span>Pause</span></button>
+            <button class="btn" id="gNext">Suivant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+            <label class="opt">Vitesse
+              <select id="gSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="gName"></h2><p class="sub" id="gSub"></p><ul id="gBul"></ul>
+          <div class="retenir" id="gKeep"></div>
+          <details class="more" id="gMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="gMoreT"></div></details>
+        </div>
+        <div class="card pad" id="gQ" hidden style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="lSet" role="group" aria-label="Schéma"></div>
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 400" role="img" aria-label="Schéma à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount"></span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les dessins de la moelle, de la grenouille, de l'arc réflexe et des tracés, ainsi que les gestes du personnage, sont illustratifs. Le simulateur de montage applique les règles de la fiche. Contenu tiré de la fiche 26/77 (Séquence VI, séance 2). Les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='arc';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+const T2=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+const GM='#7C8995',WM='#F3ECDC',GMs='#5F6C77';
+const LD=(x1,y1,x2,y2)=>`<path class="leader" d="M${f1(x1)},${f1(y1)}L${f1(x2)},${f1(y2)}"/><circle cx="${f1(x2)}" cy="${f1(y2)}" r="3" fill="var(--accent)"/>`;
+/* ================= GÉOMÉTRIE DE L'ARC RÉFLEXE ================= */
+const AP_PTS=[[570,92],[470,120],[450,122],[385,140],[334,160],[336,205],[336,245],[345,262],[390,278],[450,302],[560,328]];
+const AP_LEN=(()=>{let c=[0];for(let i=1;i<AP_PTS.length;i++)c.push(c[i-1]+Math.hypot(AP_PTS[i][0]-AP_PTS[i-1][0],AP_PTS[i][1]-AP_PTS[i-1][1]));return c;})();
+const apAt=u=>{const L=AP_LEN[AP_LEN.length-1]*clamp(u);let i=1;while(i<AP_LEN.length-1&&AP_LEN[i]<L)i++;const q=(L-AP_LEN[i-1])/(AP_LEN[i]-AP_LEN[i-1]||1);return [lerp(AP_PTS[i-1][0],AP_PTS[i][0],q),lerp(AP_PTS[i-1][1],AP_PTS[i][1],q)];};
+const apFrac=i=>AP_LEN[i]/AP_LEN[AP_LEN.length-1];
+const CS='var(--o2)',CN='var(--good)',CM='var(--rbc)';
+function arcScene(hl,o){o=o||{};const on=k=>(!hl||hl.indexOf(k)>=0)?1:.28;
+  let s=`<ellipse cx="300" cy="205" rx="104" ry="86" fill="${WM}" stroke="var(--ink)" stroke-width="2.4"/>`;
+  s+=`<g stroke="${GM}" stroke-linecap="round" fill="none"><path d="M266,162 L266,250" stroke-width="30"/><path d="M334,162 L334,250" stroke-width="30"/><path d="M266,206 L334,206" stroke-width="24"/></g>`;
+  s+=T2(196,112,'dorsal (postérieur)','var(--muted)',10.5,'end')+T2(196,326,'ventral (antérieur)','var(--muted)',10.5,'end');
+  // peau et récepteur
+  s+=`<g opacity="${on('rec')}"><rect x="520" y="56" width="108" height="30" rx="8" fill="#F4D3B8" stroke="#B98A68" stroke-width="2"/><path d="M526,66 q12,-8 24,0 t24,0 t24,0 t24,0" fill="none" stroke="#B98A68" stroke-width="1.6"/><circle cx="570" cy="90" r="8" fill="#FFD36B" stroke="var(--ink)" stroke-width="2"/></g>`;
+  // neurone sensitif
+  s+=`<g opacity="${on('ns')}" fill="none" stroke="${CS}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M570,98 L470,120 L450,122 L385,140 L334,160"/><ellipse cx="470" cy="108" rx="18" ry="12" fill="#C9B4E8" stroke="${CS}" stroke-width="3"/></g>`;
+  // neurone d'association
+  s+=`<g opacity="${on('na')}"><path d="M334,162 L336,205 L336,246" fill="none" stroke="${CN}" stroke-width="4.5" stroke-linecap="round"/><circle cx="338" cy="205" r="9" fill="#B6E7C6" stroke="${CN}" stroke-width="3"/></g>`;
+  // neurone moteur
+  s+=`<g opacity="${on('nm')}"><circle cx="338" cy="252" r="12" fill="#F7B6C0" stroke="${CM}" stroke-width="3"/><path d="M345,262 L390,278 L450,302 L560,328" fill="none" stroke="${CM}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  // effecteur
+  const c=o.contract||0;
+  s+=`<g opacity="${on('eff')}"><ellipse cx="590" cy="332" rx="${f1(40-9*c)}" ry="${f1(15+8*c)}" fill="#C75B5B" stroke="#7E2C2C" stroke-width="2.4"/><path d="M552,332 L630,332" stroke="#7E2C2C" stroke-width="1.4" opacity=".5"/></g>`;
+  return s;}
+function arcDot(u,c){const p=apAt(u);return `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="8" fill="#FFD36B" stroke="var(--ink)" stroke-width="2.4"/>`;}
+/* ================= ARC RÉFLEXE ================= */
+const AR={k:0,t0:0};
+const ARN=[
+ {n:'① Le récepteur',sub:'Il transforme le stimulus en message nerveux',b:['Le récepteur (peau, muscle…) transforme le stimulus en message nerveux.','Preuve : sans lui, pas de réponse.'],keep:'<b>Récepteur :</b> stimulus → message nerveux.',more:['Récepteurs classés par position : extérocepteurs, propriocepteurs, intérocepteurs ; par nature du stimulus : mécano-, thermo-, photo-, chémo-récepteurs et nocicepteurs.','Un stimulus trop faible (infraliminaire) ne provoque rien ; au seuil, une légère flexion apparaît.']},
+ {n:'② Le neurone sensitif',sub:'Afférent : vers le centre, par la racine dorsale',b:['Il conduit le message vers le centre : il est afférent.','Il entre dans la moelle par la racine dorsale (postérieure).','Preuve : Bell et Magendie.'],keep:'<b>Neurone sensitif :</b> afférent, racine dorsale.',more:['Son corps cellulaire se trouve dans le ganglion rachidien, sur la racine dorsale.']},
+ {n:'③ Le centre nerveux',sub:'Substance grise, neurone d\'association',b:['Le centre nerveux est dans la substance grise de la moelle.','Le neurone d\'association relie le neurone sensitif au neurone moteur.','Il élabore la réponse. Preuve : grenouille spinale de Pflüger : l\'encéphale détruit, la moelle suffit.'],keep:'<b>Centre :</b> substance grise de la moelle ; neurone d\'association.',more:[]},
+ {n:'④ Le neurone moteur',sub:'Efférent : depuis le centre, par la racine ventrale',b:['Il conduit le message depuis le centre : il est efférent.','Il sort de la moelle par la racine ventrale (antérieure).','Preuve : Bell et Magendie.'],keep:'<b>Neurone moteur :</b> efférent, racine ventrale.',more:[]},
+ {n:'⑤ L\'effecteur',sub:'Muscle ou glande',b:['L\'effecteur (muscle ou glande) exécute la réponse.','Preuve : la contraction du muscle.'],keep:'<b>Effecteur :</b> muscle ou glande, il exécute.',more:[]},
+ {n:'⑥ Tout l\'arc réflexe',sub:'R → NS → NA → NM → E',b:['Récepteur → neurone sensitif → centre nerveux (neurone d\'association) → neurone moteur → effecteur.','Le réflexe est une réponse automatique, involontaire et prévisible à un stimulus.','Astuce : Dorsale = Sensitive (DS) · Ventrale = Motrice (VM).'],keep:'<b>Arc réflexe :</b> R – NS – NA – NM – E.',more:['Le point jaune figure l\'influx. Le trajet réel est bien plus rapide : l\'animation est ralentie.']}
+];
+const ARH=[['rec'],['ns'],['na'],['nm'],['eff'],null];
+function arDraw(Tm){
+  const k=AR.k,e=ease(clamp((Tm-AR.t0)/1.0));
+  const ph=(Tm*.4)%1;let u,c=0;
+  if(k===0)u=0;else if(k===1)u=ph*apFrac(4);else if(k===2)u=apFrac(4)+ph*(apFrac(6)-apFrac(4));else if(k===3)u=apFrac(6)+ph*(1-apFrac(6));else if(k===4){u=1;c=.5+.5*Math.sin(Tm*7);}else{u=ph;c=ph>.9?(ph-.9)*10:0;}
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`+arcScene(ARH[k],{contract:c});
+  const pulse=k===0?1+.3*Math.sin(Tm*6):1;
+  s+=arcDot(u);
+  const lab=[['récepteur (peau)',570,50,'middle'],['neurone sensitif',450,86,'middle'],['neurone d\'association',186,205,'end'],['neurone moteur',400,330,'middle'],['effecteur (muscle)',560,372,'middle']];
+  const show=k===5?[0,1,2,3,4]:[k];
+  show.forEach(i=>{const l=lab[i];s+=`<g opacity="${f1(e)}">${T2(l[1],l[2],l[0],'var(--ink)',12.5,l[3])}</g>`;});
+  if(k===5)s+=T2(320,26,'R  →  NS  →  NA  →  NM  →  E','var(--accent)',16);
+  return s;}
+function arFill(){const o=ARN[AR.k];fillInfo('ar',o,o.b);$('#arMore').hidden=!o.more.length;$$('#arChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===AR.k?'true':'false'));}
+renderers.arc=function(Tm){$('#arSvg').innerHTML=arDraw(Tm);};
+(function(){
+  $('#arChips').innerHTML=['① Récepteur','② Neurone sensitif','③ Centre','④ Neurone moteur','⑤ Effecteur','⑥ Tout l\'arc'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#arChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;AR.k=+b.dataset.k;AR.t0=T;arFill();});
+  $('#arNext').addEventListener('click',()=>{AR.k=(AR.k+1)%6;AR.t0=T;arFill();});
+  mcq('#arQ',{q:'Prédis : dans quel ordre l\'influx parcourt-il l\'arc réflexe ?',o:['Récepteur, neurone sensitif, centre nerveux, neurone moteur, effecteur','Effecteur, neurone moteur, centre nerveux, neurone sensitif, récepteur','Récepteur, neurone moteur, centre nerveux, neurone sensitif, effecteur','Centre nerveux, récepteur, effecteur, neurone sensitif, neurone moteur'],a:0,fb:'R – NS – NA – NM – E : l\'influx va toujours du récepteur vers l\'effecteur.'},()=>{AR.k=5;AR.t0=T;arFill();});
+  arFill();
+})();
+/* ================= GRENOUILLE ================= */
+const FJ={hind:{rest:[[14,18],[28,40],[22,74],[20,90]],flex:[[14,18],[40,14],[26,30],[28,42]],ext:[[14,18],[48,38],[64,58],[76,72]]},fore:{rest:[[18,-48],[32,-30],[34,-6],[34,6]],flex:[[18,-48],[30,-42],[22,-34],[20,-26]],ext:[[18,-48],[50,-52],[68,-60],[78,-64]]}};
+function limbPts(kind,sgn,f,e){const R=FJ[kind].rest,F=FJ[kind].flex,E=FJ[kind].ext;return R.map((p,i)=>[sgn*(p[0]+f*(F[i][0]-p[0])+e*(E[i][0]-p[0])),p[1]+f*(F[i][1]-p[1])+e*(E[i][1]-p[1])]);}
+function frogDraw(o,cx,cy,s){o=o||{};
+  const col='#78B85E',ln='#2F6B2A';
+  let g=`<g transform="translate(${cx},${cy}) scale(${s}) rotate(${f1(o.rot||0)} 0 -20)">`;
+  const limb=(kind,sgn,f,e,toe)=>{const P=limbPts(kind,sgn,f||0,e||0);
+    let d=`<path d="M${f1(P[0][0])},${f1(P[0][1])} L${f1(P[1][0])},${f1(P[1][1])} L${f1(P[2][0])},${f1(P[2][1])} L${f1(P[3][0])},${f1(P[3][1])}" fill="none" stroke="${ln}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M${f1(P[0][0])},${f1(P[0][1])} L${f1(P[1][0])},${f1(P[1][1])} L${f1(P[2][0])},${f1(P[2][1])} L${f1(P[3][0])},${f1(P[3][1])}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const t=P[3],c=toe||0;d+=`<path d="M${f1(t[0])},${f1(t[1])} l${f1(-5*sgn)},${f1(7-6*c)} M${f1(t[0])},${f1(t[1])} l0,${f1(8-7*c)} M${f1(t[0])},${f1(t[1])} l${f1(5*sgn)},${f1(7-6*c)}" stroke="${ln}" stroke-width="2.6" stroke-linecap="round"/>`;return d;};
+  g+=limb('hind',-1,o.hl,o.hle,o.toeL)+limb('hind',1,o.hr,o.hre,o.toeR)+limb('fore',-1,o.fl,o.fle)+limb('fore',1,o.fr,o.fre);
+  g+=`<ellipse cx="0" cy="-20" rx="24" ry="44" fill="${col}" stroke="${ln}" stroke-width="3"/><ellipse cx="0" cy="-12" rx="14" ry="30" fill="#CBE8A8" opacity=".8"/>`;
+  g+=`<ellipse cx="0" cy="-72" rx="17" ry="15" fill="${col}" stroke="${ln}" stroke-width="3"/><circle cx="-10" cy="-80" r="5.5" fill="#fff" stroke="${ln}" stroke-width="2"/><circle cx="10" cy="-80" r="5.5" fill="#fff" stroke="${ln}" stroke-width="2"/><circle cx="-10" cy="-80" r="2.2" fill="#14222B"/><circle cx="10" cy="-80" r="2.2" fill="#14222B"/>`;
+  const sp={toe:[16,92],leg:[28,38],flank:[20,-16],back:[0,-34]};
+  (o.stim||[]).forEach(k=>{const p=sp[k],q=1+.25*Math.sin((o.tm||0)*8);g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${f1(5*q)}" fill="var(--bad)" opacity=".9"/><circle cx="${p[0]}" cy="${p[1]}" r="${f1(10*q)}" fill="none" stroke="var(--bad)" stroke-width="2" opacity=".6"/>`;});
+  return g+'</g>';}
+function frogPose(key,t){const a=.5-.5*Math.cos(t*2.4),o={tm:t};
+  if(key==='loc'){o.toeR=a;o.stim=['toe'];}
+  if(key==='uni'){o.hr=a;o.toeR=a;o.stim=['leg'];}
+  if(key==='sym'){o.hl=a;o.hr=a;o.toeL=a;o.toeR=a;o.stim=['leg'];}
+  if(key==='irr'){o.hle=a;o.hre=a;o.fle=a;o.fre=a;o.stim=['flank'];}
+  if(key==='gen'){o.hl=a;o.hre=1-a;o.fle=a;o.fr=1-a;o.rot=10*Math.sin(t*5);o.stim=['flank','back'];}
+  if(key==='sub'){o.stim=['toe'];}
+  return o;}
+/* ================= LOIS DE PFLÜGER ================= */
+const PF={k:0,t0:0};
+const PFK=['sub','loc','uni','sym','irr','gen'];
+const PFN=[
+ {n:'⓪ Stimulus infraliminaire',sub:'Trop faible : aucune réponse',b:['Un stimulus trop faible (infraliminaire) ne provoque rien.','Au seuil, une légère flexion apparaît : c\'est la première loi.'],keep:'<b>Infraliminaire :</b> pas de réponse. Au seuil : légère flexion.',more:[]},
+ {n:'① Loi de localisation',sub:'Intensité faible : flexion du segment stimulé',b:['Stimulation : orteil, acide faible (coton, 2-3 s).','Réponse : légère flexion de l\'orteil stimulé.','Un seul petit circuit neuronal est activé.'],keep:'<b>Localisation :</b> seul le segment stimulé répond.',more:[]},
+ {n:'② Loi d\'unilatéralité',sub:'La patte stimulée fléchit entièrement',b:['Stimulation : patte entière (5 s).','Réponse : flexion complète de la patte excitée, du côté stimulé seulement.'],keep:'<b>Unilatéralité :</b> tout le membre, côté stimulé.',more:[]},
+ {n:'③ Loi de symétrie',sub:'Les deux pattes postérieures fléchissent',b:['Stimulation plus forte (8-10 s).','Réponse : flexion des deux pattes postérieures.'],keep:'<b>Symétrie :</b> les deux membres postérieurs.',more:[]},
+ {n:'④ Loi d\'irradiation',sub:'Extension des quatre membres',b:['Stimulation : flanc.','Réponse : extension des quatre membres.'],keep:'<b>Irradiation :</b> extension des quatre membres.',more:[]},
+ {n:'⑤ Loi de généralisation',sub:'Contorsions de tout le corps',b:['Stimulation : flanc et dos.','Réponse : contorsions de tout le corps.','Plus l\'intensité est grande, plus l\'influx diffuse dans les centres et plus de circuits neuronaux sont activés.'],keep:'<b>Généralisation :</b> contorsions de tout le corps. <b>L-U-S-I-G</b> dans l\'ordre d\'intensité croissante.',more:['La complexité de la réponse augmente avec l\'intensité : c\'est le message de ces cinq lois.']}
+];
+const PFLAW=['—','localisation','unilatéralité','symétrie','irradiation','généralisation'];
+function pfDraw(Tm){
+  const k=PF.k,e=ease(clamp((Tm-PF.t0)/1.0));
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  s+=`<line x1="80" y1="380" x2="80" y2="14" stroke="var(--wall)" stroke-width="7" stroke-linecap="round"/><line x1="80" y1="22" x2="220" y2="22" stroke="var(--wall)" stroke-width="7" stroke-linecap="round"/><line x1="200" y1="22" x2="200" y2="108" stroke="var(--muted)" stroke-width="2"/>`;
+  s+=frogDraw(frogPose(PFK[k],Tm-PF.t0),200,186,1.7);
+  s+=T2(200,388,'grenouille spinale suspendue par la mâchoire inférieure','var(--muted)',10.5);
+  // panneau droit
+  s+=`<rect x="380" y="16" width="244" height="368" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=T2(502,44,'Intensité du stimulus (acide)','var(--muted)',12);
+  s+=`<rect x="404" y="56" width="196" height="16" rx="8" fill="var(--line)"/><rect x="404" y="56" width="${f1(196*k/5*e+196*(PF.prev||0)/5*(1-e))}" height="16" rx="8" fill="var(--bad)"/>`;
+  s+=T2(502,112,k?'Loi de '+PFLAW[k]:'Aucune réponse','var(--ink)',17);
+  s+=T2(502,150,'Circuits neuronaux activés','var(--muted)',12);
+  for(let i=0;i<5;i++){const on=i<k;s+=`<circle cx="${424+i*38}" cy="178" r="13" fill="${on?'var(--accent)':'var(--bg)'}" stroke="${on?'var(--accent)':'var(--line)'}" stroke-width="2.5" opacity="${on&&i===k-1?f1(.5+.5*e):1}"/>`;}
+  const L=['L','U','S','I','G'];L.forEach((l,i)=>{s+=T2(424+i*38,222,l,i<k?'var(--accent)':'var(--muted)',16);});
+  const nm=['localisation','unilatéralité','symétrie','irradiation','généralisation'];
+  nm.forEach((n,i)=>{s+=T2(404,254+i*22,(i+1)+' · '+n,i+1===k?'var(--accent)':'var(--muted)',12.5,'start');});
+  return s;}
+function pfFill(){const o=PFN[PF.k];fillInfo('pf',o,o.b);$('#pfMore').hidden=!o.more.length;$$('#pfChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===PF.k?'true':'false'));}
+renderers.pfl=function(Tm){$('#pfSvg').innerHTML=pfDraw(Tm);};
+(function(){
+  $('#pfChips').innerHTML=['Infraliminaire','① Localisation','② Unilatéralité','③ Symétrie','④ Irradiation','⑤ Généralisation'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  const go=k=>{PF.prev=PF.k;PF.k=k;PF.t0=T;pfFill();};
+  $('#pfChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;go(+b.dataset.k);});
+  $('#pfNext').addEventListener('click',()=>go((PF.k+1)%6));
+  mcq('#pfQ',{q:'Prédis : on augmente peu à peu la concentration de l\'acide. Dans quel ordre apparaissent les réponses ?',o:['Localisation, unilatéralité, symétrie, irradiation, généralisation','Généralisation, irradiation, symétrie, unilatéralité, localisation','Symétrie, localisation, généralisation, unilatéralité, irradiation','Unilatéralité, localisation, irradiation, symétrie, généralisation'],a:0,fb:'L-U-S-I-G : la réponse s\'étend à mesure que l\'intensité augmente.'},()=>go(5));
+  pfFill();
+})();
+/* ================= OUTILS EXPÉRIENCES ================= */
+const uOn=(i,j,q)=>apFrac(i)+(apFrac(j)-apFrac(i))*q;
+const U_CD=uOn(2,3,.5),U_CV=uOn(8,9,.4),U_MO=apFrac(5);
+function cutMark(u){const a=apAt(u-.012),b=apAt(u+.012),p=apAt(u),dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,nx=-dy/n*13,ny=dx/n*13;
+  return `<line x1="${f1(p[0]-nx)}" y1="${f1(p[1]-ny)}" x2="${f1(p[0]+nx)}" y2="${f1(p[1]+ny)}" stroke="var(--bad)" stroke-width="5" stroke-linecap="round"/>`;}
+function boltAt(u){const p=apAt(u),x=p[0]-2,y=p[1]-26;return `<polygon points="${f1(x+5)},${f1(y-12)} ${f1(x-6)},${f1(y+3)} ${f1(x-1)},${f1(y+3)} ${f1(x-5)},${f1(y+16)} ${f1(x+7)},${f1(y-3)} ${f1(x+1)},${f1(y-3)}" fill="#FFD36B" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/>`;}
+const xAt=u=>{const p=apAt(u);return `<g stroke="var(--bad)" stroke-width="4" stroke-linecap="round"><line x1="${f1(p[0]-8)}" y1="${f1(p[1]-8)}" x2="${f1(p[0]+8)}" y2="${f1(p[1]+8)}"/><line x1="${f1(p[0]+8)}" y1="${f1(p[1]-8)}" x2="${f1(p[0]-8)}" y2="${f1(p[1]+8)}"/></g>`;};
+function resPanel(rows,ttl){let s=`<rect x="8" y="124" width="184" height="${34+rows.length*40}" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`+T2(100,146,ttl||'Résultat','var(--muted)',11.5);
+  rows.forEach((r,i)=>{const y=172+i*40;s+=`<circle cx="30" cy="${y-4}" r="11" fill="${r[1]?'var(--good)':'var(--bad)'}"/><path d="${r[1]?`M24,${y-4} l4,5 l8,-9`:`M25,${y-9} l10,10 M35,${y-9} l-10,10`}" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+T2(48,y,r[0],'var(--ink)',12.5,'start');});
+  return s;}
+/* ================= BELL ET MAGENDIE ================= */
+const BM={k:0,t0:0};
+const BMN=[
+ {n:'① Section de la racine dorsale',sub:'On coupe la racine postérieure',b:['<b>Sectionné :</b> la racine dorsale (postérieure).','<b>Résultat :</b> perte de sensibilité, pas de paralysie.','<b>Conclusion :</b> la racine dorsale est sensitive, afférente : l\'influx est centripète.'],keep:'<b>Dorsale = sensitive</b> (DS).',more:[]},
+ {n:'② Section de la racine ventrale',sub:'On coupe la racine antérieure',b:['<b>Sectionné :</b> la racine ventrale (antérieure).','<b>Résultat :</b> paralysie, sensibilité conservée.','<b>Conclusion :</b> la racine ventrale est motrice, efférente : l\'influx est centrifuge.'],keep:'<b>Ventrale = motrice</b> (VM).',more:[]},
+ {n:'③ Stimuler le bout périphérique de la racine ventrale',sub:'Racine ventrale sectionnée',b:['<b>Sectionné :</b> la racine ventrale. <b>On stimule :</b> le bout périphérique (côté muscle).','<b>Résultat :</b> le muscle se contracte.','<b>Conclusion :</b> l\'influx part de la moelle vers l\'effecteur.'],keep:'<b>Bout périphérique de la ventrale :</b> contraction.',more:['BP = bout périphérique, côté organe ; BC = bout central, côté moelle.']},
+ {n:'④ Stimuler le bout central de la racine dorsale',sub:'Racine dorsale sectionnée',b:['<b>Sectionné :</b> la racine dorsale. <b>On stimule :</b> le bout central (côté moelle).','<b>Résultat :</b> réaction, douleur.','<b>Conclusion :</b> l\'influx arrive dans la moelle.'],keep:'<b>Bout central de la dorsale :</b> réaction.',more:[]},
+ {n:'⑤ Les deux racines (complément Bac)',sub:'Corrigé 2021 : nerf mixte',b:['Section des deux racines : perte de sensibilité et de motricité.','Interprétation : le nerf rachidien est mixte.'],keep:'<b>Nerf rachidien mixte :</b> fibres sensitives (dorsale) et motrices (ventrale).',more:[]}
+];
+function bmDraw(Tm){
+  const k=BM.k,e=ease(clamp((Tm-BM.t0)/1.0)),ph=(Tm*.4)%1;
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  let u0=0,u1=1,blockU=null,stim=null,con=0;
+  const cD=(k===0||k===3||k===4),cV=(k===1||k===2||k===4);
+  if(k===0){u0=0;u1=U_CD;blockU=U_CD;}
+  if(k===1){u0=0;u1=U_CV;blockU=U_CV;}
+  if(k===2){u0=uOn(9,10,.1);u1=1;stim=u0;}
+  if(k===3){u0=uOn(3,4,.45);u1=1;stim=u0;}
+  if(k===4){u0=0;u1=U_CD;blockU=U_CD;}
+  const u=lerp(u0,u1,ph);
+  if(u1>=1&&ph>.9)con=(ph-.9)*10;
+  s+=arcScene(null,{contract:con});
+  if(cD)s+=cutMark(U_CD);if(cV)s+=cutMark(U_CV);
+  if(stim!==null)s+=boltAt(stim);
+  if(blockU!==null&&ph>.88)s+=xAt(blockU);
+  s+=arcDot(u);
+  // résultats
+  const R={0:[['sensibilité perdue',0],['mobilité conservée',1]],1:[['sensibilité conservée',1],['mobilité perdue',0]],2:[['muscle contracté',1]],3:[['réaction, douleur',1]],4:[['sensibilité perdue',0],['mobilité perdue',0]]}[k];
+  s+=`<g opacity="${f1(e)}">${resPanel(R,k>=2&&k<4?'Résultat':'Résultat de l\'expérience')}</g>`;
+  s+=T2(450,370,k===2?'influx centrifuge':(k===3?'influx centripète':''),'var(--accent)',13);
+  return s;}
+function bmFill(){const o=BMN[BM.k];fillInfo('bm',o,o.b);$('#bmMore').hidden=!o.more.length;$$('#bmChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===BM.k?'true':'false'));}
+renderers.bm=function(Tm){$('#bmSvg').innerHTML=bmDraw(Tm);};
+(function(){
+  $('#bmChips').innerHTML=['① Section dorsale','② Section ventrale','③ Stimuler BP ventrale','④ Stimuler BC dorsale','⑤ Les deux racines'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#bmChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;BM.k=+b.dataset.k;BM.t0=T;bmFill();});
+  $('#bmNext').addEventListener('click',()=>{BM.k=(BM.k+1)%5;BM.t0=T;bmFill();});
+  mcq('#bmQ',{q:'Prédis : on sectionne la racine ventrale (antérieure). Que constate-t-on ?',o:['Paralysie, sensibilité conservée','Perte de sensibilité, mobilité conservée','Perte de sensibilité et de mobilité','Aucun changement'],a:0,fb:'La racine ventrale est motrice (VM) : sa section supprime la motricité, pas la sensibilité.'},()=>{BM.k=1;BM.t0=T;bmFill();});
+  bmFill();
+})();
+/* ================= WALLER ================= */
+const WA={k:0,t0:0};
+const WAN=[
+ {n:'① Une fibre nerveuse intacte',sub:'Corps cellulaire + axone',b:['Le neurone : son corps cellulaire (péricaryon) et son axone qui se termine à l\'effecteur.'],keep:'<b>Fibre intacte :</b> péricaryon + axone.',more:[]},
+ {n:'② Section de la fibre',sub:'Un trait barre la fibre',b:['On sectionne la fibre : le segment relié au corps cellulaire et le segment séparé.'],keep:'<b>Section :</b> deux segments, l\'un relié au corps cellulaire, l\'autre séparé.',more:[]},
+ {n:'③ Dégénérescence du segment séparé',sub:'Dégénérescence wallérienne',b:['Après section, le segment séparé du corps cellulaire dégénère.','Le segment relié au corps cellulaire survit.'],keep:'<b>Waller :</b> le segment séparé du péricaryon dégénère.',more:[]},
+ {n:'④ Pourquoi ? Et la régénération',sub:'Le péricaryon, centre trophique',b:['Le péricaryon est le centre trophique de la fibre : sans lui, le segment meurt.','Dans le SNC, la régénération est pratiquement impossible.','Dans les nerfs périphériques, elle est possible.'],keep:'<b>Centre trophique :</b> le péricaryon. <b>SNC :</b> pas de régénération. <b>Nerfs :</b> régénération possible.',more:['Trophique veut dire « qui nourrit » : le péricaryon fabrique ce dont l\'axone a besoin.']}
+];
+function waFibre(y,o){o=o||{};const cut=o.cut,fade=o.fade||0;
+  let s=`<circle cx="110" cy="${y}" r="26" fill="#C9B4E8" stroke="var(--accent)" stroke-width="4"/><circle cx="108" cy="${y}" r="9" fill="var(--nuc)"/><path d="M84,${y-6} l-24,-14 M84,${y+6} l-24,14" stroke="var(--accent)" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  s+=`<path d="M136,${y} L${cut?cut-4:560},${y}" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>`;
+  if(cut){const dash=fade>0?`stroke-dasharray="${f1(Math.max(2,18-16*fade))} ${f1(2+10*fade)}"`:'';
+    s+=`<path d="M${cut+4},${y} L560,${y}" stroke="${fade>0?'var(--muted)':'var(--accent)'}" stroke-width="${f1(5-2*fade)}" stroke-linecap="round" ${dash} opacity="${f1(1-.45*fade)}"/><line x1="${cut}" y1="${y-16}" x2="${cut}" y2="${y+16}" stroke="var(--bad)" stroke-width="5" stroke-linecap="round"/>`;}
+  s+=`<ellipse cx="590" cy="${y}" rx="28" ry="13" fill="#C75B5B" stroke="#7E2C2C" stroke-width="2.4" opacity="${f1(1-.4*fade)}"/>`;
+  return s;}
+function waDraw(Tm){
+  const k=WA.k,e=ease(clamp((Tm-WA.t0)/1.6));
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  if(k<3){
+    const fade=k===2?e:0;
+    s+=waFibre(180,{cut:k>=1?340:0,fade});
+    if(k===1)s+=T2(340,138,'section','var(--bad)',13);
+    if(k===2){s+=T2(230,138,'segment relié au corps cellulaire : survit','var(--good)',12.5)+T2(470,138,'segment séparé : dégénère','var(--bad)',12.5);}
+    if(k===0)s+=T2(110,132,'péricaryon','var(--ink)',12.5)+T2(590,152,'effecteur','var(--ink)',12.5);
+  }else{
+    s+=T2(320,28,'Système nerveux périphérique (nerf)','var(--ink)',14)+T2(320,214,'Système nerveux central','var(--ink)',14);
+    [[70,0],[262,1]].forEach(a=>{const y=a[0]+30,p=a[1];
+      s+=`<circle cx="110" cy="${y+20}" r="22" fill="#C9B4E8" stroke="var(--accent)" stroke-width="3.5"/><path d="M132,${y+20} L330,${y+20}" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><line x1="345" y1="${y+4}" x2="345" y2="${y+36}" stroke="var(--bad)" stroke-width="5" stroke-linecap="round"/><path d="M372,${y+20} L560,${y+20}" stroke="var(--muted)" stroke-width="3" stroke-dasharray="3 9" opacity=".6"/>`;
+      if(p===0){const g=330+(560-330)*.55*e;s+=`<path d="M330,${y+20} L${f1(g)},${y+20}" stroke="var(--good)" stroke-width="5" stroke-linecap="round"/><circle cx="${f1(g)}" cy="${y+20}" r="7" fill="var(--good)"/>`+T2(450,y+62,'régénération possible','var(--good)',13);}
+      else{s+=`<circle cx="334" cy="${y+20}" r="7" fill="var(--bad)"/>`+T2(450,y+62,'régénération pratiquement impossible','var(--bad)',13);}});
+    s+=T2(150,176,'péricaryon : centre trophique','var(--ink)',12.5);
+  }
+  return s;}
+function waFill(){const o=WAN[WA.k];fillInfo('wa',o,o.b);$('#waMore').hidden=!o.more.length;$$('#waChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===WA.k?'true':'false'));}
+renderers.wal=function(Tm){$('#waSvg').innerHTML=waDraw(Tm);};
+(function(){
+  $('#waChips').innerHTML=['① Fibre intacte','② Section','③ Dégénérescence','④ Pourquoi ?'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#waChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;WA.k=+b.dataset.k;WA.t0=T;waFill();});
+  $('#waNext').addEventListener('click',()=>{WA.k=(WA.k+1)%4;WA.t0=T;waFill();});
+  mcq('#waQ',{q:'Prédis : on sectionne une fibre nerveuse. Quel segment dégénère ?',o:['Celui qui est séparé du corps cellulaire','Celui qui reste relié au corps cellulaire','Les deux segments','Aucun'],a:0,fb:'Le péricaryon est le centre trophique : le segment qui en est séparé dégénère.'},()=>{WA.k=2;WA.t0=T;waFill();});
+  waFill();
+})();
+/* ================= COMPLÉMENT BAC : MAGENDIE DOC 4 + MONTAGE ================= */
+const BC={mode:'doc',ex:0,cut:'none',st:'peau',moe:false,cur:false,t0:0};
+const BCU={peau:0,dbp:uOn(2,3,.2),dbc:uOn(2,3,.8),vbc:uOn(8,9,.1),vbp:uOn(8,9,.7)};
+const BCST=[['peau','Peau (récepteur)'],['dbp','Racine dorsale · bout périphérique'],['dbc','Racine dorsale · bout central'],['vbc','Racine ventrale · bout central'],['vbp','Racine ventrale · bout périphérique']];
+function bcSolve(){
+  const u0=BCU[BC.st],blk=[];
+  if(BC.cut==='dors'&&u0<U_CD)blk.push([U_CD,'la section de la racine dorsale']);
+  if(BC.cut==='vent'&&u0<U_CV)blk.push([U_CV,'la section de la racine ventrale']);
+  if(BC.moe&&u0<U_MO)blk.push([U_MO,'la destruction de la moelle (le centre nerveux)']);
+  blk.sort((a,b)=>a[0]-b[0]);
+  if(blk.length)return {u0,end:blk[0][0],reach:false,why:blk[0][1]};
+  return {u0,end:1,reach:true,cur:BC.cur};
+}
+function bcDraw(Tm){
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  if(BC.mode==='doc'){
+    const ph=(Tm*.35)%1,ex=BC.ex;
+    s+=arcScene(['ns','na','nm','eff'],{});
+    s+=cutMark(U_CD)+cutMark(U_CV);
+    const uS=ex===0?BCU.dbc:BCU.vbc,uR=ex===0?BCU.vbc:BCU.dbc;
+    s+=boltAt(uS);
+    s+=`<g><circle cx="${f1(apAt(uR)[0])}" cy="${f1(apAt(uR)[1]+26)}" r="9" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>${T2(apAt(uR)[0],apAt(uR)[1]+52,'enregistrement','var(--accent)',11.5)}</g>`;
+    // trajet
+    let u,block=false;
+    if(ex===0){u=lerp(uS,uR+.04,ph);}else{u=lerp(uS,U_MO,ph);block=true;}
+    // Exp1: de dorsale vers ventrale (BC dorsale → BP ventrale), trajet ≈ uS..uR ; indices reordonnés
+    if(ex===0){u=lerp(BCU.dbc,BCU.vbc,ph);}
+    s+=arcDot(u);if(block&&ph>.85)s+=xAt(U_MO);
+    // oscilloscope
+    s+=`<rect x="8" y="124" width="184" height="124" rx="10" fill="#0B1218" stroke="var(--line)" stroke-width="2"/>`+T2(100,142,ex===0?'Enregistrement : racine antérieure':'Enregistrement : racine postérieure','#CFE3F3',10.5);
+    const gy=210;let d=`M16,${gy}`;
+    for(let x=0;x<168;x++){let y=0;const t=x/168;if(x>=8&&x<14)y=-34*(x<11?1:-.4);
+      if(ex===0){[.42,.55,.68,.8].forEach(c=>{const dx=(t-c)*168;if(Math.abs(dx)<4)y-=26*Math.exp(-dx*dx/3);});}
+      d+=`L${16+x},${f1(gy+y+rnd(x+7)*1.2)}`;}
+    s+=`<path d="${d}" fill="none" stroke="#7CE3A1" stroke-width="2"/>`+T2(40,238,'artefact','#FFD36B',10.5)+(ex===0?T2(130,238,'potentiels d\'action','#7CE3A1',10.5):T2(130,238,'rien','#FF9A9A',10.5));
+    s+=T2(320,26,ex===0?'Exp. 1 : stimuler la racine postérieure':'Exp. 2 : stimuler la racine antérieure','var(--ink)',14);
+  }else{
+    const r=bcSolve(),ph=(Tm*.35)%1;
+    s+=arcScene(null,{contract:r.reach&&!r.cur&&ph>.88?(ph-.88)*8:0});
+    if(BC.cut==='dors')s+=cutMark(U_CD);if(BC.cut==='vent')s+=cutMark(U_CV);
+    if(BC.moe)s+=`<g stroke="var(--bad)" stroke-width="6" stroke-linecap="round" opacity=".85"><line x1="262" y1="170" x2="338" y2="242"/><line x1="338" y1="170" x2="262" y2="242"/></g>`;
+    if(BC.cur)s+=`<rect x="548" y="300" width="22" height="32" rx="4" fill="#B79CF0" stroke="var(--ink)" stroke-width="2"/>`+T2(560,350,'curare','#B79CF0',11);
+    s+=boltAt(r.u0);
+    const u=lerp(r.u0,r.end,ph);s+=arcDot(u);
+    if(ph>.85){s+=r.reach?(BC.cur?xAt(.985):''):xAt(r.end);}
+  }
+  return s;}
+function bcFill(){
+  const dm=BC.mode==='doc';
+  $('#bcDocBox').hidden=!dm;$('#bcMonBox').hidden=dm;
+  $$('#bcMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===BC.mode?'true':'false'));
+  if(dm){$$('#bcEx .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===BC.ex?'true':'false'));
+    $('#bcMsg').className='msg good';$('#bcMsg').innerHTML=BC.ex===0?'<b>Exp. 1 :</b> stimuler la racine postérieure donne une activité dans l\'antérieure : le message passe de la postérieure vers l\'antérieure à travers la moelle.':'<b>Exp. 2 :</b> stimuler l\'antérieure ne donne rien dans la postérieure : le message ne circule pas de l\'antérieure vers la postérieure. Ces expériences confirment Magendie. Le petit signal du début (artefact de stimulation) n\'est pas un potentiel d\'action.';}
+  else{$$('#bcSt .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===BC.st?'true':'false'));$$('#bcCut .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===BC.cut?'true':'false'));
+    $('#bcMoe').setAttribute('aria-pressed',BC.moe?'true':'false');$('#bcCur').setAttribute('aria-pressed',BC.cur?'true':'false');
+    const r=bcSolve(),m=$('#bcMsg');
+    if(r.reach&&!r.cur){m.className='msg good';m.innerHTML='<b>Le muscle se contracte.</b> L\'influx suit récepteur → centre → effecteur sans être arrêté.';}
+    else if(r.reach){m.className='msg bad';m.innerHTML='<b>Pas de contraction.</b> L\'influx arrive, mais la substance bloquante (type curare) bloque la synapse neuromusculaire.';}
+    else{m.className='msg bad';m.innerHTML='<b>Pas de réponse.</b> L\'influx est arrêté par '+r.why+' : un bout ne produit un effet que s\'il reste relié au centre dans le bon sens.';}}
+}
+renderers.bac=function(Tm){$('#bcSvg').innerHTML=bcDraw(Tm);};
+(function(){
+  $('#bcMode').innerHTML=[['doc','Document 4 (Magendie)'],['mont','Résoudre un montage']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#bcEx').innerHTML=['Exp. 1','Exp. 2'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#bcSt').innerHTML=BCST.map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#bcCut').innerHTML=[['none','Aucune section'],['dors','Racine dorsale sectionnée'],['vent','Racine ventrale sectionnée']].map(a=>`<button class="chip" data-k="${a[0]}" aria-pressed="false">${a[1]}</button>`).join('');
+  $('#bcMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;BC.mode=b.dataset.k;bcFill();});
+  $('#bcEx').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;BC.ex=+b.dataset.k;bcFill();});
+  $('#bcSt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;BC.st=b.dataset.k;bcFill();});
+  $('#bcCut').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;BC.cut=b.dataset.k;bcFill();});
+  $('#bcMoe').addEventListener('click',()=>{BC.moe=!BC.moe;bcFill();});
+  $('#bcCur').addEventListener('click',()=>{BC.cur=!BC.cur;bcFill();});
+  bcFill();
+})();
+/* ================= GESTES DU TP 12 ================= */
+const GSX=210,GSY=215,UA=78,FA=78;
+function gk(p,keys){
+  if(p<=keys[0][0])return keys[0].slice(1);
+  for(let i=0;i<keys.length-1;i++){
+    if(p<=keys[i+1][0]){const a=keys[i],b=keys[i+1],q=ease((p-a[0])/(b[0]-a[0]));return a.slice(1).map((v,k)=>v+(b[k+1]-v)*q);}
+  }
+  return keys[keys.length-1].slice(1);
+}
+function gIK(hx,hy){
+  const dx=hx-GSX,dy=hy-GSY,d0=Math.hypot(dx,dy),d=clamp(d0,14,UA+FA-0.5),base=Math.atan2(dy,dx);
+  const A=Math.acos(clamp((UA*UA+d*d-FA*FA)/(2*UA*d),-1,1)),a=base+A;
+  return {ex:GSX+UA*Math.cos(a),ey:GSY+UA*Math.sin(a),hx:GSX+d*Math.cos(base),hy:GSY+d*Math.sin(base)};
+}
+function gFigure(Lh,Rh,expr,Tm){
+  const L=gIK(Lh[0],Lh[1]),R=gIK(Rh[0],Rh[1]);
+  let s=`<g stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+  s+=`<path d="M${GSX},186V315"/><path d="M${GSX},315L${GSX-8},418M${GSX},315L${GSX+8},418"/>`;
+  s+=`<ellipse cx="${GSX-14}" cy="421" rx="16" ry="5" fill="var(--surface)"/><ellipse cx="${GSX+16}" cy="421" rx="16" ry="5" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(L.ex)},${f1(L.ey)}L${f1(L.hx)},${f1(L.hy)}" opacity=".75"/>`;
+  s+=`<circle cx="${GSX}" cy="160" r="26" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(R.ex)},${f1(R.ey)}L${f1(R.hx)},${f1(R.hy)}"/>`;
+  s+=`</g>`;
+  const blink=(Tm%4)>3.85;
+  s+=`<circle cx="${GSX+6}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/><circle cx="${GSX+24}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/>`;
+  if(blink)s+=`<path d="M${GSX+3},160h7M${GSX+17},160h7" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
+  else s+=`<ellipse cx="${GSX+7}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/><ellipse cx="${GSX+21}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/>`;
+  s+=`<path d="M${GSX+2},153q6,-5 12,-1M${GSX+16},152q6,-4 12,1" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(expr==='oops'){
+    s+=`<path d="M${GSX+8},176q3,-4 6,0t6,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    s+=`<path d="M${GSX+34},138q4,7 0,10q-4,-3 0,-10z" fill="var(--o2)"/>`;
+  }else if(expr==='think')s+=`<path d="M${GSX+9},176h10" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`;
+  else s+=`<path d="M${GSX+8},175q6,5 12,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return {svg:s,L:[L.hx,L.hy],R:[R.hx,R.hy]};
+}
+const G_TABLE=`<rect x="245" y="300" width="190" height="9" rx="3" fill="var(--wall)"/><line x1="258" y1="309" x2="258" y2="420" stroke="var(--wall)" stroke-width="6"/><line x1="422" y1="309" x2="422" y2="420" stroke="var(--wall)" stroke-width="6"/>`;
+const gSlide=(x,y,w)=>`<rect x="${f1(x-(w||26))}" y="${f1(y-4)}" width="${(w||26)*2}" height="8" rx="1.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;
+const gKnife=R=>`<g><rect x="${f1(R[0]-3)}" y="${f1(R[1]-16)}" width="6" height="16" rx="2" fill="var(--wall)"/><path d="M${f1(R[0]-3)},${f1(R[1])}h6l-1,26l-5,-4z" fill="var(--muted)"/></g>`;
+const gForceps=(R,fragment,crumple)=>{
+  const tx=R[0]-14,ty=R[1]+22;
+  let o=`<g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"><line x1="${f1(R[0])}" y1="${f1(R[1])}" x2="${f1(tx)}" y2="${f1(ty)}"/><line x1="${f1(R[0]+3)}" y1="${f1(R[1]-1)}" x2="${f1(tx-5)}" y2="${f1(ty-2)}"/></g>`;
+  if(fragment){
+    if(crumple)o+=`<path d="M${f1(tx-5)},${f1(ty-3)}l3,-4l3,4l3,-4l3,4l-2,3l-3,-2l-3,3z" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+    else o+=`<rect x="${f1(tx-6)}" y="${f1(ty-2)}" width="10" height="3" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+  }
+  return o;
+};
+const gInset=(title,inner,extra)=>`<g class="gins" transform="translate(448,20)"><rect width="184" height="212" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text class="gz" x="92" y="18">${title}</text><g transform="translate(0,26)" clip-path="url(#gclip)">${inner}</g></g>`;
+const fadeP=(p,a,b)=>clamp((p-a)/(b-a));
+const FX0=345,FY0=215,FS0=.8;
+const gSwab=R=>`<g><line x1="${f1(R[0]-4)}" y1="${f1(R[1]-18)}" x2="${f1(R[0])}" y2="${f1(R[1])}" stroke="var(--wall)" stroke-width="3" stroke-linecap="round"/><circle cx="${f1(R[0]+1)}" cy="${f1(R[1]+2)}" r="5" fill="#fff" stroke="var(--bad)" stroke-width="2"/></g>`;
+const potence=(y)=>`<line x1="420" y1="300" x2="420" y2="64" stroke="var(--wall)" stroke-width="7" stroke-linecap="round"/><line x1="420" y1="68" x2="${FX0}" y2="68" stroke="var(--wall)" stroke-width="6" stroke-linecap="round"/><line x1="${FX0}" y1="68" x2="${FX0}" y2="${f1(y)}" stroke="var(--muted)" stroke-width="2"/>`;
+function frogProps(key,p,e){
+  const fy=key==='hang'?lerp(150,FY0,ease(fadeP(p,0,.6))):FY0;
+  const o=p<.3?frogPose('sub',0):frogPose(key,(p-.3)*7);
+  if(key==='hang'||key==='rest'){o.stim=[];}
+  if(e==='inv'){const o2={rot:180,stim:[]};return potence(150)+frogDraw(o2,FX0,FY0-6,FS0);}
+  return potence(fy-60)+frogDraw(o,FX0,fy,FS0);}
+function frogInset(key,p,cap){const o=p<.3?frogPose('sub',0):frogPose(key,(p-.3)*7);if(key==='hang'||key==='rest')o.stim=[];
+  return `<rect width="184" height="186" fill="var(--cyt2)" opacity=".5"/>`+frogDraw(o,92,112,.95)+`<text class="gz" x="92" y="180">${cap}</text>`;}
+const swabAt=(T,s)=>[FX0+T[0]*FS0,FY0+T[1]*FS0];
+const GSCENES={
+ gre:{chip:'TP 12 · Réflexes de la grenouille spinale',pts:'acide acétique à 1 %',keep:'<b>Sécurité :</b> gants ; acide dilué (vinaigre) ; entre deux stimulations : rincer la zone et attendre 2-3 min. Sans encéphale, pas de conscience de la douleur.',steps:[
+  {t:'Suspendre la grenouille spinale',fiche:'Suspendre la grenouille spinale par la mâchoire inférieure, membres pendants ; attendre 5 min.',
+   more:['La grenouille spinale a l\'encéphale détruit et la moelle intacte : les réflexes médullaires restent possibles.'],
+   hands:(p,e)=>{const y=lerp(168,236,ease(fadeP(p,0,.6)));return [276,262,FX0-10,y-40];},
+   props:(p,e)=>frogProps('hang',p,e?'inv':null),held:()=>'',expr:(p,e)=>e&&p>.5?'oops':'ok',
+   inset:(p,e)=>frogInset('rest',p,'suspendue · attendre 5 min'),
+   err:{q:'Le personnage suspend la grenouille par une patte, tête en bas. Quelle est la consigne ?',opts:['La suspendre par la mâchoire inférieure, membres pendants','La suspendre par une patte','La poser sur le dos'],a:0,fb:'On suspend la grenouille spinale par la mâchoire inférieure, membres pendants, puis on attend 5 min.'}},
+  {t:'Orteil : localisation',fiche:'Orteil (coton imbibé d\'acide, 2-3 s) : légère flexion de l\'orteil stimulé → localisation.',
+   more:['Entre deux stimulations : rincer la zone et attendre 2-3 min.'],
+   hands:p=>{const T=swabAt([16,92]);const r=gk(p,[[0,300,250],[.25,T[0]+2,T[1]-4],[.7,T[0]+2,T[1]-4],[1,320,262]]);return [276,262,r[0],r[1]];},
+   props:p=>frogProps('loc',p),held:(p,L,R)=>gSwab(R),
+   inset:p=>frogInset('loc',p,'localisation')},
+  {t:'Patte entière : unilatéralité',fiche:'Patte entière (5 s) : flexion complète de la patte excitée → unilatéralité.',
+   more:['Seule la patte du côté stimulé fléchit entièrement.'],
+   hands:(p,e)=>{const T=swabAt([28,38]),dx=e?6*Math.sin(p*60):0;const r=gk(p,[[0,300,240],[.25,T[0]+dx,T[1]-4],[.75,T[0]+dx,T[1]-4],[1,322,250]]);return [276,262,r[0]+dx,r[1]];},
+   props:(p,e)=>frogProps('uni',p),held:(p,L,R)=>gSwab(R),expr:(p,e)=>e?'oops':'ok',
+   inset:p=>frogInset('uni',p,'unilatéralité'),
+   err:{q:'Le personnage applique l\'acide à répétition sans rincer ni attendre. Que faut-il faire entre deux stimulations ?',opts:['Rincer la zone et attendre 2-3 min','Appuyer plus fort','Enchaîner le plus vite possible'],a:0,fb:'Entre deux stimulations, on rince la zone et on attend 2-3 min, pour que chaque réponse soit bien celle du stimulus étudié.'}},
+  {t:'Stimulation plus forte : symétrie',fiche:'Stimulation plus forte (8-10 s) : flexion des deux pattes postérieures → symétrie.',
+   more:['Plus l\'intensité augmente, plus l\'influx diffuse : l\'autre côté de la moelle est atteint.'],
+   hands:p=>{const T=swabAt([28,38]);const r=gk(p,[[0,300,240],[.2,T[0],T[1]-4],[.85,T[0],T[1]-4],[1,322,250]]);return [276,262,r[0],r[1]];},
+   props:p=>frogProps('sym',p),held:(p,L,R)=>gSwab(R),
+   inset:p=>frogInset('sym',p,'symétrie')},
+  {t:'Flanc : irradiation',fiche:'Flanc : extension des quatre membres → irradiation.',
+   more:['L\'influx s\'étend à plusieurs segments de la moelle.'],
+   hands:p=>{const T=swabAt([20,-16]);const r=gk(p,[[0,300,230],[.2,T[0]+2,T[1]-4],[.8,T[0]+2,T[1]-4],[1,322,240]]);return [276,262,r[0],r[1]];},
+   props:p=>frogProps('irr',p),held:(p,L,R)=>gSwab(R),
+   inset:p=>frogInset('irr',p,'irradiation')},
+  {t:'Flanc et dos : généralisation',fiche:'Flanc + dos : contorsions de tout le corps → généralisation.',
+   more:['La complexité de la réponse augmente avec l\'intensité : c\'est la conclusion du TP.'],
+   hands:p=>{const T=swabAt([2,-30]);const r=gk(p,[[0,300,220],[.2,T[0],T[1]-4],[.8,T[0]+6*Math.sin(p*20),T[1]-4],[1,322,235]]);return [276,262,r[0],r[1]];},
+   props:p=>frogProps('gen',p),held:(p,L,R)=>gSwab(R),
+   inset:p=>frogInset('gen',p,'généralisation')},
+  {t:'Identifier l\'arc réflexe et le schématiser',fiche:'Identifier l\'arc réflexe (récepteur cutané, fibre sensitive de la racine dorsale, moelle, fibre motrice de la racine ventrale, muscle fléchisseur) et le schématiser.',
+   more:['Schéma de l\'arc réflexe : récepteur → neurone sensitif → centre → neurone moteur → effecteur, avec le trajet de l\'influx.'],
+   hands:(p,e)=>{const r=[300+22*Math.sin(p*12),284+3*Math.sin(p*20)];return [262,286,r[0],r[1]];},
+   props:(p,e)=>`<rect x="258" y="280" width="104" height="20" rx="3" fill="#fff" stroke="var(--muted)" stroke-width="2"/><path d="M268,291 L296,291 L318,286 L346,291" fill="none" stroke="#14222B" stroke-width="1.8" stroke-dasharray="${f1(80*fadeP(p,0,.9))} 100"/>`,
+   held:(p,L,R)=>`<line x1="${f1(R[0])}" y1="${f1(R[1]-14)}" x2="${f1(R[0]+4)}" y2="${f1(R[1])}" stroke="var(--wall)" stroke-width="4" stroke-linecap="round"/>`,
+   expr:(p,e)=>e?'oops':'ok',
+   inset:(p,e)=>`<rect width="184" height="186" fill="var(--cyt2)" opacity=".5"/><g transform="translate(-66,6) scale(.38)">${arcScene(null,{})}</g><text class="gz" x="92" y="176">arc à schématiser</text>`,
+   err:{q:'Le personnage s\'excuse : « elle souffre ! ». Que répondre ?',opts:['Sans encéphale, il n\'y a pas de conscience de la douleur : la réponse est un réflexe involontaire','Elle souffre autant qu\'une grenouille entière','Elle choisit de bouger la patte'],a:0,fb:'La grenouille spinale n\'a plus d\'encéphale : pas de conscience de la douleur, et son mouvement est involontaire (réflexe).'}}
+ ]}
+};
+const GERR=[['gre',0],['gre',2],['gre',6]];
+let gScene='gre',gStep=0,gPlay=true,gT0=0,gMode='watch',gErr=0,gAns=false,gShuf=null,gShown='';
+const gCur=()=>gMode==='err'?GSCENES[GERR[gErr][0]].steps[GERR[gErr][1]]:GSCENES[gScene].steps[gStep];
+const gSc=()=>gMode==='err'?GSCENES[GERR[gErr][0]]:GSCENES[gScene];
+function gFill(){
+  const sc=gSc(),st=gCur(),i=gMode==='err'?GERR[gErr][1]:gStep;
+  $('#gSteps').innerHTML=gMode==='err'?GERR.map((e,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gErr}">Cas ${k+1}</button>`).join(''):sc.steps.map((s,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gStep}">${k+1} · ${s.t}</button>`).join('');
+  $$('#gMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===gMode?'true':'false'));
+  const q=$('#gQ');
+  if(gMode==='err'){
+    $('#gName').textContent="Trouve l'erreur du personnage";$('#gSub').textContent=`${sc.chip} · ${sc.pts}`;
+    $('#gBul').innerHTML='<li>Regarde le geste et le gros plan.</li><li>Réponds à la question, puis regarde le bon geste.</li>';
+    $('#gKeep').innerHTML=sc.keep;$('#gMore').hidden=true;
+    const er=st.err;if(!gAns){gShuf=shuffle(er.opts.map((t,k)=>({t,ok:k===er.a})));}
+    q.hidden=false;
+    q.innerHTML=`<h3>Question</h3><p style="margin:0 0 8px">${er.q}</p><div class="gcase">${gShuf.map((o,k)=>`<button class="o${gAns?(o.ok?' right':''):''}" data-k="${k}"${gAns?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${gAns?' good':''}" id="gFb" style="min-height:0">${gAns?er.fb:''}</p>`;
+  }else{
+    $('#gName').textContent=st.t;$('#gSub').textContent=`${sc.chip} · ${sc.pts} · geste ${i+1} / ${sc.steps.length}`;
+    $('#gBul').innerHTML=`<li><b>Fiche :</b> ${st.fiche}</li>`;$('#gKeep').innerHTML=sc.keep;
+    $('#gMore').hidden=false;$('#gMoreT').innerHTML=moreHtml(st.more);q.hidden=true;
+  }
+  gShown=gMode+gScene+gStep+gErr+gAns;
+}
+renderers.ges=function(Tm,dt){
+  if(gPlay&&!reduce)gT0+=dt*parseFloat($('#gSpeed').value);
+  if(gShown!==gMode+gScene+gStep+gErr+gAns)gFill();
+  const st=gCur(),sc=gSc();
+  const e=gMode==='err'&&!gAns;
+  const p=reduce?0.85:(gT0/4.5)%1;
+  const hs=st.hands(p,e);
+  const fg=gFigure([hs[0],hs[1]],[hs[2],hs[3]],st.expr?st.expr(p,e):'ok',Tm);
+  let s=`<rect x="4" y="4" width="632" height="432" rx="18" fill="var(--stage)"/><defs><clipPath id="gclip"><rect width="184" height="186"/></clipPath></defs>`;
+  s+=`<text class="zone" x="24" y="36">${sc.chip}</text>`;
+  s+=`<line x1="24" y1="421" x2="440" y2="421" stroke="var(--line)" stroke-width="3"/>`;
+  s+=G_TABLE+st.props(p,e)+fg.svg+(st.held?st.held(p,fg.L,fg.R,e):'');
+  s+=gInset('Gros plan',st.inset(p,e));
+  $('#gSvg').innerHTML=s;
+};
+(function(){
+  $('#gSteps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(gMode==='err'){gErr=+b.dataset.i;gAns=false;}else gStep=+b.dataset.i;gT0=0;gFill();});
+  $('#gMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gMode=b.dataset.m;gAns=false;gT0=0;gFill();});
+  $('#gPlay').addEventListener('click',()=>{gPlay=!gPlay;$('#gPlay span').textContent=gPlay?'Pause':'Lecture';});
+  $('#gPrev').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+GERR.length-1)%GERR.length;gAns=false;}else gStep=Math.max(0,gStep-1);gT0=0;gFill();});
+  $('#gNext').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+1)%GERR.length;gAns=false;}else gStep=Math.min(GSCENES[gScene].steps.length-1,gStep+1);gT0=0;gFill();});
+  $('#gQ').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||gAns)return;const o=gShuf[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$('#gFb');m.className='msg bad';m.textContent="Pas celui-là. Regarde encore le geste et le gros plan.";return;}
+    gAns=true;gT0=0;gFill();
+  });
+  gFill();
+})();
+/* ================= JE LÉGENDE ================= */
+const LGS={
+ arc:{chip:'Arc réflexe',draw:()=>arcScene(null,{}),L:[
+  {k:'récepteur',mx:530,y:28,side:'R',px:570,py:90},{k:'ganglion rachidien',mx:440,y:40,side:'L',px:470,py:104},{k:'neurone sensitif',mx:600,y:150,side:'L',px:520,py:106},{k:'racine dorsale',mx:380,y:78,side:'L',px:415,py:131},
+  {k:"neurone d'association",mx:200,y:205,side:'L',px:336,py:205},{k:'neurone moteur',mx:80,y:360,side:'R',px:350,py:258},{k:'racine ventrale',mx:440,y:372,side:'R',px:420,py:290},{k:'effecteur',mx:610,y:290,side:'L',px:590,py:330}],
+  ok:'Arc réflexe complet : récepteur, neurone sensitif (ganglion, racine dorsale), neurone d\'association, neurone moteur (racine ventrale), effecteur.'},
+ moe:{chip:'Coupe de moelle et racines',draw:()=>arcScene(['ns','nm']),L:[
+  {k:'substance grise',mx:90,y:130,side:'R',px:268,py:190},{k:'substance blanche',mx:90,y:290,side:'R',px:226,py:240},{k:'racine dorsale',mx:380,y:78,side:'L',px:415,py:131},{k:'racine ventrale',mx:440,y:372,side:'R',px:420,py:290},{k:'ganglion rachidien',mx:440,y:40,side:'L',px:470,py:104}],
+  ok:'Moelle : substance grise en H au centre, substance blanche autour ; racine dorsale (avec ganglion rachidien) et racine ventrale.'}
+};
+const LG={set:'arc',sel:null,done:{},opts:[]};
+function lDraw(){
+  const S=LGS[LG.set];
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`+S.draw();
+  S.L.forEach((m,i)=>{const id=i+1,ok=LG.done[id],sel=LG.sel===id,mx=m.mx;
+    s+=`<path class="leader" d="M${mx},${m.y}L${m.px},${m.py}"/><circle cx="${m.px}" cy="${m.py}" r="3" fill="var(--accent)"/>`;
+    s+=`<g class="mkb" data-id="${id}"><circle cx="${mx}" cy="${m.y}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${mx}" y="${m.y+5}" text-anchor="middle" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--ink)'}">${id}</text></g>`;
+    if(ok)s+=`<text class="lab" x="${m.side==='L'?mx-20:mx+20}" y="${m.y+4}" text-anchor="${m.side==='L'?'end':'start'}">${m.k}</text>`;});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${S.L.length}`;
+  $$('#lSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===LG.set?'true':'false'));
+}
+function lNew(){LG.done={};LG.sel=null;LG.opts=shuffle(LGS[LG.set].L.map(m=>m.k));$('#lMsg').className='msg';$('#lMsg').textContent='';lDraw();}
+(function(){
+  $('#lSet').innerHTML=Object.keys(LGS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${LGS[k].chip}</button>`).join('');
+  $('#lSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LG.set=b.dataset.k;lNew();});
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const S=LGS[LG.set],m=S.L[LG.sel-1];
+    if(b.dataset.t===m.k){LG.done[LG.sel]=m.k;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.k}.`;lDraw();
+      if(Object.keys(LG.done).length===S.L.length)$('#lMsg').textContent=S.ok;}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : regarde la position et le rôle de la structure.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',lNew);lNew();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"La racine dorsale est motrice.",a:0,fb:"Piège : dorsale = sensitive (DS) ; ventrale = motrice (VM)."},
+ {t:"Un réflexe est une réponse automatique, involontaire et prévisible à un stimulus.",a:1,fb:"Vrai : c'est la définition de la fiche."},
+ {t:"La grenouille spinale souffre quand on la stimule à l'acide.",a:0,fb:"Piège : sans encéphale, il n'y a pas de conscience de la douleur."},
+ {t:"Sans encéphale, la grenouille spinale ne peut plus réagir.",a:0,fb:"Piège : l'encéphale détruit, la moelle suffit pour les réflexes médullaires (Pflüger)."},
+ {t:"L'influx va du récepteur vers l'effecteur en passant par le centre nerveux.",a:1,fb:"Vrai : R – NS – NA – NM – E."},
+ {t:"Quand l'intensité du stimulus augmente, la réponse reste localisée au segment stimulé.",a:0,fb:"Piège : elle s'étend : localisation, unilatéralité, symétrie, irradiation, généralisation."},
+ {t:"La loi d'irradiation correspond à l'extension des quatre membres.",a:1,fb:"Vrai : stimulation du flanc."},
+ {t:"Si on sectionne la racine ventrale, la sensibilité disparaît.",a:0,fb:"Piège : la sensibilité est conservée ; c'est la motricité qui est perdue (paralysie)."},
+ {t:"Stimuler le bout périphérique de la racine ventrale fait contracter le muscle.",a:1,fb:"Vrai : l'influx part de la moelle vers l'effecteur."},
+ {t:"Le segment de fibre séparé du corps cellulaire survit.",a:0,fb:"Piège : il dégénère (dégénérescence wallérienne) ; c'est le segment relié au péricaryon qui survit."},
+ {t:"Racine antérieure = ventrale = motrice.",a:1,fb:"Vrai : vigilance lexicale du Bac. Postérieure = dorsale = sensitive."},
+ {t:"Dans le SNC, la régénération d'une fibre sectionnée est facile.",a:0,fb:"Piège : elle est pratiquement impossible ; elle est possible dans les nerfs périphériques."},
+ {t:"Le petit signal du début d'un enregistrement (artefact de stimulation) est un potentiel d'action.",a:0,fb:"Piège : ce n'est pas un potentiel d'action."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ arc:{chip:'Arc réflexe',steps:["Le récepteur transforme le stimulus en message nerveux","Le neurone sensitif conduit le message vers le centre (racine dorsale)","Le centre nerveux (neurone d'association) élabore la réponse","Le neurone moteur conduit l'ordre depuis le centre (racine ventrale)","L'effecteur exécute la réponse"]},
+ pfl:{chip:'Lois de Pflüger',steps:["Localisation : flexion de l'orteil","Unilatéralité : flexion de la patte stimulée","Symétrie : flexion des deux pattes postérieures","Irradiation : extension des quatre membres","Généralisation : contorsions de tout le corps"]},
+ tp:{chip:'TP 12 : grenouille spinale',steps:["Suspendre la grenouille spinale par la mâchoire inférieure, attendre 5 min","Orteil (2-3 s) : légère flexion","Patte entière (5 s) : flexion complète de la patte","Stimulation plus forte (8-10 s) : flexion des deux pattes postérieures","Flanc : extension des quatre membres","Flanc et dos : contorsions de tout le corps","Identifier l'arc réflexe et le schématiser"]},
+ bm:{chip:'Lire un tableau Bell et Magendie',steps:["Ce qui est sectionné","Où l'on stimule (bout central ou périphérique)","Ce qui apparaît ou disparaît","Sens de l'influx et fonction de la racine"]}
+};
+let oSet='arc',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Quel est l'ordre des éléments d'un arc réflexe ?",o:["Récepteur, neurone sensitif, centre nerveux, neurone moteur, effecteur","Effecteur, neurone moteur, centre, neurone sensitif, récepteur","Récepteur, centre, neurone sensitif, effecteur, neurone moteur","Centre, récepteur, effecteur, neurone moteur, neurone sensitif"],a:0,e:"R – NS – NA – NM – E."},
+ {q:"Quelle racine de la moelle est sensitive ?",o:["La racine dorsale (postérieure)","La racine ventrale (antérieure)","Les deux","Aucune"],a:0,e:"Dorsale = Sensitive (DS) ; Ventrale = Motrice (VM)."},
+ {q:"On sectionne la racine ventrale. Que constate-t-on ?",o:["Paralysie, sensibilité conservée","Perte de sensibilité, mobilité conservée","Perte des deux","Rien"],a:0,e:"La racine ventrale est motrice, efférente."},
+ {q:"Quel est l'ordre des lois de Pflüger, à intensité croissante ?",o:["Localisation, unilatéralité, symétrie, irradiation, généralisation","Généralisation, irradiation, symétrie, unilatéralité, localisation","Unilatéralité, localisation, symétrie, généralisation, irradiation","Symétrie, irradiation, localisation, unilatéralité, généralisation"],a:0,e:"L-U-S-I-G."},
+ {q:"On stimule le flanc de la grenouille spinale et les quatre membres s'étendent. Quelle loi ?",o:["L'irradiation","La symétrie","La généralisation","La localisation"],a:0,e:"Flanc : extension des quatre membres = irradiation ; flanc + dos : contorsions = généralisation."},
+ {q:"Qu'est-ce qu'une grenouille spinale ?",o:["Une grenouille dont l'encéphale est détruit, la moelle intacte","Une grenouille sans moelle","Une grenouille endormie","Une grenouille sans pattes"],a:0,e:"Pflüger : l'encéphale détruit, la moelle suffit pour les réflexes."},
+ {q:"Après section d'une fibre, quel segment dégénère ?",o:["Celui qui est séparé du corps cellulaire","Celui qui est relié au corps cellulaire","Les deux","Aucun"],a:0,e:"Le péricaryon est le centre trophique (Waller)."},
+ {q:"On stimule le bout central de la racine dorsale sectionnée : réaction, douleur. Que conclut-on ?",o:["L'influx arrive dans la moelle","L'influx part de la moelle","La racine est motrice","La racine est inutile"],a:0,e:"Racine dorsale : sensitive, afférente, influx centripète."},
+ {q:"Où se trouve le neurone d'association ?",o:["Dans la substance grise de la moelle","Dans le muscle","Dans la racine ventrale","Dans la peau"],a:0,e:"Le centre nerveux élabore la réponse dans la substance grise."},
+ {q:"Document 4 : stimuler l'antérieure ne donne rien dans la postérieure. Que conclure ?",o:["Le message ne circule pas de l'antérieure vers la postérieure","Les deux racines sont sensitives","La moelle ne conduit rien","L'expérience a échoué"],a:0,e:"Le message va de la postérieure vers l'antérieure à travers la moelle."},
+ {q:"Une substance de type curare bloque entre la fibre motrice et le muscle. Que se passe-t-il ?",o:["L'influx arrive mais le muscle ne se contracte pas","Le muscle se contracte plus fort","L'influx est arrêté dans la moelle","Rien n'est bloqué"],a:0,e:"La synapse neuromusculaire est bloquée."},
+ {q:"Dans le TP 12, que faire entre deux stimulations ?",o:["Rincer la zone et attendre 2-3 min","Enchaîner aussitôt","Changer de grenouille","Supprimer l'acide"],a:0,e:"On rince et on attend pour séparer les réponses."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises les réflexes médullaires et les lois de Pflüger.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Arc réflexe », « Lois de Pflüger » et « Bell et Magendie », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":26,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

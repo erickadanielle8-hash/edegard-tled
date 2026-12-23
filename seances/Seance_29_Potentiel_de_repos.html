@@ -1,0 +1,1138 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Potentiel de repos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+.tcH{text-align:center;font-size:1rem;padding:4px;color:var(--muted);line-height:1.2}
+.tcH small{font-size:.72rem}
+.tcC{text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface);line-height:1.25}
+.tcC small{font-size:.75rem;color:var(--muted)}
+.sdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--muted)}
+.cmp td.hl,.cmp th.hl{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.pcell{display:inline-block}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence VII · Séance 1</p>
+      <h1>Le potentiel de repos</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-mon" aria-selected="true" data-tab="mon">Montage et tracés</button>
+      <button class="tab" role="tab" id="t-ion" aria-selected="false" data-tab="ion">Répartition des ions</button>
+      <button class="tab" role="tab" id="t-rol" aria-selected="false" data-tab="rol">Fuite et pompe</button>
+      <button class="tab" role="tab" id="t-hod" aria-selected="false" data-tab="hod">Hodgkin</button>
+      <button class="tab" role="tab" id="t-ges" aria-selected="false" data-tab="ges">Gestes du TP 13</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+      </div>
+  </header>
+
+  <section id="mon" role="tabpanel" aria-labelledby="t-mon">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="mnSvg" viewBox="0 0 640 400" role="img" aria-label="Montage de mesure du potentiel de repos"></svg></div>
+        <div class="ctrls"><div class="chips" id="mnChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="mnNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="mnName"></h2><p class="sub" id="mnSub"></p><ul id="mnBul"></ul>
+          <div class="retenir" id="mnKeep"></div>
+          <details class="more" id="mnMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="mnMoreT"></div></details>
+        </div>
+        <div class="card pad" id="mnQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ion" role="tabpanel" aria-labelledby="t-ion" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="ioSvg" viewBox="0 0 640 400" role="img" aria-label="Répartition des ions et flux au repos"></svg></div>
+        <div class="ctrls"><div class="chips" id="ioChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="ioNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="ioName"></h2><p class="sub" id="ioSub"></p><ul id="ioBul"></ul>
+          <div class="retenir" id="ioKeep"></div>
+          <details class="more" id="ioMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="ioMoreT"></div></details>
+        </div>
+        <div class="card pad" id="ioQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rol" role="tabpanel" aria-labelledby="t-rol" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="roSvg" viewBox="0 0 640 400" role="img" aria-label="Simulation : canaux de fuite et pompe"></svg></div>
+        <div class="ctrls"><div class="row"><button class="btn primary" id="roLeak" aria-pressed="true">Canaux de fuite : ouverts</button><button class="btn primary" id="roPump" aria-pressed="true">Pompe Na⁺/K⁺ : active</button><button class="btn" id="roReset">Recommencer</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="roName"></h2><p class="sub" id="roSub"></p><ul id="roBul"></ul>
+          <div class="retenir" id="roKeep"></div>
+          <details class="more" id="roMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="roMoreT"></div></details>
+        </div>
+        <div class="card pad" id="roQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hod" role="tabpanel" aria-labelledby="t-hod" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="hdSvg" viewBox="0 0 640 400" role="img" aria-label="Expérience de Hodgkin avec le sodium radioactif"></svg></div>
+        <div class="ctrls"><div class="chips" id="hdChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="hdNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="hdName"></h2><p class="sub" id="hdSub"></p><ul id="hdBul"></ul>
+          <div class="retenir" id="hdKeep"></div>
+          <details class="more" id="hdMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="hdMoreT"></div></details>
+        </div>
+        <div class="card pad" id="hdQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+<section id="ges" role="tabpanel" aria-labelledby="t-ges" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="gMode" role="group" aria-label="Mode">
+          <button class="chip" data-m="watch" aria-pressed="true">Regarde</button>
+          <button class="chip" data-m="err" aria-pressed="false">Trouve l'erreur</button>
+        </div>
+        <div class="stagebox"><svg id="gSvg" viewBox="0 0 640 440" role="img" aria-label="Personnage qui réalise les gestes du TP, avec un gros plan"></svg></div>
+        <div class="ctrls">
+          <div class="chips" id="gSteps" role="group" aria-label="Geste"></div>
+          <div class="row">
+            <button class="btn" id="gPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="gPlay"><svg viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><span>Pause</span></button>
+            <button class="btn" id="gNext">Suivant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+            <label class="opt">Vitesse
+              <select id="gSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="gName"></h2><p class="sub" id="gSub"></p><ul id="gBul"></ul>
+          <div class="retenir" id="gKeep"></div>
+          <details class="more" id="gMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="gMoreT"></div></details>
+        </div>
+        <div class="card pad" id="gQ" hidden style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+<section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="lSet" role="group" aria-label="Schéma"></div>
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 400" role="img" aria-label="Schéma à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount"></span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les dessins de l'axone, de la membrane, du montage et du personnage sont illustratifs ; les durées et les courbes de simulation sont accélérées ou illustratives, seuls les sens de variation et les valeurs de la fiche (− 70 mV, ≈ − 50 mV, + 30 mV, ≈ 1 ms, ≈ 100 m/s) sont ceux de la fiche. Contenu tiré de la fiche 29/77 (Séquence VII, séance 1). Les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='mon';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+const T2=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+const GM='#7C8995',WM='#F3ECDC',GMs='#5F6C77';
+const LD=(x1,y1,x2,y2)=>`<path class="leader" d="M${f1(x1)},${f1(y1)}L${f1(x2)},${f1(y2)}"/><circle cx="${f1(x2)}" cy="${f1(y2)}" r="3" fill="var(--accent)"/>`;
+const CK='var(--o2)',CNA='#E0A030',CAN='#7C8995';
+/* ================= MONTAGE ET TRACÉS ================= */
+const MN={k:0,t0:0,buf:[]};
+const MNN=[
+ {n:'① Deux électrodes en surface',sub:'Tracé : 0 mV',b:['Axone géant de calmar dans du liquide de Ringer, deux microélectrodes, un oscilloscope.','Les deux électrodes sont en surface de l\'axone, dans le même milieu extérieur.','Le tracé reste à 0 mV : pas de différence de potentiel.'],keep:'<b>0 mV :</b> les deux électrodes sont dans le même milieu extérieur.',more:['Un potentiel est une différence de tension entre deux points, mesurée comme avec un voltmètre : si les deux points sont dans le même milieu, il n\'y a rien à mesurer.']},
+ {n:'② Une électrode dans l\'axone',sub:'Tracé : − 70 mV, stable',b:['L\'une des électrodes (la microélectrode) est enfoncée dans l\'axone, l\'autre reste dehors.','Le tracé passe à − 70 mV et reste stable : c\'est le potentiel de repos.'],keep:'<b>Potentiel de repos :</b> − 70 mV, stable, entre l\'intérieur et l\'extérieur.',more:['La microélectrode est assez fine pour percer la membrane sans la détruire : la membrane se referme autour d\'elle. C\'est l\'axone géant du calmar (environ 0,5 mm de diamètre) qui a rendu possible cette mesure.']},
+ {n:'③ Interprétation',sub:'La membrane est polarisée',b:['La face interne est négative et la face externe positive : la membrane est polarisée.','Le potentiel de repos est la différence de tension de − 70 mV entre l\'intérieur et l\'extérieur.'],keep:'<b>Membrane polarisée :</b> intérieur négatif, extérieur positif.',more:[]}
+];
+function mnV(Tm){
+  if(MN.k===0)return 0;
+  const q=ease(clamp((Tm-MN.t0)/1.2));return -70*clamp((q-.5)/.12);}
+function mnDraw(Tm,dt){
+  const k=MN.k,q=k===0?0:ease(clamp((Tm-MN.t0)/1.2)),v=mnV(Tm);
+  MN.buf.push({t:Tm,v});MN.buf=MN.buf.filter(p=>Tm-p.t<6);
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  // bain de Ringer
+  s+=`<rect x="20" y="110" width="360" height="200" rx="14" fill="#CFE6F2" opacity=".55" stroke="var(--muted)" stroke-width="2"/>`;
+  s+=T2(200,326,'liquide de Ringer','var(--muted)',12);
+  // axone
+  s+=`<rect x="50" y="190" width="300" height="56" rx="28" fill="#F7EBC2" stroke="var(--ink)" stroke-width="3.2"/>`;
+  s+=T2(200,222,'axone géant de calmar','var(--ink)',12.5);
+  if(k>=2){for(let i=0;i<9;i++){const x=80+i*30;s+=`<text x="${x}" y="186" text-anchor="middle" style="font:800 15px var(--body);fill:var(--bad)">+</text><text x="${x}" y="212" text-anchor="middle" style="font:800 17px var(--body);fill:var(--o2)">−</text>`;}
+    s+=T2(200,172,'face externe positive','var(--bad)',11.5)+T2(200,262,'face interne négative','var(--o2)',11.5);}
+  // électrode de référence (dehors)
+  s+=`<line x1="110" y1="60" x2="110" y2="${k>=2?150:176}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="60" r="5" fill="var(--ink)"/>`;
+  s+=T2(118,92,'électrode de référence','var(--ink)',11,'start');
+  // microélectrode
+  const ty=lerp(176,222,q),ey=ty-0;
+  s+=`<line x1="260" y1="60" x2="260" y2="${f1(ty)}" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="260" cy="60" r="5" fill="var(--ink)"/><circle cx="260" cy="${f1(ty)}" r="3.4" fill="var(--accent)"/>`;
+  s+=T2(268,92,k===0?'électrode de mesure':'microélectrode','var(--ink)',11,'start');
+  // fils
+  s+=`<path d="M110,60 C110,22 440,20 470,66" fill="none" stroke="var(--muted)" stroke-width="2.4"/><path d="M260,60 C260,40 400,40 420,66" fill="none" stroke="var(--muted)" stroke-width="2.4"/>`;
+  // oscilloscope
+  s+=`<rect x="410" y="66" width="214" height="230" rx="14" fill="#2B3440" stroke="var(--ink)" stroke-width="3"/><rect x="424" y="80" width="186" height="160" rx="8" fill="#0F1A14"/>`;
+  s+=T2(517,264,'oscilloscope','#E8EEF4',12.5);
+  // grille et axes
+  const y0=110,yM=y0+(70/80)*110;
+  s+=`<line x1="424" y1="${y0}" x2="610" y2="${y0}" stroke="#2F5A40" stroke-width="1.6" stroke-dasharray="4 4"/><line x1="424" y1="${f1(yM)}" x2="610" y2="${f1(yM)}" stroke="#2F5A40" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+  s+=`<text x="430" y="${y0-4}" style="font:700 10.5px var(--body);fill:#7FD79D">0 mV</text><text x="430" y="${f1(yM+13)}" style="font:700 10.5px var(--body);fill:#7FD79D">− 70 mV</text>`;
+  let d='';MN.buf.forEach((p,i)=>{const x=610-(Tm-p.t)/6*186,y=y0+(-p.v/70)*(yM-y0);d+=(i?'L':'M')+f1(x)+','+f1(y);});
+  s+=`<path d="${d}" fill="none" stroke="#6CF29B" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=T2(517,232,k===0?'0 mV':'− 70 mV','#6CF29B',13);
+  return s;}
+function mnFill(){const o=MNN[MN.k];fillInfo('mn',o,o.b);$('#mnMore').hidden=!o.more.length;$$('#mnChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===MN.k?'true':'false'));}
+renderers.mon=function(Tm,dt){$('#mnSvg').innerHTML=mnDraw(Tm,dt);};
+(function(){
+  $('#mnChips').innerHTML=['① En surface','② Dans l\'axone','③ Interprétation'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#mnChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const n=+b.dataset.k;if(MN.k===0||n===0)MN.t0=T;MN.k=n;mnFill();});
+  $('#mnNext').addEventListener('click',()=>{const n=(MN.k+1)%3;if(MN.k===0||n===0)MN.t0=T;MN.k=n;mnFill();});
+  mcq('#mnQ',{q:'Prédis : une électrode est enfoncée dans l\'axone, l\'autre reste dehors. Que lit-on sur l\'oscilloscope ?',o:['Environ − 70 mV, stable','0 mV','+ 70 mV','Un pic qui monte à + 30 mV'],a:0,fb:'Oui : − 70 mV, le potentiel de repos. Avec les deux électrodes en surface, on lirait 0 mV.'});
+  mnFill();
+})();
+/* ================= RÉPARTITION DES IONS ================= */
+const IO={k:0,t0:0,v:0,vFrom:0};
+const ION=[
+ {n:'① Répartition des ions',sub:'Dedans : K⁺ et A⁻ · Dehors : Na⁺',b:['K⁺ : concentré à l\'intérieur.','Na⁺ : concentré à l\'extérieur.','Grosses molécules chargées négativement (A⁻) : dedans, elles ne diffusent pas.'],keep:'<b>K⁺ dedans, Na⁺ dehors, A⁻ dedans.</b>',more:['Les A⁻ sont surtout des protéines et d\'autres grosses molécules chargées négativement : trop grosses pour traverser la membrane, elles restent dans la cellule.'],tgt:0},
+ {n:'② Fuite de K⁺ : la négativité apparaît',sub:'Les canaux de fuite sont toujours ouverts',b:['K⁺ sort passivement par les canaux de fuite, selon son gradient.','Les A⁻ restent dedans : l\'intérieur devient négatif.','La membrane est beaucoup plus perméable au K⁺ qu\'au Na⁺.'],keep:'<b>La sortie de K⁺ rend l\'intérieur négatif.</b>',more:['Le K⁺ sort tant que la force électrique qui le retient dans la cellule ne compense pas la force de diffusion : on atteint alors le potentiel d\'équilibre du K⁺, environ − 90 mV.'],tgt:-90},
+ {n:'③ Un peu de Na⁺ entre',sub:'Le potentiel de repos est un peu moins négatif',b:['Au repos, un peu de Na⁺ entre par les canaux de fuite.','Le potentiel de repos (− 70 mV) est proche du potentiel d\'équilibre du K⁺ (environ − 90 mV), mais un peu moins négatif.'],keep:'<b>− 70 mV :</b> proche de − 90 mV, un peu moins négatif à cause de la petite entrée de Na⁺.',more:[],tgt:-70},
+ {n:'④ La pompe Na⁺/K⁺ ATPase',sub:'Transport actif : 3 Na⁺ dehors, 2 K⁺ dedans, 1 ATP',b:['La pompe est un transport actif qui consomme de l\'ATP.','3 Na⁺ sortent, 2 K⁺ entrent.','Elle établit et maintient les gradients.'],keep:'<b>Pompe :</b> 3 Na⁺ dehors, 2 K⁺ dedans, 1 ATP. Elle entretient les gradients.',more:['Comme 3 charges positives sortent pour 2 qui entrent, la pompe contribue très légèrement à rendre l\'intérieur négatif ; mais son rôle essentiel reste de maintenir les gradients.'],tgt:-70},
+ {n:'⑤ Bilan : un équilibre stable',sub:'Les flux passifs sont compensés par la pompe',b:['K⁺ qui sort par fuite = K⁺ qui entre par la pompe.','Na⁺ qui entre par fuite = Na⁺ qui sort par la pompe.','Le potentiel reste stable à − 70 mV.'],keep:'<b>Les deux sont nécessaires :</b> la fuite de K⁺ crée la négativité, la pompe entretient les gradients.',more:[],tgt:-70}
+];
+const IO_K_IN=[],IO_A=[],IO_NA=[],IO_K_OUT=[];
+for(let i=0;i<14;i++)IO_K_IN.push([40+rnd(i+1)*290,232+rnd(i+30)*126]);
+for(let i=0;i<8;i++)IO_A.push([40+rnd(i+60)*290,232+rnd(i+90)*126]);
+for(let i=0;i<14;i++)IO_NA.push([40+rnd(i+120)*290,52+rnd(i+150)*120]);
+for(let i=0;i<2;i++)IO_K_OUT.push([60+rnd(i+180)*270,56+rnd(i+200)*110]);
+const ionDot=(x,y,c,t,r)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r||9}" fill="${c}" stroke="var(--ink)" stroke-width="1.6"/><text x="${f1(x)}" y="${f1(y+3.6)}" text-anchor="middle" style="font:800 ${(r||9)>8?10:9}px var(--body);fill:#fff">${t}</text>`;
+function ioDraw(Tm){
+  const k=IO.k,e=ease(clamp((Tm-IO.t0)/1.6));
+  IO.v=lerp(IO.vFrom,ION[k].tgt,e);
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  s+=`<rect x="14" y="40" width="470" height="148" fill="#E4F0F7" opacity=".5"/><rect x="14" y="212" width="470" height="168" fill="#F7EBC2" opacity=".5"/>`;
+  s+=T2(30,34,'EXTÉRIEUR (milieu extracellulaire)','var(--muted)',11.5,'start')+T2(30,394,'INTÉRIEUR (cytoplasme)','var(--muted)',11.5,'start');
+  // membrane
+  s+=`<rect x="14" y="188" width="470" height="24" fill="#E6C98E" stroke="var(--ink)" stroke-width="2.2"/>`;
+  for(let x=24;x<480;x+=18)s+=`<circle cx="${x}" cy="192" r="4.2" fill="#B88A3C"/><circle cx="${x}" cy="208" r="4.2" fill="#B88A3C"/>`;
+  // canaux de fuite
+  [150,270].forEach(x=>{s+=`<rect x="${x-10}" y="186" width="20" height="28" fill="var(--stage)" stroke="var(--ink)" stroke-width="2.2"/><rect x="${x-10}" y="186" width="20" height="28" fill="#CFE6F2" opacity=".6"/>`;});
+  s+=T2(210,172,'canaux de fuite','var(--ink)',11);
+  // pompe
+  s+=`<path d="M380,180 h56 q8,0 8,8 v24 q0,8 -8,8 h-56 q-8,0 -8,-8 v-24 q0,-8 8,-8 z" fill="#C9B4E8" stroke="var(--ink)" stroke-width="2.6"/>`;
+  s+=T2(408,205,'pompe','var(--ink)',11.5);
+  // ions statiques (avec légère agitation)
+  const jit=(i,a)=>[Math.sin(Tm*1.3+i)*a,Math.cos(Tm*1.1+i*2)*a];
+  const showAll=true;
+  IO_K_IN.forEach((p,i)=>{const j=jit(i,5);s+=ionDot(p[0]+j[0],p[1]+j[1],CK,'K⁺');});
+  IO_A.forEach((p,i)=>{const j=jit(i+20,4);s+=`<rect x="${f1(p[0]+j[0]-8)}" y="${f1(p[1]+j[1]-8)}" width="16" height="16" rx="3" fill="${CAN}" stroke="var(--ink)" stroke-width="1.6"/><text x="${f1(p[0]+j[0])}" y="${f1(p[1]+j[1]+4)}" text-anchor="middle" style="font:800 12px var(--body);fill:#fff">A⁻</text>`.replace('>A⁻<','>−<');});
+  IO_NA.forEach((p,i)=>{const j=jit(i+40,5);s+=ionDot(p[0]+j[0],p[1]+j[1],CNA,'Na⁺',10);});
+  IO_K_OUT.forEach((p,i)=>{const j=jit(i+70,5);s+=ionDot(p[0]+j[0],p[1]+j[1],CK,'K⁺');});
+  // flux
+  const ph=(Tm*.5)%1,fl=(x,a,b,c,t,off,r)=>{const p=(ph+off)%1;return ionDot(x,lerp(a,b,p),c,t,r);};
+  if(k===1||k===2||k===4){[150,270].forEach((x,i)=>{s+=fl(x,238,150,CK,'K⁺',i*.5);s+=fl(x+(i?0:0),238,150,CK,'K⁺',i*.5+.25);});
+    s+=`<g opacity=".7">${arrowV(210,246,150,2.2,1,true,CK)}</g>`;}
+  if(k===2||k===4){s+=fl(285,150,238,CNA,'Na⁺',.3,10);}
+  if(k===3||k===4){
+    for(let i=0;i<3;i++){const p=(ph+i/3)%1,y=lerp(236,150,p);s+=ionDot(408-14+(i%2)*8,y,CNA,'Na⁺',9);}
+    for(let i=0;i<2;i++){const p=(ph+i/2)%1,y=lerp(150,236,p);s+=ionDot(430+(i%2)*8,y,CK,'K⁺',9);}
+    s+=T2(408,264,'ATP → ADP + Pi','var(--ink)',11.5)+T2(408,128,'3 Na⁺ sortent','var(--ink)',11.5)+T2(408,284,'2 K⁺ entrent','var(--ink)',11.5);
+  }
+  // charges
+  if(k>=1){const n=clamp(-IO.v/70);for(let i=0;i<6;i++){const x=60+i*70;s+=`<text x="${x}" y="226" text-anchor="middle" style="font:800 15px var(--body);fill:var(--o2);opacity:${f1(.2+.8*n)}">−</text><text x="${x}" y="182" text-anchor="middle" style="font:800 15px var(--body);fill:var(--bad);opacity:${f1(.2+.8*n)}">+</text>`;}}
+  // voltmètre
+  s+=`<rect x="500" y="30" width="126" height="350" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=T2(563,54,'Potentiel','var(--muted)',12)+T2(563,70,'membranaire','var(--muted)',12);
+  s+=`<rect x="548" y="84" width="30" height="240" rx="6" fill="var(--line)"/>`;
+  const bh=240*clamp(-IO.v/100);
+  s+=`<rect x="548" y="84" width="30" height="${f1(bh)}" rx="6" fill="var(--o2)"/>`;
+  [[0,'0'],[-70,'− 70'],[-90,'− 90']].forEach(m=>{const y=84+240*(-m[0]/100);s+=`<line x1="540" y1="${y}" x2="586" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`+T2(520,y+4,m[1],'var(--ink)',11,'middle');});
+  s+=T2(563,350,(IO.v>-1&&k===0)?'—':Math.round(IO.v)+' mV','var(--accent)',16);
+  s+=T2(563,368,'E(K⁺) ≈ − 90','var(--muted)',10.5);
+  return s;}
+function ioFill(){const o=ION[IO.k];fillInfo('io',o,o.b);$('#ioMore').hidden=!o.more.length;$$('#ioChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===IO.k?'true':'false'));}
+renderers.ion=function(Tm){$('#ioSvg').innerHTML=ioDraw(Tm);};
+(function(){
+  const go=k=>{IO.vFrom=IO.v;IO.k=k;IO.t0=T;ioFill();};
+  $('#ioChips').innerHTML=['① Répartition','② Fuite de K⁺','③ Na⁺ entre','④ Pompe','⑤ Bilan'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#ioChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;go(+b.dataset.k);});
+  $('#ioNext').addEventListener('click',()=>go((IO.k+1)%5));
+  mcq('#ioQ',{q:'Prédis : quel mécanisme rend l\'intérieur du neurone négatif au repos ?',o:['La sortie passive de K⁺ par les canaux de fuite','L\'entrée de Na⁺ par la pompe','L\'énergie stockée dans l\'ATP','La disparition des A⁻'],a:0,fb:'Oui : la fuite de K⁺ crée la négativité ; la pompe entretient les gradients sans lesquels cette fuite ne créerait aucune différence de potentiel.'});
+  ioFill();
+})();
+/* ================= FUITE OU POMPE ? ================= */
+const RO={leak:true,pump:true,g:1,hist:[],cur:null};
+function roV(){return RO.leak?-70*RO.g:0;}
+function roDraw(Tm,dt){
+  if(RO.pump)RO.g=Math.min(1,RO.g+dt*.35);else if(RO.leak)RO.g=Math.max(0,RO.g-dt*.07);
+  const v=roV();RO.hist.push({t:Tm,v});RO.hist=RO.hist.filter(p=>Tm-p.t<20);
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  s+=`<rect x="20" y="30" width="400" height="250" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=T2(220,54,'Potentiel de repos au cours du temps (accéléré)','var(--muted)',12);
+  const y0=90,yM=y0+170*(70/80);
+  s+=`<line x1="50" y1="${y0}" x2="400" y2="${y0}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/><line x1="50" y1="${f1(yM)}" x2="400" y2="${f1(yM)}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>`;
+  s+=T2(40,y0+4,'0','var(--muted)',11,'end')+T2(44,yM+4,'−70','var(--muted)',11,'end');
+  let d='';RO.hist.forEach((p,i)=>{const x=400-(Tm-p.t)/20*350,y=y0+(-p.v/70)*(yM-y0);d+=(i?'L':'M')+f1(x)+','+f1(y);});
+  s+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>`;
+  s+=T2(220,272,'temps','var(--muted)',11);
+  // mécanismes
+  s+=`<rect x="440" y="30" width="186" height="250" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=T2(533,54,'Gradients ioniques','var(--muted)',12);
+  s+=`<rect x="460" y="66" width="146" height="14" rx="7" fill="var(--line)"/><rect x="460" y="66" width="${f1(146*RO.g)}" height="14" rx="7" fill="var(--good)"/>`;
+  s+=T2(533,116,'Canaux de fuite : '+(RO.leak?'ouverts':'bloqués'),RO.leak?'var(--ink)':'var(--bad)',12.5);
+  s+=T2(533,142,'Pompe Na⁺/K⁺ : '+(RO.pump?'active':'arrêtée'),RO.pump?'var(--ink)':'var(--bad)',12.5);
+  s+=T2(533,196,Math.round(v)+' mV','var(--accent)',26);
+  s+=T2(533,220,v<-60?'potentiel de repos':v<-5?'la négativité s\'effondre':'pas de négativité','var(--muted)',12);
+  s+=T2(320,320,'courbes illustratives : les durées sont accélérées','var(--muted)',11);
+  s+=T2(320,350,RO.leak&&RO.pump?'Les deux fonctionnent : − 70 mV stable.':RO.leak?'Sans pompe, les gradients s\'épuisent : la fuite ne crée plus rien.':RO.pump?'Sans fuite de K⁺, rien ne rend l\'intérieur négatif.':'Ni fuite ni pompe : 0 mV.','var(--ink)',13);
+  return s;}
+const RON=[{n:'Fuite ou pompe : qui fait quoi ?',sub:'Active ou bloque chaque mécanisme',b:['Canaux de fuite : pores toujours ouverts, transport passif ; la sortie de K⁺ rend l\'intérieur négatif.','Pompe Na⁺/K⁺ ATPase : transport actif, consomme de l\'ATP ; elle établit et maintient les gradients.','Sans gradients, la fuite de K⁺ ne crée aucune différence de potentiel.'],keep:'<b>Les deux sont nécessaires :</b> la fuite crée la négativité, la pompe entretient les gradients.',more:['Dans une cellule réelle, les gradients s\'épuisent très lentement quand la pompe s\'arrête (le volume de la cellule est grand par rapport aux flux) ; ici le temps est accéléré pour qu\'on voie l\'effet. Seul le sens de variation est celui de la fiche.']}];
+function roFill(){const o=RON[0];fillInfo('ro',o,o.b);$('#roMore').hidden=false;
+  $('#roLeak').setAttribute('aria-pressed',RO.leak?'true':'false');$('#roPump').setAttribute('aria-pressed',RO.pump?'true':'false');
+  $('#roLeak').textContent='Canaux de fuite : '+(RO.leak?'ouverts':'bloqués');$('#roPump').textContent='Pompe Na⁺/K⁺ : '+(RO.pump?'active':'arrêtée');}
+renderers.rol=function(Tm,dt){$('#roSvg').innerHTML=roDraw(Tm,dt);};
+(function(){
+  $('#roLeak').addEventListener('click',()=>{RO.leak=!RO.leak;roFill();});
+  $('#roPump').addEventListener('click',()=>{RO.pump=!RO.pump;roFill();});
+  $('#roReset').addEventListener('click',()=>{RO.leak=true;RO.pump=true;RO.g=1;RO.hist=[];roFill();});
+  mcq('#roQ',{q:'Prédis : on bloque la pompe Na⁺/K⁺ et on laisse les canaux de fuite ouverts. Que devient le potentiel ?',o:['Il s\'effondre peu à peu vers 0 mV : les gradients s\'épuisent','Il devient plus négatif','Il reste stable pour toujours','Il devient positif tout de suite'],a:0,fb:'Oui : sans pompe, les gradients ne sont plus entretenus et la fuite finit par ne plus rien créer.'});
+  roFill();
+})();
+/* ================= HODGKIN ================= */
+const HD={k:0,t0:0};
+const HDN=[
+ {n:'① Marquer le sodium',sub:'²⁴Na⁺ radioactif dans le liquide extérieur',b:['L\'axone géant de calmar baigne dans un liquide contenant du ²⁴Na⁺ radioactif.','Le ²⁴Na⁺ se comporte comme le Na⁺ : on peut le suivre grâce à sa radioactivité.'],keep:'<b>²⁴Na⁺ :</b> sodium radioactif, traceur du Na⁺.',more:['Un traceur radioactif permet de suivre les mêmes ions que ceux de la cellule sans modifier leur comportement : on compte la radioactivité qui apparaît à l\'intérieur.']},
+ {n:'② Le Na⁺ entre passivement',sub:'Même au repos',b:['De la radioactivité apparaît à l\'intérieur de l\'axone.','Il existe un mouvement passif de Na⁺ à travers la membrane, même au repos.'],keep:'<b>Même au repos,</b> du Na⁺ traverse passivement la membrane.',more:[]},
+ {n:'③ La pompe compense',sub:'Le potentiel reste stable',b:['Ce mouvement passif est compensé par la pompe, qui rejette le Na⁺ vers l\'extérieur.','Le potentiel de repos reste stable.'],keep:'<b>Pompe :</b> compense l\'entrée passive de Na⁺ et garde le potentiel stable.',more:['Hodgkin a aussi montré que si l\'on prive la pompe d\'énergie (arrêt de la production d\'ATP), le sodium sort beaucoup moins vite de l\'axone : la sortie de Na⁺ est un transport actif.']}
+];
+function hdDraw(Tm){
+  const k=HD.k,e=ease(clamp((Tm-HD.t0)/1.4)),ph=(Tm*.45)%1;
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  s+=`<rect x="20" y="60" width="440" height="300" rx="14" fill="#CFE6F2" opacity=".5" stroke="var(--muted)" stroke-width="2"/>`;
+  s+=`<rect x="60" y="170" width="360" height="100" rx="40" fill="#F7EBC2" stroke="var(--ink)" stroke-width="3.2"/>`;
+  s+=T2(240,226,'axone géant de calmar','var(--ink)',13)+T2(240,84,'liquide de Ringer contenant du ²⁴Na⁺','var(--ink)',12.5);
+  const RD='#E0453A';
+  const rd=(x,y)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="8" fill="${RD}" stroke="var(--ink)" stroke-width="1.6"/><text x="${f1(x)}" y="${f1(y+3.4)}" text-anchor="middle" style="font:800 8.5px var(--body);fill:#fff">Na⁺</text>`;
+  for(let i=0;i<10;i++){const x=40+rnd(i+7)*400,y=100+rnd(i+17)*50+(i%2)*190;if(y<166||y>272)s+=rd(x+Math.sin(Tm+i)*3,y);}
+  let inside=0;
+  if(k>=1){
+    for(let i=0;i<4;i++){const p=((ph+i/4)%1),x=100+i*80;s+=rd(x,lerp(150,200,p*(k===2?.9:1)));
+      if(k===2){const q=((ph+i/4+.5)%1);s+=rd(x+40,lerp(240,150,q));}}
+    s+=`<g opacity=".65">${arrowV(240,152,176,2.2,1,true,RD)}</g>`;
+  }
+  if(k===0)inside=0;else if(k===1)inside=e;else inside=1;
+  // compteur
+  s+=`<rect x="480" y="60" width="146" height="300" rx="14" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=T2(553,86,'Radioactivité','var(--muted)',12)+T2(553,102,'dans l\'axone','var(--muted)',12);
+  s+=`<rect x="530" y="116" width="46" height="190" rx="8" fill="var(--line)"/>`;
+  const lvl=k===0?0:k===1?.15+.7*e:.85+.02*Math.sin(Tm*3);
+  s+=`<rect x="530" y="${f1(306-190*lvl)}" width="46" height="${f1(190*lvl)}" rx="8" fill="${RD}"/>`;
+  s+=T2(553,330,k===0?'0':k===1?'augmente':'plateau stable','var(--ink)',12.5);
+  s+=T2(553,350,'valeurs illustratives','var(--muted)',10.5);
+  if(k===2){s+=`<g opacity="${f1(e)}">`+T2(240,330,'pompe : Na⁺ rejeté dehors','var(--ink)',12.5)+T2(240,300,'potentiel : − 70 mV, stable','var(--accent)',13)+`</g>`;}
+  return s;}
+function hdFill(){const o=HDN[HD.k];fillInfo('hd',o,o.b);$('#hdMore').hidden=!o.more.length;$$('#hdChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===HD.k?'true':'false'));}
+renderers.hod=function(Tm){$('#hdSvg').innerHTML=hdDraw(Tm);};
+(function(){
+  $('#hdChips').innerHTML=['① ²⁴Na⁺','② Entrée passive','③ Pompe'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#hdChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;HD.k=+b.dataset.k;HD.t0=T;hdFill();});
+  $('#hdNext').addEventListener('click',()=>{HD.k=(HD.k+1)%3;HD.t0=T;hdFill();});
+  mcq('#hdQ',{q:'Prédis : de la radioactivité (²⁴Na⁺) apparaît dans l\'axone au repos. Que conclure ?',o:['Il existe un mouvement passif de Na⁺ à travers la membrane, même au repos','La membrane est totalement imperméable au Na⁺','La pompe fait entrer le Na⁺','Le neurone est stimulé'],a:0,fb:'Oui : ce mouvement passif est compensé par la pompe, qui garde le potentiel stable.'});
+  hdFill();
+})();
+/* ================= GESTES DU TP 13 ================= */
+const GSX=210,GSY=215,UA=78,FA=78;
+function gk(p,keys){
+  if(p<=keys[0][0])return keys[0].slice(1);
+  for(let i=0;i<keys.length-1;i++){
+    if(p<=keys[i+1][0]){const a=keys[i],b=keys[i+1],q=ease((p-a[0])/(b[0]-a[0]));return a.slice(1).map((v,k)=>v+(b[k+1]-v)*q);}
+  }
+  return keys[keys.length-1].slice(1);
+}
+function gIK(hx,hy){
+  const dx=hx-GSX,dy=hy-GSY,d0=Math.hypot(dx,dy),d=clamp(d0,14,UA+FA-0.5),base=Math.atan2(dy,dx);
+  const A=Math.acos(clamp((UA*UA+d*d-FA*FA)/(2*UA*d),-1,1)),a=base+A;
+  return {ex:GSX+UA*Math.cos(a),ey:GSY+UA*Math.sin(a),hx:GSX+d*Math.cos(base),hy:GSY+d*Math.sin(base)};
+}
+function gFigure(Lh,Rh,expr,Tm){
+  const L=gIK(Lh[0],Lh[1]),R=gIK(Rh[0],Rh[1]);
+  let s=`<g stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+  s+=`<path d="M${GSX},186V315"/><path d="M${GSX},315L${GSX-8},418M${GSX},315L${GSX+8},418"/>`;
+  s+=`<ellipse cx="${GSX-14}" cy="421" rx="16" ry="5" fill="var(--surface)"/><ellipse cx="${GSX+16}" cy="421" rx="16" ry="5" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(L.ex)},${f1(L.ey)}L${f1(L.hx)},${f1(L.hy)}" opacity=".75"/>`;
+  s+=`<circle cx="${GSX}" cy="160" r="26" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(R.ex)},${f1(R.ey)}L${f1(R.hx)},${f1(R.hy)}"/>`;
+  s+=`</g>`;
+  const blink=(Tm%4)>3.85;
+  s+=`<circle cx="${GSX+6}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/><circle cx="${GSX+24}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/>`;
+  if(blink)s+=`<path d="M${GSX+3},160h7M${GSX+17},160h7" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
+  else s+=`<ellipse cx="${GSX+7}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/><ellipse cx="${GSX+21}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/>`;
+  s+=`<path d="M${GSX+2},153q6,-5 12,-1M${GSX+16},152q6,-4 12,1" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(expr==='oops'){
+    s+=`<path d="M${GSX+8},176q3,-4 6,0t6,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    s+=`<path d="M${GSX+34},138q4,7 0,10q-4,-3 0,-10z" fill="var(--o2)"/>`;
+  }else if(expr==='think')s+=`<path d="M${GSX+9},176h10" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`;
+  else s+=`<path d="M${GSX+8},175q6,5 12,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return {svg:s,L:[L.hx,L.hy],R:[R.hx,R.hy]};
+}
+const G_TABLE=`<rect x="245" y="300" width="190" height="9" rx="3" fill="var(--wall)"/><line x1="258" y1="309" x2="258" y2="420" stroke="var(--wall)" stroke-width="6"/><line x1="422" y1="309" x2="422" y2="420" stroke="var(--wall)" stroke-width="6"/>`;
+const gSlide=(x,y,w)=>`<rect x="${f1(x-(w||26))}" y="${f1(y-4)}" width="${(w||26)*2}" height="8" rx="1.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;
+const gKnife=R=>`<g><rect x="${f1(R[0]-3)}" y="${f1(R[1]-16)}" width="6" height="16" rx="2" fill="var(--wall)"/><path d="M${f1(R[0]-3)},${f1(R[1])}h6l-1,26l-5,-4z" fill="var(--muted)"/></g>`;
+const gForceps=(R,fragment,crumple)=>{
+  const tx=R[0]-14,ty=R[1]+22;
+  let o=`<g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"><line x1="${f1(R[0])}" y1="${f1(R[1])}" x2="${f1(tx)}" y2="${f1(ty)}"/><line x1="${f1(R[0]+3)}" y1="${f1(R[1]-1)}" x2="${f1(tx-5)}" y2="${f1(ty-2)}"/></g>`;
+  if(fragment){
+    if(crumple)o+=`<path d="M${f1(tx-5)},${f1(ty-3)}l3,-4l3,4l3,-4l3,4l-2,3l-3,-2l-3,3z" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+    else o+=`<rect x="${f1(tx-6)}" y="${f1(ty-2)}" width="10" height="3" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+  }
+  return o;
+};
+const gInset=(title,inner,extra)=>`<g class="gins" transform="translate(448,20)"><rect width="184" height="212" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text class="gz" x="92" y="18">${title}</text><g transform="translate(0,26)" clip-path="url(#gclip)">${inner}</g></g>`;
+const fadeP=(p,a,b)=>clamp((p-a)/(b-a));
+/* ===== TP 13 : scène ===== */
+const Yv=v=>60+(30-v)*1.1;
+const spk=(x0,sc)=>{sc=sc==null?1:sc;return [[0,-70],[1.5,-70],[3,-50],[5,-70+100*sc],[8,-60],[11,-78],[15,-70]].map(q=>[x0+q[0],q[1]]);};
+function tpBuild(level,spikes){let pts=[[8,level]];spikes.forEach(s=>{pts.push([s[0]-.5,level]);spk(s[0],s[1]).forEach(q=>pts.push(q));});pts.push([176,level]);return pts.map(q=>[q[0],Yv(q[1])]);}
+const dpath=pts=>pts.map((q,i)=>(i?'L':'M')+f1(q[0])+','+f1(q[1])).join('');
+const gl=(x,y,t,an,c)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:700 10px var(--body);fill:${c||'#9BE6B4'}">${t}</text>`;
+const tpGrid=()=>`<rect width="184" height="186" fill="#0F1A14"/><line x1="8" y1="${Yv(0)}" x2="176" y2="${Yv(0)}" stroke="#2F5A40" stroke-width="1.4" stroke-dasharray="3 3"/><line x1="8" y1="${Yv(-70)}" x2="176" y2="${Yv(-70)}" stroke="#2F5A40" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+function tpTrace(i,p,mini){
+  const r=clamp(p*1.15);let g='',lab='',tk='';
+  const reveal=pts=>`<path d="${dpath(pts)}" pathLength="100" fill="none" stroke="#6CF29B" stroke-width="${mini?5:2.6}" stroke-linejoin="round" stroke-dasharray="${f1(100*r)} 100"/>`;
+  const ticks=a=>a.forEach(t=>{if(t[0]<=8+168*r)tk+=`<line x1="${t[0]}" y1="18" x2="${t[0]}" y2="${18+t[1]}" stroke="#F0C060" stroke-width="${mini?4:2.4}"/>`;});
+  if(i===0){g=reveal([[8,Yv(0)],[176,Yv(0)]]);lab=gl(92,Yv(0)-7,'0 mV');}
+  else if(i===1){g=reveal([[8,Yv(0)],[70,Yv(0)],[78,Yv(-70)],[176,Yv(-70)]]);lab=r>.5?gl(126,Yv(-70)-7,'− 70 mV')+gl(126,Yv(-70)+16,'potentiel de repos'):'';}
+  else if(i===2){g=reveal(tpBuild(-70,[[88,1],[142,1]]));ticks([[36,8],[86,14],[140,22]]);
+    lab=`<line x1="8" y1="${Yv(-50)}" x2="176" y2="${Yv(-50)}" stroke="#F0C060" stroke-width="1.2" stroke-dasharray="2 3"/>`+gl(8,Yv(-50)-3,'seuil ≈ − 50 mV','start','#F0C060')+gl(36,Yv(-70)+16,'infra')+gl(88,Yv(-70)+16,'seuil')+gl(142,Yv(-70)+16,'+ fort');}
+  else if(i===3){g=reveal(tpBuild(-70,[[34,1],[104,1]]));ticks([[30,14],[100,24]]);
+    lab=gl(70,Yv(30)+4,'même amplitude','middle')+gl(70,Yv(30)+16,'(tout ou rien)','middle')+`<line x1="34" y1="${Yv(-84)}" x2="49" y2="${Yv(-84)}" stroke="#F0C060" stroke-width="2"/>`+gl(42,Yv(-84)+12,'≈ 1 ms','middle','#F0C060');}
+  else if(i===4){g=reveal(tpBuild(-70,[[14,1],[62,1],[84,.65],[122,1],[156,1]]));ticks([[10,12],[26,12],[58,12],[80,22],[118,12],[152,12]]);
+    lab=gl(22,Yv(-70)+16,'S₂ sans effet')+gl(76,Yv(-70)+16,'S₂ + forte')+gl(140,Yv(-70)+16,'S₂ efficace');
+    if(!mini)lab+=gl(22,Yv(-70)+28,'absolue','middle','#F0C060')+gl(76,Yv(-70)+28,'relative','middle','#F0C060')+gl(140,Yv(-70)+28,'pleine','middle','#F0C060');}
+  else if(i===5){
+    const tr=(base,x0)=>[[8,base],[x0,base],[x0+2,base],[x0+4,base-34],[x0+8,base+8],[x0+11,base],[176,base]];
+    g=`<path d="${dpath(tr(100,40))}" pathLength="100" fill="none" stroke="#6CF29B" stroke-width="${mini?5:2.6}" stroke-dasharray="${f1(100*r)} 100"/><path d="${dpath(tr(150,74))}" pathLength="100" fill="none" stroke="#6CF29B" stroke-width="${mini?5:2.6}" stroke-dasharray="${f1(100*r)} 100"/>`;
+    lab=gl(8,76,'électrode 1','start')+gl(8,126,'électrode 2','start')+`<line x1="42" y1="168" x2="76" y2="168" stroke="#F0C060" stroke-width="2"/>`+gl(59,180,'t (délai)','middle','#F0C060')+gl(138,62,'V = d ÷ t','middle','#F0C060')+gl(138,76,'≈ 100 m/s','middle','#F0C060');}
+  else{g=reveal(tpBuild(-70,[[78,1]]));
+    lab=gl(176,Yv(30)-2,'+ 30 mV','end')+gl(8,Yv(-70)-4,'− 70 mV','start')+`<line x1="8" y1="${Yv(-50)}" x2="176" y2="${Yv(-50)}" stroke="#F0C060" stroke-width="1.2" stroke-dasharray="2 3"/>`+gl(176,Yv(-50)-3,'seuil ≈ − 50','end','#F0C060')+gl(86,Yv(-84)+12,'durée ≈ 1 ms','middle','#F0C060');}
+  if(mini)return g+tk;
+  return tpGrid()+g+tk+(r>.55?lab:'');}
+function tpBase(o){
+  o=o||{};let s='';
+  s+=`<rect x="330" y="66" width="100" height="84" rx="8" fill="#2B3440" stroke="var(--ink)" stroke-width="2.4"/><rect x="338" y="74" width="84" height="52" rx="4" fill="#0F1A14"/><circle cx="350" cy="138" r="4" fill="#8892A0"/><circle cx="366" cy="138" r="4" fill="#8892A0"/>`;
+  s+=`<g transform="translate(339,70) scale(.46,.3)">${tpTrace(o.step,o.p,true)}</g>`;
+  s+=T2(380,60,'oscilloscope','var(--muted)',11);
+  s+=`<rect x="300" y="280" width="84" height="20" rx="4" fill="#CFE6F2" opacity=".75" stroke="var(--muted)" stroke-width="1.8"/><rect x="306" y="284" width="72" height="12" rx="6" fill="#E8DCC4" stroke="#8A7A5A" stroke-width="1.6"/>`;
+  s+=T2(356,324,'nerf dans du Ringer','var(--muted)',10.5);
+  s+=`<rect x="254" y="264" width="42" height="36" rx="5" fill="#8892A0" stroke="var(--ink)" stroke-width="2.2"/><circle cx="275" cy="284" r="10" fill="#E8EEF4" stroke="var(--ink)" stroke-width="2"/><line x1="275" y1="284" x2="${f1(275+8*Math.cos((-120+100*(o.dial||0))*Math.PI/180))}" y2="${f1(284+8*Math.sin((-120+100*(o.dial||0))*Math.PI/180))}" stroke="var(--bad)" stroke-width="2.6" stroke-linecap="round"/>`;
+  s+=T2(262,324,'stimulateur','var(--muted)',10.5);
+  s+=`<path d="M296,276 L308,276 L308,284" fill="none" stroke="var(--muted)" stroke-width="2"/><line x1="308" y1="276" x2="308" y2="286" stroke="var(--ink)" stroke-width="2.4"/>`;
+  // électrode fixe d'enregistrement 1
+  s+=`<line x1="324" y1="236" x2="324" y2="285" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="324" cy="285" r="2.6" fill="var(--accent)"/>`;
+  if(!o.noWire)s+=`<path d="M324,236 C324,190 360,170 372,150" fill="none" stroke="var(--muted)" stroke-width="2"/>`;
+  if(o.inside)s+=`<line x1="352" y1="236" x2="352" y2="292" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="352" cy="292" r="2.6" fill="var(--accent)"/>`+(o.noWire?'':`<path d="M352,236 C352,190 392,170 396,150" fill="none" stroke="var(--muted)" stroke-width="2"/>`);
+  return s;}
+const tpElec=(R,wire)=>`<g><line x1="${f1(R[0]+2)}" y1="${f1(R[1])}" x2="${f1(R[0]+2)}" y2="${f1(R[1]+26)}" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><circle cx="${f1(R[0]+2)}" cy="${f1(R[1]+26)}" r="2.6" fill="var(--accent)"/><path d="M${f1(R[0]+2)},${f1(R[1])} C${f1(R[0]+2)},${f1(R[1]-60)} 392,170 396,150" fill="none" stroke="var(--muted)" stroke-width="2"/></g>`;
+const tpPen=R=>`<g><line x1="${f1(R[0]-4)}" y1="${f1(R[1]-14)}" x2="${f1(R[0]+2)}" y2="${f1(R[1])}" stroke="var(--wall)" stroke-width="4" stroke-linecap="round"/></g>`;
+const L0=[250,252];
+const TP_STEPS=[
+ {t:'Électrodes en surface : 0 mV',fiche:'Placer les 2 électrodes d\'enregistrement en surface de la fibre : ddp = 0 mV (même milieu extracellulaire).',
+  more:['L\'axone géant du calmar est assez gros pour être manipulé ; avec un nerf de grenouille, l\'enregistrement porte sur un grand nombre de fibres.'],
+  hands:(p,e)=>{const r=gk(p,[[0,380,230],[.45,350,252],[.8,350,259],[1,350,259]]);return [L0[0],L0[1],r[0],r[1]];},
+  props:(p,e)=>tpBase({step:0,p}),held:(p,L,R)=>tpElec(R),expr:(p,e)=>e&&p>.6?'oops':'ok',
+  inset:(p)=>tpTrace(0,p),
+  err:{q:'Le personnage s\'étonne : « avec mes deux électrodes en surface, l\'écran affiche 0 mV : le montage est en panne ! ». Que répondre ?',opts:['C\'est normal : les deux électrodes sont dans le même milieu extérieur, donc pas de différence de potentiel','Il faut changer l\'oscilloscope','Le nerf est mort'],a:0,fb:'Deux électrodes en surface sont dans le même milieu extracellulaire : ddp = 0 mV. Le montage fonctionne.'}},
+ {t:'Microélectrode dans la fibre : − 70 mV',fiche:'Introduire l\'une des électrodes dans la fibre : ddp stable à − 70 mV = potentiel de repos.',
+  more:['La microélectrode, très fine, perce la membrane sans la détruire.'],
+  hands:(p,e)=>{const r=gk(p,[[0,350,259],[.4,350,259],[.8,350,266],[1,350,266]]);return [L0[0],L0[1],r[0],r[1]];},
+  props:(p,e)=>tpBase({step:1,p}),held:(p,L,R)=>tpElec(R),
+  inset:(p)=>tpTrace(1,p)},
+ {t:'Stimuler à intensité croissante',fiche:'Stimuler à distance de l\'enregistrement, intensité croissante par paliers : infraliminaire = aucune réponse (reste à − 70 mV) ; au seuil (≈ − 50 mV) = pic brusque jusqu\'à + 30 mV.',
+  more:['On stimule à distance de l\'enregistrement : le pic enregistré est donc bien celui qui se propage le long de la fibre, et non l\'artefact du stimulus.'],
+  hands:(p,e)=>{const r=gk(p,[[0,300,240],[.15,282,274],[.9,282,274],[1,300,250]]);return [L0[0],L0[1],r[0]+(e?4*Math.sin(p*50):0),r[1]];},
+  props:(p,e)=>tpBase({step:2,p,inside:true,dial:e?1:gk(p,[[0,.1],[.3,.25],[.55,.5],[.8,.8],[1,.8]])[0]}),held:()=>'',expr:(p,e)=>e&&p>.4?'oops':'ok',
+  inset:(p)=>tpTrace(2,p),
+  err:{q:'Le personnage tourne le bouton d\'un coup à l\'intensité maximale. Quelle est la consigne ?',opts:['Augmenter l\'intensité par paliers, à partir d\'une intensité infraliminaire','Commencer par l\'intensité maximale','Ne jamais stimuler'],a:0,fb:'On stimule à intensité croissante par paliers : infraliminaire (aucune réponse), puis au seuil (≈ − 50 mV) un pic brusque jusqu\'à + 30 mV.'}},
+ {t:'Intensité plus forte : tout ou rien',fiche:'Augmenter encore l\'intensité : le pic reste identique (loi du tout ou rien) ; mesurer sa durée (≈ 1 ms).',
+  more:['Dans un nerf entier, la réponse globale grandit quand l\'intensité augmente, parce que de plus en plus de fibres sont recrutées ; mais chaque fibre obéit à la loi du tout ou rien.'],
+  hands:(p,e)=>{const r=gk(p,[[0,300,240],[.15,282,274],[.9,282,274],[1,300,250]]);return [L0[0],L0[1],r[0],r[1]];},
+  props:(p,e)=>tpBase({step:3,p,inside:true,dial:gk(p,[[0,.5],[1,1]])[0]}),held:()=>'',expr:(p,e)=>e&&p>.4?'oops':'ok',
+  inset:(p)=>tpTrace(3,p),
+  err:{q:'Le personnage dit : « plus je stimule fort, plus le pic grandit ». Que répondre ?',opts:['Faux : le pic reste identique (loi du tout ou rien)','Vrai : le pic est proportionnel à l\'intensité','Le pic disparaît quand l\'intensité augmente'],a:0,fb:'Au-dessus du seuil, le pic reste identique : c\'est la loi du tout ou rien.'}},
+ {t:'Deux stimulations S₁ et S₂',fiche:'2 stimulations S₁ puis S₂ de plus en plus espacées : S₂ sans effet juste après S₁ (période réfractaire absolue), puis efficace seulement si plus intense (relative), puis pleinement efficace.',
+  more:['La période réfractaire empêche le retour en arrière de l\'influx : il se propage dans un seul sens. Elle limite aussi la fréquence maximale des potentiels d\'action.'],
+  hands:(p,e)=>{const r=gk(p,[[0,300,240],[.1,282,274],[.9,282,274],[1,300,250]]);return [L0[0],L0[1],r[0]+2*Math.sin(p*90),r[1]];},
+  props:(p,e)=>tpBase({step:4,p,inside:true,dial:.6}),held:()=>'',
+  inset:(p)=>tpTrace(4,p)},
+ {t:'Mesurer la vitesse de l\'influx',fiche:'Écarter 2 électrodes d\'enregistrement d\'une distance d (ex. 5 cm), mesurer le délai t : V = d ÷ t (≈ 100 m/s pour d = 5 cm et t = 0,5 ms).',
+  more:['Avec d = 5 cm = 0,05 m et t = 0,5 ms = 0,0005 s : V = 0,05 ÷ 0,0005 = 100 m/s.'],
+  hands:(p,e)=>{const r=gk(p,[[0,300,250],[.3,324,255],[.8,352,255],[1,352,255]]);return [L0[0],L0[1],r[0],r[1]];},
+  props:(p,e)=>tpBase({step:5,p,inside:true})+`<g stroke="var(--accent)" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M324,270 L352,270 M324,264 L324,276 M352,264 L352,276"/></g>`+T2(338,262,'d','var(--accent)',13),held:(p,L,R)=>tpPen(R),
+  inset:(p)=>tpTrace(5,p)},
+ {t:'Schématiser montage et tracé',fiche:'Schématiser le montage et le tracé annoté (− 70 mV, + 30 mV, durée) ; interpréter : − 70 mV = répartition de Na⁺ et K⁺ ; + 30 mV = entrée de Na⁺.',
+  more:['Le + 30 mV est dû à l\'entrée de Na⁺ ; ce mécanisme est étudié à la séance suivante (potentiel d\'action).'],
+  hands:(p,e)=>{const r=[300+30*Math.sin(p*9),226+10*Math.sin(p*14)];return [L0[0],L0[1],r[0],r[1]];},
+  props:(p,e)=>tpBase({step:6,p,inside:true,noWire:true})+`<rect x="262" y="170" width="130" height="80" rx="4" fill="#fff" stroke="var(--muted)" stroke-width="2"/><path d="M272,230 L300,230 L310,200 L320,230 L380,230 M272,190 L300,190" fill="none" stroke="#14222B" stroke-width="1.8" pathLength="100" stroke-dasharray="${f1(100*fadeP(p,0,.9))} 100"/>`,
+  held:(p,L,R)=>tpPen(R),
+  inset:(p)=>tpTrace(6,p)}
+];
+const GSCENES={
+ tp:{chip:'TP 13 · Potentiel de repos et potentiel d\'action',pts:'nerf de grenouille dans du Ringer',keep:'<b>Matériel :</b> nerf de grenouille dans une solution de Ringer (ou axone géant), 2 électrodes d\'enregistrement, électrodes et stimulateur basse fréquence, oscilloscope (ou ordinateur avec interface) ; à défaut, simulation numérique ou tracés imprimés.',steps:TP_STEPS}
+};
+const GERR=[['tp',0],['tp',2],['tp',3]];
+let gScene='tp',gStep=0,gPlay=true,gT0=0,gMode='watch',gErr=0,gAns=false,gShuf=null,gShown='';
+const gCur=()=>gMode==='err'?GSCENES[GERR[gErr][0]].steps[GERR[gErr][1]]:GSCENES[gScene].steps[gStep];
+const gSc=()=>gMode==='err'?GSCENES[GERR[gErr][0]]:GSCENES[gScene];
+function gFill(){
+  const sc=gSc(),st=gCur(),i=gMode==='err'?GERR[gErr][1]:gStep;
+  $('#gSteps').innerHTML=gMode==='err'?GERR.map((e,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gErr}">Cas ${k+1}</button>`).join(''):sc.steps.map((s,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gStep}">${k+1} · ${s.t}</button>`).join('');
+  $$('#gMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===gMode?'true':'false'));
+  const q=$('#gQ');
+  if(gMode==='err'){
+    $('#gName').textContent="Trouve l'erreur du personnage";$('#gSub').textContent=`${sc.chip} · ${sc.pts}`;
+    $('#gBul').innerHTML='<li>Regarde le geste et le gros plan.</li><li>Réponds à la question, puis regarde le bon geste.</li>';
+    $('#gKeep').innerHTML=sc.keep;$('#gMore').hidden=true;
+    const er=st.err;if(!gAns){gShuf=shuffle(er.opts.map((t,k)=>({t,ok:k===er.a})));}
+    q.hidden=false;
+    q.innerHTML=`<h3>Question</h3><p style="margin:0 0 8px">${er.q}</p><div class="gcase">${gShuf.map((o,k)=>`<button class="o${gAns?(o.ok?' right':''):''}" data-k="${k}"${gAns?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${gAns?' good':''}" id="gFb" style="min-height:0">${gAns?er.fb:''}</p>`;
+  }else{
+    $('#gName').textContent=st.t;$('#gSub').textContent=`${sc.chip} · ${sc.pts} · geste ${i+1} / ${sc.steps.length}`;
+    $('#gBul').innerHTML=`<li><b>Fiche :</b> ${st.fiche}</li>`;$('#gKeep').innerHTML=sc.keep;
+    $('#gMore').hidden=false;$('#gMoreT').innerHTML=moreHtml(st.more);q.hidden=true;
+  }
+  gShown=gMode+gScene+gStep+gErr+gAns;
+}
+renderers.ges=function(Tm,dt){
+  if(gPlay&&!reduce)gT0+=dt*parseFloat($('#gSpeed').value);
+  if(gShown!==gMode+gScene+gStep+gErr+gAns)gFill();
+  const st=gCur(),sc=gSc();
+  const e=gMode==='err'&&!gAns;
+  const p=reduce?0.85:(gT0/4.5)%1;
+  const hs=st.hands(p,e);
+  const fg=gFigure([hs[0],hs[1]],[hs[2],hs[3]],st.expr?st.expr(p,e):'ok',Tm);
+  let s=`<rect x="4" y="4" width="632" height="432" rx="18" fill="var(--stage)"/><defs><clipPath id="gclip"><rect width="184" height="186"/></clipPath></defs>`;
+  s+=`<text class="zone" x="24" y="36">${sc.chip}</text>`;
+  s+=`<line x1="24" y1="421" x2="440" y2="421" stroke="var(--line)" stroke-width="3"/>`;
+  s+=G_TABLE+st.props(p,e)+fg.svg+(st.held?st.held(p,fg.L,fg.R,e):'');
+  s+=gInset('Oscilloscope',st.inset(p,e));
+  $('#gSvg').innerHTML=s;
+};
+(function(){
+  $('#gSteps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(gMode==='err'){gErr=+b.dataset.i;gAns=false;}else gStep=+b.dataset.i;gT0=0;gFill();});
+  $('#gMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gMode=b.dataset.m;gAns=false;gT0=0;gFill();});
+  $('#gPlay').addEventListener('click',()=>{gPlay=!gPlay;$('#gPlay span').textContent=gPlay?'Pause':'Lecture';});
+  $('#gPrev').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+GERR.length-1)%GERR.length;gAns=false;}else gStep=Math.max(0,gStep-1);gT0=0;gFill();});
+  $('#gNext').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+1)%GERR.length;gAns=false;}else gStep=Math.min(GSCENES[gScene].steps.length-1,gStep+1);gT0=0;gFill();});
+  $('#gQ').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||gAns)return;const o=gShuf[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$('#gFb');m.className='msg bad';m.textContent="Pas celui-là. Regarde encore le geste et le gros plan.";return;}
+    gAns=true;gT0=0;gFill();
+  });
+  gFill();
+})();
+/* ================= JE LÉGENDE ================= */
+const strip=s=>s.replace(/<text[\s\S]*?<\/text>/g,'');
+function monBare(){const k0=MN.k,b0=MN.buf,t0=MN.t0;MN.k=2;MN.t0=-10;MN.buf=[{t:0,v:-70}];const s=mnDraw(5.9,0);MN.k=k0;MN.buf=b0;MN.t0=t0;return strip(s);}
+function ionBare(){const k0=IO.k,v0=IO.v,f0=IO.vFrom,t0=IO.t0;IO.k=0;IO.t0=-10;IO.vFrom=0;const s=ioDraw(0);IO.k=k0;IO.v=v0;IO.vFrom=f0;IO.t0=t0;return strip(s)+'<rect x="490" y="20" width="150" height="370" fill="var(--stage)"/>';}
+const LGS={
+ mon:{chip:'Montage du potentiel de repos',draw:monBare,L:[
+  {k:'axone géant de calmar',mx:120,y:362,side:'R',px:200,py:218},{k:'liquide de Ringer',mx:60,y:384,side:'R',px:60,py:290},{k:'électrode de référence',mx:60,y:36,side:'R',px:110,py:140},
+  {k:'microélectrode',mx:330,y:92,side:'L',px:260,py:200},{k:'oscilloscope',mx:590,y:344,side:'L',px:540,py:280}],
+  ok:'Montage : axone géant de calmar dans du liquide de Ringer, électrode de référence à l\'extérieur, microélectrode dans l\'axone, oscilloscope.'},
+ mem:{chip:'Membrane au repos',draw:ionBare,L:[
+  {k:'canal de fuite',mx:500,y:60,side:'R',px:150,py:200},{k:'pompe Na⁺/K⁺',mx:500,y:120,side:'R',px:408,py:200},{k:'membrane',mx:500,y:180,side:'R',px:60,py:200},
+  {k:'face externe',mx:500,y:240,side:'R',px:300,py:110},{k:'face interne',mx:500,y:300,side:'R',px:330,py:300}],
+  ok:'Membrane au repos : membrane (bicouche lipidique), canaux de fuite, pompe Na⁺/K⁺ ; face externe (milieu extracellulaire) et face interne (cytoplasme).'}
+};
+const LG={set:'mon',sel:null,done:{},opts:[]};
+function lDraw(){
+  const S=LGS[LG.set];
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`+S.draw();
+  S.L.forEach((m,i)=>{const id=i+1,ok=LG.done[id],sel=LG.sel===id,mx=m.mx;
+    s+=`<path class="leader" d="M${mx},${m.y}L${m.px},${m.py}"/><circle cx="${m.px}" cy="${m.py}" r="3" fill="var(--accent)"/>`;
+    s+=`<g class="mkb" data-id="${id}"><circle cx="${mx}" cy="${m.y}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${mx}" y="${m.y+5}" text-anchor="middle" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--ink)'}">${id}</text></g>`;
+    if(ok)s+=`<text class="lab" x="${m.side==='L'?mx-20:mx+20}" y="${m.y+4}" text-anchor="${m.side==='L'?'end':'start'}">${m.k}</text>`;});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${S.L.length}`;
+  $$('#lSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===LG.set?'true':'false'));
+}
+function lNew(){LG.done={};LG.sel=null;LG.opts=shuffle(LGS[LG.set].L.map(m=>m.k));$('#lMsg').className='msg';$('#lMsg').textContent='';lDraw();}
+(function(){
+  $('#lSet').innerHTML=Object.keys(LGS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${LGS[k].chip}</button>`).join('');
+  $('#lSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LG.set=b.dataset.k;lNew();});
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const S=LGS[LG.set],m=S.L[LG.sel-1];
+    if(b.dataset.t===m.k){LG.done[LG.sel]=m.k;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.k}.`;lDraw();
+      if(Object.keys(LG.done).length===S.L.length)$('#lMsg').textContent=S.ok;}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : regarde la position et le rôle de la structure.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',lNew);lNew();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"Au repos, l'intérieur du neurone est négatif (− 70 mV) par rapport à l'extérieur.",a:1,fb:"Vrai : c'est le potentiel de repos."},
+ {t:"Avec deux électrodes en surface de l'axone, on lit − 70 mV.",a:0,fb:"Piège : on lit 0 mV, car les deux électrodes sont dans le même milieu extérieur."},
+ {t:"Au repos, la membrane est polarisée : intérieur négatif, extérieur positif.",a:1,fb:"Vrai."},
+ {t:"Le K⁺ est concentré à l'extérieur et le Na⁺ à l'intérieur.",a:0,fb:"Piège : K⁺ concentré à l'intérieur, Na⁺ à l'extérieur."},
+ {t:"Au repos, le K⁺ sort passivement par les canaux de fuite.",a:1,fb:"Vrai : cette sortie rend l'intérieur négatif."},
+ {t:"La pompe Na⁺/K⁺ est un transport passif.",a:0,fb:"Piège : c'est un transport actif qui consomme de l'ATP."},
+ {t:"La pompe fait sortir 3 Na⁺ et entrer 2 K⁺ pour 1 ATP.",a:1,fb:"Vrai : 3 dehors, 2 dedans."},
+ {t:"La négativité du potentiel de repos vient uniquement de la pompe.",a:0,fb:"Piège : la négativité vient de la fuite de K⁺ ; la pompe entretient les gradients. Les deux sont nécessaires."},
+ {t:"Sans les gradients que la pompe entretient, la fuite de K⁺ ne créerait aucune différence de potentiel.",a:1,fb:"Vrai : les deux mécanismes sont complémentaires."},
+ {t:"Le potentiel de repos est de l'énergie stockée dans l'ATP.",a:0,fb:"Piège : c'est une tension due aux gradients ioniques."},
+ {t:"Le potentiel de repos est proche du potentiel d'équilibre du K⁺ (environ − 90 mV).",a:1,fb:"Vrai : un peu moins négatif à cause de la petite entrée de Na⁺."},
+ {t:"Les A⁻ sont de grosses molécules chargées négativement qui restent dans la cellule.",a:1,fb:"Vrai : elles ne diffusent pas."},
+ {t:"D'après Hodgkin, le Na⁺ ne traverse jamais la membrane au repos.",a:0,fb:"Piège : il existe un mouvement passif de Na⁺, compensé par la pompe."},
+ {t:"Au-dessus du seuil, un pic plus grand apparaît quand on augmente l'intensité.",a:0,fb:"Piège : le pic reste identique (loi du tout ou rien)."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ mon:{chip:"Mesurer le potentiel de repos",steps:["Placer deux électrodes en surface de l'axone : 0 mV", "Introduire l'une des électrodes dans l'axone", "Lire − 70 mV, stable : le potentiel de repos", "Interpréter : membrane polarisée, intérieur négatif"]},
+ ion:{chip:"Comment naît − 70 mV",steps:["K⁺ concentré dedans, Na⁺ dehors, A⁻ dedans", "K⁺ sort par les canaux de fuite", "L'intérieur devient négatif car les A⁻ restent", "La pompe Na⁺/K⁺ entretient les gradients", "Le potentiel reste stable à − 70 mV"]},
+ tp:{chip:"TP 13 : les 6 temps",steps:["Électrodes en surface : 0 mV", "Une électrode dans la fibre : − 70 mV", "Stimuler à intensité croissante : pic au seuil", "Augmenter encore : le pic reste identique", "S₁ puis S₂ de plus en plus espacées", "Écarter deux électrodes, mesurer t, calculer V = d ÷ t"]}
+};
+let oSet='mon',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Quelle est la valeur du potentiel de repos et le signe de la face interne ?",o:["Environ − 70 mV ; la face interne est négative", "Environ + 70 mV ; la face interne est positive", "0 mV ; pas de signe", "Environ − 70 mV ; la face interne est positive"],a:0,e:"Face interne négative."},
+ {q:"Quel mécanisme crée la négativité interne au repos ?",o:["La sortie passive de K⁺ par les canaux de fuite", "L'entrée de Na⁺ par la pompe", "La consommation d'ATP", "La sortie des A⁻"],a:0,e:"Grâce aux gradients que la pompe établit."},
+ {q:"Quel est le rôle de la pompe Na⁺/K⁺ ?",o:["Maintenir les gradients (3 Na⁺ sortent, 2 K⁺ entrent, avec de l'ATP)", "Faire sortir du K⁺", "Créer à elle seule la négativité", "Ouvrir les canaux de fuite"],a:0,e:"Elle établit et maintient les gradients."},
+ {q:"Pourquoi lit-on 0 mV avec deux électrodes en surface de l'axone ?",o:["Elles sont dans le même milieu extérieur : pas de différence de potentiel", "L'oscilloscope est en panne", "L'axone est mort", "L'axone n'a pas de membrane"],a:0,e:"Une électrode dans l'axone donne − 70 mV."},
+ {q:"Quel ion est concentré à l'intérieur du neurone au repos ?",o:["K⁺", "Na⁺", "Les deux de la même façon", "Aucun"],a:0,e:"Na⁺ est concentré à l'extérieur."},
+ {q:"Quelle est la stœchiométrie de la pompe Na⁺/K⁺ ?",o:["3 Na⁺ dehors, 2 K⁺ dedans, 1 ATP", "2 Na⁺ dehors, 3 K⁺ dedans, 1 ATP", "1 Na⁺ dehors, 1 K⁺ dedans, 3 ATP", "3 K⁺ dehors, 2 Na⁺ dedans, 1 ATP"],a:0,e:"Astuce : pompe, 3 dehors, 2 dedans."},
+ {q:"Qu'est-ce qu'un canal de fuite ?",o:["Un pore toujours ouvert, transport passif", "Une pompe qui consomme de l'ATP", "Un canal qui s'ouvre seulement pendant un pic", "Une électrode"],a:0,e:"Transport passif selon les gradients."},
+ {q:"Pourquoi le potentiel de repos (− 70 mV) est-il moins négatif que le potentiel d'équilibre du K⁺ (environ − 90 mV) ?",o:["À cause de la petite entrée de Na⁺", "À cause de la sortie des A⁻", "À cause de la pompe seule", "À cause de l'oscilloscope"],a:0,e:"La membrane est beaucoup plus perméable au K⁺ qu'au Na⁺, mais pas imperméable au Na⁺."},
+ {q:"Que montre l'expérience de Hodgkin avec le ²⁴Na⁺ ?",o:["Un mouvement passif de Na⁺ existe au repos, compensé par la pompe", "Le Na⁺ ne traverse jamais la membrane", "La pompe fait entrer le Na⁺", "Le potentiel de repos dépend du ²⁴Na⁺ uniquement"],a:0,e:"La pompe garde le potentiel stable."},
+ {q:"Le potentiel de repos est-il « de l'énergie stockée dans l'ATP » ?",o:["Non : c'est une tension due aux gradients ioniques", "Oui, directement", "Oui, uniquement pour le K⁺", "Non : c'est une tension due au Ringer"],a:0,e:"L'ATP sert à faire fonctionner la pompe, qui entretient les gradients."},
+ {q:"Lors du TP, une stimulation infraliminaire provoque :",o:["Aucune réponse : le tracé reste à − 70 mV", "Un pic à + 30 mV", "Un tracé à 0 mV", "Un pic plus petit proportionnel à l'intensité"],a:0,e:"Au seuil (≈ − 50 mV), un pic brusque jusqu'à + 30 mV."},
+ {q:"Deux électrodes sont écartées de d = 5 cm ; le délai est t = 0,5 ms. Quelle est la vitesse de l'influx ?",o:["V = d ÷ t ≈ 100 m/s", "V = d × t ≈ 0,025", "V ≈ 10 m/s", "V ≈ 1 m/s"],a:0,e:"0,05 m ÷ 0,0005 s = 100 m/s."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises le potentiel de repos.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Répartition des ions » et « Fuite et pompe », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":29,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

@@ -1,0 +1,1235 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Structure et composition de la fibre musculaire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence II · Séance 1</p>
+      <h1>Structure et composition de la fibre musculaire</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-obs" aria-selected="true" data-tab="obs">Du muscle au sarcomère</button>
+      <button class="tab" role="tab" id="t-sar" aria-selected="false" data-tab="sar">Le sarcomère</button>
+      <button class="tab" role="tab" id="t-com" aria-selected="false" data-tab="com">Composition</button>
+      <button class="tab" role="tab" id="t-bio" aria-selected="false" data-tab="bio">Lire la biopsie</button>
+      <button class="tab" role="tab" id="t-fib" aria-selected="false" data-tab="fib">Fibres I et II</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="obs" role="tabpanel" aria-labelledby="t-obs">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="oSvg" viewBox="0 0 640 480" role="img" aria-label="Zoom du muscle jusqu'au sarcomère"></svg></div>
+        <div class="key" id="oKey" aria-label="Légende"></div>
+        <div class="ctrls">
+          <div class="chips" id="oChips" role="group" aria-label="Choisir un niveau"></div>
+          <div class="row">
+            <button class="btn" id="oPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Zoom arrière</button>
+            <button class="btn primary" id="oNext">Zoom avant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="oName"></h2><p class="sub" id="oSub"></p>
+          <ul id="oBul"></ul>
+          <div class="retenir" id="oKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="oMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Enveloppe</small><strong class="t" id="oR1">—</strong></div>
+          <div class="card read"><small>Il contient</small><strong class="t" id="oR2">—</strong></div>
+          <div class="card read"><small>Ordre de grandeur</small><strong class="t" id="oR3">—</strong></div>
+        </div>
+        <div class="tip" style="margin:0"><b>À la fin, je sais :</b> 1 · schématiser l'emboîtement muscle → faisceau → fibre → myofibrille → sarcomère · 2 · interpréter la composition chimique du muscle (biopsies) · 3 · comparer les fibres de type I et II.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sar" role="tabpanel" aria-labelledby="t-sar" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="sSvg" viewBox="0 0 640 340" role="img" aria-label="Sarcomère animé : bandes I, A, zone H, distance Z–Z"></svg></div>
+        <div class="key"><span><i class="sw zc"></i>strie Z</span><span><i class="sw act"></i>actine (filament fin)</span><span><i class="sw myo"></i>myosine (filament épais)</span><span><i class="sw bd"></i>bande sombre = bande A</span></div>
+        <div class="ctrls">
+          <div class="chips" id="sChips" role="group" aria-label="État">
+            <button class="chip" data-p="0" aria-pressed="true">Au repos</button>
+            <button class="chip" data-p="1" aria-pressed="false">En contraction</button>
+          </div>
+          <div class="field"><label for="sP">Raccourcissement du sarcomère</label><output id="sPo">repos</output><input type="range" id="sP" min="0" max="1000" value="0"></div>
+          <div class="row"><button class="btn primary" id="sPlay"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg><span>Lecture en boucle</span></button></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2>Je mesure, je compare</h2>
+          <div id="sRead"></div>
+          <p class="small">Valeurs illustratives en µm : seul le sens des variations vient de la fiche.</p>
+          <div class="retenir"><b>À retenir :</b> les filaments gardent leur longueur et <b>glissent</b>. Bande I, zone H et distance Z–Z diminuent ; la bande A ne change pas.</div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt"><span class="tagp">Pour comprendre</span><p>Chaque filament d'actine est ancré à une strie Z. En glissant vers le centre, les deux « moitiés » d'actine s'approchent : la zone H (myosine seule) se réduit puis disparaît quand leurs extrémités se touchent.</p><p>La bande A correspond à la longueur des filaments de myosine : elle est donc constante. La bande I (actine seule) se réduit parce que l'actine s'enfonce dans la bande A.</p><p>Le glissement est possible parce que des « têtes » de myosine s'accrochent sur l'actine : c'est le mécanisme étudié à la séance suivante.</p></div></details>
+        </div>
+        <div class="card pad" style="padding:14px">
+          <h3>Défi : prédis la mesure</h3>
+          <p id="sChQ" style="margin:0 0 8px"></p>
+          <div class="opt2 o4" id="sChO"></div>
+          <p class="msg" id="sChM" aria-live="polite"></p>
+          <div class="row" style="margin-top:8px"><button class="btn primary" id="sChNew">Nouveau défi</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="com" role="tabpanel" aria-labelledby="t-com" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="cSvg" viewBox="0 0 640 480" role="img" aria-label="Fibre musculaire avec repères à toucher"></svg></div>
+        <p class="small" style="margin:8px 0 0">Touche un repère numéroté pour lire ce qu'il contient et son rôle.</p>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite" id="cInfo"></div>
+        <div class="card pad" style="padding:14px">
+          <h3>Deux composés phosphatés à fort potentiel énergétique</h3>
+          <p style="margin:6px 0"><b>ATP</b> : énergie directement utilisable. <b>Phosphocréatine</b> : réserve qui régénère l'ATP.</p>
+          <p class="small">Glycogène et triglycérides épargnent en partie les métabolites du sang.</p>
+        </div>
+        <div class="card pad" style="padding:14px">
+          <div class="qprog"><span id="cDone">Repères vus : 0 / 8</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bio" role="tabpanel" aria-labelledby="t-bio" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="bSvg" viewBox="0 0 640 400" role="img" aria-label="Composition du muscle avant et après l'effort"></svg></div>
+        <div class="key"><span><i class="sw" style="background:var(--muted);height:10px;width:14px"></i>avant l'effort</span><span><i class="sw" style="background:var(--accent);height:10px;width:14px"></i>après l'effort</span></div>
+        <div class="ctrls">
+          <div class="chips" id="bChips" role="group" aria-label="Moment">
+            <button class="chip" data-m="0" aria-pressed="true">Avant l'effort</button>
+            <button class="chip" data-m="1" aria-pressed="false">Après l'effort intense</button>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2>Lire une biopsie</h2>
+          <p class="sub">Un prélèvement de muscle, analysé avant puis après la contraction</p>
+          <ul>
+            <li><b>ATP</b> : stable, car il est régénéré en permanence.</li>
+            <li><b>Phosphocréatine</b> : consommée en premier (hauteur de la barre « après » indicative, tirets).</li>
+            <li><b>Glycogène</b> : baisse ensuite, il restaure l'ATP.</li>
+            <li><b>Acide lactique</b> : monte (voie anaérobie lactique).</li>
+          </ul>
+          <div class="retenir"><b>Astuce :</b> lis toujours les valeurs avec leurs unités (mmol/kg ; g/kg pour le glycogène).</div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt"><span class="tagp">Pour comprendre</span><p>La phosphocréatine cède son groupe phosphate à l'ADP pour reformer de l'ATP : c'est la régénération la plus rapide, mais la réserve est petite.</p><p>Le manuel parle de « déchet » pour le lactate ; en réalité il est aussi réutilisé par le foie et par le cœur.</p></div></details>
+        </div>
+        <div class="card pad" style="padding:14px">
+          <h3>Quel est le changement ?</h3>
+          <div class="qprog"><span id="bqCount"></span></div>
+          <p id="bqQ" style="margin:6px 0 8px"></p>
+          <div class="opt2 o3" id="bqO"></div>
+          <p class="msg" id="bqM" aria-live="polite"></p>
+          <div class="row" style="margin-top:8px"><button class="btn primary" id="bqNext" hidden>Suivant</button></div>
+          <div class="hist" id="bqHist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fib" role="tabpanel" aria-labelledby="t-fib" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="fProf" role="group" aria-label="Profil de sportif"></div>
+        <div class="stagebox"><svg id="fSvg" viewBox="0 0 640 410" role="img" aria-label="Coupe de muscle : proportion de fibres I et II et courbes de tension"></svg></div>
+        <div class="key"><span><i class="sw fi"></i>fibre I (rouge, lente)</span><span><i class="sw fii"></i>fibre II (blanche, rapide)</span></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="fName"></h2><p class="sub" id="fSub"></p>
+          <p id="fTx" style="margin:6px 0"></p>
+          <p class="small">Proportions et courbes illustratives : seule la tendance vient de la fiche.</p>
+          <div class="warn"><b>Piège :</b> le volume d'un muscle ne dit pas s'il est endurant : seule la proportion de fibres I ou II renseigne.</div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt"><span class="tagp">Pour comprendre</span><p>Les fibres I, riches en mitochondries et en myoglobine, produisent l'ATP surtout par respiration : lentes mais difficiles à épuiser. Les fibres II dépendent davantage de la glycolyse : puissantes, mais l'acide lactique s'accumule et elles se fatiguent vite.</p><p>La proportion de fibres dépend en partie de la génétique et de l'entraînement.</p></div></details>
+        </div>
+        <div class="card pad" style="padding:14px">
+          <h3>Quel type de fibre domine ?</h3>
+          <div class="qprog"><span id="fqCount"></span></div>
+          <p id="fqQ" style="margin:6px 0 8px"></p>
+          <div class="opt2" id="fqO"></div>
+          <p class="msg" id="fqM" aria-live="polite"></p>
+          <div class="row" style="margin-top:8px"><button class="btn primary" id="fqNext" hidden>Suivant</button></div>
+          <div class="hist" id="fqHist"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px">
+      <h2>Comparer les fibres I et II</h2>
+      <p class="small" style="margin:0 0 6px">Plus il y a de croix (+ / ++ / +++), plus la caractéristique est forte.</p>
+      <div style="overflow-x:auto"><table class="cmp">
+        <thead><tr><th></th><th>Type I</th><th>Type II</th></tr></thead>
+        <tbody>
+          <tr><th>Dénomination</th><td>rouges, lentes, oxydatives</td><td>blanches, rapides, glycolytiques</td></tr>
+          <tr><th>Mitochondries · capillaires · myoglobine</th><td>++</td><td>+</td></tr>
+          <tr><th>Triglycérides</th><td>++</td><td>+</td></tr>
+          <tr><th>Glycogène · myofibrilles</th><td>++</td><td>+++</td></tr>
+          <tr><th>ATPase</th><td>+</td><td>++</td></tr>
+          <tr><th>Vitesse · force · fatigabilité</th><td>+</td><td>++</td></tr>
+          <tr><th>Métabolisme</th><td>aérobie : résistantes à la fatigue</td><td>anaérobie : se fatiguent vite</td></tr>
+          <tr><th>Sportifs</th><td>coureur de fond, marcheur, skieur de fond</td><td>sprinteur, lanceur de poids</td></tr>
+        </tbody></table></div>
+      <div class="tip"><b>Astuce mémo :</b> Type I = Infatigable mais lent · type II = rapide mais s'épuise. Les fibres II hydrolysent plus d'ATP par unité de temps.</div>
+    </div>
+  </section>
+
+  <section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 340" role="img" aria-label="Schéma du sarcomère à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount">0 / 6</span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les valeurs en µm et les proportions de fibres sont illustratives. Contenu tiré de la fiche 7/77 (Séquence II, séance 1) ; les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>n.toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='obs';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+
+/* ================= MOTEUR SARCOMÈRE ================= */
+const K=2.2,LA=100,LM=150;
+const um=v=>fr(v/100,2)+' µm';
+function sarcGeo(p){const S=lerp(260,200,p);return {S,zl:320-S*K/2,zr:320+S*K/2,a0:320-LM*K/2,a1:320+LM*K/2,hl:320-LM*K/2+0,H:Math.max(0,S-2*LA),I:(S-LM)/2};}
+function bracket(x1,x2,y,txt,col,up){
+  const t=up?y-8:y+16;
+  return `<g><line x1="${f1(x1)}" y1="${y}" x2="${f1(x2)}" y2="${y}" stroke="${col||'var(--ink)'}" stroke-width="2.5"/><line x1="${f1(x1)}" y1="${y-5}" x2="${f1(x1)}" y2="${y+5}" stroke="${col||'var(--ink)'}" stroke-width="2.5"/><line x1="${f1(x2)}" y1="${y-5}" x2="${f1(x2)}" y2="${y+5}" stroke="${col||'var(--ink)'}" stroke-width="2.5"/><text class="gz" x="${f1((x1+x2)/2)}" y="${t}" style="font-size:12px;fill:var(--ink)">${txt}</text></g>`;
+}
+function myoRow(cx,y,len){
+  let s=`<rect x="${f1(cx-len/2)}" y="${y-5}" width="${f1(len)}" height="10" rx="5" fill="var(--myo)"/>`;
+  for(let i=0;i<=6;i++){const dx=len/2-6-i*7;if(dx<8)break;[-1,1].forEach(d=>{s+=`<line x1="${f1(cx+d*dx)}" y1="${y-5}" x2="${f1(cx+d*dx+d*3)}" y2="${y-9}" stroke="var(--myo)" stroke-width="2"/><line x1="${f1(cx+d*dx)}" y1="${y+5}" x2="${f1(cx+d*dx+d*3)}" y2="${y+9}" stroke="var(--myo)" stroke-width="2"/>`;});}
+  return s;
+}
+function sarcSvg(p,o){
+  o=o||{};const g=sarcGeo(p),a0=g.a0,a1=g.a1;
+  let s=`<rect width="640" height="340" fill="var(--stage)"/>`;
+  // vue « microscope » : bandes
+  s+=`<rect x="${f1(g.zl)}" y="44" width="${f1(g.zr-g.zl)}" height="40" fill="var(--accent-soft)"/><rect x="${f1(a0)}" y="44" width="${f1(a1-a0)}" height="40" fill="var(--ink)" opacity=".78"/>`;
+  if(g.H>0.5)s+=`<rect x="${f1(g.zl+LA*K)}" y="44" width="${f1(g.H*K)}" height="40" fill="var(--stage)" opacity=".55"/>`;
+  s+=`<rect x="${f1(g.zl)}" y="44" width="${f1(g.zr-g.zl)}" height="40" fill="none" stroke="var(--line)"/>`;
+  // filaments
+  const my=[118,152,186,220,254],ac=[135,169,203,237];
+  my.forEach(y=>s+=myoRow(320,y,LM*K));
+  ac.forEach(y=>{s+=`<line x1="${f1(g.zl)}" y1="${y}" x2="${f1(g.zl+LA*K)}" y2="${y}" stroke="var(--act)" stroke-width="4" stroke-linecap="round"/><line x1="${f1(g.zr)}" y1="${y}" x2="${f1(g.zr-LA*K)}" y2="${y}" stroke="var(--act)" stroke-width="4" stroke-linecap="round"/>`;});
+  [g.zl,g.zr].forEach(x=>s+=`<line x1="${f1(x)}" y1="40" x2="${f1(x)}" y2="268" stroke="var(--zc)" stroke-width="4.5"/>`);
+  s+=`<text class="gz" x="${f1(g.zl)}" y="30" style="fill:var(--ink)">Z</text><text class="gz" x="${f1(g.zr)}" y="30" style="fill:var(--ink)">Z</text>`;
+  // mesures
+  s+=bracket(g.zl,g.zr,286,'distance Z–Z = '+um(g.S));
+  const ey=316;
+  s+=bracket(g.zl+1,a0-1,ey,'I '+um(g.I),'var(--good)')+bracket(a0,a1,ey,'bande A '+um(LM),'var(--myo)')+bracket(a1+1,g.zr-1,ey,'I '+um(g.I),'var(--good)');
+  if(g.H>0.5)s+=bracket(g.zl+LA*K,g.zr-LA*K,100,'zone H '+um(g.H),'var(--bad)',true);
+  else s+=`<text class="gz" x="320" y="96" style="fill:var(--bad);font-size:12px">zone H = 0 (disparue)</text>`;
+  return s;
+}
+
+/* ================= DU MUSCLE AU SARCOMÈRE ================= */
+function hexPts(sp,R){const pts=[];for(let q=-4;q<=4;q++)for(let r=-4;r<=4;r++){const x=sp*(q+r/2),y=sp*r*0.866;if(Math.hypot(x,y)<=R)pts.push([x,y]);}return pts;}
+function dMuscle(Tm){
+  let s=`<ellipse cx="320" cy="240" rx="250" ry="215" fill="var(--lipT)" opacity=".5" stroke="var(--lipH)" stroke-width="6"/>`;
+  const fs=[[0,0],...[0,1,2,3,4,5].map(i=>[Math.cos(i*Math.PI/3+0.5)*118,Math.sin(i*Math.PI/3+0.5)*118])];
+  fs.forEach((c,i)=>{s+=`<circle cx="${f1(320+c[0])}" cy="${f1(240+c[1])}" r="52" fill="var(--fibI)" opacity=".28" stroke="var(--wall)" stroke-width="3.5"/>`;
+    hexPts(17,38).forEach(h=>{s+=`<circle cx="${f1(320+c[0]+h[0])}" cy="${f1(240+c[1]+h[1])}" r="6.5" fill="var(--fibI)" opacity=".75"/>`;});});
+  const pulse=1+0.12*Math.sin(Tm*5);
+  s+=`<circle cx="${f1(320+Math.cos(1.05+0.5)*0+60)}" cy="${f1(240-62)}" r="${f1(9*pulse)}" fill="var(--pATP)" stroke="var(--surface)" stroke-width="2"/>`;
+  s+=`<circle cx="${f1(320-60)}" cy="${f1(240+62)}" r="9" fill="var(--lipH)" stroke="var(--surface)" stroke-width="2"/>`;
+  s+=lab('épimysium (enveloppe du muscle)',24,60,150,92,'start')+lab('faisceau',24,420,248,330,'start')+lab('vaisseau sanguin',470,60,382,178,'start')+lab('nerf',470,430,260,302,'start');
+  return s;
+}
+function dFaisceau(Tm){
+  let s=`<circle cx="320" cy="240" r="215" fill="var(--wall)" opacity=".12" stroke="var(--wall)" stroke-width="7"/>`;
+  hexPts(66,150).forEach((h,i)=>{const x=320+h[0],y=240+h[1];
+    s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="30" fill="var(--fibI)" opacity=".55" stroke="var(--lipH)" stroke-width="3"/><ellipse cx="${f1(x+14+rnd(i)*4)}" cy="${f1(y-16)}" rx="5" ry="3" fill="var(--nuc)" transform="rotate(${f1(rnd(i+9)*60)} ${f1(x+14)} ${f1(y-16)})"/>`;});
+  s+=lab('périmysium',24,60,130,110,'start')+lab('fibre musculaire (cellule)',24,430,260,300,'start')+lab('endomysium',470,430,372,238,'start');
+  return s;
+}
+function fibBase(x0,x1,y0,y1,rows,Tm,bandW){
+  let s=`<rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" rx="26" fill="var(--fibI)" opacity=".18" stroke="var(--lipH)" stroke-width="5"/><rect x="${x0-5}" y="${y0-5}" width="${x1-x0+10}" height="${y1-y0+10}" rx="30" fill="none" stroke="var(--wall)" stroke-width="2.5" stroke-dasharray="2 5"/>`;
+  const h=(y1-y0-34)/rows;
+  for(let r=0;r<rows;r++){const y=y0+17+r*h,hh=h-9;
+    s+=`<rect x="${x0+22}" y="${f1(y)}" width="${x1-x0-44}" height="${f1(hh)}" rx="3" fill="var(--accent-soft)" stroke="var(--line)"/>`;
+    for(let x=x0+22+8;x<x1-22-bandW;x+=bandW*1.5)s+=`<rect x="${x}" y="${f1(y)}" width="${bandW}" height="${f1(hh)}" fill="var(--ink)" opacity=".7"/>`;}
+  return s;
+}
+function dFibre(Tm){
+  let s=fibBase(30,610,110,370,5,Tm,22);
+  [[90,106,0],[300,376,1],[500,106,2]].forEach(n=>{s+=`<ellipse cx="${n[0]}" cy="${n[1]}" rx="24" ry="8" fill="var(--nuc)"/>`;});
+  [[160,150],[240,228],[380,196],[460,300],[560,160],[120,300],[330,260],[520,230]].forEach(m=>{s+=`<ellipse cx="${m[0]}" cy="${m[1]}" rx="15" ry="7" fill="var(--mito)" stroke="var(--surface)" stroke-width="1.5"/>`;});
+  s+=lab('sarcolemme (membrane)',24,60,60,114,'start')+lab('noyau (plusieurs)',350,60,300,104,'start')+lab('myofibrille',24,430,100,320,'start')+lab('mitochondrie',330,430,330,258,'start')+lab('sarcoplasme',486,456,420,340,'start');
+  return s;
+}
+function stripFil(x0,wS,n,y0,y1,fil){
+  let s='';
+  for(let i=0;i<n;i++){const xz=x0+i*wS,A=wS*0.62,H=wS*0.2;
+    s+=`<rect x="${f1(xz)}" y="${y0}" width="${f1(wS)}" height="${y1-y0}" fill="var(--accent-soft)"/><rect x="${f1(xz+(wS-A)/2)}" y="${y0}" width="${f1(A)}" height="${y1-y0}" fill="var(--ink)" opacity=".78"/><rect x="${f1(xz+(wS-H)/2)}" y="${y0}" width="${f1(H)}" height="${y1-y0}" fill="var(--stage)" opacity=".5"/>`;}
+  for(let i=0;i<=n;i++)s+=`<line x1="${f1(x0+i*wS)}" y1="${y0-6}" x2="${f1(x0+i*wS)}" y2="${y1+6}" stroke="var(--zc)" stroke-width="4"/>`;
+  if(fil){const fy=y1+50;
+    for(let i=0;i<n;i++){const xz=x0+i*wS,A=wS*0.62,ml=A;
+      [0,1].forEach(r=>{s+=`<rect x="${f1(xz+(wS-A)/2)}" y="${fy+r*28-5}" width="${f1(ml)}" height="10" rx="5" fill="var(--myo)"/>`;});
+      [-14,14,42].forEach(dy=>{s+=`<line x1="${f1(xz)}" y1="${fy+dy}" x2="${f1(xz+wS*0.34)}" y2="${fy+dy}" stroke="var(--act)" stroke-width="4" stroke-linecap="round"/><line x1="${f1(xz+wS)}" y1="${fy+dy}" x2="${f1(xz+wS*0.66)}" y2="${fy+dy}" stroke="var(--act)" stroke-width="4" stroke-linecap="round"/>`;});}
+    for(let i=0;i<=n;i++)s+=`<line x1="${f1(x0+i*wS)}" y1="${fy-26}" x2="${f1(x0+i*wS)}" y2="${fy+56}" stroke="var(--zc)" stroke-width="4"/>`;
+  }
+  return s;
+}
+function dMyofib(Tm){
+  const x0=36,wS=114,n=5;
+  let s=`<rect x="${x0-8}" y="116" width="${n*wS+16}" height="86" rx="10" fill="none" stroke="var(--lipH)" stroke-width="3" stroke-dasharray="5 4"/>`;
+  s+=stripFil(x0,wS,n,124,194,true);
+  s+=bracket(x0+wS,x0+2*wS,94,'1 sarcomère','var(--accent)',true);
+  s+=lab('myofibrille',24,50,200,118,'start');
+  s+=`<text class="gz" x="${x0+wS*1}" y="226">bande I</text><text class="gz" x="${x0+wS*2.5}" y="226">bande A</text><text class="gz" x="${x0+wS*4}" y="226">bande I</text>`;
+  s+=`<text class="gz" x="320" y="440" style="font-size:13px;fill:var(--ink)">Les stries viennent de l'alternance des filaments fins et épais</text>`;
+  return s;
+}
+function dSarc(Tm){
+  const p=0.5-0.5*Math.cos(Tm*0.9);
+  return `<g transform="translate(0,70)">${sarcSvg(p)}</g>`;
+}
+const OPH=[
+ {chip:'Muscle',nom:'Le muscle',sub:'L\'organe : des faisceaux, des vaisseaux, des nerfs',
+  bul:["Le muscle est entouré d'une enveloppe : l'<b>épimysium</b>.","Il contient plusieurs <b>faisceaux</b> de fibres.","Il est irrigué par des <b>vaisseaux sanguins</b> et commandé par des <b>nerfs</b>."],
+  keep:"<b>À retenir :</b> du plus gros au plus petit : muscle → faisceau → fibre → myofibrille → sarcomère.",
+  more:["Les vaisseaux apportent O₂ et nutriments et évacuent CO₂ et lactate ; les nerfs transmettent l'ordre de contraction.","L'épimysium se prolonge en tendon, qui transmet la force aux os."],
+  r:['épimysium','faisceaux, vaisseaux, nerfs','quelques cm'],key:['bnd'],d:dMuscle},
+ {chip:'Faisceau',nom:'Le faisceau musculaire',sub:'Un paquet de plusieurs fibres',
+  bul:["Chaque faisceau est entouré de <b>périmysium</b>.","Il regroupe <b>plusieurs fibres</b> musculaires.","Chaque fibre est enveloppée d'<b>endomysium</b>."],
+  keep:"<b>À retenir :</b> périmysium = autour du faisceau ; endomysium = autour de chaque fibre.",
+  more:["Ces enveloppes de tissu conjonctif sont continues entre elles et avec le tendon : c'est ce qui transmet la force du muscle.","Les capillaires circulent dans le périmysium et l'endomysium, au contact des fibres."],
+  r:['périmysium','plusieurs fibres','≈ 1 mm'],key:['fi','nu'],d:dFaisceau},
+ {chip:'Fibre',nom:'La fibre musculaire',sub:'Une cellule géante plurinucléée',
+  bul:["La fibre est une <b>cellule géante</b> avec plusieurs noyaux.","Sa membrane est le <b>sarcolemme</b> ; son cytoplasme, le <b>sarcoplasme</b>.","Le sarcoplasme contient de nombreuses <b>mitochondries</b> et <b>myofibrilles</b>."],
+  keep:"<b>À retenir :</b> sarcolemme = membrane ; sarcoplasme = cytoplasme.",
+  more:["Une fibre naît de la fusion de nombreuses cellules musculaires embryonnaires : c'est pourquoi elle est plurinucléée et si longue.","Les noyaux sont rejetés à la périphérie, contre le sarcolemme, pour laisser la place aux myofibrilles."],
+  r:['sarcolemme','mitochondries, myofibrilles','10 à 100 µm de large'],key:['mi','nu','bnd'],d:dFibre},
+ {chip:'Myofibrille',nom:'La myofibrille',sub:'Une alternance de filaments fins et épais',
+  bul:["Elle est formée de <b>filaments fins</b> d'actine (avec troponine et tropomyosine) et de <b>filaments épais</b> de myosine.","Leur alternance donne les <b>stries</b> claires et sombres.","Elle est découpée en sarcomères par les <b>stries Z</b>."],
+  keep:"<b>Mots-clés :</b> myofibrille = faisceau de filaments d'actine et de myosine.",
+  more:["La bande sombre A correspond à la myosine ; la bande claire I à l'actine seule : c'est ce contraste qui donne l'aspect « strié » au microscope.","Les myofibrilles remplissent la plus grande partie du volume de la fibre."],
+  r:['—','actine et myosine','≈ 1 µm de large'],key:['zc','act','myo'],d:dMyofib},
+ {chip:'Sarcomère',nom:'Le sarcomère',sub:'L\'unité contractile entre deux stries Z',
+  bul:["Il est limité par <b>deux stries Z</b> : c'est l'unité contractile.","Au repos, la zone H (myosine seule) est visible au centre.","Pendant la contraction, il se raccourcit : les filaments <b>glissent</b>."],
+  keep:"<b>À retenir :</b> en contraction, bande I, zone H et distance Z–Z diminuent ; la bande A reste inchangée.",
+  more:["Des milliers de sarcomères sont alignés bout à bout dans une myofibrille : chacun se raccourcit un peu, l'effet s'additionne et la fibre se raccourcit.","Si tu veux mesurer chaque bande, passe à l'onglet « Le sarcomère »."],
+  r:['—','actine, myosine','≈ 2,5 µm'],key:['zc','act','myo'],d:dSarc}
+];
+const OKEYS={bnd:'<span><i class="sw" style="background:var(--lipH);height:6px"></i>enveloppe de tissu conjonctif</span>',fi:'<span><i class="sw fi"></i>fibre musculaire</span>',nu:'<span><i class="sw nu"></i>noyau</span>',mi:'<span><i class="sw mi"></i>mitochondrie</span>',zc:'<span><i class="sw zc"></i>strie Z</span>',act:'<span><i class="sw act"></i>actine</span>',myo:'<span><i class="sw myo"></i>myosine</span>'};
+let oP=0,oShown=-1;
+function oFill(i){
+  const p=OPH[i];
+  $('#oName').textContent=p.nom;$('#oSub').textContent=p.sub;
+  $('#oBul').innerHTML=p.bul.map(b=>`<li>${b}</li>`).join('');$('#oKeep').innerHTML=p.keep;
+  $('#oMoreT').innerHTML=moreHtml(p.more);
+  $('#oR1').textContent=p.r[0];$('#oR2').textContent=p.r[1];$('#oR3').textContent=p.r[2];
+  $('#oKey').innerHTML=p.key.map(k=>OKEYS[k]).join('');
+  $$('#oChips .chip').forEach((c,j)=>c.setAttribute('aria-pressed',j===i?'true':'false'));
+  oShown=i;
+}
+renderers.obs=function(Tm){
+  if(oShown!==oP)oFill(oP);
+  let s=`<rect width="640" height="480" fill="var(--stage)"/>`+OPH[oP].d(Tm);
+  const bc=OPH.map((p,i)=>`<text x="${22+i*124}" y="24" style="font:${i===oP?800:600} 16px var(--body);fill:${i===oP?'var(--accent)':'var(--muted)'}">${i?'› ':''}${p.chip}</text>`).join('');
+  $('#oSvg').innerHTML=s+bc;
+};
+(function(){
+  $('#oChips').innerHTML=OPH.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${p.chip}</button>`).join('');
+  $('#oChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)oP=+b.dataset.i;});
+  $('#oPrev').addEventListener('click',()=>{oP=Math.max(0,oP-1);});
+  $('#oNext').addEventListener('click',()=>{oP=Math.min(OPH.length-1,oP+1);});
+})();
+
+/* ================= LE SARCOMÈRE ================= */
+let sP=0,sPlay=false;
+function sPlaySet(){$('#sPlay span').textContent=sPlay?'Pause':'Lecture en boucle';}
+function sReadDraw(){
+  const g=sarcGeo(sP),g0=sarcGeo(0);
+  const row=(n,v,v0,fixed)=>{const d=sP<0.02?'':Math.abs(v-v0)<0.5?`<span class="d eq">= inchangée</span>`:`<span class="d dn">↓ diminue</span>`;return `<div class="ro"><span>${n}</span><span><b>${um(v)}</b>${d}</span></div>`;};
+  $('#sRead').innerHTML=row('Distance Z–Z',g.S,g0.S)+row('Bande I (actine seule)',g.I,g0.I)+row('Bande A (myosine)',LM,LM)+row('Zone H (myosine seule)',g.H,g0.H);
+  $('#sPo').textContent=sP<0.02?'repos':sP>0.98?'contraction':Math.round(sP*100)+' %';
+  $$('#sChips .chip').forEach(c=>c.setAttribute('aria-pressed',(+c.dataset.p===0&&sP<0.02)||(+c.dataset.p===1&&sP>0.98)?'true':'false'));
+}
+let sLast=-1;
+renderers.sar=function(Tm,dt){
+  if(sPlay){sP=0.5-0.5*Math.cos((sPlayT+=dt)*1.2);$('#sP').value=Math.round(sP*1000);}
+  $('#sSvg').innerHTML=sarcSvg(sP);
+  if(sLast!==sP){sLast=sP;sReadDraw();}
+};
+let sPlayT=0;
+const SCH={n:0,S:0,kind:0,ok:null};
+function sChNew(){
+  const S=2.0+Math.round(Math.random()*5)/10+0.1; // 2,1 à 2,6
+  const kind=Math.floor(Math.random()*3);SCH.S=S;SCH.kind=kind;SCH.ok=null;
+  const H=Math.max(0,S-2.0),I=(S-1.5)/2;
+  const ans=[1.5,H,I][kind],name=['la bande A','la zone H','chaque bande I'][kind];
+  const cand=[...new Set([1.5,H,I,S,S-1.5,1.0,0.3,0.55].map(v=>Math.round(v*100)/100))].filter(v=>Math.abs(v-ans)>0.001);
+  const opts=shuffle([ans,...shuffle(cand).slice(0,3)]);SCH.ans=ans;
+  sP=clamp((2.6-S)/0.6);sPlay=false;sPlaySet();$('#sP').value=Math.round(sP*1000);
+  $('#sChQ').innerHTML=`Un sarcomère mesure ${um(S*100)} de long (Z–Z). Que mesure ${name} ?`;
+  $('#sChO').innerHTML=opts.map(v=>`<button class="o" data-v="${v}">${um(v*100)}</button>`).join('');
+  $('#sChM').className='msg';$('#sChM').textContent='';
+}
+(function(){
+  $('#sChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sP=+b.dataset.p;sPlay=false;sPlaySet();$('#sP').value=sP*1000;});
+  $('#sP').addEventListener('input',e=>{sP=e.target.value/1000;sPlay=false;sPlaySet();});
+  $('#sPlay').addEventListener('click',()=>{sPlay=!sPlay;if(sPlay)sPlayT=Math.acos(1-2*sP)/1.2;sPlaySet();});
+  $('#sChO').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;const ok=Math.abs(+b.dataset.v-SCH.ans)<0.001;
+    if(!ok){b.classList.add('wrong');b.disabled=true;$('#sChM').className='msg bad';
+      $('#sChM').textContent=SCH.kind===0?"Piège : la bande A correspond à la longueur des filaments de myosine, qui ne changent pas.":SCH.kind===1?"La zone H est ce qui reste entre les extrémités des deux actines : distance Z–Z moins 2 longueurs d'actine (2,0 µm).":"La bande I vaut la moitié de ce qui dépasse de la bande A : (Z–Z − bande A) ÷ 2.";return;}
+    $$('#sChO .o').forEach(x=>{x.disabled=true;if(Math.abs(+x.dataset.v-SCH.ans)<0.001)x.classList.add('right');});
+    $('#sChM').className='msg good';$('#sChM').textContent=SCH.kind===0?"Oui : la bande A reste constante (1,50 µm), quel que soit l'état du sarcomère.":"Oui. Vérifie sur le schéma : le curseur est réglé sur ce sarcomère.";
+  });
+  $('#sChNew').addEventListener('click',sChNew);
+  sChNew();sP=0;$('#sP').value=0;
+})();
+
+/* ================= COMPOSITION ================= */
+const CM=[
+ {id:1,n:'Sarcolemme',px:60,py:128,c:'phospholipides, cholestérol, protéines',r:"régule les échanges avec le milieu extérieur"},
+ {id:2,n:'Noyaux',px:130,py:112,c:'acides nucléiques',r:'information génétique (la fibre en possède plusieurs)'},
+ {id:3,n:'Myofibrilles',px:320,py:176,c:'actine et myosine',r:'contraction : ce sont les protéines contractiles'},
+ {id:4,n:'Mitochondries',px:200,py:236,c:'enzymes de la respiration cellulaire',r:"production d'ATP en présence de dioxygène (nombreuses dans la fibre)"},
+ {id:5,n:'Myoglobine',px:430,py:236,c:'pigment rouge',r:'apporte le dioxygène aux mitochondries'},
+ {id:6,n:'Glycogène',px:520,py:318,c:'polymère de glucose (granules)',r:'réserve glucidique'},
+ {id:7,n:'Triglycérides',px:300,py:330,c:'gouttelettes lipidiques',r:'réserve énergétique'},
+ {id:8,n:'Sarcoplasme',px:110,py:330,c:'enzymes de la glycolyse, ATPase, ATP, phosphocréatine',r:"dégradation du glucose ; hydrolyse de l'ATP ; ATP = énergie directement utilisable ; phosphocréatine = régénère l'ATP"}
+];
+const CS={sel:0,seen:{}};
+function cDraw(){
+  let s=fibBase(30,610,90,400,4,0,22);
+  [[130,106],[540,386]].forEach(n=>s+=`<ellipse cx="${n[0]}" cy="${n[1]-(n[1]>200?0:0)}" rx="24" ry="8" fill="var(--nuc)"/>`);
+  [[170,236],[230,236],[260,160],[400,150],[480,250],[150,160]].forEach(m=>s+=`<ellipse cx="${m[0]}" cy="${m[1]}" rx="15" ry="7" fill="var(--mito)" stroke="var(--surface)" stroke-width="1.5"/>`);
+  for(let i=0;i<14;i++)s+=`<circle cx="${f1(430+rnd(i)*60-20)}" cy="${f1(220+rnd(i+50)*30)}" r="2.6" fill="var(--pATP)" opacity=".8"/>`;
+  for(let i=0;i<14;i++)s+=`<circle cx="${f1(500+rnd(i+20)*80)}" cy="${f1(300+rnd(i+70)*36)}" r="5" fill="var(--gly)"/>`;
+  [[280,330,10],[310,322,8],[320,342,9],[292,346,6]].forEach(d=>s+=`<circle cx="${d[0]}" cy="${d[1]}" r="${d[2]}" fill="var(--lipH)" stroke="var(--lipTail)" stroke-width="1.5"/>`);
+  CCircles=null;
+  CM.forEach(m=>{const ok=CS.seen[m.id],sel=CS.sel===m.id;
+    s+=`<g class="mkb" data-id="${m.id}"><circle cx="${m.px}" cy="${m.py}" r="14" fill="${sel?'var(--accent)':ok?'var(--good)':'var(--surface)'}" stroke="${ok&&!sel?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${m.px}" y="${m.py+5}" style="font:800 14px var(--body);fill:${sel||ok?'#fff':'var(--accent)'};text-anchor:middle;pointer-events:none">${m.id}</text></g>`;});
+  $('#cSvg').innerHTML=`<rect width="640" height="480" fill="var(--stage)"/>`+s;
+  const m=CM.find(x=>x.id===CS.sel);
+  $('#cInfo').innerHTML=m?`<h2>${m.id} · ${m.n}</h2><div class="ro"><span>Constituants</span><b style="text-align:right">${m.c}</b></div><div class="ro"><span>Rôle</span><b style="text-align:right;font-family:var(--body)">${m.r}</b></div>`:`<h2>Que contient la fibre ?</h2><p class="sub">Touche un repère sur le schéma.</p>`;
+  $('#cDone').textContent=`Repères vus : ${Object.keys(CS.seen).length} / ${CM.length}`+(Object.keys(CS.seen).length===CM.length?' · tout est vu !':'');
+}
+let CCircles;
+(function(){
+  $('#cSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;CS.sel=id;CS.seen[id]=1;cDraw();});
+  cDraw();
+})();
+
+/* ================= LIRE LA BIOPSIE ================= */
+const BD=[
+ {k:'ATP',u:'mmol/kg',b:[4,6],a:[4,6],max:20,ev:'stable',fb:"stable : l'ATP est régénéré en permanence, aussi vite qu'il est consommé. Attention : stable ne veut pas dire non utilisé."},
+ {k:'Phosphocréatine',u:'mmol/kg',b:[15,17],a:[9,11],max:20,ev:'baisse',fb:"baisse : consommée en premier pour régénérer l'ATP (le tableau du manuel donne la même fourchette, mais le texte du cours indique qu'elle baisse)."},
+ {k:'Glycogène',u:'g/kg',b:[10.8,10.8],a:[8,8],max:12,ev:'baisse',fb:"baisse (10,8 → 8 g/kg) : la réserve de glucose est utilisée pour restaurer l'ATP."},
+ {k:'Acide lactique',u:'mmol/kg',b:[1,1],a:[1.3,1.3],max:2,ev:'monte',fb:"monte (1 → 1,30 mmol/kg) : produit de la voie anaérobie lactique."}
+];
+const BS={m:0,t:0,cur:0};
+function bDraw(){
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  BD.forEach((d,i)=>{
+    const x0=24+(i%2)*312,y0=16+Math.floor(i/2)*192,w=288,h=130;
+    s+=`<text class="gz" x="${x0}" y="${y0+14}" text-anchor="start" style="font-size:14px;fill:var(--ink)">${d.k} <tspan style="fill:var(--muted);font-weight:400">(${d.u})</tspan></text>`;
+    const by=y0+30,bh=h-36,ax=x0+40;
+    s+=`<line x1="${ax}" y1="${by}" x2="${ax}" y2="${by+bh}" stroke="var(--ink)" stroke-width="2"/><line x1="${ax}" y1="${by+bh}" x2="${x0+w}" y2="${by+bh}" stroke="var(--ink)" stroke-width="2"/>`;
+    s+=`<text class="gz" x="${ax-6}" y="${by+4}" text-anchor="end">${d.max}</text><text class="gz" x="${ax-6}" y="${by+bh+4}" text-anchor="end">0</text>`;
+    const Y=v=>by+bh-bh*v/d.max;
+    const bar=(x,rng,col,lab,dash)=>{const lo=rng[0],hi=rng[1];const top=Y(hi),bot=Y(0);
+      let r=`<rect x="${x}" y="${f1(top)}" width="56" height="${f1(Math.max(2,bot-top))}" fill="${col}" ${dash?'fill-opacity=".35" stroke="'+col+'" stroke-width="2" stroke-dasharray="5 3"':'rx="2"'}/>`;
+      if(lo!==hi)r+=`<rect x="${x}" y="${f1(Y(hi))}" width="56" height="${f1(Y(lo)-Y(hi))}" fill="none"/>`;
+      r+=`<text class="gz" x="${x+28}" y="${f1(top-6)}" style="fill:var(--ink)">${lab}</text>`;return r;};
+    const lab=r=>r[0]===r[1]?fr(r[0],r[0]%1?1:0).replace(',0',''):fr(r[0],0)+' à '+fr(r[1],0);
+    const lb=d.k==='Acide lactique'?'1,00':lab(d.b);
+    s+=bar(ax+34,d.b,'var(--muted)',lb);
+    const ph=BS.m?BS.t:0;
+    if(BS.m){
+      const f=ease(clamp(BS.t));const cur=[lerp(d.b[0],d.a[0],f),lerp(d.b[1],d.a[1],f)];
+      const la=d.k==='Acide lactique'?'1,30':d.k==='Phosphocréatine'?'↓':lab(d.a);
+      s+=bar(ax+130,cur,'var(--accent)',BS.t>=1?la:'',d.k==='Phosphocréatine');
+    }
+    s+=`<text class="gz" x="${ax+62}" y="${by+bh+16}">avant</text><text class="gz" x="${ax+158}" y="${by+bh+16}">après</text>`;
+    if(BS.m&&BS.t>=1)s+=`<text class="gz" x="${x0+w-6}" y="${by+bh*0.45}" text-anchor="end" style="font-size:15px;fill:${d.ev==='stable'?'var(--good)':d.ev==='monte'?'var(--bad)':'var(--accent)'}">${d.ev==='stable'?'= stable':d.ev==='monte'?'↑ monte':'↓ baisse'}</text>`;
+  });
+  $('#bSvg').innerHTML=s;
+}
+renderers.bio=function(Tm,dt){if(BS.m&&BS.t<1){BS.t=Math.min(1,BS.t+dt/1.6);}bDraw();};
+const BQ=[0,1,2,3];let bqOrder=[],bqI=0,bqAns=false,bqHist=[];
+function bqDraw(){
+  const d=BD[bqOrder[bqI]];bqAns=false;
+  $('#bqCount').textContent=`Constituant ${bqI+1} / ${BD.length}`;
+  $('#bqQ').innerHTML=`Après un effort intense, que devient <b>${d.k==='ATP'?'l\'ATP':d.k.toLowerCase()}</b> (${d.u}) ?`;
+  $('#bqO').innerHTML=[['stable','Il reste stable'],['baisse','Il baisse'],['monte','Il monte']].map(x=>`<button class="o" data-a="${x[0]}">${x[1]}</button>`).join('');
+  $('#bqM').className='msg';$('#bqM').textContent='';$('#bqNext').hidden=true;
+}
+(function(){
+  bqOrder=shuffle(BQ);
+  $('#bChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;BS.m=+b.dataset.m;BS.t=0;$$('#bChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));});
+  $('#bqO').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||bqAns)return;bqAns=true;const d=BD[bqOrder[bqI]],ok=b.dataset.a===d.ev;
+    $$('#bqO .o').forEach(x=>{x.disabled=true;if(x.dataset.a===d.ev)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#bqM').className='msg '+(ok?'good':'bad');$('#bqM').textContent=(ok?'Oui : ':'Pas tout à fait : ')+d.fb;
+    bqHist.push(ok);$('#bqHist').innerHTML=bqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#bqNext').hidden=false;$('#bqNext').textContent=bqI+1<BD.length?'Suivant':'Recommencer';
+    if(BS.m===0){BS.m=1;BS.t=0;$$('#bChips .chip').forEach((c,i)=>c.setAttribute('aria-pressed',i===1?'true':'false'));}
+  });
+  $('#bqNext').addEventListener('click',()=>{bqI++;if(bqI>=BD.length){bqI=0;bqOrder=shuffle(BQ);bqHist=[];$('#bqHist').innerHTML='';}bqDraw();});
+  bqDraw();
+})();
+
+/* ================= FIBRES I ET II ================= */
+const PROF=[
+ {k:'mar',chip:'Marathonien',I:0.8,nom:'Coureur de fond',sub:'Effort long : endurance',tx:"Son muscle comporte une majorité de fibres de type I : rouges, lentes, oxydatives. Elles résistent à la fatigue."},
+ {k:'spr',chip:'Sprinteur',I:0.25,nom:'Sprinteur',sub:'Effort bref et violent : puissance',tx:"Son muscle comporte une majorité de fibres de type II : blanches, rapides, glycolytiques. Puissantes, elles se fatiguent vite."},
+ {k:'lan',chip:'Lanceur de poids',I:0.2,nom:'Lanceur de poids',sub:'Effort bref et violent : force',tx:"Majorité de fibres II, et muscle volumineux. Mais attention : le volume ne dit pas l'endurance, c'est la proportion de fibres qui renseigne."},
+ {k:'non',chip:'Non entraîné',I:0.5,nom:'Sportif non entraîné',sub:'Un équilibre entre les deux types',tx:"Les deux types de fibres sont présents en proportions voisines : c'est l'équilibre."}
+];
+const FS={p:0};
+function fDraw(Tm){
+  const P=PROF[FS.p];let s=`<rect width="640" height="410" fill="var(--stage)"/>`;
+  const pts=hexPts(30,125),N=pts.length;
+  const order=pts.map((h,i)=>[i,rnd(i*3+FS.p*17+5)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  const nI=Math.round(N*P.I),isI=new Set(order.slice(0,nI));
+  const mx=165,my=170;
+  s+=`<text class="gz" x="${mx}" y="20" style="font-size:13px;fill:var(--ink)">coupe du muscle (schéma)</text>`;
+  s+=`<circle cx="${mx}" cy="${my}" r="152" fill="none" stroke="var(--wall)" stroke-width="3"/>`;
+  pts.forEach((h,i)=>{const I=isI.has(i);s+=`<circle cx="${f1(mx+h[0])}" cy="${f1(my+h[1])}" r="13.5" fill="${I?'var(--fibI)':'var(--fibII)'}" stroke="${I?'var(--fibI)':'var(--fibIIs)'}" stroke-width="1.5"/>`;});
+  // barre de proportion
+  const bx=330,bw=290;
+  s+=`<text class="gz" x="${bx}" y="46" text-anchor="start" style="font-size:13px;fill:var(--ink)">proportion des fibres</text><rect x="${bx}" y="58" width="${bw*P.I}" height="26" fill="var(--fibI)"/><rect x="${bx+bw*P.I}" y="58" width="${bw*(1-P.I)}" height="26" fill="var(--fibII)" stroke="var(--fibIIs)"/><text class="gz" x="${bx+bw*P.I/2}" y="76" style="fill:#fff;font-size:12px;display:${P.I>0.15?'block':'none'}">I</text><text class="gz" x="${bx+bw*P.I+bw*(1-P.I)/2}" y="76" style="fill:#14222B;font-size:12px">II</text>`;
+  // courbes
+  const gx=352,gy=130,gw=268,gh=170;
+  s+=`<text class="gz" x="${bx}" y="${gy-8}" text-anchor="start" style="font-size:13px;fill:var(--ink)">tension au cours d'un effort prolongé</text>`;
+  s+=`<line x1="${gx}" y1="${gy}" x2="${gx}" y2="${gy+gh}" stroke="var(--ink)" stroke-width="2"/><line x1="${gx}" y1="${gy+gh}" x2="${gx+gw}" y2="${gy+gh}" stroke="var(--ink)" stroke-width="2"/><text class="gz" x="${gx+gw/2}" y="${gy+gh+18}">temps</text><text class="gz" x="${gx-10}" y="${gy+gh/2}" transform="rotate(-90 ${gx-10} ${gy+gh/2})">tension</text>`;
+  const prog=((Tm*0.25)%1.3);
+  const cI=t=>0.45-0.06*t,cII=t=>0.95*Math.exp(-3.4*t)+0.04;
+  [[cI,'var(--fibI)','type I'],[cII,'var(--fibIIs)','type II']].forEach(c=>{let d='';const n=Math.min(1,prog);for(let i=0;i<=40;i++){const t=i/40*n;d+=(i?'L':'M')+f1(gx+gw*t)+','+f1(gy+gh-gh*c[0](t)*1.0);}
+    s+=`<path d="${d}" fill="none" stroke="${c[1]}" stroke-width="4" stroke-linecap="round"/>`;});
+  s+=`<text class="gz" x="${gx+gw-4}" y="${f1(gy+gh-gh*cI(1)-16)}" text-anchor="end" style="fill:var(--fibI)">type I : lent, mais tient</text><text class="gz" x="${gx+22}" y="${gy+14}" text-anchor="start" style="fill:var(--fibIIs)">type II : fort, mais s'épuise</text>`;
+  s+=`<text class="gz" x="320" y="${gy+gh+56}" style="font-size:13px;fill:var(--ink)">Muscle du ${P.nom.toLowerCase()} : ${Math.round(P.I*100)} % de fibres I (illustratif)</text>`;
+  $('#fSvg').innerHTML=s;
+}
+renderers.fib=function(Tm){fDraw(Tm);};
+const FQ=[
+ {tx:"Un coureur de marathon",a:'I',fb:"Effort long : endurance, donc fibres I (aérobies, résistantes à la fatigue)."},
+ {tx:"Un sprinteur sur 100 m",a:'II',fb:"Effort bref et violent : fibres II (rapides, glycolytiques)."},
+ {tx:"Un lanceur de poids",a:'II',fb:"Effort bref et violent : majorité de fibres II."},
+ {tx:"Un skieur de fond",a:'I',fb:"Effort prolongé : fibres I."},
+ {tx:"Un marcheur",a:'I',fb:"Effort prolongé, peu intense : fibres I."},
+ {tx:"Un muscle riche en mitochondries, en capillaires et en myoglobine",a:'I',fb:"Mitochondries, capillaires et myoglobine ++ : type I (rouge, oxydatif)."},
+ {tx:"Un muscle riche en glycogène et en myofibrilles (+++) qui hydrolyse beaucoup d'ATP par seconde",a:'II',fb:"Glycogène et myofibrilles +++, ATPase ++ : type II."}
+];
+let fqOrder=[],fqI=0,fqAns=false,fqHist=[];
+function fqDraw(){
+  const c=FQ[fqOrder[fqI]];fqAns=false;
+  $('#fqCount').textContent=`Cas ${fqI+1} / ${FQ.length}`;$('#fqQ').textContent=c.tx+' : quel type de fibre domine ?';
+  $('#fqO').innerHTML=[['I','Type I (rouge, lente)'],['II','Type II (blanche, rapide)']].map(x=>`<button class="o" data-a="${x[0]}">${x[1]}</button>`).join('');
+  $('#fqM').className='msg';$('#fqM').textContent='';$('#fqNext').hidden=true;
+}
+(function(){
+  $('#fProf').innerHTML=PROF.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${p.chip}</button>`).join('');
+  function fFill(){const P=PROF[FS.p];$('#fName').textContent=P.nom;$('#fSub').textContent=P.sub;$('#fTx').textContent=P.tx;$$('#fProf .chip').forEach((c,i)=>c.setAttribute('aria-pressed',i===FS.p?'true':'false'));}
+  $('#fProf').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){FS.p=+b.dataset.i;fFill();}});
+  fFill();
+  fqOrder=shuffle(FQ.map((_,i)=>i));
+  $('#fqO').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||fqAns)return;fqAns=true;const c=FQ[fqOrder[fqI]],ok=b.dataset.a===c.a;
+    $$('#fqO .o').forEach(x=>{x.disabled=true;if(x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#fqM').className='msg '+(ok?'good':'bad');$('#fqM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    fqHist.push(ok);$('#fqHist').innerHTML=fqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#fqNext').hidden=false;$('#fqNext').textContent=fqI+1<FQ.length?'Cas suivant':'Recommencer';
+  });
+  $('#fqNext').addEventListener('click',()=>{fqI++;if(fqI>=FQ.length){fqI=0;fqOrder=shuffle(FQ.map((_,i)=>i));fqHist=[];$('#fqHist').innerHTML='';}fqDraw();});
+  fqDraw();
+})();
+
+/* ================= JE LÉGENDE ================= */
+const LGM=(()=>{const g=sarcGeo(0);return [
+ {id:1,l:'strie Z',px:g.zl,py:104},
+ {id:2,l:"filament d'actine (fin)",px:g.zl+60,py:135},
+ {id:3,l:'filament de myosine (épais)',px:320+20,py:152},
+ {id:4,l:'bande I',px:g.zl+(320-LM*K/2-g.zl)/2,py:64},
+ {id:5,l:'bande A',px:320-LM*K/2+30,py:64},
+ {id:6,l:'zone H',px:320,py:64}
+];})();
+const LG={sel:null,done:{},opts:[]};
+function lDraw(){
+  let s=sarcSvg(0).replace(/<text[\s\S]*?<\/text>/g,'').replace(/<g><line[\s\S]*?<\/g>/g,'');
+  LGM.forEach(m=>{const ok=LG.done[m.id],sel=LG.sel===m.id;
+    s+=`<g class="mkb" data-id="${m.id}"><circle cx="${f1(m.px)}" cy="${m.py}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${f1(m.px)}" y="${m.py+5}" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--accent)'};text-anchor:middle;pointer-events:none">${m.id}</text></g>`;});
+  const done=Object.keys(LG.done).length;
+  if(done)s+=`<text class="gz" x="320" y="300" style="font-size:13px;fill:var(--ink)">${LGM.filter(m=>LG.done[m.id]).map(m=>m.id+' '+m.l).join(' · ')}</text>`.replace(/(.{70})/g,'$1');
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${done} / ${LGM.length}`;
+}
+(function(){
+  LG.opts=shuffle(LGM.map(m=>m.l));
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const m=LGM.find(x=>x.id===LG.sel);
+    if(b.dataset.t===m.l){LG.done[m.id]=m.l;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.l}.`;lDraw();
+      if(Object.keys(LG.done).length===LGM.length)$('#lMsg').textContent="Schéma complet. Pour le Bac, n'oublie pas de dessiner aussi l'état de contraction : bande A inchangée, bande I et zone H réduites.";}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent=m.id===6?"Regarde le centre de la bande sombre : il n'y a que de la myosine.":"Pas celui-là : regarde bien l'élément repéré.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',()=>{LG.done={};LG.sel=null;LG.opts=shuffle(LG.opts);$('#lMsg').textContent='';lDraw();});
+  lDraw();
+})();
+
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"En contraction, les filaments d'actine et de myosine raccourcissent.",a:0,fb:"Piège : les filaments gardent leur longueur ; ils glissent les uns entre les autres."},
+ {t:"La bande A garde la même longueur pendant la contraction.",a:1,fb:"Vrai : elle correspond à la longueur des filaments de myosine, qui ne changent pas."},
+ {t:"L'actine se trouve seulement dans la bande I.",a:0,fb:"Piège : l'actine pénètre aussi dans la bande A, sur ses bords. Seule la zone H est de la myosine seule."},
+ {t:"Un taux d'ATP stable signifie que l'ATP n'est pas utilisé.",a:0,fb:"Piège : l'ATP est régénéré aussi vite qu'il est consommé (d'abord grâce à la phosphocréatine)."},
+ {t:"Un muscle volumineux est forcément un muscle endurant.",a:0,fb:"Piège : seule la proportion de fibres I ou II renseigne. Les sportifs d'efforts brefs et violents ont un muscle volumineux à majorité de fibres II."},
+ {t:"La zone H ne contient que de la myosine.",a:1,fb:"Vrai : c'est le centre de la bande A, là où l'actine n'arrive pas."},
+ {t:"La phosphocréatine régénère l'ATP.",a:1,fb:"Vrai : c'est une réserve à fort potentiel énergétique, consommée en premier."},
+ {t:"La fibre musculaire est une cellule géante qui possède plusieurs noyaux.",a:1,fb:"Vrai : cellule plurinucléée dont le sarcoplasme contient de nombreuses myofibrilles et mitochondries."},
+ {t:"Après un effort intense, le glycogène du muscle augmente.",a:0,fb:"Piège : il baisse (10,8 → 8 g/kg) car il sert à restaurer l'ATP."},
+ {t:"La distance Z–Z diminue lors de la contraction.",a:1,fb:"Vrai : le sarcomère se raccourcit, donc la distance entre deux stries Z diminue."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){
+  const c=PQ[pqOrder[pqI]];pqAns=false;
+  $('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';
+  $$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});
+  $('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;
+}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';
+  });
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ emb:{chip:"De l'organe à la molécule",steps:["Le muscle (épimysium)","Le faisceau (périmysium)","La fibre musculaire (endomysium, sarcolemme)","La myofibrille (filaments d'actine et de myosine)","Le sarcomère (entre deux stries Z)"]},
+ bio:{chip:'Lire une biopsie',steps:["Repérer le constituant et son unité (mmol/kg ; g/kg)","Lire la valeur avant l'effort","Lire la valeur après l'effort","Dire si elle est stable, baisse ou monte","Relier ce résultat à l'ATP et à la voie métabolique"]},
+ atp:{chip:"L'ATP lors d'un effort intense",steps:["Les ATPases hydrolysent l'ATP : de l'énergie est libérée","La phosphocréatine est consommée en premier pour régénérer l'ATP","Le glycogène est dégradé ensuite pour restaurer l'ATP","L'acide lactique s'accumule (voie anaérobie lactique)","Au final, le taux d'ATP reste stable"]}
+};
+let oSet='emb',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k==='emb'}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){
+      b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}
+      else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}
+    }else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);
+  oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Quelles protéines forment les myofilaments ?",o:["Actine (fin) et myosine (épais)","Troponine seule","Myoglobine et actine","Collagène et myosine"],a:0,e:"Filaments fins d'actine (avec troponine et tropomyosine) et filaments épais de myosine."},
+ {q:"Dans l'emboîtement, quel est l'ordre du plus gros au plus petit ?",o:["Muscle → faisceau → fibre → myofibrille → sarcomère","Muscle → fibre → faisceau → sarcomère → myofibrille","Faisceau → muscle → fibre → myofibrille → sarcomère","Muscle → faisceau → myofibrille → fibre → sarcomère"],a:0,e:"Muscle → faisceau → fibre → myofibrille → sarcomère."},
+ {q:"Quelle est l'enveloppe qui entoure un faisceau ?",o:["Le périmysium","L'épimysium","L'endomysium","Le sarcolemme"],a:0,e:"Épimysium : muscle ; périmysium : faisceau ; endomysium : fibre ; sarcolemme : membrane de la fibre."},
+ {q:"Entre repos et contraction, quelles bandes diminuent ?",o:["Bande I, zone H et distance Z–Z","Bande A et zone H","Bande A seulement","Bande I seulement"],a:0,e:"La bande A ne change pas : elle correspond à la longueur des filaments de myosine."},
+ {q:"Que contient la zone H ?",o:["De la myosine seule","De l'actine seule","De l'actine et de la myosine","Des stries Z"],a:0,e:"Zone H : centre de la bande A, myosine seule. Elle diminue puis disparaît en contraction."},
+ {q:"Quel est le rôle de la myoglobine ?",o:["Apporter le dioxygène aux mitochondries","Stocker le glucose","Régénérer l'ATP","Contracter la fibre"],a:0,e:"La myoglobine est un pigment rouge qui apporte O₂ aux mitochondries."},
+ {q:"Pourquoi le taux d'ATP reste-t-il stable après un effort intense ?",o:["Il est régénéré en permanence, d'abord grâce à la phosphocréatine","Il n'est pas utilisé","Le muscle en stocke énormément","Il est apporté par le sang"],a:0,e:"ATP stable ne veut pas dire ATP non utilisé : il est régénéré aussi vite qu'il est consommé."},
+ {q:"Après l'effort, que devient le glycogène du muscle (10,8 g/kg avant) ?",o:["Il baisse (8 g/kg)","Il augmente","Il reste stable","Il disparaît totalement"],a:0,e:"Le glycogène baisse : il restaure l'ATP. Lire l'unité : g/kg."},
+ {q:"L'acide lactique passe de 1 à 1,30 mmol/kg. Que conclure ?",o:["Il monte : voie anaérobie lactique","Il baisse","Il est stable","Il n'est pas produit"],a:0,e:"Hausse : produit de la voie anaérobie lactique (il est aussi réutilisé par le foie et le cœur)."},
+ {q:"Quelle fibre est riche en mitochondries, capillaires et myoglobine ?",o:["Type I (rouge, lente, oxydative)","Type II (blanche, rapide, glycolytique)","Les deux autant","Aucune"],a:0,e:"Type I : ++ en mitochondries, capillaires et myoglobine ; résistante à la fatigue."},
+ {q:"Un sprinteur a un muscle volumineux. Que peut-on dire ?",o:["Majorité de fibres II ; le volume ne renseigne pas sur l'endurance","Il est forcément endurant","Il n'a que des fibres I","On ne peut rien dire sur ses fibres"],a:0,e:"Seule la proportion de fibres I ou II renseigne sur le type d'effort."},
+ {q:"Dans la fibre, quel compartiment contient les enzymes de la glycolyse et l'ATPase ?",o:["Le sarcoplasme","Le sarcolemme","Les noyaux","L'endomysium"],a:0,e:"Sarcoplasme : dégradation du glucose et hydrolyse de l'ATP ; sarcolemme : échanges avec l'extérieur."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){
+    const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises la structure et la composition de la fibre musculaire.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Le sarcomère » et « Lire la biopsie », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;
+  }
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+  if(id==='bio'){BS.m=0;BS.t=0;$$('#bChips .chip').forEach((c,i)=>c.setAttribute('aria-pressed',i===0?'true':'false'));}
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+
+/* ===== Séance 7 — zoom refait (Claude, déc. 2026) : muscle ⊃ faisceaux ⊃ fibres ⊃ myofibrilles ⊃ sarcomères ===== */
+const ZC={mus:'#c65b55',musD:'#8e2f2b',fib:'#e39a92',fibD:'#b5544c',env:'#d9a441',nuc:'var(--nuc)',mito:'#e0a030',lt:'#e6f1f4',dk:'#3f4f58',hz:'#8c9aa1'};
+function zl(txt,tx,ty,px,py,anc){return lab(txt,tx,ty,px,py,anc||'start');}
+function zChain(i){const N=['Muscle','Faisceaux','Fibres','Myofibrilles','Sarcomères'],S=['quelques cm','≈ 1 mm','10 à 100 µm','≈ 1 µm','≈ 2,5 µm'];
+  let s=`<rect x="0" y="392" width="640" height="88" fill="var(--surface)" opacity=".9"/><text class="gz" x="320" y="408" style="font-size:12px;fill:var(--muted)">chacun contient le suivant</text>`;
+  N.forEach((n,k)=>{const x=10+k*126,on=k===i,past=k<i;s+=`<rect x="${x}" y="416" width="114" height="34" rx="17" fill="${on?'var(--accent)':past?'var(--accent-soft)':'var(--surface)'}" stroke="${on||past?'var(--accent)':'var(--line)'}" stroke-width="2"/><text x="${x+57}" y="438" style="font:800 16px var(--body);fill:${on?'var(--accent-ink)':'var(--ink)'};text-anchor:middle">${n}</text><text class="gz" x="${x+57}" y="470" style="font-size:12px;fill:var(--muted)">${S[k]}</text>`;
+    if(k<4)s+=`<text x="${x+120}" y="438" style="font:800 14px var(--body);fill:var(--muted);text-anchor:middle">›</text>`;});
+  return s;}
+function pulse(Tm){return 0.55+0.45*Math.sin(Tm*4);}
+function zMuscle(Tm){
+  let s=`<rect x="22" y="196" width="78" height="22" rx="8" fill="#efe3c8" stroke="#c9b48a"/>`;
+  s+=`<path d="M96,196 C170,104 320,92 440,126 L440,292 C320,318 170,312 96,218 Z" fill="${ZC.mus}" stroke="${ZC.musD}" stroke-width="3"/>`;
+  [0.22,0.4,0.58,0.76].forEach(f=>{const y1=196+22*f,y2=126+166*f;s+=`<path d="M100,${f1(y1)} C190,${f1(y1-60+120*f)} 330,${f1(y2-14+28*f)} 438,${f1(y2)}" fill="none" stroke="${ZC.musD}" stroke-width="1.6" opacity=".45"/>`;});
+  s+=`<ellipse cx="440" cy="209" rx="54" ry="83" fill="#eab3ac" stroke="${ZC.env}" stroke-width="5"/>`;
+  const F=[[440,150],[418,180],[462,180],[440,209],[418,238],[462,238],[440,268],[410,209],[470,209]];
+  F.forEach(([x,y],k)=>{const hl=k===1;s+=`<circle cx="${x}" cy="${y}" r="14" fill="${hl?'#f2c7c2':'#d77a72'}" stroke="${ZC.env}" stroke-width="2"/>`;for(let a=0;a<5;a++)s+=`<circle cx="${f1(x+6*Math.cos(a*1.26))}" cy="${f1(y+6*Math.sin(a*1.26))}" r="2.6" fill="${ZC.fibD}"/>`;
+    if(hl)s+=`<circle cx="${x}" cy="${y}" r="19" fill="none" stroke="var(--accent)" stroke-width="3" opacity="${f1(pulse(Tm))}"/>`;});
+  s+=`<circle cx="425" cy="196" r="4" fill="#d22"/><circle cx="455" cy="224" r="4" fill="#f2c230"/>`;
+  s+=`<path d="M437,174 C490,120 520,118 534,130" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="566" cy="150" r="34" fill="#f2c7c2" stroke="${ZC.env}" stroke-width="3"/>`;
+  for(let a=0;a<12;a++){const r=a<1?0:a<7?14:24,t=a*(a<7?1.047:0.9);s+=`<circle cx="${f1(566+r*Math.cos(t))}" cy="${f1(150+r*Math.sin(t))}" r="5" fill="${ZC.fib}" stroke="${ZC.fibD}"/>`;}
+  s+=`<text class="gz" x="560" y="208" style="fill:var(--accent)">1 faisceau =</text><text class="gz" x="560" y="230" style="fill:var(--accent)">paquet de fibres</text>`;
+  s+=zl('tendon',24,176,50,200,'start')+zl('muscle',200,72,230,118,'start')+zl('épimysium (enveloppe)',300,354,420,284,'start')+zl('faisceaux',470,316,452,262,'start')+zl('vaisseau, nerf',150,354,428,204,'start');
+  return s;}
+function zFaisceau(Tm){
+  let s=`<rect x="54" y="112" width="400" height="204" rx="26" fill="#f6e7d0" stroke="${ZC.env}" stroke-width="5"/>`;
+  const Y=[134,162,190,218,246,274,298];
+  Y.forEach((y,k)=>{if(k===3)return;s+=`<rect x="66" y="${y-11}" width="386" height="22" rx="11" fill="${ZC.fib}" stroke="${ZC.fibD}" stroke-width="1.6"/>`;for(let x=80;x<440;x+=9)s+=`<line x1="${x}" y1="${y-9}" x2="${x}" y2="${y+9}" stroke="${ZC.fibD}" stroke-width=".8" opacity=".35"/>`;});
+  s+=`<ellipse cx="454" cy="214" rx="30" ry="102" fill="#f3d6cf" stroke="${ZC.env}" stroke-width="4"/>`;
+  Y.forEach((y,k)=>{if(k!==3)s+=`<circle cx="454" cy="${y}" r="11" fill="${ZC.fib}" stroke="#fff" stroke-width="2"/>`;});
+  const out=12+16*(0.5+0.5*Math.sin(Tm*1.6));
+  s+=`<rect x="${f1(150+out*4)}" y="207" width="450" height="24" rx="12" fill="#f2c7c2" stroke="var(--accent)" stroke-width="3"/>`;for(let x=170;x<590;x+=9)s+=`<line x1="${f1(x+out*4)}" y1="209" x2="${f1(x+out*4)}" y2="229" stroke="${ZC.fibD}" stroke-width=".8" opacity=".4"/>`;
+  [[260,207],[430,231]].forEach(([x,y])=>s+=`<ellipse cx="${f1(x+out*4)}" cy="${y}" rx="11" ry="4" fill="${ZC.nuc}"/>`);
+  s+=`<text class="gz" x="400" y="360" style="fill:var(--accent)">1 fibre = 1 cellule</text>`;
+  s+=zl('périmysium (autour du faisceau)',30,62,90,114,'start')+zl('endomysium (autour de chaque fibre)',250,92,454,142,'start')+zl('fibres musculaires',40,370,120,310,'start');
+  return s;}
+function zFibre(Tm){
+  let s=`<path d="M60,120 L520,120 A40,92 0 0 1 520,304 L60,304 A40,92 0 0 1 60,120 Z" fill="#efc2bc" stroke="${ZC.fibD}" stroke-width="3"/>`;
+  for(let x=40;x<520;x+=18)s+=`<rect x="${x}" y="122" width="9" height="180" fill="${ZC.fibD}" opacity=".13"/>`;
+  [[120,124],[300,300],[420,124],[200,300]].forEach(([x,y])=>s+=`<ellipse cx="${x}" cy="${y}" rx="26" ry="8" fill="${ZC.nuc}" stroke="#fff" stroke-width="1.5"/>`);
+  s+=`<ellipse cx="520" cy="212" rx="40" ry="92" fill="#f6dcd7" stroke="${ZC.fibD}" stroke-width="3"/>`;
+  const P=[];for(let r=-4;r<=4;r++)for(let q=-2;q<=2;q++){const x=520+q*15+(r%2?7:0),y=212+r*19;if(((x-520)/36)**2+((y-212)/86)**2<1)P.push([x,y]);}
+  P.forEach(([x,y],k)=>{s+=`<circle cx="${x}" cy="${y}" r="7" fill="#c9877f" stroke="#fff" stroke-width="1"/>`;if(k%4===1)s+=`<ellipse cx="${x+8}" cy="${y+9}" rx="4" ry="2.4" fill="${ZC.mito}"/>`;});
+  const o=6*Math.sin(Tm*1.6);
+  s+=`<g transform="translate(${f1(o)},0)"><rect x="520" y="203" width="100" height="18" rx="9" fill="${ZC.lt}" stroke="var(--accent)" stroke-width="3"/>`;for(let x=530;x<614;x+=20)s+=`<rect x="${x}" y="205" width="11" height="14" fill="${ZC.dk}"/>`;s+=`</g>`;
+  s+=`<text class="gz" x="290" y="96" style="font-size:16px;fill:var(--accent)">UNE SEULE CELLULE, GÉANTE</text>`;
+  s+=zl('sarcolemme (membrane)',40,60,150,121,'start')+zl('noyaux (plusieurs, en bordure)',330,60,420,118,'start')+zl('sarcoplasme',40,360,150,260,'start')+zl('mitochondries',250,370,535,240,'start')+zl('myofibrilles',470,370,590,222,'start');
+  return s;}
+function zMyofib(Tm){
+  const x0=30,wS=116,n=5,y0=170,y1=236;let s=`<rect x="${x0-6}" y="${y0-4}" width="${n*wS+12}" height="${y1-y0+8}" rx="14" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  for(let i=0;i<n;i++){const xz=x0+i*wS,A=wS*0.6,H=wS*0.18;s+=`<rect x="${xz}" y="${y0}" width="${wS}" height="${y1-y0}" fill="${ZC.lt}"/><rect x="${f1(xz+(wS-A)/2)}" y="${y0}" width="${f1(A)}" height="${y1-y0}" fill="${ZC.dk}"/><rect x="${f1(xz+(wS-H)/2)}" y="${y0}" width="${f1(H)}" height="${y1-y0}" fill="${ZC.hz}"/><line x1="${xz+wS/2}" y1="${y0}" x2="${xz+wS/2}" y2="${y1}" stroke="${ZC.dk}" stroke-width="1.5"/>`;}
+  for(let i=0;i<=n;i++){let p='';for(let y=y0-8,k=0;y<=y1+8;y+=8,k++)p+=`${x0+i*wS+(k%2?3:-3)},${y} `;s+=`<polyline points="${p}" fill="none" stroke="var(--zc)" stroke-width="3"/>`;}
+  const hx=x0+wS;s+=`<rect x="${hx-4}" y="${y0-12}" width="${wS+8}" height="${y1-y0+24}" rx="8" fill="none" stroke="var(--accent)" stroke-width="3" opacity="${f1(pulse(Tm))}"/>`;
+  s+=bracket(hx,hx+wS,136,'1 sarcomère (de Z à Z)','var(--accent)',true);
+  s+=zl('strie Z',36,300,x0,y1+6,'start');
+  s+=`<text class="gz" x="${x0+wS*3}" y="272" style="fill:var(--ink)">bande claire (I)</text><line x1="${x0+wS*3}" y1="258" x2="${x0+wS*3}" y2="${y1}" stroke="var(--accent)" stroke-width="1.6"/>`;
+  s+=`<text class="gz" x="${x0+wS*4.5}" y="300" style="fill:var(--ink)">bande sombre (A)</text><line x1="${x0+wS*4.5-30}" y1="286" x2="${x0+wS*4.5-30}" y2="${y1}" stroke="var(--accent)" stroke-width="1.6"/>`;
+  s+=`<text class="gz" x="${x0+wS*1.5}" y="300" style="fill:var(--ink)">zone H</text><line x1="${x0+wS*1.5}" y1="286" x2="${x0+wS*1.5}" y2="${y1}" stroke="var(--accent)" stroke-width="1.6"/>`;
+  s+=`<text class="gz" x="320" y="350" style="font-size:15px;fill:var(--ink)">Myofibrille = des sarcomères placés bout à bout</text><text class="gz" x="320" y="372" style="font-size:12px;fill:var(--muted)">bande claire et bande sombre alternent : c'est la striation</text>`;
+  return s;}
+function zSarc(Tm){
+  const zl_=80,zr=560,c=320,A0=c-114,A1=c+114,a=190;let s='';
+  s+=`<rect x="${zl_}" y="58" width="${zr-zl_}" height="44" fill="${ZC.lt}"/><rect x="${A0}" y="58" width="${A1-A0}" height="44" fill="${ZC.dk}"/><rect x="${zl_+a}" y="58" width="${zr-a-zl_-a}" height="44" fill="${ZC.hz}"/>`;
+  const Ya=[150,206,262],Ym=[178,234];
+  Ym.forEach(y=>s+=myoRow(c,y,A1-A0));Ya.forEach(y=>s+=`<line x1="${zl_}" y1="${y}" x2="${zl_+a}" y2="${y}" stroke="var(--act)" stroke-width="5" stroke-linecap="round"/><line x1="${zr}" y1="${y}" x2="${zr-a}" y2="${y}" stroke="var(--act)" stroke-width="5" stroke-linecap="round"/>`);
+  [zl_,zr].forEach(x=>s+=`<line x1="${x}" y1="50" x2="${x}" y2="280" stroke="var(--zc)" stroke-width="5"/>`);
+  [A0,A1,zl_+a,zr-a].forEach((x,k)=>s+=`<line x1="${x}" y1="102" x2="${x}" y2="${k<2?168:140}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4"/>`);
+  s+=bracket(zl_,A0,294,'I : actine seule','var(--good)')+bracket(A0,A1,322,'A : toute la longueur de la myosine','var(--myo)')+bracket(zl_+a,zr-a,30,'H : myosine seule','var(--bad)',true);
+  s+=`<text class="gz" x="${zl_}" y="44" style="fill:var(--ink)">Z</text><text class="gz" x="${zr}" y="44" style="fill:var(--ink)">Z</text>`;
+  s+=`<text class="gz" x="600" y="152" style="font-size:12px;fill:var(--act)">actine</text><text class="gz" x="604" y="182" style="font-size:12px;fill:var(--myo)">myosine</text>`;
+  s+=`<text class="gz" x="320" y="376" style="font-size:12px;fill:var(--muted)">Les protéines de ces filaments : onglet « Le sarcomère »</text>`;
+  return s;}
+OPH[0].d=zMuscle;OPH[1].d=zFaisceau;OPH[2].d=zFibre;OPH[3].d=zMyofib;OPH[4].d=zSarc;
+OPH[0].keep="<b>Astuce pour l'ordre : « Maman Fait Frire Mes Sardines »</b> = Muscle ⊃ Faisceau ⊃ Fibre ⊃ Myofibrille ⊃ Sarcomère.";
+OPH[0].bul=["Le muscle est un <b>paquet de faisceaux</b>, entouré d'une enveloppe : l'<b>épimysium</b>, qui se prolonge en <b>tendon</b>.","Coupe-le : tu vois des <b>faisceaux</b>, entre lesquels passent <b>vaisseaux sanguins</b> et <b>nerfs</b>.","On prend <b>un faisceau</b> : zoom avant."];
+OPH[1].bul=["Un faisceau est un <b>paquet de fibres musculaires</b>, entouré de <b>périmysium</b>.","Chaque fibre est enveloppée d'<b>endomysium</b>.","On sort <b>une fibre</b> du paquet : zoom avant."];
+OPH[2].bul=["Une fibre musculaire est <b>une seule cellule, géante</b> (jusqu'à plusieurs cm de long) avec <b>plusieurs noyaux</b> en bordure.","Membrane : <b>sarcolemme</b>. Cytoplasme : <b>sarcoplasme</b>, riche en organites : <b>mitochondries</b> et surtout <b>myofibrilles</b>.","On prend <b>une myofibrille</b> : zoom avant."];
+OPH[3].bul=["Une myofibrille est une <b>chaîne de sarcomères</b> placés bout à bout.","On y voit alterner des <b>bandes claires (I)</b> et des <b>bandes sombres (A)</b> : c'est la <b>striation</b>.","Deux <b>stries Z</b> limitent un sarcomère : zoom avant."];
+OPH[3].keep="<b>À retenir :</b> myofibrille = sarcomères bout à bout ; bande claire I, bande sombre A, strie Z au milieu de chaque bande I.";
+OPH[4].bul=["Le sarcomère va d'une <b>strie Z</b> à la suivante : c'est l'<b>unité contractile</b>.","Ses bandes s'expliquent par deux filaments : <b>actine</b> (fin, accroché aux stries Z) et <b>myosine</b> (épais, au centre).","Bande I = actine seule · bande A = longueur de la myosine · zone H = myosine seule."];
+const ZHL=[[566,150],[600,219],[590,212],[204,203],[320,200]];
+let zPrev=0,zT0=-9,zFrom=null;
+renderers.obs=function(Tm){
+  if(oShown!==oP){if(oShown>=0&&oP===oShown+1){zFrom=ZHL[oShown];zT0=Tm;}else{zFrom=null;zT0=Tm;}oFill(oP);}
+  const e=Math.min(1,(Tm-zT0)/0.9),k=1-Math.pow(1-e,3);let g=OPH[oP].d(Tm);
+  if(zFrom&&e<1){const sc=0.12+0.88*k,[hx,hy]=zFrom;g=`<g transform="translate(${f1(hx*(1-sc))},${f1(hy*(1-sc))}) scale(${f1(sc)})" opacity="${f1(Math.min(1,e*2))}">${g}</g>`;}
+  else if(e<1)g=`<g opacity="${f1(e)}">${g}</g>`;
+  $('#oSvg').innerHTML=`<rect width="640" height="480" fill="var(--stage)"/>`+g+zChain(oP);
+};
+/* ===== Onglet « Le sarcomère » : zoom sur les protéines ===== */
+function protSvg(p){
+  const sc=4.2,half=lerp(130,100,p),M=610,zx=M-half*sc,aEnd=zx+LA*sc,mTip=M-LM/2*sc;let s=`<rect width="640" height="330" fill="var(--stage)"/>`;
+  s+=`<line x1="${M}" y1="70" x2="${M}" y2="282" stroke="var(--muted)" stroke-width="3" stroke-dasharray="6 4"/><text class="gz" x="${M}" y="300" style="fill:var(--ink)">ligne M</text>`;
+  const yT=[112,248],yM=180;
+  // titine (ressort)
+  let tp='';for(let x=zx,k=0;x<=mTip;x+=7,k++)tp+=`${f1(x)},${yM+(k%2?6:-6)} `;s+=`<polyline points="${tp}" fill="none" stroke="#9aa7ab" stroke-width="2"/>`;
+  // myosine
+  s+=`<rect x="${f1(mTip)}" y="${yM-7}" width="${f1(M-mTip)}" height="14" rx="7" fill="var(--myo)"/>`;
+  for(let x=mTip+8;x<M-36;x+=26){[-1,1].forEach(d=>{const yy=yM+d*7,hy=yM+d*36;s+=`<line x1="${f1(x)}" y1="${yy}" x2="${f1(x-10)}" y2="${hy-d*8}" stroke="var(--myo)" stroke-width="3"/><ellipse cx="${f1(x-13)}" cy="${hy}" rx="6" ry="9" transform="rotate(${d*25} ${f1(x-13)} ${hy})" fill="var(--myo)"/>`;});}
+  // actine + tropomyosine + troponine
+  yT.forEach(y=>{for(let x=zx+6,k=0;x<aEnd;x+=10,k++)s+=`<circle cx="${f1(x)}" cy="${y+(k%2?4:-4)}" r="5.5" fill="var(--act)" stroke="var(--stage)" stroke-width="1"/>`;
+    let w='';for(let x=zx;x<=aEnd;x+=6)w+=`${f1(x)},${f1(y+7*Math.sin((x-zx)/22))} `;s+=`<polyline points="${w}" fill="none" stroke="#7a5a1e" stroke-width="2.4"/>`;
+    for(let x=zx+40;x<aEnd-10;x+=74)s+=`<ellipse cx="${f1(x)}" cy="${y+(y<yM?-11:11)}" rx="7" ry="5" fill="#8a4fc0"/>`;});
+  let zp='';for(let y=78,k=0;y<=282;y+=10,k++)zp+=`${f1(zx+(k%2?4:-4))},${y} `;s+=`<polyline points="${zp}" fill="none" stroke="var(--zc)" stroke-width="5"/>`;
+  s+=`<text class="gz" x="${f1(zx)}" y="300" style="fill:var(--ink)">strie Z</text>`;
+  s+=bracket(zx,mTip,40,'½ bande I','var(--good)',true);
+  if(aEnd<M-4)s+=bracket(aEnd,M,62,'½ zone H','var(--bad)',true);
+  s+=lab('actine (chapelet de billes)',20,92,zx+60,yT[0]-4,'start')+lab('tropomyosine',330,96,zx+190,yT[0]+5,'start')+lab('troponine',20,325,zx+114,yT[1]+11,'start')+lab('têtes de myosine',300,325,mTip+60,yM+36,'start')+lab('titine (ressort)',150,215,zx+30,yM,'start');
+  return s;}
+(function(){const box=$('#sSvg').closest('.stagebox');const d=document.createElement('div');
+  d.innerHTML=`<p style="margin:12px 2px 6px;font-weight:800;color:var(--accent)">Zoom sur les protéines (½ sarcomère, de la strie Z à la ligne M)</p><div class="stagebox"><svg id="sProt" viewBox="0 0 640 330" role="img" aria-label="Protéines du sarcomère"></svg></div><div class="key"><span><i class="sw" style="background:var(--act)"></i>actine</span><span><i class="sw" style="background:#7a5a1e"></i>tropomyosine</span><span><i class="sw" style="background:#8a4fc0;height:9px;width:12px;border-radius:50%"></i>troponine</span><span><i class="sw" style="background:var(--myo)"></i>myosine (tête + queue)</span><span><i class="sw" style="background:#9aa7ab"></i>titine</span></div><p class="small" style="margin:6px 2px 0">Filament fin = actine + tropomyosine + troponine. Filament épais = molécules de myosine dont les têtes pointent vers l'actine. La titine, ressort géant qui relie la strie Z à la ligne M, est un complément hors programme : elle explique le retour passif au repos.</p>`;
+  box.after(d);
+  const r0=renderers.sar;renderers.sar=function(Tm,dt){r0(Tm,dt);$('#sProt').innerHTML=protSvg(sP);};})();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":7,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

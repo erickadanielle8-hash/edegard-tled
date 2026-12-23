@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6e78">
+<title>Les échanges cellulaires : à quoi ils servent, comment on les utilise</title>
+<style>
+:root{--teal:#0f6e78;--teal2:#0b5960;--tl:#e0f1f2;--ink:#15242a;--mut:#5a6a70;--line:#d6dfe2;--bg:#eef3f4;--card:#fff;--ok:#1e8a4c;--okl:#e2f4e9;--bad:#c0392b;--badl:#fbe7e5;--vio:#6b46c1;--wat:#1f6fd1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,Arial,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 40px}
+header{padding:14px 4px 8px}
+.eyebrow{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+h1{font-size:22px;line-height:1.15;margin:4px 0 8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.bar{flex:1;height:8px;background:#d9e3e5;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .5s}
+.banner{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6dc;border:1px solid #f0d27a;font-size:14px;display:none}
+.banner b{color:#8a5a00}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 12px;margin:0 -12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tab[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab .ck{display:none;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;line-height:16px;text-align:center}
+.tab.done .ck{display:inline-block}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card h2{font-size:19px;margin:0 0 4px;line-height:1.25}
+.card h3{font-size:16px;margin:12px 0 6px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+.t8{font-size:8px}.t9{font-size:9px}.t10{font-size:10px}.t11{font-size:11px}.t12{font-size:12px}.t13{font-size:13px}.b{font-weight:700}.it{font-style:italic}.mut{fill:#5a6a70}
+.lvl{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:2px 2px 3px}
+.lvl span:last-child{font-weight:600;text-transform:none;letter-spacing:0}
+.svgbox{border:1px solid var(--line);border-radius:12px;background:#fbfdfd;padding:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);margin:10px 2px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.sw{width:14px;height:10px;border-radius:3px;display:inline-block}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row .btn{flex:1 1 auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-top:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--tl);border-color:var(--teal);color:var(--teal2)}
+.stepcard h2 .n{display:inline-block;min-width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:28px;font-size:15px;margin-right:6px;vertical-align:2px;padding:0 6px}
+.actor{color:var(--teal);font-weight:700;font-size:14.5px;margin-bottom:6px}
+ul.pts{margin:6px 0;padding-left:20px}ul.pts li{margin:3px 0}
+.ret{background:var(--tl);border-radius:10px;padding:9px 11px;font-size:14.5px;margin-top:8px}
+.ret b{color:var(--teal2)}
+.box{margin-top:8px;border:1px solid #f1c9c4;background:#fff7f6;border-radius:10px;padding:8px 11px;font-size:14px}
+.warn{margin-top:8px;border-left:4px solid #d4900f;background:#fff8e6;border-radius:8px;padding:8px 11px;font-size:14px}
+details{margin-top:10px;border:1px solid #e4dcf5;border-radius:10px;padding:8px 11px;background:#faf8ff}
+details summary{color:var(--vio);font-weight:700;cursor:pointer;font-size:14.5px}
+details p{margin:6px 0 2px;font-size:14.5px}
+#filmBox{scroll-margin-top:58px;padding:10px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px;margin:5px 0 7px}
+.mini div{border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:11.5px;color:var(--mut);line-height:1.2}
+.mini b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini i{display:block;height:4px;border-radius:3px;margin-top:2px;transition:width .15s}
+.capt{font-size:14px;font-weight:600;color:var(--teal2);background:var(--tl);border-radius:8px;padding:6px 9px;margin-top:6px;min-height:34px;line-height:1.3}
+.goal{background:var(--okl)!important;border-color:#bfe3cc!important}
+.audio{display:none}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.opt.good{background:var(--okl);border-color:var(--ok)}
+.opt.wrong{background:var(--badl);border-color:var(--bad)}
+.fb{border-radius:10px;padding:9px 11px;font-size:14.5px;margin-top:8px;background:var(--tl)}
+.fb.good{background:var(--okl)}.fb.wrong{background:var(--badl)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #edf1f2;font-size:14.5px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--teal);flex:0 0 auto}
+.score{font-size:15px;font-weight:700;margin-top:8px}
+.sent{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:6px 0;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.shake{animation:sh .35s;border-color:var(--bad)!important;background:var(--badl)!important}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.para{background:#f6fafa;border:1px dashed #b9cfd2;border-radius:12px;padding:10px 12px;font-size:15px;min-height:60px}
+.para span{background:var(--okl);border-radius:4px;padding:0 2px}
+.kw{display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;background:#eef2f3;font-size:13px}
+.big{font-size:17px;font-weight:600;margin:6px 0 10px}
+.vf{display:flex;gap:8px}.vf .btn{flex:1}
+.revlist{list-style:none;padding:0;margin:8px 0}
+.revlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f2;font-size:14.5px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef2f3;color:var(--mut)}
+.tag.due{background:#fff1c9;color:#8a5a00}.tag.ok{background:var(--okl);color:var(--ok)}
+.foot{font-size:12.5px;color:var(--mut);margin:16px 4px}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;gap:8px}
+.lab b{color:var(--teal)}
+.seg{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.seg .chip{flex:1;text-align:center}
+.hidden{display:none!important}
+.sn{cursor:pointer}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cats .btn:disabled{opacity:1;color:var(--mut)}
+.cats .btn{font-size:14px;padding:9px 8px;min-height:48px;line-height:1.2}
+.item{font-size:17px;font-weight:600;background:#f6fafa;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 10px;text-align:center}
+.mat{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.mat span{font-size:13px;background:#eef4f5;border-radius:999px;padding:3px 9px}
+ol.steps{margin:6px 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:9px;padding:7px 0;border-bottom:1px solid #edf1f2;font-size:14.5px}
+ol.steps li::before{content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:var(--tl);color:var(--teal2);font-weight:700;text-align:center;line-height:24px;font-size:13px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+table.t th{background:#f1f6f7}
+.num{width:110px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.calc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#f6fafa;border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.6}
+</style>
+</head>
+<body>
+<noscript>Active JavaScript pour utiliser cette animation.</noscript>
+<script>
+"use strict";
+/* petits outils SVG communs */
+const SV={
+ cl:(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),
+ lp:(a,b,t)=>a+(b-a)*t,
+ t:(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${o.c||'t11'}"${o.a?` text-anchor="${o.a}"`:''} fill="${o.f||'#15242a'}"${o.op!==undefined?` opacity="${(+o.op).toFixed(2)}"`:''}>${s}</text>`,
+ arr:(x1,y1,x2,y2,col,w,op)=>{col=col||'#1f6fd1';w=w||2.4;op=op===undefined?1:op;if(op<=.02)return '';const a=Math.atan2(y2-y1,x2-x1),h=4+w*1.6,f=n=>n.toFixed(1);
+   return `<g opacity="${op.toFixed(2)}"><line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2-h*.7*Math.cos(a))}" y2="${f(y2-h*.7*Math.sin(a))}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${f(x2)},${f(y2)} ${f(x2-h*Math.cos(a-.5))},${f(y2-h*Math.sin(a-.5))} ${f(x2-h*Math.cos(a+.5))},${f(y2-h*Math.sin(a+.5))}" fill="${col}"/></g>`;},
+ ld:(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'#555'}" stroke-width=".9"/>`,
+ rnd:(seed)=>{let s=seed;return ()=>{s=(s*9301+49297)%233280;return s/233280;};}
+};
+/* petits insectes schématiques (fiches 71-72) */
+const INS={
+ leg:(x1,y1,x2,y2,c)=>`<path d="M${x1},${y1} L${x2},${y2}" stroke="${c||'#333'}" stroke-width="1.6" stroke-linecap="round"/>`,
+ draw(k,x,y,s=1,rot=0){const g=b=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s})">${b}</g>`;let b='';
+  if(k==='termite'){b+=[-6,0,6].map(dx=>INS.leg(dx,0,dx-4,-12)+INS.leg(dx,0,dx-4,12)).join('')+`<ellipse cx="12" cy="0" rx="6" ry="5" fill="#b9770e"/><ellipse cx="0" cy="0" rx="7" ry="5" fill="#f5deb3" stroke="#b9770e"/><ellipse cx="-14" cy="0" rx="11" ry="7" fill="#fbeed7" stroke="#b9770e"/>`+INS.leg(16,-2,24,-8)+INS.leg(16,2,24,8);}
+  else if(k==='criquet'){b+=`<path d="M-4,2 L-18,-14 L-30,8" fill="none" stroke="#2e7d32" stroke-width="3"/>`+INS.leg(4,2,0,12)+INS.leg(10,2,12,12)+`<ellipse cx="-8" cy="0" rx="22" ry="6" fill="#7cb342" stroke="#33691e"/><path d="M-26,-4 L10,-8 L-22,-10Z" fill="#9ccc65" opacity=".9"/><ellipse cx="16" cy="-1" rx="7" ry="6" fill="#8bc34a" stroke="#33691e"/><circle cx="19" cy="-3" r="1.6" fill="#222"/>`+INS.leg(20,-5,32,-14);}
+  else if(k==='chenille'){for(let i=0;i<7;i++)b+=`<circle cx="${-24+i*8}" cy="${(Math.sin(i)*2).toFixed(1)}" r="6" fill="${i===6?'#5d4037':'#8d6e63'}" stroke="#4e342e"/>`;b+=`<circle cx="26" cy="-2" r="1.5" fill="#fff"/>`;}
+  else if(k==='larve'){b+=`<ellipse cx="0" cy="0" rx="18" ry="11" fill="#fff3d6" stroke="#c49a5a"/>`+[-10,-4,2,8].map(dx=>`<path d="M${dx},-10 q2,10 0,20" fill="none" stroke="#c49a5a"/>`).join('')+`<circle cx="18" cy="0" r="5" fill="#8d6e63"/>`;}
+  else if(k==='fourmi'){b+=[-2,2,6].map(dx=>INS.leg(dx,0,dx-6,-10)+INS.leg(dx,0,dx-6,10)).join('')+`<circle cx="-12" cy="0" r="6" fill="#3e2723"/><circle cx="2" cy="0" r="3.5" fill="#3e2723"/><circle cx="12" cy="0" r="4.5" fill="#3e2723"/>`+INS.leg(15,-2,22,-9)+INS.leg(15,2,22,9);}
+  else if(k==='mouche'){b+=`<ellipse cx="-4" cy="-8" rx="10" ry="5" fill="#d6eaf8" opacity=".85" stroke="#7fb3d5"/><ellipse cx="-4" cy="8" rx="10" ry="5" fill="#d6eaf8" opacity=".85" stroke="#7fb3d5"/><ellipse cx="-4" cy="0" rx="9" ry="5" fill="#a1887f"/><circle cx="8" cy="0" r="5" fill="#c0392b"/>`;}
+  else if(k==='cafard'){b+=[-6,0,6].map(dx=>INS.leg(dx,0,dx-6,-13)+INS.leg(dx,0,dx-6,13)).join('')+`<ellipse cx="0" cy="0" rx="17" ry="9" fill="#6d4c41" stroke="#3e2723"/><ellipse cx="16" cy="0" rx="5" ry="6" fill="#4e342e"/>`+INS.leg(19,-2,34,-12)+INS.leg(19,2,34,12);}
+  else if(k==='abeille'){b+=`<ellipse cx="-2" cy="-9" rx="9" ry="5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-2" cy="9" rx="9" ry="5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-6" cy="0" rx="11" ry="7" fill="#f4c430"/><path d="M-10,-6 v12 M-4,-7 v14" stroke="#222" stroke-width="2.5"/><circle cx="8" cy="0" r="5" fill="#222"/>`;}
+  else if(k==='coccinelle'){b+=INS.leg(-4,0,-8,-10)+INS.leg(-4,0,-8,10)+INS.leg(3,0,3,-11)+INS.leg(3,0,3,11)+`<circle cx="0" cy="0" r="10" fill="#e53935" stroke="#7f0000"/><path d="M-10,0 H10" stroke="#222"/><circle cx="-4" cy="-4" r="2" fill="#222"/><circle cx="-4" cy="4" r="2" fill="#222"/><circle cx="4" cy="-5" r="2" fill="#222"/><circle cx="4" cy="5" r="2" fill="#222"/><circle cx="11" cy="0" r="4" fill="#222"/>`;}
+  else if(k==='puceron'){b+=`<ellipse cx="0" cy="0" rx="6" ry="4" fill="#9ccc65" stroke="#558b2f"/>`;}
+  else if(k==='guepe'){b+=`<ellipse cx="-2" cy="-7" rx="8" ry="3.5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-2" cy="7" rx="8" ry="3.5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-8" cy="0" rx="7" ry="3.5" fill="#212121"/><circle cx="2" cy="0" r="2.5" fill="#212121"/><circle cx="7" cy="0" r="3" fill="#ff8f00"/>`;}
+  else if(k==='cochenille'){b+=`<ellipse cx="0" cy="0" rx="7" ry="5" fill="#fafafa" stroke="#bdbdbd"/><path d="M-6,-3 h12 M-6,0 h12 M-6,3 h12" stroke="#e0e0e0"/>`;}
+  else if(k==='libellule'){b+=`<ellipse cx="2" cy="-12" rx="6" ry="14" fill="#e1f5fe" opacity=".8" stroke="#81d4fa" transform="rotate(-20 2 -12)"/><ellipse cx="2" cy="12" rx="6" ry="14" fill="#e1f5fe" opacity=".8" stroke="#81d4fa" transform="rotate(20 2 12)"/><rect x="-34" y="-2" width="36" height="4" rx="2" fill="#1e88e5"/><ellipse cx="6" cy="0" rx="6" ry="4" fill="#1565c0"/><circle cx="13" cy="0" r="4" fill="#0d47a1"/>`;}
+  return g(b);}
+};
+/* chaînes de procédés et petites icônes (fiches 69-77) */
+const FL={
+ ic(k,x,y,s=1){const g=b=>`<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`;const P={
+  sun:`<circle r="8" fill="#f4c430"/>`+[0,1,2,3,4,5,6,7].map(i=>{const a=i*.785;return `<line x1="${(11*Math.cos(a)).toFixed(1)}" y1="${(11*Math.sin(a)).toFixed(1)}" x2="${(15*Math.cos(a)).toFixed(1)}" y2="${(15*Math.sin(a)).toFixed(1)}" stroke="#e6a800" stroke-width="2"/>`;}).join(''),
+  drop:`<path d="M0,-11 C6,-3 8,2 8,5 A8,8 0 0 1 -8,5 C-8,2 -6,-3 0,-11Z" fill="#5dade2"/>`,
+  flame:`<path d="M0,-12 C8,-2 9,4 6,9 Q0,13 -6,9 C-9,4 -5,-2 0,-12Z" fill="#e67e22"/><path d="M0,-2 C3,3 3,6 0,9 C-3,6 -3,3 0,-2Z" fill="#f9e79f"/>`,
+  snow:[0,1,2].map(i=>`<line x1="${(-11*Math.cos(i*1.047)).toFixed(1)}" y1="${(-11*Math.sin(i*1.047)).toFixed(1)}" x2="${(11*Math.cos(i*1.047)).toFixed(1)}" y2="${(11*Math.sin(i*1.047)).toFixed(1)}" stroke="#2e86c1" stroke-width="2.5" stroke-linecap="round"/>`).join(''),
+  flask:`<path d="M-4,-11 h8 v6 l7,13 q2,4 -3,4 h-16 q-5,0 -3,-4 l7,-13z" fill="#d6eaf8" stroke="#2e86c1" stroke-width="1.5"/><path d="M-8,3 h16 l3,6 q1,3 -3,3 h-16 q-4,0 -3,-3z" fill="#8e44ad" opacity=".6"/>`,
+  leaf:`<path d="M-10,8 C-10,-8 6,-12 11,-11 C10,2 2,10 -10,8Z" fill="#58d68d" stroke="#1e8449" stroke-width="1.2"/><path d="M-10,8 L6,-6" stroke="#1e8449"/>`,
+  gear:`<circle r="9" fill="#95a5a6"/><circle r="4" fill="#fff"/>`+[0,1,2,3,4,5].map(i=>`<rect x="-2.5" y="-13" width="5" height="6" fill="#95a5a6" transform="rotate(${i*60})"/>`).join(''),
+  money:`<rect x="-12" y="-7" width="24" height="14" rx="2" fill="#a9dfbf" stroke="#1e8449"/><circle r="4" fill="none" stroke="#1e8449"/>`,
+  fungus:`<path d="M-10,0 A10,9 0 0 1 10,0Z" fill="#7d6608"/><rect x="-2.5" y="0" width="5" height="9" fill="#d4ac0d"/><circle cx="-4" cy="-4" r="1.5" fill="#f9e79f"/><circle cx="3" cy="-5" r="1.5" fill="#f9e79f"/>`,
+  mango:`<path d="M-9,-6 C-2,-14 12,-8 10,4 C8,13 -6,13 -10,4 C-12,-1 -11,-4 -9,-6Z" fill="#f5b041" stroke="#ca6f1e" stroke-width="1.2"/><path d="M-2,-11 q3,-5 7,-4" stroke="#1e8449" stroke-width="2" fill="none"/>`,
+  tomato:`<circle r="10" fill="#e74c3c" stroke="#922b21" stroke-width="1.2"/><path d="M-6,-9 L0,-5 L6,-9 L3,-4 L0,-11 L-3,-4Z" fill="#27ae60"/>`,
+  jar:`<rect x="-9" y="-8" width="18" height="20" rx="3" fill="#fadbd8" stroke="#7f8c8d" stroke-width="1.5"/><rect x="-10" y="-12" width="20" height="5" rx="1" fill="#7f8c8d"/><circle cx="-3" cy="3" r="4" fill="#e74c3c"/><circle cx="4" cy="6" r="3.5" fill="#e74c3c"/>`,
+  bottle:`<path d="M-4,-14 h8 v5 l4,5 v18 q0,2 -2,2 h-12 q-2,0 -2,-2 v-18 l4,-5z" fill="#aed6f1" stroke="#2874a6" stroke-width="1.5"/>`,
+  brick:`<rect x="-13" y="-8" width="26" height="16" rx="2" fill="#7f8c8d" stroke="#424949"/><path d="M-13,0 h26 M0,-8 v8 M-6,0 v8 M7,0 v8" stroke="#424949"/>`,
+  paper:`<path d="M-9,-12 h13 l5,5 v19 h-18z" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.3"/><path d="M-5,-4 h10 M-5,0 h10 M-5,4 h7" stroke="#aab7b8"/>`,
+  factory:`<path d="M-13,10 V-2 l7,-5 v5 l7,-5 v5 l7,-5 V10z" fill="#aab7b8" stroke="#566573"/><rect x="8" y="-14" width="4" height="12" fill="#566573"/>`,
+  recycle:[0,1,2].map(i=>`<path d="M0,-11 L8,2" stroke="#27ae60" stroke-width="3.5" fill="none" stroke-linecap="round" transform="rotate(${i*120})"/><polygon points="8,2 2,1 9,-4" fill="#27ae60" transform="rotate(${i*120})"/>`).join(''),
+  wind:`<line x1="0" y1="0" x2="0" y2="14" stroke="#7f8c8d" stroke-width="2"/>`+[0,1,2].map(i=>`<ellipse cx="0" cy="-7" rx="2.5" ry="7" fill="#d5dbdb" stroke="#7f8c8d" transform="rotate(${i*120})"/>`).join(''),
+  wave:`<path d="M-12,0 q3,-5 6,0 t6,0 t6,0 t6,0" stroke="#2e86c1" stroke-width="2.5" fill="none"/><path d="M-12,6 q3,-5 6,0 t6,0 t6,0 t6,0" stroke="#2e86c1" stroke-width="2.5" fill="none"/>`,
+  earth:`<path d="M-13,6 A13,13 0 0 1 13,6Z" fill="#a04000"/><path d="M-8,6 A8,8 0 0 1 8,6Z" fill="#e67e22"/><path d="M-1,-1 q-3,-6 0,-12 M3,-1 q3,-6 0,-12" stroke="#bdc3c7" stroke-width="2" fill="none"/>`,
+  oil:`<path d="M-8,12 v-14 q0,-4 4,-4 h8 q4,0 4,4 v14z" fill="#212f3d"/><rect x="-3" y="-10" width="6" height="4" fill="#212f3d"/>`,
+  bag:`<path d="M-9,-6 h18 l2,17 h-22z" fill="#d6eaf8" stroke="#5d6d7e" stroke-width="1.3"/><path d="M-5,-6 q0,-7 5,-7 q5,0 5,7" fill="none" stroke="#5d6d7e" stroke-width="1.5"/>`,
+  compost:`<path d="M-13,10 L-8,-4 H8 L13,10Z" fill="#6e2c00"/><path d="M-3,-4 q-4,-8 2,-12 M3,-4 q4,-7 -1,-11" stroke="#27ae60" stroke-width="2" fill="none"/>`,
+  tool:`<rect x="-2" y="-2" width="4" height="16" rx="1" fill="#a04000" transform="rotate(-40)"/><path d="M-12,-12 l8,0 l4,4 l-4,4 l-8,0 l3,-4z" fill="#7f8c8d" transform="rotate(-40)"/>`,
+  shop:`<path d="M-13,-4 h26 l-2,-7 h-22z" fill="#e74c3c"/><rect x="-11" y="-4" width="22" height="15" fill="#fdebd0" stroke="#935116"/><rect x="-4" y="2" width="8" height="9" fill="#935116"/>`,
+  bin:`<rect x="-9" y="-8" width="18" height="20" rx="2" fill="#566573"/><rect x="-11" y="-12" width="22" height="4" rx="1" fill="#2c3e50"/>`
+  };return g(P[k]||'');},
+ /* chaîne en zigzag : items [{t,s,ic,c}], n éléments visibles (restent affichés), hl : élément actif */
+ flow(items,n,hl,o={}){const cols=o.cols||3,w=o.w||104,h=o.h||52,gx=o.gx||124,gy=o.gy||74,x0=o.x0||8,y0=o.y0||34;let s='';
+  const pos=i=>{const r=Math.floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;return [x0+cc*gx,y0+r*gy];};
+  items.forEach((it,i)=>{if(i>=n)return;const [x,y]=pos(i),on=i===hl,col=it.c||'#0f6e78';
+   if(i>0){const [px,py]=pos(i-1);if(py===y)s+=SV.arr(px+(x>px?w:0),y+h/2,x+(x>px?0:w),y+h/2,'#7f8c8d',2,1);else s+=SV.arr(px+w/2,py+h,x+w/2,y,'#7f8c8d',2,1);}
+   s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${on?'#fff6d8':'#fff'}" stroke="${col}" stroke-width="${on?3:1.6}"/>`;
+   s+=SV.t(x+8,y+14,String(i+1),{c:'t9 b',f:col});if(it.ic)s+=FL.ic(it.ic,x+w-14,y+15,.8);
+   s+=`<text x="${x+w/2}" y="${y+(it.s?32:35)}" text-anchor="middle" class="t10 b" fill="#15242a">${it.t}</text>`+(it.s?`<text x="${x+w/2}" y="${y+45}" text-anchor="middle" class="t8" fill="#5a6a70">${it.s}</text>`:'');});
+  return s;}
+};
+
+/* ===== Séances 5 + 6 · Importance et applications des échanges cellulaires ===== */
+const EC={W:'#3a8fd8',K:'#7a3fb5',N:'#d9822b',G:'#2e9b5a',U:'#8a6a2c',P:'#c0392b',
+ dot:(x,y,c,r=3.4,op=1)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" opacity="${op.toFixed(2)}"/>`,
+ ion:(x,y,c,txt,op=1)=>`<g opacity="${op.toFixed(2)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${txt.length>2?9:7.5}" fill="${c}"/><text x="${x.toFixed(1)}" y="${(y+3.3).toFixed(1)}" text-anchor="middle" style="font-size:${txt.length>2?6.5:8}px;font-weight:800" fill="#fff">${txt}</text></g>`,
+ atp:(x,y,op=1)=>`<g opacity="${op.toFixed(2)}"><rect x="${x-15}" y="${y-8}" width="30" height="15" rx="7" fill="#f2c230" stroke="#9a7300"/><text x="${x}" y="${y+3.5}" text-anchor="middle" class="t9 b" fill="#5a4300">ATP</text></g>`,
+ title:(s)=>SV.t(180,18,s,{c:'t12 b',a:'middle',f:'#0b5960'}),
+ hum:(x,y,R,ph)=>{/* hématie : ph 0 normale, >0 gonfle puis éclate, <0 crénelée */let s='';
+  if(ph>.85){const R2=SV.rnd(3);for(let i=0;i<7;i++){const a=i*.9;s+=`<path d="M${(x+R*1.3*Math.cos(a)).toFixed(1)},${(y+R*1.3*Math.sin(a)).toFixed(1)} q${(6*R2()).toFixed(1)},-6 12,0" fill="none" stroke="#c0392b" stroke-width="2.5" opacity=".6"/>`;}return s;}
+  if(ph<0){let d='';for(let i=0;i<=24;i++){const a=i/24*6.283,r=R*(.8+.1*(i%2?1:-1)*(-ph));d+=(i?'L':'M')+(x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1);}return `<path d="${d}Z" fill="#d9534f" stroke="#8b1f1a" stroke-width="1.5"/>`;}
+  const r=R*(1+.35*ph);return `<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${ph>.3?'#f1948a':'#d9534f'}" stroke="#8b1f1a" stroke-width="1.5"/>`+(ph<.4?`<ellipse cx="${x}" cy="${y}" rx="${(r*.45).toFixed(1)}" ry="${(r*.35).toFixed(1)}" fill="#c0392b" opacity=".5"/>`:'');},
+ /* ---------- scènes ---------- */
+ poil(P){const a=SV.cl(P.a);let s=EC.title('Poil absorbant de la racine');
+  s+=`<rect x="0" y="34" width="360" height="200" fill="#c9a66b" opacity=".35"/>`;
+  const R=SV.rnd(7);for(let i=0;i<30;i++)s+=`<circle cx="${(R()*360).toFixed(0)}" cy="${(40+R()*190).toFixed(0)}" r="${(3+R()*5).toFixed(1)}" fill="#a88452" opacity=".45"/>`;
+  s+=`<path d="M360,100 L130,100 Q96,100 96,128 Q96,156 130,156 L360,156" fill="#eaf6e4" stroke="#3f7a2e" stroke-width="3"/><ellipse cx="262" cy="128" rx="86" ry="18" fill="#cfe7f7" stroke="#3a8fd8" stroke-width="1.2"/>`+SV.t(262,132,'vacuole',{c:'t10',a:'middle',f:'#1f5f96'})+`<circle cx="150" cy="128" r="10" fill="#9b7fc5"/>`;
+  for(let i=0;i<5;i++){const x0=30+i*12,y0=60+i*30;s+=EC.dot(SV.lp(x0,140+i*10,a),SV.lp(y0,128,a),EC.W,3.6);}
+  s+=SV.arr(50,74,98,118,EC.W,2.6,1)+SV.t(10,66,'eau : osmose',{c:'t11 b',f:EC.W});
+  [[60,206],[120,212]].forEach(([x,y],i)=>s+=EC.ion(SV.lp(x,190+i*40,a),SV.lp(y,148,a),EC.K,i?'NO₃':'K⁺'));
+  s+=`<rect x="200" y="150" width="22" height="12" rx="4" fill="#7a3fb5"/>`+EC.atp(240,190,SV.cl(a*2))+SV.arr(211,186,211,164,EC.K,2,1);
+  s+=SV.t(10,226,'ions : transport actif (ATP)',{c:'t11 b',f:EC.K});
+  s+=SV.t(355,50,'sol : hypotonique',{c:'t10 b',a:'end',f:'#6b4a1e'})+SV.t(355,92,'cytoplasme plus concentré',{c:'t10',a:'end',f:'#3f7a2e'});
+  return s;},
+ turg(P){const w=SV.cl(P.w);let s=EC.title(w>.5?'Sans eau : plasmolyse, la plante flétrit':'Turgescence : la plante est dressée');
+  const stem=(x,wi)=>{const bx=x+60*wi,by=60+80*wi;let g=`<path d="M${x},220 Q${x},140 ${bx.toFixed(0)},${by.toFixed(0)}" fill="none" stroke="#3f7a2e" stroke-width="6"/>`;
+   g+=`<ellipse cx="${(bx-18).toFixed(0)}" cy="${(by+28+14*wi).toFixed(0)}" rx="18" ry="8" fill="#5fb85f" transform="rotate(${(-30+60*wi).toFixed(0)} ${(bx-18).toFixed(0)} ${(by+28).toFixed(0)})"/><ellipse cx="${(bx+16).toFixed(0)}" cy="${(by+40+14*wi).toFixed(0)}" rx="18" ry="8" fill="#5fb85f" transform="rotate(${(30+40*wi).toFixed(0)} ${(bx+16).toFixed(0)} ${(by+40).toFixed(0)})"/>`;return g;};
+  s+=`<rect x="40" y="220" width="120" height="16" fill="#a88452"/>`+stem(100,w);
+  // cellule zoom
+  const vr=1-.55*w;s+=`<rect x="206" y="64" width="130" height="110" rx="6" fill="#eaf6e4" stroke="#3f7a2e" stroke-width="4"/>`;
+  s+=`<rect x="${(271-56*vr).toFixed(1)}" y="${(119-46*vr).toFixed(1)}" width="${(112*vr).toFixed(1)}" height="${(92*vr).toFixed(1)}" rx="${(10+20*w).toFixed(0)}" fill="#cfe7f7" stroke="#3a8fd8" stroke-width="1.5"/>`;
+  s+=SV.t(271,123,'vacuole',{c:'t10',a:'middle',f:'#1f5f96'})+SV.t(271,196,w>.5?'cellule plasmolysée':'cellule turgescente',{c:'t11 b',a:'middle',f:w>.5?'#c0392b':'#1e8a4c'});
+  s+=SV.t(271,214,w>.5?"l'eau sort de la vacuole":'la vacuole pleine pousse sur la paroi',{c:'t10',a:'middle'});
+  return s;},
+ stom(P){const o=SV.cl(P.o),k=SV.cl(P.k),wa=SV.cl(P.wa);let s=EC.title(P.cl?'Fermeture du stomate':'Ouverture du stomate');
+  s+=`<rect x="20" y="34" width="320" height="196" rx="10" fill="#eef7e8"/>`;
+  [-1,1].forEach(sd=>{const cx=180+sd*(30+10*o),rx=26+4*wa,ry=78;
+   s+=`<ellipse cx="${cx}" cy="132" rx="${rx}" ry="${ry}" fill="${wa>.5?'#8fd18f':'#c7e6b8'}" stroke="#2f6a2f" stroke-width="2.5"/>`;
+   s+=`<path d="M${180+sd*(4+12*o)},${132-ry+8} Q${180+sd*(4+22*o)},132 ${180+sd*(4+12*o)},${132+ry-8}" fill="none" stroke="#1f4a1f" stroke-width="6"/>`;
+   s+=`<ellipse cx="${cx+sd*6}" cy="110" rx="5" ry="3.5" fill="#3f9a3f"/><ellipse cx="${cx+sd*4}" cy="150" rx="5" ry="3.5" fill="#3f9a3f"/>`;
+   for(let i=0;i<6;i++){const op=SV.cl(k*6-i);s+=EC.ion(cx+sd*(i%2?8:-6),78+i*20,EC.K,'K⁺',op*.95);}
+   for(let i=0;i<4;i++)s+=EC.dot(cx+sd*(i%2?-12:12),96+i*24,EC.W,3.4,wa);});
+  s+=`<ellipse cx="180" cy="132" rx="${(1+16*o).toFixed(1)}" ry="${(30+24*o).toFixed(1)}" fill="#2a3a2a"/>`;
+  s+=SV.t(180,226,'ostiole',{c:'t10 b',a:'middle'})+SV.ld(180,218,180,132+30+24*o,'#333');
+  s+=SV.t(340,58,'cellule de garde',{c:'t10',a:'end',f:'#2f6a2f'})+SV.t(26,58,'paroi interne épaisse',{c:'t10',f:'#1f4a1f'});
+  const ph=P.cl?['① K⁺ sort','② l\'eau sort (osmose)','③ cellules flasques','④ ostiole fermé']:['① K⁺ entre (transport actif)','② l\'eau entre (osmose)','③ cellules turgescentes','④ ostiole ouvert'];
+  const idx=Math.min(3,Math.floor(P.ph||0));s+=SV.t(180,246,ph[idx],{c:'t11 b',a:'middle',f:'#0b5960'});
+  return s;},
+ alv(P){const a=SV.cl(P.a);let s=EC.title('Poumon : diffusion simple');
+  s+=`<path d="M30,40 Q180,10 330,40 L330,120 Q180,96 30,120Z" fill="#fde9ef" stroke="#c2185b" stroke-width="2"/>`+SV.t(180,62,'air alvéolaire : O₂ élevé, CO₂ faible',{c:'t10 b',a:'middle',f:'#8a1046'});
+  s+=`<rect x="30" y="150" width="300" height="60" rx="30" fill="#f6d1cf" stroke="#a93226" stroke-width="2"/>`+SV.t(180,226,'sang du capillaire : O₂ faible, CO₂ élevé',{c:'t10 b',a:'middle',f:'#7b241c'});
+  for(let i=0;i<4;i++){s+=EC.ion(80+i*30,SV.lp(84,180,a),'#e74c3c','O₂');s+=EC.ion(220+i*30,SV.lp(180,84,a),'#555','CO₂');}
+  s+=SV.arr(70,100,70,166,'#e74c3c',2.4,1)+SV.arr(300,166,300,100,'#555',2.4,1);
+  s+=SV.t(180,140,'sans transporteur',{c:'t10 b',a:'middle'});
+  return s;},
+ int(P){const a=SV.cl(P.a);let s=EC.title('Intestin : absorption du glucose');
+  s+=`<rect x="110" y="40" width="140" height="176" rx="8" fill="#fff6e8" stroke="#c48a2c" stroke-width="2.5"/>`+SV.t(180,232,'cellule intestinale (entérocyte)',{c:'t10 b',a:'middle'});
+  for(let i=0;i<7;i++)s+=`<rect x="${110+i*20}" y="26" width="10" height="16" rx="5" fill="#f3d9a8" stroke="#c48a2c"/>`;
+  s+=SV.t(180,22,'',{})+SV.t(8,50,'lumière',{c:'t10 b',f:'#6b4a1e'})+SV.t(352,50,'sang',{c:'t10 b',a:'end',f:'#a93226'});
+  // symport apical (haut gauche) : transporteur sur la face gauche
+  s+=`<rect x="104" y="86" width="12" height="34" rx="4" fill="#2e9b5a"/>`+SV.t(8,74,'symport',{c:'t10 b',f:EC.G})+SV.t(8,88,'Na⁺/glucose',{c:'t10 b',f:EC.G})+SV.t(8,140,'transport',{c:'t9'})+SV.t(8,152,'actif',{c:'t9'})+SV.t(8,164,'secondaire',{c:'t9'});
+  s+=EC.ion(SV.lp(60,150,a),96,EC.N,'Na⁺')+EC.ion(SV.lp(60,150,a),114,EC.G,'G');
+  // GLUT basal à droite
+  s+=`<rect x="244" y="90" width="12" height="30" rx="4" fill="#5dade2"/>`+SV.t(352,80,'GLUT',{c:'t10 b',a:'end',f:'#1f6fd1'})+SV.t(352,140,'diffusion',{c:'t9',a:'end'})+SV.t(352,152,'facilitée',{c:'t9',a:'end'});
+  s+=EC.ion(SV.lp(200,300,SV.cl(a*1.4-.4)),104,EC.G,'G',SV.cl(a*2-.4));
+  // pompe Na/K basale
+  s+=`<rect x="244" y="156" width="12" height="30" rx="4" fill="#7a3fb5"/>`+SV.t(352,176,'pompe Na⁺/K⁺',{c:'t9',a:'end',f:EC.K})+EC.atp(220,192,1);
+  for(let i=0;i<3;i++)s+=EC.dot(SV.lp(40+i*16,280,SV.cl(a*1.2-.2)),186+i*8,EC.W,3.4);
+  s+=SV.t(8,200,'eau : osmose',{c:'t10 b',f:EC.W})+SV.t(8,214,'(elle suit)',{c:'t9',f:EC.W});
+  return s;},
+ rein(P){const a=SV.cl(P.a),r=SV.cl(P.r);let s=EC.title('Rein : filtration puis réabsorption');
+  s+=`<circle cx="70" cy="120" r="44" fill="#fde8e6" stroke="#a93226" stroke-width="2"/><circle cx="70" cy="120" r="54" fill="none" stroke="#c48a2c" stroke-width="3"/>`;
+  s+=`<path d="M70,${120-26} q22,10 0,22 q-22,10 0,22 q22,10 0,22" fill="none" stroke="#c0392b" stroke-width="6"/>`+SV.t(70,190,'glomérule',{c:'t10 b',a:'middle',f:'#a93226'});
+  s+=`<path d="M122,108 L340,108 L340,140 L122,140" fill="#fff6e8" stroke="#c48a2c" stroke-width="2.5"/>`+SV.t(230,100,'tube urinaire',{c:'t10 b',a:'middle',f:'#8a5a1c'});
+  s+=`<path d="M130,200 L340,200" stroke="#c0392b" stroke-width="10" opacity=".55"/>`+SV.t(236,226,'capillaire sanguin',{c:'t10',a:'middle',f:'#a93226'});
+  for(let i=0;i<4;i++)s+=EC.dot(SV.lp(80,140+i*14,a),SV.lp(112+i*4,124,a),i%2?EC.W:EC.G,3.6);
+  s+=SV.t(10,40,'① filtration sous pression',{c:'t11 b',f:'#a93226'});
+  s+=EC.ion(220,SV.lp(124,198,r),EC.G,'G',r>.01?1:.3)+SV.arr(232,144,232,190,EC.G,2.2,r)+EC.atp(258,168,r)+SV.t(10,236,'',{});
+  for(let i=0;i<3;i++)s+=EC.dot(290+i*12,SV.lp(124,198,r),EC.W,3.4,r>.01?1:.3);
+  s+=SV.t(352,58,'② réabsorption :',{c:'t10 b',a:'end',f:EC.G,op:Math.max(.25,r)})+SV.t(352,72,'glucose (actif), eau (osmose)',{c:'t10',a:'end',op:Math.max(.25,r)});
+  return s;},
+ neur(P){const a=SV.cl(P.a);let s=EC.title('Neurone : canaux puis pompe');
+  s+=`<rect x="20" y="104" width="320" height="34" fill="#f6e8c8" stroke="#c48a2c" stroke-width="2"/>`+SV.t(30,98,'extérieur : Na⁺ abondant',{c:'t10',f:EC.N})+SV.t(200,162,'intérieur : K⁺ abondant',{c:'t10',f:EC.K});
+  s+=`<rect x="80" y="100" width="20" height="42" rx="5" fill="#f5b041"/><rect x="170" y="100" width="20" height="42" rx="5" fill="#bb8fce"/><rect x="262" y="100" width="22" height="42" rx="5" fill="#7a3fb5"/>`;
+  s+=EC.ion(90,SV.lp(72,160,a),EC.N,'Na⁺')+EC.ion(180,SV.lp(172,72,a),EC.K,'K⁺')+EC.atp(273,190,1);
+  s+=SV.t(90,214,'canal Na⁺',{c:'t10 b',a:'middle',f:'#b9770e'})+SV.t(90,228,'dépolarisation',{c:'t9',a:'middle'});
+  s+=SV.t(180,214,'canal K⁺',{c:'t10 b',a:'middle',f:'#7d3c98'})+SV.t(180,228,'repolarisation',{c:'t9',a:'middle'});
+  s+=SV.t(296,214,'pompe Na⁺/K⁺',{c:'t10 b',a:'middle',f:EC.K})+SV.t(296,228,'rétablit les gradients',{c:'t9',a:'middle'});
+  s+=SV.t(180,54,'canaux = diffusion facilitée · pompe = transport actif',{c:'t10 b',a:'middle'});
+  return s;},
+ perf(P){const a=SV.cl(P.a);let s=EC.title('Perfusion : quel liquide ?');
+  const box=(x,t,sub,c,ph)=>`<rect x="${x}" y="40" width="104" height="150" rx="10" fill="${c}" stroke="#7f8c8d" stroke-width="1.5"/>`+SV.t(x+52,58,t,{c:'t10 b',a:'middle'})+SV.t(x+52,72,sub,{c:'t9',a:'middle'})+EC.hum(x+52,128,24,ph);
+  s+=box(10,'eau pure','hypotonique','#eaf4fb',1.0*a)+box(128,'sérum 9 g/L','isotonique','#eef9f0',0)+box(246,'eau très salée','hypertonique','#fdf1e6',-a);
+  s+=SV.t(62,206,a>.85?'hémolyse !':"l'eau entre",{c:'t10 b',a:'middle',f:'#c0392b'})+SV.t(180,206,'rien ne change',{c:'t10 b',a:'middle',f:'#1e8a4c'})+SV.t(298,206,"l'eau sort",{c:'t10 b',a:'middle',f:'#b9770e'});
+  s+=SV.t(180,234,'On perfuse du sérum physiologique, jamais de l\'eau pure.',{c:'t11 b',a:'middle',f:'#0b5960'});
+  return s;},
+ sro(P){const a=SV.cl(P.a),bad=P.bad;let s=EC.title(bad?'Solution trop concentrée : danger':'Réhydratation orale (SRO)');
+  s+=`<rect x="20" y="40" width="130" height="170" rx="8" fill="${bad?'#fdebd0':'#eaf4fb'}" stroke="#7f8c8d"/>`+SV.t(85,58,'lumière intestinale',{c:'t10 b',a:'middle'});
+  s+=`<rect x="190" y="40" width="150" height="170" rx="8" fill="#fff6e8" stroke="#c48a2c" stroke-width="2"/>`+SV.t(265,58,'cellules, puis sang',{c:'t10 b',a:'middle'});
+  const n=bad?7:3;for(let i=0;i<n;i++){s+=EC.ion(SV.lp(40+i*14,bad?60+i*14:220+i*18,bad?0:a),90+i*12,EC.N,'Na⁺');s+=EC.ion(SV.lp(50+i*14,bad?70+i*14:230+i*18,bad?0:a),140+i*8,EC.G,'G');}
+  for(let i=0;i<5;i++)s+=EC.dot(bad?SV.lp(300-i*8,100+i*8,a):SV.lp(60+i*10,260+i*12,a),190-i*6,EC.W,3.6);
+  s+=bad?SV.arr(190,182,150,182,EC.W,2.6,1)+SV.t(180,232,'hypertonique : l\'eau sort, la diarrhée s\'aggrave',{c:'t10 b',a:'middle',f:'#c0392b'})
+   :SV.arr(150,182,190,182,EC.W,2.6,1)+SV.t(180,232,'symport Na⁺/glucose : le sodium entre, l\'eau suit',{c:'t10 b',a:'middle',f:'#1e8a4c'});
+  return s;},
+ dial(P){const a=SV.cl(P.a);let s=EC.title('Rein artificiel : le dialyseur');
+  s+=`<rect x="20" y="50" width="320" height="64" rx="8" fill="#f6d1cf" stroke="#a93226" stroke-width="2"/>`+SV.t(30,46,'sang du malade →',{c:'t10 b',f:'#a93226'});
+  s+=`<rect x="20" y="126" width="320" height="64" rx="8" fill="#e3f2f4" stroke="#0f6e78" stroke-width="2"/>`+SV.t(330,206,'← liquide de dialyse (sans urée)',{c:'t10 b',a:'end',f:'#0f6e78'});
+  s+=`<line x1="20" y1="120" x2="340" y2="120" stroke="#555" stroke-width="3" stroke-dasharray="7 4"/>`+SV.t(352,124,'',{})+SV.t(180,244,'membrane semi-perméable (pointillés)',{c:'t10',a:'middle'});
+  for(let i=0;i<6;i++){const x=50+i*48;s+=EC.dot(x,SV.lp(78+(i%2)*14,150+(i%2)*14,SV.cl(a*1.3-i*.06)),EC.U,4);}
+  for(let i=0;i<4;i++)s+=`<circle cx="${70+i*70}" cy="${(84+(i%2)*10)}" r="10" fill="#c39bd3" stroke="#6c3483" stroke-width="1.5"/>`;
+  s+=`<circle cx="212" cy="222" r="7" fill="#c39bd3" stroke="#6c3483"/>`+SV.t(224,226,'protéine : retenue',{c:'t10'})+EC.dot(40,222,EC.U,4)+SV.t(50,226,'urée : traverse',{c:'t10'});
+  return s;},
+ lax(P){const a=SV.cl(P.a);let s=EC.title('Laxatif osmotique');
+  s+=`<rect x="20" y="40" width="320" height="50" rx="8" fill="#fff6e8" stroke="#c48a2c" stroke-width="2"/>`+SV.t(180,70,'cellules de la paroi intestinale',{c:'t10 b',a:'middle'});
+  s+=`<rect x="20" y="96" width="320" height="110" rx="8" fill="#eaf4fb" stroke="#7f8c8d"/>`+SV.t(180,198,'lumière intestinale',{c:'t10 b',a:'middle'});
+  for(let i=0;i<8;i++)s+=`<rect x="${40+i*38}" y="${130+(i%2)*20}" width="14" height="14" rx="3" fill="#8e44ad"/>`;
+  for(let i=0;i<8;i++)s+=EC.dot(46+i*38,SV.lp(66,120+(i%3)*24,a),EC.W,3.6);
+  s+=SV.arr(330,60,330,120,EC.W,2.6,1)+SV.t(180,228,'non absorbé, le laxatif attire l\'eau : selles ramollies',{c:'t10 b',a:'middle',f:'#0b5960'});
+  return s;},
+ sel(P){const a=SV.cl(P.a),m=P.mode||0;let s=EC.title(['Conservation par le sel','Eau salée sur des plants','Plante adaptée à l\'eau salée'][m]);
+  s+=`<rect x="20" y="40" width="320" height="170" rx="12" fill="#fdf1e6" stroke="#b9770e"/>`;
+  for(let i=0;i<22;i++){const R=SV.rnd(i+3);s+=`<rect x="${(30+R()*300).toFixed(0)}" y="${(50+R()*150).toFixed(0)}" width="5" height="5" fill="#fff" stroke="#b9770e" stroke-width=".7"/>`;}
+  if(m===0){const sh=1-.4*a;s+=`<rect x="${(180-60*sh).toFixed(1)}" y="${(125-22*sh).toFixed(1)}" width="${(120*sh).toFixed(1)}" height="${(44*sh).toFixed(1)}" rx="20" fill="#9fd39f" stroke="#2f6a2f" stroke-width="2"/><rect x="110" y="98" width="140" height="54" rx="26" fill="none" stroke="#2f6a2f" stroke-width="2" stroke-dasharray="4 3"/>`+SV.t(180,90,'bactérie',{c:'t10 b',a:'middle'});
+   for(let i=0;i<4;i++)s+=EC.dot(SV.lp(160+i*12,90+i*40,a),SV.lp(125,64+i*30,a),EC.W,3.6);
+   s+=SV.t(180,230,'hypertonique : l\'eau sort, la bactérie ne se multiplie plus',{c:'t10 b',a:'middle',f:'#0b5960'});}
+  else{const adj=m===2;const vr=adj?1:1-.5*a;s+=`<rect x="120" y="74" width="120" height="104" rx="6" fill="#eaf6e4" stroke="#3f7a2e" stroke-width="4"/><rect x="${(180-50*vr).toFixed(1)}" y="${(126-42*vr).toFixed(1)}" width="${(100*vr).toFixed(1)}" height="${(84*vr).toFixed(1)}" rx="${adj?10:24}" fill="#cfe7f7" stroke="#3a8fd8"/>`+SV.t(180,68,'cellule de racine',{c:'t10 b',a:'middle'});
+   if(adj)for(let i=0;i<8;i++)s+=`<circle cx="${140+(i%4)*26}" cy="${104+Math.floor(i/4)*40}" r="${(4*a).toFixed(1)}" fill="${i%2?'#e67e22':'#27ae60'}"/>`;
+   s+=SV.t(180,230,adj?'elle accumule sucres et acides aminés : l\'eau ne sort plus':'plasmolyse : la plante flétrit (ce n\'est pas un manque de minéraux)',{c:'t10 b',a:'middle',f:adj?'#1e8a4c':'#c0392b'});}
+  return s;},
+ sau(P){let s=EC.title('Osmorégulation du saumon');
+  const fish=(x,y)=>`<path d="M${x-50},${y} Q${x-10},${y-26} ${x+40},${y} Q${x-10},${y+26} ${x-50},${y}Z" fill="#e59866" stroke="#a04000" stroke-width="2"/><path d="M${x+38},${y} l18,-14 v28z" fill="#e59866" stroke="#a04000" stroke-width="2"/><circle cx="${x-36}" cy="${y-4}" r="3" fill="#222"/><path d="M${x-26},${y-10} q6,10 0,20" fill="none" stroke="#a04000" stroke-width="2"/>`;
+  s+=`<rect x="6" y="36" width="170" height="200" rx="10" fill="#d6eaf8"/><rect x="184" y="36" width="170" height="200" rx="10" fill="#eafaf1"/>`;
+  s+=SV.t(91,54,'eau de mer · hypertonique',{c:'t10 b',a:'middle',f:'#1a5276'})+SV.t(269,54,'eau douce · hypotonique',{c:'t10 b',a:'middle',f:'#196f3d'});
+  s+=fish(96,110)+fish(274,110);
+  s+=SV.arr(80,104,40,80,EC.W,2.2,1)+SV.t(40,74,'l\'eau sort',{c:'t9',f:EC.W});
+  s+=SV.arr(250,82,262,100,EC.W,2.2,1)+SV.t(214,78,'l\'eau entre',{c:'t9',f:EC.W});
+  const L=(x,a,b,c)=>SV.t(x,164,a,{c:'t10',a:'middle'})+SV.t(x,184,b,{c:'t10',a:'middle'})+SV.t(x,204,c,{c:'t10',a:'middle'});
+  s+=L(91,'boit l\'eau de mer','branchies : rejettent le sel','urine rare, concentrée')+L(269,'ne boit pas','branchies : absorbent les sels','urine abondante, diluée');
+  s+=SV.t(180,228,'les sels passent par transport actif',{c:'t10 b',a:'middle',f:EC.K});
+  return s;}
+};
+EC.render=P=>(EC[P.sc]||EC.poil)(P);
+const S=(sc,o={})=>Object.assign({sc,a:1,w:0,o:0,k:0,wa:0,ph:0,cl:0,r:1,bad:0,mode:0},o);
+const MINI={poil:[["Eau","osmose"],["Ions","transport actif"],["Sol","hypotonique"]],turg:[["Vacuole","pleine / vide"],["Plante","dressée / flétrie"],["Mécanisme","osmose"]],stom:[["D'abord","K⁺"],["Ensuite","eau"],["Mécanismes","actif + osmose"]],
+ alv:[["Gaz","O₂, CO₂"],["Mécanisme","diffusion simple"],["Transporteur","aucun"]],int:[["Entrée","symport Na⁺/glucose"],["Sortie","GLUT"],["Eau","osmose"]],rein:[["①","filtration"],["② glucose","actif"],["② eau","osmose"]],
+ neur:[["Na⁺, K⁺","canaux"],["Gradients","pompe (ATP)"],["Pompe","lente"]],perf:[["Sérum","NaCl 9 g/L"],["Tonicité","isotonique"],["Eau pure","hémolyse"]],sro:[["Recette","1 L eau"],["Sucre","6 c. à café"],["Sel","½ c. à café"]],
+ dial:[["Urée","traverse"],["Protéines","retenues"],["Eau en excès","ultrafiltration"]],lax:[["Laxatif","non absorbé"],["Eau","vers l'intestin"],["Effet","selles molles"]],sel:[["Milieu","hypertonique"],["Eau","sort"],["Effet","plasmolyse"]],sau:[["Mer","boit, rejette le sel"],["Eau douce","ne boit pas"],["Sels","transport actif"]]};
+window.CFG={
+key:"s05",eyebrow:"SVTEEHB Tle D · Module I · Séquence I · Fiches 5 et 6/77",title:"Les échanges cellulaires : à quoi ils servent, comment on les utilise",
+jesais:"① expliquer l'absorption de l'eau et des ions par la racine, et l'ouverture des stomates · ② relier chaque fonction animale à son mécanisme d'échange · ③ expliquer perfusion, réhydratation, rein artificiel, laxatifs, conservation par le sel et osmorégulation du saumon.",
+foot:"Schémas simplifiés, pas à l'échelle. Séances 5 et 6 réunies en un seul fichier. Contenu conforme aux fiches 5 et 6/77.",
+tabs:[{id:"film",label:"Le film"},{id:"lab",label:"Organe → mécanisme"},{id:"sim",label:"Où va l'eau ?"},{id:"tri",label:"Quel mécanisme ?"},{id:"sch",label:"Schémas du Bac"},{id:"leg",label:"Je légende"},{id:"red",label:"Je rédige"},{id:"pie",label:"Vrai ou piège ?"},{id:"quiz",label:"Bilan et révision"}],
+film:{views:[{label:"La scène",vb:"0 0 360 250",side:P=>({poil:'végétal',turg:'végétal',stom:'végétal',alv:'animal',int:'animal',rein:'animal',neur:'animal'})[P.sc]||'vie courante',render:EC.render}],
+ mini:P=>(MINI[P.sc]||[]).map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join(''),
+ legend:`<span><i class="dot" style="background:#3a8fd8"></i>eau</span><span><i class="dot" style="background:#7a3fb5"></i>K⁺ / ion</span><span><i class="dot" style="background:#d9822b"></i>Na⁺</span><span><i class="dot" style="background:#2e9b5a"></i>glucose</span><span><i class="dot" style="background:#8a6a2c"></i>urée</span><span><i class="dot" style="background:#f2c230"></i>ATP</span>`,
+ base:S('poil'),
+ steps:[
+  {k:"Racine",n:"1",t:"Le poil absorbant prend l'eau et les ions",a:"Séance 5 · végétaux",capt:"L'eau entre par osmose ; les ions entrent par transport actif.",pre:{sc:'poil',a:0},s:S('poil'),dur:2200,
+   pts:["Le sol est <b>hypotonique</b> par rapport au cytoplasme du poil : l'<b>eau entre par osmose</b>.","Les <b>ions minéraux</b> entrent <b>contre leur gradient</b> : <b>transport actif</b>, avec de l'ATP."],r:"Plante : eau = osmose, sels = actif."},
+  {k:"Turgescence",n:"2",t:"L'eau de la vacuole tient la plante dressée",a:"Pression osmotique",capt:"Vacuoles pleines : cellules turgescentes, plante dressée. Sans eau : plasmolyse, la plante flétrit.",pre:{sc:'turg',w:0},s:S('turg',{w:1}),dur:2400,
+   pts:["La <b>pression osmotique</b> fait entrer l'eau dans la vacuole : les cellules sont <b>turgescentes</b>, les tissus rigides, le port <b>dressé</b>.","Si l'eau manque, les vacuoles se vident : <b>plasmolyse</b>, la plante <b>flétrit</b>."]},
+  {k:"Stomate s'ouvre",n:"3",t:"Ouverture du stomate",a:"Échanges de CO₂, O₂ et vapeur d'eau",capt:"K⁺ entre (transport actif), l'eau suit (osmose), les cellules de garde gonflent : l'ostiole s'ouvre.",pre:{sc:'stom',o:0,k:0,wa:0,ph:0,cl:0},s:S('stom',{k:1,wa:1,o:1,ph:3}),dur:3200,
+   pts:["① <b>K⁺ entre</b> dans les cellules de garde : <b>transport actif</b>.","② La pression osmotique monte : l'<b>eau entre</b> (osmose).","③ Les cellules deviennent <b>turgescentes</b>.","④ La paroi <b>interne</b>, plus épaisse, s'incurve : l'<b>ostiole s'ouvre</b>."],r:"Stomate : K⁺ d'abord, eau ensuite."},
+  {k:"Stomate se ferme",n:"4",t:"Fermeture du stomate",a:"Le mouvement inverse",capt:"K⁺ sort, l'eau sort, les cellules de garde deviennent flasques : l'ostiole se ferme.",pre:{sc:'stom',o:1,k:1,wa:1,ph:0,cl:1},s:S('stom',{cl:1,k:0,wa:0,o:0,ph:3}),dur:3200,
+   pts:["<b>K⁺ sort</b> ; la pression osmotique baisse ; l'<b>eau sort</b>.","Les cellules de garde deviennent <b>flasques</b> : l'ostiole <b>se ferme</b>."]},
+  {k:"Poumon",n:"5",t:"Les gaz respiratoires traversent sans aide",a:"Séance 5 · animaux",capt:"O₂ et CO₂ traversent par diffusion simple, selon leurs pressions partielles.",pre:{sc:'alv',a:0},s:S('alv'),dur:2000,
+   pts:["O₂ passe de l'air (riche) vers le sang (pauvre) ; CO₂ fait l'inverse.","<b>Diffusion simple</b>, <b>sans transporteur</b>, selon les gradients de <b>pression partielle</b>."],r:"Poumon = simple."},
+  {k:"Intestin",n:"6",t:"L'intestin absorbe le glucose",a:"Deux transporteurs différents",capt:"Le glucose entre avec Na⁺ (symport), sort par GLUT ; l'eau suit par osmose.",pre:{sc:'int',a:0},s:S('int'),dur:2600,
+   pts:["Entrée : <b>symport Na⁺/glucose</b>, transport actif <b>secondaire</b> (le gradient de Na⁺ est entretenu par la pompe Na⁺/K⁺).","Sortie vers le sang : <b>GLUT</b>, <b>diffusion facilitée</b>.","L'<b>eau</b> suit les solutés absorbés, par <b>osmose</b>."],r:"Intestin = facilité + actif.",box:`<div class="box"><b>Piège :</b> intestin (glucose : transporteurs) ≠ poumons (O₂, CO₂ : diffusion simple, sans transporteur).</div>`},
+  {k:"Rein",n:"7",t:"Le rein filtre puis récupère",a:"Ultrafiltration, puis réabsorption",capt:"Le sang est filtré sous pression ; glucose (actif) et eau (osmose) sont réabsorbés.",pre:{sc:'rein',a:0,r:0},s:S('rein',{r:1}),dur:2800,
+   pts:["① Le liquide est <b>filtré sous pression</b> du glomérule vers le tube (ultrafiltration).","② Le <b>glucose</b> est réabsorbé par <b>transport actif</b>, l'<b>eau</b> par <b>osmose</b>."],r:"Rein = filtration + osmose + actif."},
+  {k:"Neurone",n:"8",t:"Le neurone : canaux et pompe",a:"Na⁺ et K⁺",capt:"Les canaux font passer Na⁺ et K⁺ (diffusion facilitée) ; la pompe rétablit les gradients (transport actif).",pre:{sc:'neur',a:0},s:S('neur'),dur:2000,
+   pts:["Les <b>canaux</b> laissent passer Na⁺ (dépolarisation) puis K⁺ (repolarisation) : <b>diffusion facilitée</b>.","La <b>pompe Na⁺/K⁺</b> (ATP) <b>rétablit les gradients</b>, plus lentement.","La cellule immunitaire, elle, utilise la <b>phagocytose</b> (endocytose) et l'<b>exocytose</b>."],
+   box:`<div class="box"><b>Piège :</b> la repolarisation vient surtout de la sortie passive de K⁺ par les canaux, pas de la pompe.</div>`},
+  {k:"Perfusion",n:"9",t:"Pourquoi perfuser du sérum physiologique ?",a:"Séance 6 · médecine",capt:"Sérum 9 g/L isotonique : les hématies restent normales. Eau pure : elles éclatent (hémolyse).",pre:{sc:'perf',a:0},s:S('perf'),dur:2600,
+   pts:["Le <b>sérum physiologique</b> (NaCl 9 g/L) est <b>isotonique</b> au plasma.","L'<b>eau pure</b> est hypotonique : l'eau entre dans les hématies, qui éclatent : <b>hémolyse</b> massive, <b>mortelle</b>."]},
+  {k:"Réhydratation",n:"10",t:"La solution de réhydratation orale",a:"Diarrhée : remplacer eau et sels",capt:"Le sucre fait entrer le sodium (symport), et l'eau suit par osmose.",pre:{sc:'sro',a:0,bad:0},s:S('sro'),dur:2400,
+   pts:["Recette : <b>1 L d'eau potable + 6 cuillères à café rases de sucre + ½ cuillère à café rase de sel</b>.","Le <b>sucre</b> aide l'absorption du <b>Na⁺</b> (symport Na⁺/glucose), donc de l'<b>eau</b>."],r:"Le sucre n'est pas là pour le goût."},
+  {k:"Trop concentrée",n:"11",t:"Si on ne respecte pas les doses",a:"Solution hypertonique",capt:"Trop concentrée, la solution est hypertonique : l'eau sort vers l'intestin, la diarrhée s'aggrave.",pre:{sc:'sro',a:0,bad:1},s:S('sro',{bad:1}),dur:2200,
+   pts:["Trop de sucre ou de sel : la solution devient <b>hypertonique</b>.","L'eau quitte l'organisme vers l'intestin : la diarrhée <b>s'aggrave</b>. Il faut <b>respecter les quantités</b>."]},
+  {k:"Rein artificiel",n:"12",t:"Le rein artificiel (hémodialyse)",a:"Dialyse à travers une membrane",capt:"L'urée traverse la membrane vers le liquide de dialyse ; les protéines restent dans le sang.",pre:{sc:'dial',a:0},s:S('dial'),dur:2800,
+   pts:["Le sang et le liquide de dialyse circulent de part et d'autre d'une <b>membrane semi-perméable</b>.","L'<b>urée</b> passe selon son gradient (<b>dialyse</b>) ; les <b>protéines</b> sont <b>retenues</b>.","L'eau en excès est retirée par <b>ultrafiltration</b>."],
+   more:"Chiffres du manuel : environ 3,5 L de sang par heure, 2 à 3 séances de 2 h 30 par semaine. En pratique actuelle, les séances durent plutôt 3 à 5 h, trois fois par semaine.",
+   box:`<div class="box"><b>Piège :</b> le rein filtre sous pression ; le dialyseur repose sur une diffusion. Il imite le rein, mais ce n'est pas la même chose.</div>`},
+  {k:"Laxatif",n:"13",t:"Les laxatifs osmotiques",a:"Lactulose, sorbitol, macrogol…",capt:"Non absorbé, le laxatif crée une pression osmotique dans l'intestin : l'eau y entre, les selles ramollissent.",pre:{sc:'lax',a:0},s:S('lax'),dur:2400,
+   pts:["Le laxatif <b>n'est pas absorbé</b> : il s'accumule dans la lumière intestinale.","Il y crée une <b>pression osmotique</b> : l'eau quitte les cellules vers l'intestin par <b>osmose</b>. Selles <b>ramollies</b>."]},
+  {k:"Sel qui conserve",n:"14",t:"Le sel conserve les aliments",a:"Milieu hypertonique",capt:"Dans le sel, l'eau sort des bactéries : plasmolyse, elles ne se multiplient plus.",pre:{sc:'sel',a:0,mode:0},s:S('sel'),dur:2400,
+   pts:["Le sel rend le milieu <b>hypertonique</b>.","L'eau sort des bactéries et des moisissures : <b>plasmolyse</b>. Elles <b>ne se multiplient plus</b> ou meurent."],r:"Le sel peut sauver (conservation)…"},
+  {k:"Sel qui tue",n:"15",t:"De l'eau salée sur des plants",a:"Même osmose, par accident",capt:"L'eau salée est hypertonique : l'eau sort des cellules racinaires, la plante flétrit.",pre:{sc:'sel',a:0,mode:1},s:S('sel',{mode:1}),dur:2400,
+   pts:["L'eau salée est <b>hypertonique</b> : l'eau <b>sort</b> des cellules racinaires, <b>plasmolyse</b>.","La plante flétrit. Ce n'est <b>pas</b> un manque de minéraux."],r:"… ou tuer (plants). C'est toujours la même osmose."},
+  {k:"Plante adaptée",n:"16",t:"Plantes adaptées à l'eau salée",a:"Ajustement osmotique",capt:"La plante accumule sucres et acides aminés : sa concentration se rapproche du milieu, l'eau ne sort plus.",pre:{sc:'sel',a:0,mode:2},s:S('sel',{mode:2}),dur:2400,
+   pts:["La plante accumule des <b>sucres</b> et des <b>acides aminés</b> : c'est l'<b>ajustement osmotique</b>.","Sa concentration se rapproche de celle du milieu : l'eau ne sort plus, elle <b>survit</b>. Ses fruits sont plus sucrés."]},
+  {k:"Saumon",n:"17",t:"Le saumon, de la mer à la rivière",a:"Osmorégulation",capt:"En mer il boit et rejette le sel ; en eau douce il ne boit pas et absorbe les sels.",pre:{sc:'sau'},s:S('sau'),dur:800,
+   pts:["<b>Mer</b> (hypertonique) : l'eau sort ; il <b>boit</b>, ses branchies <b>rejettent le sel</b> (transport actif) ; urine rare et concentrée.","<b>Eau douce</b> (hypotonique) : l'eau entre ; il <b>ne boit pas</b>, ses branchies <b>absorbent les sels</b> ; urine abondante et diluée."],r:"Saumon en mer : boire activement, rejeter activement le sel."}
+ ]},
+tri:{title:"Quel mécanisme ?",sub:"Lis la situation, puis choisis le mécanisme principal.",cats:["Osmose","Diffusion simple","Diffusion facilitée","Transport actif"],
+ items:[["L'eau du sol entre dans le poil absorbant.",0,"Le sol est hypotonique."],["Les ions minéraux entrent dans le poil absorbant.",3,"Contre leur gradient, avec de l'ATP."],["L'O₂ passe de l'alvéole au sang.",1,"Sans transporteur."],["Le glucose sort de l'entérocyte vers le sang par GLUT.",2,"Transporteur, dans le sens du gradient."],["Le glucose entre dans l'entérocyte avec Na⁺.",3,"Symport : transport actif secondaire."],["K⁺ entre dans les cellules de garde à l'ouverture du stomate.",3,"Transport actif."],["L'eau entre dans les cellules de garde.",0,"Elle suit le K⁺."],["Na⁺ entre dans le neurone par un canal.",2,"Canal = diffusion facilitée."],["La pompe Na⁺/K⁺ rétablit les gradients.",3,"Elle consomme de l'ATP."],["Les branchies du saumon rejettent le sel en mer.",3,"Contre le gradient."],["L'eau quitte les cellules vers l'intestin avec un laxatif.",0,"Le laxatif crée une pression osmotique."],["Le CO₂ passe du sang à l'alvéole.",1,"Pression partielle plus forte dans le sang."]]},
+schema:{title:"Schémas du Bac",tip:"<b>Toujours :</b> flèches de sens, nom du mécanisme sur chaque flèche, titre.",items:[
+ {label:"Poil absorbant",ask:"Schématise un poil absorbant : entrée de l'eau par osmose et des ions par transport actif.",vb:"0 0 360 250",svg:()=>EC.poil({a:1}),checks:["Sol et poil absorbant (vacuole, noyau)","Flèche de l'eau : osmose, sol hypotonique","Flèche des ions : transport actif (ATP)","Titre"]},
+ {label:"Stomate",ask:"Schématise un stomate ouvert et indique les étapes de l'ouverture.",vb:"0 0 360 250",svg:()=>EC.stom({o:1,k:1,wa:1,ph:3,cl:0}),checks:["Deux cellules de garde, paroi interne épaisse","Ostiole","K⁺ entre (transport actif), puis l'eau (osmose)","Cellules turgescentes : ostiole ouvert"]},
+ {label:"Dialyseur",ask:"Schématise un dialyseur : sang d'un côté, liquide de dialyse de l'autre, membrane semi-perméable entre les deux.",vb:"0 0 360 250",svg:()=>EC.dial({a:1}),checks:["Sang et liquide de dialyse, circulant en sens inverse","Membrane semi-perméable","Urée qui traverse vers le liquide de dialyse","Protéines retenues dans le sang"]}]},
+leg:{modes:[{label:"Stomate",vb:"0 0 360 250",svg:()=>EC.stom({o:1,k:1,wa:1,ph:3,cl:0}).replace(/<text[^>]*>[^<]*<\/text>/g,''),
+ items:[[1,"cellule de garde",240,190],[2,"ostiole",180,132],[3,"paroi interne épaisse",164,196],[4,"ion K⁺",214,78],[5,"chloroplaste",226,110]]},
+ {label:"Dialyseur",vb:"0 0 360 250",svg:()=>EC.dial({a:1}).replace(/<text[^>]*>[^<]*<\/text>/g,''),items:[[1,"sang",320,64],[2,"liquide de dialyse",320,180],[3,"membrane semi-perméable",200,120],[4,"urée",290,164],[5,"protéine",280,94]]}]},
+red:{title:"Je rédige (8 lignes au maximum)",intro:"Des plants de tomate arrosés à l'eau salée flétrissent. Touche les phrases dans l'ordre : mécanisme, sens des mouvements, conséquence.",
+ sents:["L'eau salée est hypertonique par rapport aux cellules des racines.","L'eau sort de ces cellules par osmose : elles se plasmolysent.","Les plants flétrissent : la cause est le sel, pas un manque de minéraux."],
+ kw:["hypertonique","osmose","plasmolyse","flétrissent"]},
+pie:[["Les poumons échangent O₂ et CO₂ grâce à des transporteurs.",false,"Diffusion simple, sans transporteur."],["Les ions minéraux entrent dans la racine par osmose.",false,"Transport actif ; l'osmose concerne l'eau."],["À l'ouverture du stomate, K⁺ entre avant l'eau.",true,"K⁺ d'abord, eau ensuite."],["On peut perfuser de l'eau pure à un malade déshydraté.",false,"Hypotonique : hémolyse mortelle."],["Le sucre de la SRO sert surtout au goût.",false,"Il fait entrer le Na⁺, donc l'eau."],["Le dialyseur retient les protéines du sang.",true,"Elles sont trop grosses pour la membrane."],["La conservation par le sel détruit toujours les microbes.",false,"Elle les bloque surtout ; elle ne les détruit pas toujours."],["En eau douce, le saumon absorbe des sels par ses branchies.",true,"Transport actif."],["La repolarisation du neurone vient surtout de la pompe Na⁺/K⁺.",false,"Surtout de la sortie passive de K⁺ par des canaux."]],
+quiz:[["Comment l'eau entre-t-elle dans le poil absorbant ?",["Par osmose","Par transport actif","Par endocytose","Par diffusion facilitée"],"film:0"],
+ ["Quelle est la première étape de l'ouverture du stomate ?",["K⁺ entre dans les cellules de garde","L'eau sort des cellules de garde","L'ostiole s'ouvre","Le CO₂ entre"],"film:2"],
+ ["Par quel mécanisme le glucose sort-il de l'entérocyte vers le sang ?",["GLUT : diffusion facilitée","Symport Na⁺/glucose","Diffusion simple","Exocytose"],"film:5"],
+ ["Pourquoi perfuse-t-on du sérum à 9 g/L ?",["Il est isotonique au plasma","Il est hypertonique","Il nourrit les cellules","Il détruit les microbes"],"film:8"],
+ ["Que traverse la membrane du dialyseur ?",["L'urée","Les protéines","Les hématies","Les plaquettes"],"film:11"],
+ ["Comment agit un laxatif osmotique ?",["Non absorbé, il attire l'eau dans l'intestin","Il est absorbé et stimule le rein","Il détruit les bactéries","Il bloque les canaux Na⁺"],"film:12"],
+ ["Une plante arrosée d'eau salée flétrit parce que…",["l'eau sort de ses cellules par osmose","elle manque de minéraux","le sel bouche les stomates","le sel entre par transport actif"],"film:14"],
+ ["En mer, le saumon…",["boit et rejette le sel par ses branchies","ne boit pas et absorbe les sels","produit une urine abondante","perd du sel par osmose"],"film:16"]],
+custom:{
+ lab:{html:`<div class="card"><h2>Organe → substance → mécanisme</h2><p class="sub">Choisis l'organe, puis la substance : trouve le mécanisme. Au Bac, écris toujours les trois et justifie en une phrase.</p><div id="oOrg" class="row"></div><div id="oSub" class="row"></div><div id="oQ"></div><div id="oFb"></div><p class="sub" id="oScore"></p></div>`,
+  init(A){const D=[["Racine",[["eau","Osmose","le sol est hypotonique par rapport au cytoplasme."],["ions minéraux","Transport actif","ils entrent contre leur gradient."]]],
+   ["Feuille",[["K⁺ (cellules de garde)","Transport actif","il s'accumule contre son gradient."],["eau (cellules de garde)","Osmose","elle suit le K⁺."]]],
+   ["Poumons",[["O₂ et CO₂","Diffusion simple","sans transporteur, selon les pressions partielles."]]],
+   ["Intestin",[["glucose (entrée)","Transport actif","symport Na⁺/glucose, transport actif secondaire."],["glucose (sortie)","Diffusion facilitée","par GLUT."],["eau","Osmose","elle suit les solutés absorbés."]]],
+   ["Rein",[["liquide du sang","Filtration","sous pression, dans le glomérule."],["glucose","Transport actif","réabsorption."],["eau","Osmose","réabsorption."]]],
+   ["Neurone",[["Na⁺ et K⁺ (influx)","Diffusion facilitée","par des canaux."],["rétablir les gradients","Transport actif","pompe Na⁺/K⁺."]]],
+   ["Phagocyte",[["bactérie","Endocytose","phagocytose."],["déchets","Exocytose","fusion d'une vésicule avec la membrane."]]]];
+   const M=["Osmose","Diffusion simple","Diffusion facilitée","Transport actif","Filtration","Endocytose","Exocytose"];let done={};
+   const score=()=>{const n=Object.keys(done).length,t=D.reduce((s,d)=>s+d[1].length,0);A.$('#oScore').textContent=`Trouvés : ${n} / ${t}`;if(n>=t)A.markDone('lab');};
+   A.$('#oOrg').innerHTML=D.map((d,i)=>`<button class="btn" data-i="${i}">${d[0]}</button>`).join('');
+   A.$$('#oOrg .btn').forEach(b=>b.onclick=()=>{A.$$('#oOrg .btn').forEach(x=>x.classList.remove('pri'));b.classList.add('pri');const o=D[+b.dataset.i];A.$('#oQ').innerHTML='';A.$('#oFb').innerHTML='';
+    A.$('#oSub').innerHTML=o[1].map((x,j)=>`<button class="btn" data-j="${j}">${done[o[0]+j]?'✓ ':''}${x[0]}</button>`).join('');
+    A.$$('#oSub .btn').forEach(c=>c.onclick=()=>{const x=o[1][+c.dataset.j];A.$('#oFb').innerHTML='';
+     A.$('#oQ').innerHTML=`<div class="big" style="font-size:15.5px">${o[0]} · ${x[0]} : quel mécanisme ?</div>`+M.map(m=>`<button class="opt">${m}</button>`).join('');
+     A.$$('#oQ .opt').forEach(q=>q.onclick=()=>{const ok=q.textContent===x[1];A.$$('#oQ .opt').forEach(z=>{z.disabled=true;if(z.textContent===x[1])z.classList.add('good');});
+      if(ok){done[o[0]+c.dataset.j]=1;c.textContent='✓ '+x[0];}else{q.classList.add('wrong');A.addErr('org'+o[0]+c.dataset.j,`${o[0]}, ${x[0]} → ${x[1]}`,'lab');}
+      A.$('#oFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}">« ${o[0]} (organe) : ${x[0]} (substance) par ${x[1].toLowerCase()} (mécanisme), car ${x[2]} »</div>`;score();});});});score();}},
+ sim:{html:`<div class="card"><h2>Où va l'eau ?</h2><p class="sub">Choisis une cellule et un milieu, puis prédis avant de voir.</p><div class="row" id="sC"></div><div class="row" id="sM"></div><div id="sQ"></div><div class="svgbox"><svg id="sSvg" viewBox="0 0 360 200"></svg></div><div id="sFb"></div></div>`,
+  init(A){const C=["Hématie","Cellule végétale","Bactérie"],Mi=[["eau pure","hypo"],["sérum physiologique 9 g/L","iso"],["eau très salée","hyper"]];let c=0,m=0,ans=false;
+   const cell=(t)=>{// t : -1 perd de l'eau, 0 stable, 1 gagne
+    let s='';if(c===0)s+=EC.hum(180,100,40,t>0?(ans?1:0):(t<0?(ans?-1:0):0));
+    else{const vr=t<0&&ans?.5:1,turg=t>0&&ans;s+=`<rect x="110" y="40" width="140" height="120" rx="${c===2?50:6}" fill="${c===2?'#d5f5e3':'#eaf6e4'}" stroke="${c===2?'#1e8449':'#3f7a2e'}" stroke-width="${c===2?3:5}"/>`;
+     s+=`<rect x="${(180-55*vr).toFixed(0)}" y="${(100-45*vr).toFixed(0)}" width="${(110*vr).toFixed(0)}" height="${(90*vr).toFixed(0)}" rx="${c===2?40:(vr<1?30:10)}" fill="${c===2?'#abebc6':'#cfe7f7'}" stroke="${c===2?'#1e8449':'#3a8fd8'}"/>`;if(turg)s+=SV.t(180,104,'turgescente',{c:'t11 b',a:'middle',f:'#1e8a4c'});}
+    if(ans&&t)for(let i=0;i<4;i++){const y=60+i*26;s+=t>0?SV.arr(40,y,96,y,EC.W,2.4,1):SV.arr(96,y,40,y,EC.W,2.4,1);}
+    return s;};
+   const res=()=>{const k=Mi[m][1];return k==='iso'?0:k==='hypo'?1:-1;};
+   const txt=()=>{const t=res(),n=C[c];if(t===0)return `Milieu isotonique : autant d'eau entre que d'eau sort. La ${n.toLowerCase()} ne change pas.`;
+    if(t>0)return c===0?"Milieu hypotonique : l'eau entre par osmose, l'hématie gonfle et éclate : hémolyse. C'est pourquoi on ne perfuse jamais d'eau pure.":"Milieu hypotonique : l'eau entre par osmose ; la paroi résiste, la cellule devient turgescente sans éclater.";
+    return c===0?"Milieu hypertonique : l'eau sort, l'hématie se ratatine (aspect crénelé).":c===1?"Milieu hypertonique : l'eau sort, la vacuole se vide : plasmolyse. C'est le cas des plants arrosés d'eau salée.":"Milieu hypertonique : l'eau sort, la bactérie se plasmolyse et ne se multiplie plus : c'est la conservation par le sel.";};
+   const draw=()=>{A.$('#sSvg').innerHTML=cell(res())+SV.t(180,190,C[c]+' dans '+Mi[m][0],{c:'t11 b',a:'middle'});};
+   const ask=()=>{ans=false;draw();A.$('#sFb').innerHTML='';A.$('#sQ').innerHTML=`<div class="big" style="font-size:15.5px">Prédis : que fait l'eau ?</div>`+["L'eau entre","Rien ne change","L'eau sort"].map((o,i)=>`<button class="opt" data-v="${1-i}">${o}</button>`).join('');
+    A.$$('#sQ .opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.v===res();A.$$('#sQ .opt').forEach(x=>{x.disabled=true;if(+x.dataset.v===res())x.classList.add('good');});if(!ok){b.classList.add('wrong');A.addErr('sim'+c+m,`${C[c]} dans ${Mi[m][0]} : ${txt()}`,'sim');}else A.markDone('sim');ans=true;draw();A.$('#sFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}">${txt()}</div>`;});};
+   A.$('#sC').innerHTML=C.map((x,i)=>`<button class="btn${i?'':' pri'}" data-i="${i}">${x}</button>`).join('');A.$('#sM').innerHTML=Mi.map((x,i)=>`<button class="btn${i?'':' pri'}" data-i="${i}">${x[0]}</button>`).join('');
+   A.$$('#sC .btn').forEach(b=>b.onclick=()=>{c=+b.dataset.i;A.$$('#sC .btn').forEach(x=>x.classList.toggle('pri',x===b));ask();});
+   A.$$('#sM .btn').forEach(b=>b.onclick=()=>{m=+b.dataset.i;A.$$('#sM .btn').forEach(x=>x.classList.toggle('pri',x===b));ask();});ask();}}
+}
+};
+
+</script>
+<script>
+"use strict";
+/* ===== Moteur commun Edegard · animations SVTEEHB Tle D ===== */
+(function(){
+const C=window.CFG;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='edegard_tled_'+C.key;
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+ST.done=ST.done||{};ST.err=ST.err||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=(x,d=1)=>(+x).toFixed(d).replace('.',',');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const TABS=C.tabs.map(t=>t.id);
+function markDone(k){if(!ST.done[k]){ST.done[k]=1;save();}updProg();}
+function updProg(){const n=TABS.filter(t=>ST.done[t]).length;$('#progBar').style.width=(n/TABS.length*100)+'%';$('#progTxt').textContent=n+'/'+TABS.length+' activités';
+  $$('.tab').forEach(b=>b.classList.toggle('done',!!ST.done[b.dataset.tab]));}
+function addErr(k,txt,go){ST.err[k]={t:txt,go:go||''};save();renderErr();}
+function clearErr(k){if(ST.err[k]){delete ST.err[k];save();renderErr();}}
+function openTab(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+  const b=$(`.tab[data-tab="${t}"]`);if(b)b.scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:0});}
+function goTo(g){if(!g)return;const [t,n]=String(g).split(':');openTab(t);if(t==='film'&&n!==undefined&&FILM)FILM.go(+n);}
+window.API={ST,save,markDone,addErr,clearErr,shuffle,fr,$,$$,openTab,wait};
+
+/* ---------- squelette ---------- */
+document.title=C.title;
+document.body.innerHTML=`<div class="wrap"><header><div class="eyebrow">${C.eyebrow}</div><h1>${C.title}</h1>
+<div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div><div class="banner" id="banner"></div></header>
+<nav class="tabs" role="tablist" aria-label="Activités">${C.tabs.map((t,i)=>`<button class="tab" role="tab" data-tab="${t.id}" aria-selected="${i===0}"><span class="ck">✓</span>${t.label}</button>`).join('')}</nav>
+${C.tabs.map((t,i)=>`<section class="panel ${i===0?'on':''}" id="p-${t.id}"></section>`).join('')}
+<p class="foot">${C.foot||''} Ta progression est enregistrée sur cet appareil.</p></div>`;
+$$('.tab').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+
+/* ================= FILM ================= */
+let FILM=null;
+function buildFilm(){
+  const F=C.film,el=$('#p-film');const S=F.steps.map(s=>({...F.base,...s.s}));
+  el.innerHTML=`<div class="card" id="filmBox">${F.views.map((v,i)=>`<div class="lvl"><span>${v.label}</span><span id="vl${i}"></span></div><div class="svgbox"><svg id="fv${i}" viewBox="${v.vb}" role="img" aria-label="${v.label.replace(/<[^>]+>/g,'')}"></svg></div>${i===0&&F.mini?'<div class="mini" id="fmini"></div>':''}`).join('')}
+  <div class="capt" id="capt"></div><div class="chips" id="stepChips">${F.steps.map(s=>`<button class="chip">${s.k}</button>`).join('')}</div>
+  <div class="row"><button class="btn" id="bPrev">◀ Précédent</button><button class="btn pri" id="bNext">Suivant ▶</button></div>
+  <div class="row"><button class="btn" id="bPlay">▶ ${F.playLabel||'Film complet'}</button><button class="btn audio" id="bAudio">🔈 Voix : non</button></div>
+  ${F.legend?`<div class="legend">${F.legend}</div>`:''}</div>
+  <div class="card stepcard" id="stepCard"></div><div class="card goal"><b>À la fin, je sais :</b> ${C.jesais}</div>`;
+  let P={...S[0]},cur=0,anim=null,playing=false,voice=false,frV=null;
+  const draw=()=>{F.views.forEach((v,i)=>{$('#fv'+i).innerHTML=v.render(P);$('#vl'+i).textContent=v.side?v.side(P):'';});if(F.mini)$('#fmini').innerHTML=F.mini(P);if(F.after)F.after(P);};
+  const tween=(tg,dur)=>new Promise(res=>{if(anim)cancelAnimationFrame(anim);const from={...P},t0=performance.now();
+    Object.keys(tg).forEach(k=>{if(typeof tg[k]!=='number')P[k]=tg[k];});
+    const stp=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      Object.keys(tg).forEach(k=>{if(typeof tg[k]==='number')P[k]=from[k]+(tg[k]-from[k])*e;});P._e=t;draw();
+      if(t<1)anim=requestAnimationFrame(stp);else{anim=null;res();}};anim=requestAnimationFrame(stp);});
+  function card(i){const s=F.steps[i];
+    $('#stepCard').innerHTML=`<h2><span class="n">${s.n!==undefined?s.n:i}</span>${s.t}</h2>${s.a?`<div class="actor">${s.a}</div>`:''}<ul class="pts">${s.pts.map(x=>'<li>'+x+'</li>').join('')}</ul>${s.r?`<div class="ret"><b>À retenir :</b> ${s.r}</div>`:''}${s.box||''}${s.more?`<details><summary>Aller plus loin · pour comprendre</summary><p>${s.more}</p></details>`:''}`;
+    $('#capt').innerHTML=s.capt||s.t;$$('#stepChips .chip').forEach((c,j)=>c.classList.toggle('on',j===i));
+    const on=$('#stepChips .chip.on');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.clientWidth/2+on.clientWidth/2;
+    $('#bPrev').disabled=i===0;$('#bNext').disabled=i===F.steps.length-1;speak(s.narr||s.capt||s.t);}
+  const readT=i=>{const st=F.steps[i];const txt=((st.t||'')+' '+(st.capt||'')+' '+(st.pts||[]).join(' ')+' '+(st.r||'')+' '+(st.box||'')).replace(/<[^>]+>/g,'');return Math.min(14000,Math.max(4500,txt.length*55));};
+  async function go(i,dur){if(F.steps[i].pre)Object.assign(P,F.steps[i].pre);cur=i;card(i);await tween(S[i],dur||F.steps[i].dur||900);if(i===F.steps.length-1)markDone('film');}
+  const frame=()=>{const r=$('#filmBox').getBoundingClientRect();if(r.top<40||r.top>120)$('#filmBox').scrollIntoView({behavior:'smooth',block:'start'});};
+  const stop=()=>{playing=false;$('#bPlay').textContent='▶ '+(F.playLabel||'Film complet');};
+  $$('#stepChips .chip').forEach((c,i)=>c.onclick=()=>{stop();P={...S[Math.max(0,i-1)]};go(i);});
+  $('#bNext').onclick=()=>{stop();frame();if(cur<F.steps.length-1)go(cur+1);};
+  $('#bPrev').onclick=()=>{stop();if(cur>0){P={...S[Math.max(0,cur-2)]};go(cur-1,400);}};
+  $('#bPlay').onclick=async()=>{if(playing){stop();return;}playing=true;$('#bPlay').textContent='■ Arrêter';frame();
+    P={...S[0]};cur=0;card(0);draw();await wait(voice?3500:readT(0));if(voice&&window.__finVoix)await window.__finVoix();
+    for(let i=1;i<F.steps.length;i++){if(!playing)return;if(F.steps[i].noplay)continue;await go(i);await wait(voice?3200:(F.steps[i].hold||readT(i)));if(voice&&window.__finVoix)await window.__finVoix();}
+    stop();};
+  const pick=()=>{if(!('speechSynthesis' in window))return;frV=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang))||null;if(frV)$('#bAudio').classList.remove('audio');};
+  if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick;}
+  function speak(t){if(!voice||!frV)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.voice=frV;u.lang=frV.lang;u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+  $('#bAudio').onclick=()=>{voice=!voice;$('#bAudio').textContent=voice?'🔊 Voix : oui':'🔈 Voix : non';if(voice){const s=F.steps[cur];speak(s.narr||s.capt||s.t);}else speechSynthesis.cancel();};
+  card(0);draw();
+  FILM={go:i=>{stop();P={...S[Math.max(0,i-1)]};go(i);},state:()=>P};
+}
+
+/* ================= JE CLASSE ================= */
+function buildTri(){const T=C.tri,el=$('#p-tri');let ord=shuffle(T.items.map((x,i)=>i)),i=0,good=0;
+  el.innerHTML=`<div class="card"><h2>${T.title}</h2><p class="sub">${T.sub}</p><p class="sub" id="triN"></p><div class="item" id="triItem"></div><div class="cats" id="triCats">${T.cats.map((c,k)=>`<button class="btn" data-k="${k}">${c}</button>`).join('')}</div><div id="triFb"></div><div class="row"><button class="btn pri hidden" id="triNext">Suivant ▶</button></div></div>${T.after?`<div class="card">${T.after}</div>`:''}`;
+  const show=()=>{if(i>=ord.length){$('#triItem').textContent=`Terminé : ${good} / ${ord.length}`;$('#triCats').classList.add('hidden');$('#triFb').innerHTML='';$('#triN').textContent='';$('#triNext').textContent='Recommencer';$('#triNext').classList.remove('hidden');markDone('tri');return;}
+    const it=T.items[ord[i]];$('#triN').textContent=`${i+1} / ${ord.length}`;$('#triItem').innerHTML=it[0];$('#triCats').classList.remove('hidden');$$('#triCats .btn').forEach(b=>{b.disabled=false;b.classList.remove('shake');b.style.background='';});$('#triFb').innerHTML='';$('#triNext').classList.add('hidden');};
+  $$('#triCats .btn').forEach(b=>b.onclick=()=>{const it=T.items[ord[i]],k=+b.dataset.k,ok=k===it[1];if(ok)good++;else addErr('tri'+ord[i],`Classer « ${it[0].replace(/<[^>]+>/g,'')} » : ${T.cats[it[1]]}.`,'tri');
+    $$('#triCats .btn').forEach(x=>{x.disabled=true;if(+x.dataset.k===it[1])x.style.background='var(--okl)';});if(!ok)b.classList.add('shake');
+    $('#triFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Oui.':'Non : '+T.cats[it[1]]+'.'}</b> ${it[2]||''}</div>`;$('#triNext').textContent='Suivant ▶';$('#triNext').classList.remove('hidden');});
+  $('#triNext').onclick=()=>{if(i>=ord.length){ord=shuffle(ord);i=0;good=0;}else i++;show();};show();}
+
+/* ================= TP ================= */
+function buildTP(){const T=C.tp,el=$('#p-tp');ST.tp=ST.tp||{};
+  el.innerHTML=(T.intro?`<div class="card"><p class="sub" style="margin:0">${T.intro}</p></div>`:'')+T.blocks.map((b,bi)=>`<div class="card"><h2>${b.title}</h2>${b.goal?`<p class="sub">${b.goal}</p>`:''}<h3>Matériel</h3><div class="mat">${b.mat.map(m=>'<span>'+m+'</span>').join('')}</div><h3>Je fais</h3><ol class="steps">${b.steps.map(s=>'<li><span>'+s+'</span></li>').join('')}</ol>${b.q?`<h3>Je prédis le résultat</h3><div class="big" style="font-size:15.5px">${b.q}</div><div id="tpq${bi}">${shuffle(b.opts.map((o,k)=>k)).map(k=>`<button class="opt" data-k="${k}">${b.opts[k]}</button>`).join('')}</div><div id="tpr${bi}"></div>`:''}${b.extra||''}</div>`).join('')+(T.safety?`<div class="card warn" style="border-radius:12px"><b>Précautions :</b> ${T.safety}</div>`:'');
+  T.blocks.forEach((b,bi)=>{if(!b.q)return;$$(`#tpq${bi} .opt`).forEach(o=>o.onclick=()=>{const k=+o.dataset.k,ok=k===0;$$(`#tpq${bi} .opt`).forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('good');});if(!ok){o.classList.add('wrong');addErr('tp'+bi,`TP « ${b.title} » : ${b.opts[0]}`,'tp');}
+    $(`#tpr${bi}`).innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Bien prédit.':'Pas tout à fait.'}</b> ${b.res}</div>`;ST.tp[bi]=1;save();if(T.blocks.every((x,j)=>!x.q||ST.tp[j]))markDone('tp');});});}
+
+/* ================= SCHEMAS DU BAC ================= */
+function buildSchema(){const T=C.schema,el=$('#p-sch');ST.sch=ST.sch||{};let s=0;
+  el.innerHTML=`<div class="card"><h2>${T.title||'Schémas à savoir faire'}</h2><div class="seg" id="schSeg">${T.items.map((it,i)=>`<button class="chip ${i?'':'on'}">${it.label}</button>`).join('')}</div><p class="sub" id="schAsk"></p><button class="btn pri" id="schShow">J'ai dessiné : voir le modèle</button><div id="schModel" class="hidden"><div class="svgbox"><svg id="schSvg"></svg></div><h3>Je corrige mon dessin</h3><div id="schChecks"></div><div class="score" id="schScore"></div></div></div>${T.tip?`<div class="card goal">${T.tip}</div>`:''}`;
+  const sel=i=>{s=i;$$('#schSeg .chip').forEach((c,j)=>c.classList.toggle('on',j===i));$('#schAsk').innerHTML='<b>Consigne :</b> '+T.items[i].ask+' Dessine d\'abord sur ta feuille.';$('#schModel').classList.add('hidden');$('#schShow').classList.remove('hidden');};
+  $$('#schSeg .chip').forEach((c,i)=>c.onclick=()=>sel(i));
+  $('#schShow').onclick=()=>{const it=T.items[s];$('#schShow').classList.add('hidden');$('#schModel').classList.remove('hidden');$('#schSvg').setAttribute('viewBox',it.vb);$('#schSvg').innerHTML=it.svg();
+    $('#schChecks').innerHTML=it.checks.map(c=>`<label class="check"><input type="checkbox"><span>${c}</span></label>`).join('');
+    const upd=()=>{const cb=$$('#schChecks input'),n=cb.filter(c=>c.checked).length;$('#schScore').textContent=`${n} / ${cb.length} éléments présents sur mon dessin`+(n===cb.length?' : bravo !':'');ST.sch[s]=1;save();if(T.items.every((x,j)=>ST.sch[j]))markDone('sch');};
+    $$('#schChecks input').forEach(c=>c.onchange=upd);upd();};
+  sel(0);}
+
+/* ================= JE LEGENDE ================= */
+function buildLeg(){const T=C.leg,el=$('#p-leg');let m=0,sel=null,ok={},cache={};ST.leg=ST.leg||{};
+  el.innerHTML=`<div class="card"><h2>Schémas à savoir légender</h2>${T.modes.length>1?`<div class="seg" id="legSeg">${T.modes.map((x,i)=>`<button class="chip ${i?'':'on'}">${x.label} (${x.items.length})</button>`).join('')}</div>`:''}<p class="sub">Touche un numéro, puis choisis son nom.</p><div class="svgbox"><svg id="legSvg"></svg></div><div class="score" id="legScore"></div><div id="legNames" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div><div id="legFb"></div><div class="row"><button class="btn" id="legReset">Recommencer</button></div></div>`;
+  function draw(){const M=T.modes[m],L=M.items;$('#legSvg').setAttribute('viewBox',M.vb);let s=M.svg();
+    L.forEach(([n,,x,y])=>{const o=ok[n],sl=sel===n;s+=`<g class="sn" data-n="${n}"><circle cx="${x}" cy="${y}" r="10.5" fill="${o?'#1e8a4c':sl?'#0f6e78':'#fff'}" stroke="${o?'#1e8a4c':'#0f6e78'}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" class="t11 b" fill="${o||sl?'#fff':'#0f6e78'}">${n}</text></g>`;});
+    $('#legSvg').innerHTML=s;$('#legScore').textContent=`${Object.keys(ok).length} / ${L.length}`;
+    $$('#legSvg .sn').forEach(g=>g.onclick=()=>{const n=+g.dataset.n;if(ok[n])return;sel=n;draw();$('#legFb').innerHTML=`<div class="fb">Repère <b>${n}</b> : choisis son nom.</div>`;});
+    if(!cache[m])cache[m]=shuffle(L);
+    $('#legNames').innerHTML=cache[m].map(([n,name])=>`<button class="chip" data-n="${n}" ${ok[n]?'disabled style="opacity:.35"':''}>${name}</button>`).join('');
+    $$('#legNames .chip').forEach(b=>b.onclick=()=>{if(sel===null){$('#legFb').innerHTML='<div class="fb wrong">Touche d\'abord un numéro sur le schéma.</div>';return;}
+      const n=+b.dataset.n;if(n===sel){ok[n]=1;$('#legFb').innerHTML=`<div class="fb good">Oui : ${n} = ${L[n-1][1]}.</div>`;sel=null;draw();
+        if(Object.keys(ok).length===L.length){ST.leg[m]=1;save();$('#legFb').innerHTML='<div class="fb good"><b>Schéma complet !</b> Refais-le maintenant de mémoire sur ta feuille.</div>';if(T.modes.every((x,j)=>ST.leg[j]))markDone('leg');}}
+      else{$('#legFb').innerHTML=`<div class="fb wrong">Non, ce n'est pas « ${b.textContent} ».</div>`;addErr('leg'+m+'_'+sel,`Légende : repère « ${L[sel-1][1]} » à revoir.`,'leg');}});}
+  if(T.modes.length>1)$$('#legSeg .chip').forEach((c,i)=>c.onclick=()=>{$$('#legSeg .chip').forEach(x=>x.classList.toggle('on',x===c));m=i;sel=null;ok={};$('#legFb').innerHTML='';draw();});
+  $('#legReset').onclick=()=>{ok={};sel=null;cache={};$('#legFb').innerHTML='';draw();};draw();}
+
+/* ================= JE REDIGE ================= */
+function buildRed(){const T=C.red,el=$('#p-red');let n=0;
+  el.innerHTML=`<div class="card"><h2>${T.title||'Je rédige'}</h2><p class="sub">${T.intro}</p><div class="para" id="redPara"></div><div id="redList" style="margin-top:8px"></div><div id="redFb"></div><div class="row"><button class="btn" id="redReset">Recommencer</button></div></div>`;
+  function init(){n=0;$('#redPara').innerHTML='<i style="color:var(--mut)">Ton paragraphe apparaîtra ici…</i>';$('#redFb').innerHTML='';
+    $('#redList').innerHTML=shuffle(T.sents.map((s,i)=>i)).map(i=>`<button class="sent" data-i="${i}">${T.sents[i]}</button>`).join('');
+    $$('#redList .sent').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+      if(i===n){if(n===0)$('#redPara').innerHTML='';$('#redPara').innerHTML+=`<span>${T.sents[i]}</span> `;b.remove();n++;$('#redFb').innerHTML='';
+        if(n===T.sents.length){$('#redFb').innerHTML=`<div class="fb good"><b>Paragraphe complet !</b> Vérifie qu'il contient tous les mots indispensables :<br>${T.kw.map(k=>'<span class="kw">'+k+'</span>').join('')}<br>Recopie-le maintenant sans regarder.</div>`;markDone('red');}}
+      else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#redFb').innerHTML=`<div class="fb wrong">Pas encore. ${T.hints&&T.hints[n]?'Indice : '+T.hints[n]:'Quelle idée vient logiquement maintenant ?'}</div>`;addErr('red'+n,`Rédaction : « ${T.sents[n].slice(0,70)}… » vient en position ${n+1}.`,'red');}});}
+  $('#redReset').onclick=init;init();}
+
+/* ================= VRAI OU PIEGE ================= */
+function buildPie(){const Q=C.pie,el=$('#p-pie');let i=0,good=0,ord=shuffle(Q.map((x,k)=>k));
+  el.innerHTML=`<div class="card"><h2>Vrai ou piège ?</h2><p class="sub" id="pieN"></p><div class="big" id="pieQ"></div><div class="vf" id="pieVF"><button class="btn" id="pieV">Vrai</button><button class="btn" id="pieF">Faux : c'est un piège</button></div><div id="pieFb"></div><div class="row"><button class="btn pri hidden" id="pieNext">Suivant ▶</button></div></div>`;
+  const show=()=>{if(i>=Q.length){$('#pieQ').textContent=`Terminé : ${good} / ${Q.length} bonnes réponses.`;$('#pieVF').classList.add('hidden');$('#pieFb').innerHTML='';$('#pieN').textContent='';$('#pieNext').textContent='Recommencer';$('#pieNext').classList.remove('hidden');markDone('pie');return;}
+    const q=Q[ord[i]];$('#pieVF').classList.remove('hidden');$('#pieN').textContent=`Affirmation ${i+1} / ${Q.length}`;$('#pieQ').innerHTML='« '+q[0]+' »';$('#pieFb').innerHTML='';$('#pieNext').classList.add('hidden');$('#pieV').disabled=$('#pieF').disabled=false;};
+  const ans=v=>{const k=ord[i],q=Q[k],ok=v===q[1];if(ok)good++;else addErr('pie'+k,`Piège : « ${q[0]} » → ${q[1]?'VRAI':'FAUX'}. ${q[2]}`,'pie');
+    $('#pieFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Exact.':'Raté.'}</b> ${q[1]?'C\'est vrai.':'C\'est un piège.'} ${q[2]}</div>`;$('#pieV').disabled=$('#pieF').disabled=true;$('#pieNext').textContent='Suivant ▶';$('#pieNext').classList.remove('hidden');};
+  $('#pieV').onclick=()=>ans(true);$('#pieF').onclick=()=>ans(false);
+  $('#pieNext').onclick=()=>{if(i>=Q.length){i=0;good=0;ord=shuffle(ord);}else i++;show();};show();}
+
+/* ================= BILAN ET REVISION ================= */
+const dayNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const fmtD=d=>new Date(d*864e5).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+function renderErr(){const box=$('#errList');if(!box)return;const E=Object.entries(ST.err);
+  box.innerHTML=E.length?E.map(([k,e])=>`<div class="check" style="cursor:default"><span style="flex:1">${e.t}</span>${e.go?`<button class="chip" data-go="${e.go}">Revoir</button>`:''}</div>`).join('')+`<div class="row"><button class="btn" id="errClr">Vider la liste</button></div>`:'<p class="sub">Aucune erreur enregistrée pour l\'instant. 👍</p>';
+  $$('#errList .chip').forEach(b=>b.onclick=()=>goTo(b.dataset.go));const c=$('#errClr');if(c)c.onclick=()=>{ST.err={};save();renderErr();};}
+function renderRev(){const L=$('#revList');if(!L)return;if(!ST.rev){L.innerHTML='<li>Fais le bilan une première fois : ton plan J+1, J+7, J+30 se créera automatiquement.</li>';return;}
+  const t=dayNum();L.innerHTML=[1,7,30].map(k=>{const d=ST.rev.d0+k,dn=ST.rev.done[k];return `<li><span>J+${k} · ${fmtD(d)}</span><span class="tag ${dn?'ok':t>=d?'due':''}">${dn?'fait ✓':t>=d?'à faire aujourd\'hui':'prévu'}</span></li>`;}).join('');}
+function banner(){const b=$('#banner');if(!ST.rev){b.style.display='none';return;}const t=dayNum(),due=[1,7,30].find(k=>!ST.rev.done[k]&&t>=ST.rev.d0+k);
+  if(due){b.style.display='block';b.innerHTML=`<b>Révision J+${due} :</b> c'est le moment de refaire le bilan (3 minutes). <button class="chip" id="goRev">Y aller</button>`;$('#goRev').onclick=()=>{openTab('quiz');qStart();};}else b.style.display='none';}
+let qz=null;
+function buildQuiz(){$('#p-quiz').innerHTML=`<div class="card" id="quizCard"></div><div class="card"><h2>Mon plan de révision</h2><p class="sub">On retient mieux en revenant plusieurs fois. Refais le bilan à ces dates :</p><ul class="revlist" id="revList"></ul></div><div class="card"><h2>Mes erreurs à revoir</h2><div id="errList"></div></div>`;qStart();renderRev();renderErr();}
+function qStart(){qz={i:0,good:0,ord:shuffle(C.quiz.map((x,i)=>i))};qShow();}
+function qShow(){const Q=C.quiz,Cd=$('#quizCard');
+  if(qz.i>=Q.length){const n=qz.good,N=Q.length;Cd.innerHTML=`<h2>Résultat : ${n} / ${N}</h2><p class="sub">${n===N?'Parfait ! Reviens aux dates prévues pour l\'ancrer durablement.':n>=Math.ceil(.7*N)?'Bien ! Revois les erreurs listées plus bas.':'Revois le film et les fiches, puis refais le bilan.'}</p><div class="row"><button class="btn pri" id="qAgain">Refaire le bilan</button></div>`;
+    $('#qAgain').onclick=qStart;const t=dayNum();ST.rev=ST.rev||{d0:t,done:{}};[1,7,30].forEach(k=>{if(t>=ST.rev.d0+k)ST.rev.done[k]=1;});save();if(n>=Math.ceil(.7*N))markDone('quiz');renderRev();banner();return;}
+  const k=qz.ord[qz.i],q=Q[k],ops=shuffle(q[1].map((t,i)=>i));
+  Cd.innerHTML=`<p class="sub">Question ${qz.i+1} / ${Q.length}</p><div class="big">${q[0]}</div>`+ops.map(j=>`<button class="opt" data-j="${j}">${q[1][j]}</button>`).join('')+'<div id="qFb"></div>';
+  $$('#quizCard .opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===0;$$('#quizCard .opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add('good');});if(!ok)b.classList.add('wrong');
+    if(ok){qz.good++;clearErr('q'+k);}else addErr('q'+k,q[0]+' → '+q[1][0],q[2]);
+    $('#qFb').innerHTML=`${q[3]?`<div class="fb ${ok?'good':'wrong'}">${q[3]}</div>`:''}<div class="row"><button class="btn pri" id="qN">${qz.i+1<Q.length?'Question suivante ▶':'Voir mon résultat'}</button></div>`;$('#qN').onclick=()=>{qz.i++;qShow();};});}
+
+/* ---------- construction ---------- */
+const B={film:buildFilm,tri:buildTri,tp:buildTP,sch:buildSchema,leg:buildLeg,red:buildRed,pie:buildPie,quiz:buildQuiz};
+C.tabs.forEach(t=>{if(B[t.id])B[t.id]();else if(C.custom&&C.custom[t.id]){const X=C.custom[t.id];$('#p-'+t.id).innerHTML=X.html;X.init(window.API);}});
+updProg();banner();renderErr();
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":5,"gabarit":"B"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body>
+</html>

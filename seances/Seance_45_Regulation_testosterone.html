@@ -1,0 +1,952 @@
+<!--app:debut--><!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><title>Régulation testostérone</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+.tcH{text-align:center;font-size:1rem;padding:4px;color:var(--muted);line-height:1.2}
+.tcH small{font-size:.72rem}
+.tcC{text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface);line-height:1.25}
+.tcC small{font-size:.75rem;color:var(--muted)}
+.sdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--muted)}
+.cmp td.hl,.cmp th.hl{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.pcell{display:inline-block}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module II · Séquence XI · Séance 2</p>
+      <h1>La régulation de la sécrétion de la testostérone : hypophyse et hypothalamus</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+<button class="tab" role="tab" id="t-cas" aria-selected="true" data-tab="cas">La cascade</button>
+      <button class="tab" role="tab" id="t-gnr" aria-selected="false" data-tab="gnr">La GnRH</button>
+      <button class="tab" role="tab" id="t-exh" aria-selected="false" data-tab="exh">Les expériences</button>
+      <button class="tab" role="tab" id="t-cnf" aria-selected="false" data-tab="cnf">Ne pas confondre</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="cas" role="tabpanel" aria-labelledby="t-cas">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="caSvg" viewBox="0 0 640 400" role="img" aria-label="La cascade hypothalamo-hypophysaire"></svg></div>
+        <div class="ctrls"><div class="chips" id="caChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="caNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="caName"></h2><p class="sub" id="caSub"></p><ul id="caBul"></ul>
+          <div class="retenir" id="caKeep"></div>
+          <details class="more" id="caMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="caMoreT"></div></details>
+        </div>
+        <div class="card pad" id="caQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gnr" role="tabpanel" aria-labelledby="t-gnr" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="gnSvg" viewBox="0 0 640 400" role="img" aria-label="La GnRH, neurohormone"></svg></div>
+        <div class="ctrls"><div class="chips" id="gnChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="gnNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="gnName"></h2><p class="sub" id="gnSub"></p><ul id="gnBul"></ul>
+          <div class="retenir" id="gnKeep"></div>
+          <details class="more" id="gnMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="gnMoreT"></div></details>
+        </div>
+        <div class="card pad" id="gnQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exh" role="tabpanel" aria-labelledby="t-exh" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="ehSvg" viewBox="0 0 640 400" role="img" aria-label="Les expériences sur l'hypophyse et l'hypothalamus"></svg></div>
+        <div class="ctrls"><div class="chips" id="ehChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="ehNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="ehName"></h2><p class="sub" id="ehSub"></p><ul id="ehBul"></ul>
+          <div class="retenir" id="ehKeep"></div>
+          <details class="more" id="ehMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="ehMoreT"></div></details>
+        </div>
+        <div class="card pad" id="ehQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cnf" role="tabpanel" aria-labelledby="t-cnf" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="cfSvg" viewBox="0 0 640 400" role="img" aria-label="Les confusions à éviter"></svg></div>
+        <div class="ctrls"><div class="chips" id="cfChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="cfNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="cfName"></h2><p class="sub" id="cfSub"></p><ul id="cfBul"></ul>
+          <div class="retenir" id="cfKeep"></div>
+          <details class="more" id="cfMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="cfMoreT"></div></details>
+        </div>
+        <div class="card pad" id="cfQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+<section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="lSet" role="group" aria-label="Schéma"></div>
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 400" role="img" aria-label="Schéma à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount"></span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les courbes de pulses, les niveaux des jauges, le nombre de cellules et de molécules dessinés sont illustratifs. Contenu tiré de la fiche 45/77 (Séquence XI, séance 2). Les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='cas';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+const T2=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+const GM='#7C8995',WM='#F3ECDC',GMs='#5F6C77';
+const LD=(x1,y1,x2,y2)=>`<path class="leader" d="M${f1(x1)},${f1(y1)}L${f1(x2)},${f1(y2)}"/><circle cx="${f1(x2)}" cy="${f1(y2)}" r="3" fill="var(--accent)"/>`;
+const CNA='#E0A030',CKK='var(--o2)';
+const panel=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+const bgR=`<rect width="640" height="400" fill="var(--stage)"/>`;
+function texts(list){return list.map(([x,y,t,c,sz,an])=>T2(x,y,t,c||'var(--ink)',sz||12,an)).join('');}
+const trcLine=(d,col,r,w)=>`<path d="${d}" pathLength="100" fill="none" stroke="${col}" stroke-width="${w||5}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${f1(100*clamp(r))} 100"/>`;
+const TX=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'}">${t}</text>`;
+const mkFill=(p,ST,N)=>()=>{const o=N[ST.k];fillInfo(p,o,o.b);$(`#${p}More`).hidden=!o.more.length;$$(`#${p}Chips .chip`).forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===ST.k?'true':'false'));};
+function mkTab(p,ST,labels,fill,Q){
+  $(`#${p}Chips`).innerHTML=labels.map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $(`#${p}Chips`).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ST.k=+b.dataset.k;ST.t0=T;fill();});
+  $(`#${p}Next`).addEventListener('click',()=>{ST.k=(ST.k+1)%labels.length;ST.t0=T;fill();});
+  mcq(`#${p}Q`,Q);fill();
+}
+
+/* ================= OUTILS LOCAUX ================= */
+const polyD=pts=>pts.map((p,i)=>(i?'L':'M')+f1(p[0])+','+f1(p[1])).join('');
+const polyAt=(pts,p)=>{let L=0;const ls=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);ls.push(l);L+=l;}
+  let d=clamp(p)*L;for(let i=0;i<ls.length;i++){if(d<=ls[i]||i===ls.length-1){const u=ls[i]?d/ls[i]:0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*clamp(u),pts[i][1]+(pts[i+1][1]-pts[i][1])*clamp(u)];}d-=ls[i];}return pts[pts.length-1];};
+const wrap=(t,n)=>{const w=t.split(' '),o=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n){o.push(c);c=x;}else c=(c+' '+x).trim();});if(c)o.push(c);return o;};
+const dot=(p,c,r)=>`<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${r||6}" fill="${c}" stroke="var(--stage)" stroke-width="2"/>`;
+const card=(x,y,w,h,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="${col}" stroke-width="2.5"/>`;
+const BL='#4A9FD8',OR='#F29E4C',RD='#E5533D';
+
+
+/* ================= CELLULES (rayon unité 30) ================= */
+const CCOL={stem:['#E6DCF5','#8E6BC9'],gr:['#F8E0C6','#F29E4C'],mo:['#E4D8F5','#A77BE6'],ly:['#CFE3F7','#4A9FD8'],lt:['#CDEFE0','#3FB07A'],mac:['#F3DFC2','#C9873A']};
+function cell(type,x,y,r,o){
+  o=o||{};const c=CCOL[type]||CCOL.ly;
+  let s=`<g transform="translate(${f1(x)} ${f1(y)}) scale(${(r/30).toFixed(3)})" opacity="${o.op==null?1:o.op}">`;
+  if(type==='mac'){for(let i=0;i<9;i++){const a=i/9*6.283;s+=`<circle cx="${f1(31*Math.cos(a))}" cy="${f1(31*Math.sin(a))}" r="6" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`;}}
+  s+=`<circle r="30" fill="${c[0]}" stroke="${c[1]}" stroke-width="2.6"/>`;
+  if(type==='gr'){for(let i=0;i<16;i++){const a=rnd(i+3)*6.283,d=8+rnd(i+40)*19;s+=`<circle cx="${f1(d*Math.cos(a))}" cy="${f1(d*Math.sin(a))}" r="1.9" fill="#D9731A"/>`;}
+    s+=`<path d="M-13,-3 L1,-12 L11,6" fill="none" stroke="var(--nuc)" stroke-width="3" opacity=".8"/>`;
+    [[-13,-3],[1,-12],[11,6]].forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="8.5" fill="var(--nuc)" opacity=".92"/>`;});}
+  else if(type==='mo'||type==='mac'){s+=`<circle cx="5" cy="0" r="18" fill="var(--nuc)" opacity=".92"/><circle cx="-8" cy="2" r="8" fill="${c[0]}"/>`;}
+  else if(type==='stem'){s+=`<circle r="18" fill="var(--nuc)" opacity=".85"/><circle cx="-5" cy="-5" r="4" fill="#fff" opacity=".35"/>`;}
+  else{s+=`<circle r="${type==='ly'||type==='lt'?22:18}" fill="var(--nuc)" opacity=".92"/><circle cx="-6" cy="-6" r="4" fill="#fff" opacity=".25"/>`;}
+  return s+'</g>';
+}
+const ringPulse=(x,y,r,Tm,col)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+4+3*Math.sin(Tm*5))}" fill="none" stroke="${col||'var(--accent)'}" stroke-width="3.5" stroke-dasharray="7 5"/>`;
+
+/* ================= OUTILS ================= */
+const GRN='#3FB07A',PUR='#A77BE6';
+const bact=(x,y,col,rot,op,sc)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot||0}) scale(${sc||1})" opacity="${op==null?1:f1(op)}"><rect x="-9" y="-4" width="18" height="8" rx="4" fill="${col||RD}" stroke="var(--stage)" stroke-width="1.5"/></g>`;
+const infoBox=(x,y,w,h,title,lines,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="${col||'var(--line)'}" stroke-width="2"/>${TX(x+w/2,y+22,title,col||'var(--ink)',12.5)}${lines.map((t,i)=>TX(x+w/2,y+42+i*16,t,'var(--ink)',11)).join('')}`;
+
+function mouse(x,y,s,st){
+  const dead=st==='dead',c=dead?'#B9B2AA':'#E2D6C9';
+  let o=`<g transform="translate(${f1(x)} ${f1(y)}) scale(${s}) ${dead?'rotate(180)':''}" opacity="${dead?.75:1}">`;
+  o+=`<path d="M-30,6Q-60,10 -62,-14" fill="none" stroke="#B8A99A" stroke-width="3" stroke-linecap="round"/>`;
+  o+=`<ellipse cx="0" cy="0" rx="32" ry="19" fill="${c}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/><circle cx="30" cy="-3" r="13" fill="${c}" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/><circle cx="26" cy="-14" r="6" fill="#F1BFC0" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1.5"/><circle cx="42" cy="-1" r="2.6" fill="#E58A8A"/>`;
+  o+=dead?`<path d="M30,-9l7,7M37,-9l-7,7" stroke="var(--ink)" stroke-width="2.2"/>`:`<circle cx="34" cy="-6" r="2.4" fill="var(--ink)"/>`;
+  o+=`<path d="M-14,18v8M12,18v8" stroke="#B8A99A" stroke-width="3" stroke-linecap="round"/></g>`;
+  return o;
+}
+const syr=(x,y,col,a)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${a||0})"><rect x="-4" y="-34" width="8" height="30" rx="2" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><rect x="-3" y="-20" width="6" height="16" fill="${col}"/><line x1="0" y1="-34" x2="0" y2="-46" stroke="var(--muted)" stroke-width="3"/><line x1="-6" y1="-46" x2="6" y2="-46" stroke="var(--muted)" stroke-width="3"/><line x1="0" y1="-4" x2="0" y2="8" stroke="var(--muted)" stroke-width="1.8"/></g>`;
+const cmhG=(x,y)=>`<g transform="translate(${f1(x)} ${f1(y)})"><path d="M-6,0v9q0,5 6,5q6,0 6,-5v-9" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><path d="M0,-7L4,0L-4,0Z" fill="${RD}"/></g>`;
+
+const sqM=(x,y,col)=>`<rect x="${f1(x-4)}" y="${f1(y-4)}" width="8" height="8" rx="1.5" fill="${col}"/>`;
+const tub=(x,y,kind)=>`<g transform="translate(${f1(x)} ${f1(y)})"><rect x="-7" y="-22" width="14" height="40" rx="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>${kind==='s'?'<rect x="-5" y="-4" width="10" height="20" rx="2" fill="#F4A59A"/>':'<circle cx="-2" cy="2" r="3" fill="#3FB07A"/><circle cx="3" cy="8" r="3" fill="#3FB07A"/><circle cx="-2" cy="13" r="3" fill="#3FB07A"/><circle cx="3" cy="-2" r="3" fill="#3FB07A"/>'}</g>`;
+
+/* ================= OUTILS ANTICORPS ================= */
+const seg=(pts,a,b)=>{const o=[];for(let i=0;i<=10;i++)o.push(polyAt(pts,a+(b-a)*i/10));return o;};
+const AB_H=[[[-62,-72],[-10,0],[-10,92]],[[62,-72],[10,0],[10,92]]],AB_L=[[[-73,-64],[-42,-21]],[[73,-64],[42,-21]]];
+const abCh=(pts,a,b,col,w)=>`<path d="${polyD(seg(pts,a,b))}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// petit anticorps (coordonnées locales : charnière en 0,0 ; bras vers le haut)
+const yAnt=(x,y,sc,rot,col)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${rot||0}) scale(${sc})"><path d="M0,34V0M0,0L-26,-34M0,0L26,-34" fill="none" stroke="${col||'#2F6DB5'}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20,-26L-26,-34M20,-26L26,-34" stroke="${OR}" stroke-width="7" stroke-linecap="round"/></g>`;
+const triA=(x,y,r,col)=>`<path d="M${f1(x)},${f1(y-r)}L${f1(x+r)},${f1(y+r*.8)}L${f1(x-r)},${f1(y+r*.8)}Z" fill="${col||RD}" stroke="var(--stage)" stroke-width="1.5"/>`;
+const shp=(t,x,y,r,col)=>t===0?triA(x,y,r,col):t===1?`<rect x="${f1(x-r*.8)}" y="${f1(y-r*.8)}" width="${f1(r*1.6)}" height="${f1(r*1.6)}" fill="${col}" stroke="var(--stage)" stroke-width="1.5"/>`:t===2?`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*.9)}" fill="${col}" stroke="var(--stage)" stroke-width="1.5"/>`:`<path d="M${f1(x)},${f1(y-r)}L${f1(x+r)},${f1(y)}L${f1(x)},${f1(y+r)}L${f1(x-r)},${f1(y)}Z" fill="${col}" stroke="var(--stage)" stroke-width="1.5"/>`;
+
+const tl=(x,y,lines,sz,col,an,lh)=>lines.map((t,i)=>T2(x,y+i*(lh||sz+4),t,col||'var(--ink)',sz,an)).join('');
+const bx=(x,y,w,h,on,col)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="${on?(col||'var(--accent)'):'var(--line)'}" stroke-width="${on?4:2}"/>`;
+const dotP=(x,y,r,c,o)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${c}" opacity="${f1(o==null?1:o)}"/>`;
+const stripT=s=>s.replace(/<text[\s\S]*?<\/text>/g,'');
+const hexC=(x,y,r)=>`<polygon points="${[0,1,2,3,4,5].map(j=>f1(x+r*Math.cos(j/6*6.283))+','+f1(y+r*.88*Math.sin(j/6*6.283))).join(' ')}" fill="#F5C37E" stroke="${OR}" stroke-width="3.5"/><circle cx="${x}" cy="${y}" r="${f1(r*.32)}" fill="var(--nuc)" opacity=".9"/>`;
+const xMark=(x,y,r)=>`<path d="M${x-r},${y-r}L${x+r},${y+r}M${x+r},${y-r}L${x-r},${y+r}" stroke="${RD}" stroke-width="6" stroke-linecap="round"/>`;
+const CG='#4FB36B';
+/* cascade : opts {htDead, stalkCut, ahDead, injLH, show:{g,l,f,t,inh}} */
+function cascScene(Tm,o){
+  o=o||{};const g=!o.htDead&&!o.stalkCut,lf=!o.ahDead&&g,l2=lf||o.injLH,sh=o.show||{g:1,l:1,f:1,t:1};
+  let s='';
+  s+=`<ellipse cx="200" cy="66" rx="96" ry="36" fill="${o.htDead?'#D8D2DC':'#EAD9F5'}" stroke="${PUR}" stroke-width="3.5" ${o.htDead?'stroke-dasharray="6 5"':''}/>`;
+  for(let i=0;i<5;i++)s+=`<circle cx="${150+i*25}" cy="${62+(i%2)*10}" r="9" fill="${o.htDead?'#BDB4C4':'#C9A8E8'}" stroke="${PUR}" stroke-width="2"/>`;
+  s+=`<rect x="190" y="100" width="20" height="52" rx="6" fill="#F4C9B0" stroke="var(--ink)" stroke-opacity=".5" stroke-width="2"/>`+(o.stalkCut?`<path d="M178,126L222,126" stroke="${RD}" stroke-width="5" stroke-dasharray="6 4"/>`:'');
+  s+=`<rect x="125" y="152" width="150" height="54" rx="16" fill="${o.ahDead?'#C9CFD4':'#CFE3F7'}" stroke="${BL}" stroke-width="3.5" ${o.ahDead?'stroke-dasharray="6 5"':''}/>`;
+  s+=`<path d="M200,206V268" stroke="${RD}" stroke-width="16" opacity=".35" stroke-linecap="round"/><path d="M200,268H150M200,268H250" stroke="${RD}" stroke-width="10" opacity=".35" stroke-linecap="round"/>`;
+  const r=l2||o.injLH?44:32;
+  s+=`<circle cx="130" cy="326" r="${r}" fill="#EAD2B5" stroke="#B88958" stroke-width="4"/><circle cx="130" cy="326" r="${r*.38}" fill="#F7F0E3"/>`;
+  for(let i=0;i<7;i++){const a=i/7*6.283;s+=`<circle cx="${f1(130+r*.7*Math.cos(a))}" cy="${f1(326+r*.7*Math.sin(a))}" r="4" fill="#9B6FD0"/>`;}
+  s+=hexC(250,326,24);
+  if(o.htDead)s+=xMark(200,66,20);if(o.stalkCut)s+=xMark(200,126,0);if(o.ahDead)s+=xMark(200,179,22);
+  if(sh.g&&g)for(let i=0;i<5;i++){const v=(Tm*.35+i/5)%1;s+=dotP(200+3*Math.sin(i*2),lerp(102,150,v),4.2,PUR,1-v*.3);}
+  if(sh.l&&l2){for(let i=0;i<5;i++){const v=(Tm*.35+i/5)%1;s+=dotP(lerp(200,250,ease(v)),lerp(206,320,ease(v)),4.2,BL,1-v*.3);}
+    if(o.injLH)for(let i=0;i<4;i++){const v=(Tm*.4+i/4)%1;s+=dotP(lerp(330,262,v),lerp(300,322,v),4.2,BL,1-v*.3);}}
+  if(sh.f&&lf)for(let i=0;i<5;i++){const v=(Tm*.33+i/5)%1;s+=dotP(lerp(200,130,ease(v)),lerp(206,290,ease(v)),4.2,CG,1-v*.3);}
+  if(sh.t&&l2)for(let i=0;i<5;i++){const v=(Tm*.35+i/5)%1;s+=dotP(lerp(274,360,v),lerp(326,310,v),4.6,OR,1-v*.3);}
+  if(sh.inh&&lf)s+=`<path d="M100,284Q52,230 124,196" fill="none" stroke="var(--bad)" stroke-width="3" stroke-dasharray="6 5"/><path d="M118,190l8,6l-10,4" fill="var(--bad)" stroke="var(--bad)" stroke-width="2"/>`;
+  return s;
+}
+const cascLab=(o)=>{o=o||{};return T2(200,22,'hypothalamus','#7A4FB5',13)+T2(200,172,'antéhypophyse','#2F6DB5',13)+T2(130,360,'tube (Sertoli)','#9B6FD0',11.5)+T2(250,368,'Leydig','#C9731C',11.5)+T2(216,130,'tige','var(--muted)',11,'start');};
+
+/* ================= LA CASCADE ================= */
+const CA={k:0,t0:0};
+const CAN=[
+ {n:'① Hypothalamus : la GnRH',sub:'Le niveau le plus haut',b:['L\'hypothalamus libère la GnRH (gonadolibérine).','La GnRH agit sur l\'antéhypophyse : elle déclenche la libération de FSH et de LH.'],keep:'<b>Hypothalamus</b> → <b>GnRH</b> → antéhypophyse.',more:['La GnRH est libérée par à-coups (pulses) : elle est elle-même sécrétée de façon pulsatile.']},
+ {n:'② Antéhypophyse : LH et FSH',sub:'Les gonadostimulines',b:['L\'antéhypophyse libère la LH et la FSH, deux gonadostimulines.','Elles gagnent le testicule par le sang.'],keep:'<b>Antéhypophyse</b> → <b>LH</b> et <b>FSH</b> → testicule.',more:['« Gonadostimuline » : hormone qui stimule la gonade, ici le testicule.']},
+ {n:'③ Testicule : deux cibles',sub:'LH → Leydig · FSH → Sertoli',b:['LH agit sur les cellules de Leydig : sécrétion de testostérone (pulsatile).','FSH agit sur les cellules de Sertoli : elle active indirectement la spermatogenèse ; sa sécrétion est freinée par l\'inhibine.'],keep:'<b>LH → Leydig → testostérone</b> · <b>FSH → Sertoli → spermatogenèse</b> (freinée par l\'inhibine).',more:['L\'inhibine est une hormone de Sertoli qui freine la FSH : c\'est le début d\'une boucle de contrôle.']},
+ {n:'④ Vue d\'ensemble',sub:'Cascade complète',b:['Hypothalamus (GnRH) → antéhypophyse (FSH, LH) → testicule (testostérone).','Si on coupe en haut, tout s\'arrête en dessous.'],keep:'<b>Cascade</b> : Hypothalamus (GnRH) → Hypophyse (FSH/LH) → Testicule (testostérone).',more:[]}
+];
+function caDraw(Tm){
+  const k=CA.k;let s=bgR;
+  const show=[{g:1},{g:1,l:1,f:1},{l:1,f:1,t:1,inh:1},{g:1,l:1,f:1,t:1,inh:1}][k];
+  s+=cascScene(Tm,{show})+cascLab();
+  const hl=(y,h,on)=>`<rect x="330" y="${y}" width="290" height="${h}" rx="12" fill="var(--surface)" stroke="${on?'var(--accent)':'var(--line)'}" stroke-width="${on?4:2}"/>`;
+  [['hypothalamus','GnRH','antéhypophyse','libération de FSH et LH',46],['antéhypophyse','LH · FSH','Leydig · Sertoli','testostérone · spermatogenèse',146],['testicule','testostérone','organes cibles','caractères, spermatogenèse…',246]].forEach(([a,b,c,d,y],i)=>{
+    const on=(k===3)||(k===0&&i===0)||(k===1&&i===1)||(k===2&&i>=1);
+    s+=hl(y,90,on)+T2(475,y+26,a+' → '+b,'var(--ink)',13)+T2(475,y+52,'cible : '+c,'var(--muted)',12)+T2(475,y+74,d,'var(--ink)',12);});
+  s+=T2(320,392,['la GnRH commande l\'antéhypophyse','LH et FSH gagnent le testicule par le sang','LH → Leydig · FSH → Sertoli','GnRH → FSH/LH → testostérone'][k],'var(--ink)',12);
+  return s;
+}
+renderers.cas=function(Tm){$('#caSvg').innerHTML=caDraw(Tm);};
+(function(){mkTab('ca',CA,['① GnRH','② LH et FSH','③ Testicule','④ Ensemble'],mkFill('ca',CA,CAN),
+  {q:'Prédis : quelle hormone hypophysaire agit sur les cellules de Leydig ?',o:['LH : elle déclenche la sécrétion de testostérone','FSH','GnRH','Inhibine'],a:0,fb:'Oui : LH → Leydig (testostérone) ; FSH → Sertoli (spermatogenèse).'});})();
+
+/* ================= LA GnRH ================= */
+const GN={k:0,t0:0};
+const GNN=[
+ {n:'① Fabriquée par des neurones',sub:'Un noyau hypothalamique',b:['La GnRH est une neurohormone : fabriquée par des neurones d\'un noyau hypothalamique.'],keep:'<b>Neurohormone</b> : hormone fabriquée par des neurones.',more:['Ces neurones ont la double propriété des neurones (axone) et des cellules endocrines (ils libèrent une hormone dans le sang).']},
+ {n:'② Libérée dans le sang',sub:'Système porte hypothalamo-hypophysaire',b:['Elle est libérée par leurs axones dans le sang du système porte hypothalamo-hypophysaire (tige hypothalamo-hypophysaire).'],keep:'<b>Par le sang</b> et non par des nerfs : la tige hypothalamo-hypophysaire.',more:['Un système porte est un réseau de capillaires qui relie directement deux organes : ici, l\'hypothalamus et l\'antéhypophyse.']},
+ {n:'③ Elle agit sur l\'antéhypophyse',sub:'Libération de FSH et de LH',b:['La GnRH agit par voie sanguine sur l\'antéhypophyse : elle stimule la libération de FSH et de LH.'],keep:'<b>GnRH</b> (hypothalamus) ≠ <b>LH/FSH</b> (hypophyse) ≠ <b>testostérone</b> (testicule).',more:[]},
+ {n:'④ Pulses décalés',sub:'GnRH → LH → testostérone',b:['Pulses de GnRH → pulses de LH → pulses de testostérone, légèrement décalés.','Un décalage constant est un argument pour une relation de cause à effet.'],keep:'<b>Décalage constant</b> entre pulses = argument de causalité.',more:['Le décalage vient du temps de transport par le sang et du temps de réponse de chaque cellule cible.']}
+];
+const PGc=[.5,2.5,4.5,6.5,8.5,10.5],PGa=[.8,.6,.9,.5,.7,.6];
+const PG=(h,sh)=>.06+PGc.reduce((s,c,i)=>s+PGa[i]*Math.exp(-(((h-c-sh)/.22)**2)),0);
+const PGx=h=>90+h*42;
+function bandsSvg(prog,mark){
+  let s='';
+  [['GnRH',0,PUR,50],['LH',.35,BL,150],['testostérone',.7,OR,250]].forEach(([n,sh,col,y0])=>{
+    const pts=[];for(let h=0;h<=12*clamp(prog)+.001;h+=.05)pts.push([PGx(h),y0+80-PG(h,sh)*70]);
+    s+=`<path d="M90,${y0}V${y0+80}H600" fill="none" stroke="var(--ink)" stroke-width="2" opacity=".6"/>`+T2(84,y0+4,n,col,12,'end')+`<path d="${polyD(pts)}" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round"/>`;});
+  [0,3,6,9,12].forEach(h=>{s+=T2(PGx(h),346,h+' h','var(--muted)',11);});
+  if(mark)[0,.35,.7].forEach((sh,i)=>{const y0=[50,150,250][i];s+=dot([PGx(.5+sh),y0+80-PG(.5+sh,sh)*70],'var(--ink)',4.5);});
+  if(mark)s+=`<path d="M${PGx(.5)},56V330M${PGx(.85)},156V330M${PGx(1.2)},256V330" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4" opacity=".6"/>`;
+  return s;
+}
+function gnDraw(Tm){
+  const k=GN.k,u=((Tm-GN.t0)*.17)%1;let s=bgR;
+  if(k<3){
+    // neurones
+    for(let i=0;i<3;i++){const y=60+i*50;s+=`<circle cx="110" cy="${y}" r="20" fill="#C9A8E8" stroke="${PUR}" stroke-width="3"/><circle cx="110" cy="${y}" r="7" fill="var(--nuc)" opacity=".9"/><path d="M130,${y}Q250,${y+10} ${330},${150+i*8}" fill="none" stroke="${PUR}" stroke-width="3.5"/>`;}
+    s+=`<path d="M330,100V300" stroke="${RD}" stroke-width="26" opacity=".35" stroke-linecap="round"/>`;
+    s+=`<rect x="420" y="210" width="190" height="130" rx="20" fill="#CFE3F7" stroke="${BL}" stroke-width="3.5"/>`;
+    [[470,250],[520,285],[570,250],[500,225],[560,320]].forEach(([x,y])=>{s+=cell('gr',x,y,16);});
+    if(k>=1)for(let i=0;i<10;i++){const v=(Tm*.3+i/10)%1;const ey=150+(i%3)*8;s+=dotP(lerp(330,330,v),lerp(ey,300,ease(v)),4.4,PUR,1-v*.2);}
+    if(k===2){for(let i=0;i<8;i++){const v=(Tm*.35+i/8)%1;s+=dotP(lerp(330,470,ease(v)),lerp(300,260,ease(v)),4.4,PUR,1-v*.3);}
+      for(let i=0;i<6;i++){const v=(Tm*.3+i/6)%1;s+=dotP(lerp(540,590,v),lerp(240,160,v),4.4,BL,1-v*.3)+dotP(lerp(545,600,v),lerp(250,210,v),4.4,CG,1-v*.3);}}
+    s+=T2(20,22,'neurones d\'un noyau hypothalamique','#7A4FB5',12,'start')+T2(200,60-14,'axones','var(--muted)',11)+T2(312,318,'système porte','#C9402C',11.5,'end')+T2(312,334,'hypothalamo-hypophysaire','#C9402C',11.5,'end')+T2(515,206,'antéhypophyse','#2F6DB5',12.5)+T2(120,290,'GnRH : neurohormone','#7A4FB5',13);
+    if(k===2)s+=T2(575,150,'FSH · LH','var(--ink)',12.5);
+  }else{s+=bandsSvg(ease(clamp((Tm-GN.t0)*.15)),true);s+=T2(600,34,'décalage constant : cause → effet','var(--ink)',12,'end');}
+  s+=T2(320,392,['la GnRH est fabriquée par des neurones','elle passe dans le sang du système porte','elle stimule la libération de FSH et de LH','pulses de GnRH → pulses de LH → pulses de testostérone'][k],'var(--ink)',12);
+  return s;
+}
+renderers.gnr=function(Tm){$('#gnSvg').innerHTML=gnDraw(Tm);};
+(function(){mkTab('gn',GN,['① Neurones','② Sang porte','③ Cible','④ Pulses'],mkFill('gn',GN,GNN),
+  {q:'Prédis : comment la GnRH atteint-elle l\'antéhypophyse ?',o:['Par le sang du système porte hypothalamo-hypophysaire','Par un nerf','Par la lymphe','Par l\'air'],a:0,fb:'Oui : par voie sanguine, via la tige hypothalamo-hypophysaire, pas par des nerfs.'});})();
+/* ================= LES EXPÉRIENCES ================= */
+const barsR=(items,x0)=>items.map(([lab,v,col],i)=>{const y=70+i*70;return T2(x0,y-8,lab,'var(--ink)',12.5,'start')+`<rect x="${x0}" y="${y}" width="200" height="16" rx="8" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><rect x="${x0}" y="${y}" width="${f1(Math.max(2,200*clamp(v)))}" height="16" rx="8" fill="${col}"/>`;}).join('');
+const EH={k:0,t0:0};
+const EHN=[
+ {n:'① Ablation de l\'hypophyse',sub:'On retire le niveau intermédiaire',b:['Après ablation de l\'hypophyse : arrêt de la sécrétion de testostérone et atrophie du testicule.','Conclusion : l\'hypophyse commande le testicule.'],keep:'<b>Ablation de l\'hypophyse</b> → plus de testostérone, testicule atrophié → l\'hypophyse commande le testicule.',more:['Après ablation, FSH et LH ne sont plus libérées : les deux cibles du testicule (Leydig et Sertoli) ne sont plus stimulées.']},
+ {n:'② Injection de LH',sub:'On redonne l\'hormone du niveau suivant',b:['Chez l\'animal sans hypophyse, l\'injection de LH restaure la sécrétion de testostérone.','Conclusion : c\'est la LH qui agit.'],keep:'<b>Injection de LH</b> → testostérone restaurée → c\'est la LH qui agit sur Leydig.',more:[]},
+ {n:'③ Destruction hypothalamique, section de la tige',sub:'On coupe en haut',b:['Après destruction de noyaux hypothalamiques ou section de la tige : chute en cascade de FSH, de LH et de testostérone.','Conclusion : l\'hypothalamus commande l\'hypophyse.'],keep:'<b>Coupe en haut</b> → chute en cascade de FSH, LH, testostérone → l\'hypothalamus commande l\'hypophyse.',more:[]},
+ {n:'④ Raisonner niveau par niveau',sub:'Méthode',b:['Détruire un niveau supprime tous ceux qu\'il commande.','Injecter l\'hormone du niveau suivant rétablit l\'effet en aval.'],keep:'<b>Méthode</b> : détruire un niveau supprime ceux qu\'il commande ; injecter l\'hormone du niveau suivant rétablit l\'effet en aval.',more:[]}
+];
+function ehDraw(Tm){
+  const k=EH.k,u=((Tm-EH.t0)*.15)%1;let s=bgR;
+  const full={g:1,l:1,f:1,t:1};
+  if(k===0){s+=cascScene(Tm,{ahDead:true,show:full})+cascLab()+barsR([['LH',0,BL],['FSH',0,CG],['testostérone',0,OR]],380)+T2(480,310,'testicule atrophié','var(--bad)',12.5);}
+  else if(k===1){s+=cascScene(Tm,{ahDead:true,injLH:true,show:full})+cascLab()+T2(330,296,'LH injectée','#2F6DB5',12)+barsR([['LH (injectée)',1,BL],['FSH',0,CG],['testostérone',1,OR]],380)+T2(480,310,'testostérone restaurée','var(--good)',12.5);}
+  else if(k===2){const v=u<.5;s+=cascScene(Tm,{htDead:v,stalkCut:!v,show:full})+cascLab()+barsR([['FSH',0,CG],['LH',0,BL],['testostérone',0,OR]],380)+T2(480,310,v?'noyaux hypothalamiques détruits':'tige hypothalamo-hypophysaire sectionnée','var(--bad)',12);}
+  else{const c=Math.floor(u*3);const o=[{htDead:true},{ahDead:true},{ahDead:true,injLH:true}][c];s+=cascScene(Tm,Object.assign({show:full},o))+cascLab()+tl(480,120,[['on détruit l\'hypothalamus :','tout ce qui est en dessous s\'arrête'],['on détruit l\'hypophyse :','LH, FSH et testostérone s\'arrêtent'],['on injecte la LH :','la testostérone est rétablie']][c],14,'var(--ink)','middle',24)+bx(340,200,280,70,true,'var(--accent)')+tl(480,230,[['niveau supprimé :','niveaux commandés supprimés'],['niveau supprimé :','niveaux commandés supprimés'],['hormone du niveau suivant :','effet en aval rétabli']][c],13,'var(--ink)','middle',22);}
+  s+=T2(320,392,['ablation de l\'hypophyse : plus de testostérone','injection de LH : testostérone restaurée','coupe en haut : chute en cascade','supprimer un niveau, injecter le suivant'][k],'var(--ink)',12);
+  return s;
+}
+renderers.exh=function(Tm){$('#ehSvg').innerHTML=ehDraw(Tm);};
+(function(){mkTab('eh',EH,['① Ablation','② Injection de LH','③ Coupe en haut','④ Raisonner'],mkFill('eh',EH,EHN),
+  {q:'Prédis : on sectionne la tige hypothalamo-hypophysaire. Que deviennent FSH, LH et testostérone ?',o:['Ils chutent tous, en cascade','Seule la FSH chute','La LH augmente','Rien ne change'],a:0,fb:'Oui : sans GnRH, l\'hypophyse ne libère plus FSH et LH ; le testicule ne sécrète plus de testostérone.'});})();
+
+/* ================= NE PAS CONFONDRE ================= */
+const CF={k:0,t0:0};
+const CFN=[
+ {n:'① Qui fait quoi ?',sub:'GnRH, LH/FSH, testostérone',b:['GnRH : hypothalamus.','LH et FSH : hypophyse.','Testostérone : testicule.'],keep:'<b>GnRH</b> (hypothalamus) · <b>LH/FSH</b> (hypophyse) · <b>testostérone</b> (testicule).',more:['Astuce : l\'ordre alphabétique inverse suit la cascade : la plus haute (GnRH) commence par G, la plus basse (testostérone) par T.']},
+ {n:'② Par le sang, pas par des nerfs',sub:'Piège',b:['L\'hypothalamus commande l\'hypophyse par le sang (système porte), pas par des nerfs.'],keep:'<b>Piège</b> : GnRH par voie sanguine, pas par des nerfs.',more:[]},
+ {n:'③ Pulsatile à chaque niveau',sub:'Piège',b:['La sécrétion est pulsatile à chaque niveau : GnRH, LH et testostérone.'],keep:'<b>Pulsatile</b> à chaque niveau.',more:[]},
+ {n:'④ L\'inhibine',sub:'Elle freine la FSH',b:['L\'inhibine est une hormone de Sertoli qui freine la FSH.'],keep:'<b>Inhibine</b> : hormone de Sertoli qui freine la FSH.',more:['C\'est un premier exemple de retour d\'information du testicule vers l\'hypophyse, étudié à la fiche suivante.']}
+];
+function cfDraw(Tm){
+  const k=CF.k,u=((Tm-CF.t0)*.15)%1;let s=bgR;
+  if(k===0){const on=Math.floor(u*3);
+    [['GnRH','hypothalamus','#7A4FB5',PUR,40],['LH · FSH','hypophyse','#2F6DB5',BL,150],['testostérone','testicule','#C9731C',OR,260]].forEach(([h,l,c,sc,y],i)=>{s+=bx(80,y,480,90,i===on,sc)+T2(180,y+40,h,c,22)+T2(180,y+68,'hormone','var(--muted)',12)+T2(420,y+40,l,'var(--ink)',20)+T2(420,y+68,'sécrétée par','var(--muted)',12)+`<path d="M300,${y+45}h50M342,${y+38}l8,7l-8,7" fill="none" stroke="var(--muted)" stroke-width="3"/>`;});}
+  else if(k===1){
+    s+=`<ellipse cx="320" cy="70" rx="110" ry="36" fill="#EAD9F5" stroke="${PUR}" stroke-width="3.5"/><rect x="230" y="270" width="180" height="60" rx="16" fill="#CFE3F7" stroke="${BL}" stroke-width="3.5"/>`;
+    s+=`<path d="M270,104Q220,190 270,268" fill="none" stroke="var(--muted)" stroke-width="4" stroke-dasharray="7 6"/>`+xMark(238,186,14)+T2(190,186,'nerf','var(--bad)',13,'end');
+    s+=`<path d="M370,104V268" stroke="${RD}" stroke-width="18" opacity=".35" stroke-linecap="round"/>`;
+    for(let i=0;i<6;i++){const v=(Tm*.35+i/6)%1;s+=dotP(370,lerp(106,266,v),4.4,PUR,1-v*.3);}
+    s+=`<path d="M356,188l12,12l12,-12" fill="none" stroke="var(--good)" stroke-width="4" opacity="0"/>`+T2(400,186,'sang (système porte)','var(--good)',13,'start')+T2(320,70,'hypothalamus','#7A4FB5',13)+T2(320,306,'antéhypophyse','#2F6DB5',13);
+  }else if(k===2){s+=bandsSvg(ease(clamp((Tm-CF.t0)*.15)),false);}
+  else{s+=cascScene(Tm,{show:{f:1,inh:1,g:1}})+cascLab()+T2(70,244,'inhibine','var(--bad)',12.5,'end')+T2(70,262,'freine la FSH','var(--bad)',12,'end')+bx(340,120,280,120,true,'var(--accent)')+T2(480,160,'cellule de Sertoli','#9B6FD0',14)+T2(480,190,'produit l\'inhibine','var(--ink)',13)+T2(480,216,'⊣ FSH','var(--bad)',14);}
+  s+=T2(320,392,['GnRH · LH/FSH · testostérone : trois niveaux','l\'hypothalamus commande par le sang, pas par des nerfs','sécrétion pulsatile à chaque niveau','l\'inhibine (Sertoli) freine la FSH'][k],'var(--ink)',12);
+  return s;
+}
+renderers.cnf=function(Tm){$('#cfSvg').innerHTML=cfDraw(Tm);};
+(function(){mkTab('cf',CF,['① Qui fait quoi ?','② Sang, pas nerfs','③ Pulsatile','④ Inhibine'],mkFill('cf',CF,CFN),
+  {q:'Prédis : quelle hormone est sécrétée par l\'hypothalamus ?',o:['La GnRH','La LH','La FSH','La testostérone'],a:0,fb:'Oui : GnRH (hypothalamus), LH et FSH (hypophyse), testostérone (testicule).'});})();
+/* ================= JE LÉGENDE ================= */
+const strip=s=>s.replace(/<text[\s\S]*?<\/text>/g,'');
+const q=(x,y)=>[+(x*.62+120).toFixed(1),+(y*.62).toFixed(1)];
+const mk=(k,mx,y,p)=>({k,mx,y,side:'R',px:p[0],py:p[1]});
+const wrapG=f=>`<g transform="translate(120 0) scale(.62)">${f()}</g>`;
+const casBare=()=>wrapG(()=>stripT(cascScene(0,{show:{}})));
+const porBare=()=>wrapG(()=>{const k=GN.k;GN.k=2;const o=stripT(gnDraw(GN.t0));GN.k=k;return o;});
+const pulBare=()=>wrapG(()=>stripT(bandsSvg(1,true)));
+const LGS={
+ cas:{chip:'La cascade hypothalamo-hypophysaire',draw:casBare,L:[
+  mk('hypothalamus',30,268,q(200,66)),mk('tige hypothalamo-hypophysaire',30,304,q(200,126)),mk('antéhypophyse',30,340,q(200,180)),
+  mk('vaisseau sanguin',400,268,q(200,240)),mk('tube séminifère (Sertoli)',400,304,q(130,326)),mk('cellule de Leydig',400,340,q(250,326))],
+  ok:"Hypothalamus (GnRH) → antéhypophyse (FSH, LH) → testicule : LH sur Leydig (testostérone), FSH sur Sertoli (spermatogenèse)."},
+ por:{chip:'GnRH : une neurohormone',draw:porBare,L:[
+  mk('neurone hypothalamique',30,268,q(110,60)),mk('axone',30,304,q(220,80)),mk('système porte (sang)',30,340,q(330,200)),
+  mk('antéhypophyse',400,268,q(430,330)),mk('cellule de l\'antéhypophyse',400,304,q(570,250))],
+  ok:"La GnRH est fabriquée par des neurones, libérée par leurs axones dans le sang du système porte, et agit sur l'antéhypophyse."},
+ pul:{chip:'Pulses décalés',draw:pulBare,L:[
+  mk('pulse de GnRH',30,268,q(PGx(.5),50+80-PG(.5,0)*70)),mk('pulse de LH',30,304,q(PGx(.85),150+80-PG(.85,.35)*70)),mk('pulse de testostérone',30,340,q(PGx(1.2),250+80-PG(1.2,.7)*70)),
+  mk('décalage constant',400,268,q(PGx(1),200))],
+  ok:"Pulses de GnRH → pulses de LH → pulses de testostérone, légèrement décalés : argument de causalité."}
+};
+const LG={set:'cas',sel:null,done:{},opts:[]};
+function lDraw(){
+  const S=LGS[LG.set];
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`+S.draw();
+  S.L.forEach((m,i)=>{const id=i+1,ok=LG.done[id],sel=LG.sel===id,mx=m.mx;
+    s+=`<path class="leader" d="M${mx},${m.y}L${m.px},${m.py}"/><circle cx="${m.px}" cy="${m.py}" r="3" fill="var(--accent)"/>`;
+    s+=`<g class="mkb" data-id="${id}"><circle cx="${mx}" cy="${m.y}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${mx}" y="${m.y+5}" text-anchor="middle" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--ink)'}">${id}</text></g>`;
+    if(ok)s+=`<text class="lab" x="${m.side==='L'?mx-20:mx+20}" y="${m.y+4}" text-anchor="${m.side==='L'?'end':'start'}">${m.k}</text>`;});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${S.L.length}`;
+  $$('#lSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===LG.set?'true':'false'));
+}
+function lNew(){LG.done={};LG.sel=null;LG.opts=shuffle(LGS[LG.set].L.map(m=>m.k));$('#lMsg').className='msg';$('#lMsg').textContent='';lDraw();}
+(function(){
+  $('#lSet').innerHTML=Object.keys(LGS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${LGS[k].chip}</button>`).join('');
+  $('#lSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LG.set=b.dataset.k;lNew();});
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const S=LGS[LG.set],m=S.L[LG.sel-1];
+    if(b.dataset.t===m.k){LG.done[LG.sel]=m.k;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.k}.`;lDraw();
+      if(Object.keys(LG.done).length===S.L.length)$('#lMsg').textContent=S.ok;}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : regarde la position et le rôle de la structure.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',lNew);lNew();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"La testostérone est commandée en cascade : hypothalamus, antéhypophyse, testicule.",a:1,fb:"Vrai."},
+ {t:"La GnRH est sécrétée par l'antéhypophyse.",a:0,fb:"Piège : la GnRH vient de l'hypothalamus ; LH et FSH viennent de l'antéhypophyse."},
+ {t:"La LH agit sur les cellules de Leydig.",a:1,fb:"Vrai : sécrétion de testostérone."},
+ {t:"La FSH agit sur les cellules de Leydig.",a:0,fb:"Piège : FSH → Sertoli ; LH → Leydig."},
+ {t:"La FSH agit sur les cellules de Sertoli et active indirectement la spermatogenèse.",a:1,fb:"Vrai."},
+ {t:"La GnRH est une neurohormone.",a:1,fb:"Vrai : fabriquée par des neurones d'un noyau hypothalamique."},
+ {t:"L'hypothalamus commande l'hypophyse par des nerfs.",a:0,fb:"Piège : c'est par le sang (système porte hypothalamo-hypophysaire)."},
+ {t:"La GnRH agit sur l'antéhypophyse par voie sanguine.",a:1,fb:"Vrai : via la tige hypothalamo-hypophysaire."},
+ {t:"La GnRH stimule la libération de FSH et de LH.",a:1,fb:"Vrai."},
+ {t:"La LH et la FSH sont des gonadostimulines.",a:1,fb:"Vrai : elles stimulent la gonade."},
+ {t:"L'inhibine est une hormone de Sertoli qui freine la FSH.",a:1,fb:"Vrai."},
+ {t:"L'inhibine est produite par les cellules de Leydig.",a:0,fb:"Piège : l'inhibine vient de Sertoli."},
+ {t:"Après ablation de l'hypophyse, la sécrétion de testostérone s'arrête.",a:1,fb:"Vrai : le testicule s'atrophie."},
+ {t:"Après ablation de l'hypophyse, le testicule continue de fonctionner normalement.",a:0,fb:"Piège : il s'atrophie, sans FSH ni LH."},
+ {t:"L'injection de LH restaure la sécrétion de testostérone chez l'animal sans hypophyse.",a:1,fb:"Vrai : c'est la LH qui agit."},
+ {t:"Section de la tige hypothalamo-hypophysaire : chute de la FSH, de la LH et de la testostérone.",a:1,fb:"Vrai : chute en cascade."},
+ {t:"Détruire l'hypothalamus n'a aucun effet sur la testostérone.",a:0,fb:"Piège : tout ce qui est en dessous s'arrête."},
+ {t:"La sécrétion de GnRH est continue.",a:0,fb:"Piège : elle est pulsatile, comme celle de LH et de testostérone."},
+ {t:"Pulses de GnRH → pulses de LH → pulses de testostérone, légèrement décalés.",a:1,fb:"Vrai : un décalage constant est un argument de causalité."},
+ {t:"Les pulses de LH et de testostérone sont indépendants.",a:0,fb:"Piège : ils sont liés par une relation de cause à effet."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ cas:{chip:"La cascade",steps:["L'hypothalamus libère la GnRH","La GnRH stimule l'antéhypophyse","L'antéhypophyse libère la LH et la FSH","La LH agit sur les cellules de Leydig","Les cellules de Leydig sécrètent la testostérone"]},
+ gnr:{chip:"La GnRH",steps:["Des neurones d'un noyau hypothalamique fabriquent la GnRH","Leurs axones la libèrent dans le sang du système porte","Elle atteint l'antéhypophyse par la tige hypothalamo-hypophysaire","Elle stimule la libération de FSH et de LH"]},
+ exh:{chip:"Section de la tige",steps:["On sectionne la tige hypothalamo-hypophysaire","La GnRH n'atteint plus l'antéhypophyse","La FSH et la LH chutent","La testostérone chute","Le testicule s'atrophie"]},
+ pul:{chip:"Pulses décalés",steps:["Pulse de GnRH","Pulse de LH, légèrement décalé","Pulse de testostérone, encore décalé","Décalage constant : argument de causalité"]}
+};
+let oSet='cas',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Quelle hormone hypophysaire agit sur les cellules de Leydig ? Sur celles de Sertoli ?",o:["LH sur Leydig (testostérone) ; FSH sur Sertoli (spermatogenèse)", "FSH sur Leydig ; LH sur Sertoli", "GnRH sur les deux", "Inhibine sur les deux"],a:0,e:"Question flash n° 1."},
+ {q:"Quel est le rôle de la GnRH ?",o:["Neurohormone de l'hypothalamus qui stimule la libération de FSH et de LH par l'hypophyse", "Hormone testiculaire qui freine la FSH", "Hormone de l'hypophyse qui stimule Leydig", "Hormone qui fabrique la testostérone"],a:0,e:"Question flash n° 2."},
+ {q:"On sectionne la tige hypothalamo-hypophysaire. Quelles conséquences ?",o:["Chute de la FSH, de la LH puis de la testostérone", "Augmentation de la testostérone", "Aucune conséquence", "Chute de la seule FSH"],a:0,e:"Question flash n° 3."},
+ {q:"Où est sécrétée la GnRH ?",o:["Dans l'hypothalamus", "Dans l'antéhypophyse", "Dans le testicule", "Dans la tige"],a:0,e:"C'est une neurohormone."},
+ {q:"Comment la GnRH atteint-elle l'antéhypophyse ?",o:["Par le sang du système porte hypothalamo-hypophysaire", "Par un nerf", "Par la lymphe", "Par la salive"],a:0,e:"Pas par des nerfs."},
+ {q:"Quelle est la cible de la GnRH ?",o:["L'antéhypophyse", "Les cellules de Leydig", "Les cellules de Sertoli", "L'hypothalamus"],a:0,e:"Elle stimule FSH et LH."},
+ {q:"Qu'est-ce qu'une gonadostimuline ?",o:["Une hormone qui stimule la gonade : FSH ou LH", "Une hormone sécrétée par la gonade", "Une hormone de l'hypothalamus", "Une hormone qui freine la FSH"],a:0,e:"LH et FSH."},
+ {q:"Que fait l'inhibine ?",o:["Elle freine la FSH ; elle est produite par Sertoli", "Elle stimule la LH", "Elle fabrique la testostérone", "Elle libère la GnRH"],a:0,e:"Hormone de Sertoli."},
+ {q:"Que se passe-t-il après ablation de l'hypophyse ?",o:["Arrêt de la testostérone et atrophie du testicule", "Augmentation de la testostérone", "Rien", "Production accrue de spermatozoïdes"],a:0,e:"L'hypophyse commande le testicule."},
+ {q:"Que montre l'injection de LH après ablation de l'hypophyse ?",o:["La sécrétion de testostérone est restaurée : la LH agit", "La LH est inefficace", "La FSH agit sur Leydig", "La GnRH agit sur le testicule"],a:0,e:"Hormone du niveau suivant."},
+ {q:"Que montre la destruction de noyaux hypothalamiques ?",o:["L'hypothalamus commande l'hypophyse : FSH, LH et testostérone chutent", "Le testicule commande l'hypothalamus", "Rien", "L'hypophyse commande l'hypothalamus"],a:0,e:"Chute en cascade."},
+ {q:"Que signifie « sécrétion pulsatile à chaque niveau » ?",o:["GnRH, LH et testostérone sont sécrétées par pulses", "Seule la testostérone est pulsatile", "Aucune n'est pulsatile", "Seule la GnRH est pulsatile"],a:0,e:"Piège de la fiche."},
+ {q:"Que suggère un décalage constant entre deux pulses ?",o:["Une relation de cause à effet", "Un hasard", "Une erreur de dosage", "Deux hormones indépendantes"],a:0,e:"GnRH → LH → testostérone."},
+ {q:"Comment raisonne-t-on niveau par niveau ?",o:["Détruire un niveau supprime ceux qu'il commande ; injecter l'hormone du suivant rétablit l'effet en aval", "Détruire un niveau n'a pas d'effet", "On injecte toujours la GnRH", "On détruit le testicule"],a:0,e:"Méthode de la fiche."},
+ {q:"Quelle est l'astuce de la cascade ?",o:["Hypothalamus (GnRH) → Hypophyse (FSH/LH) → Testicule (testostérone) ; LH → Leydig, FSH → Sertoli", "Testicule → Hypophyse → Hypothalamus", "LH → Sertoli ; FSH → Leydig", "Hypophyse → GnRH → Testicule"],a:0,e:"Astuce mémo de la fiche."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises les maladies auto-immunes.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Quatre cas » et « Mécanisme en 5 étapes », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":45,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin-->

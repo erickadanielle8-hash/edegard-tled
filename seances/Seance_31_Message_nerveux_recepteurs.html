@@ -1,0 +1,1004 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Message nerveux</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+.tcH{text-align:center;font-size:1rem;padding:4px;color:var(--muted);line-height:1.2}
+.tcH small{font-size:.72rem}
+.tcC{text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface);line-height:1.25}
+.tcC small{font-size:.75rem;color:var(--muted)}
+.sdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--muted)}
+.cmp td.hl,.cmp th.hl{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.pcell{display:inline-block}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence VII · Séance 3</p>
+      <h1>La naissance du message nerveux</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-sti" aria-selected="true" data-tab="sti">Du stimulus au PA</button>
+      <button class="tab" role="tab" id="t-int" aria-selected="false" data-tab="int">Intensité croissante</button>
+      <button class="tab" role="tab" id="t-rec" aria-selected="false" data-tab="rec">Récepteur ou PA</button>
+      <button class="tab" role="tab" id="t-cod" aria-selected="false" data-tab="cod">Fibre ou nerf</button>
+      <button class="tab" role="tab" id="t-ada" aria-selected="false" data-tab="ada">Adaptation et tracés</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="sti" role="tabpanel" aria-labelledby="t-sti">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="stSvg" viewBox="0 0 640 400" role="img" aria-label="Du stimulus au potentiel d'action"></svg></div>
+        <div class="ctrls"><div class="chips" id="stChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="stNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="stName"></h2><p class="sub" id="stSub"></p><ul id="stBul"></ul>
+          <div class="retenir" id="stKeep"></div>
+          <details class="more" id="stMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="stMoreT"></div></details>
+        </div>
+        <div class="card pad" id="stQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="int" role="tabpanel" aria-labelledby="t-int" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="itSvg" viewBox="0 0 640 400" role="img" aria-label="Effet de l'intensité du stimulus"></svg></div>
+        <div class="ctrls"><div class="chips" id="itChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="itGo">Rejouer</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="itName"></h2><p class="sub" id="itSub"></p><ul id="itBul"></ul>
+          <div class="retenir" id="itKeep"></div>
+          <details class="more" id="itMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="itMoreT"></div></details>
+        </div>
+        <div class="card pad" id="itQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rec" role="tabpanel" aria-labelledby="t-rec" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="rcSvg" viewBox="0 0 640 400" role="img" aria-label="Comparaison potentiel de récepteur et potentiel d'action"></svg></div>
+        <div class="ctrls"><div class="chips" id="rcChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="rcNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="rcName"></h2><p class="sub" id="rcSub"></p><ul id="rcBul"></ul>
+          <div class="retenir" id="rcKeep"></div>
+          <details class="more" id="rcMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="rcMoreT"></div></details>
+        </div>
+        <div class="card pad" id="rcQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cod" role="tabpanel" aria-labelledby="t-cod" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="cdSvg" viewBox="0 0 640 400" role="img" aria-label="Codage dans une fibre et dans un nerf"></svg></div>
+        <div class="ctrls"><div class="chips" id="cdChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="cdNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="cdName"></h2><p class="sub" id="cdSub"></p><ul id="cdBul"></ul>
+          <div class="retenir" id="cdKeep"></div>
+          <details class="more" id="cdMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="cdMoreT"></div></details>
+        </div>
+        <div class="card pad" id="cdQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ada" role="tabpanel" aria-labelledby="t-ada" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="adSvg" viewBox="0 0 640 400" role="img" aria-label="Adaptation sensorielle et lecture de tracés"></svg></div>
+        <div class="ctrls"><div class="chips" id="adChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="adNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="adName"></h2><p class="sub" id="adSub"></p><ul id="adBul"></ul>
+          <div class="retenir" id="adKeep"></div>
+          <details class="more" id="adMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="adMoreT"></div></details>
+        </div>
+        <div class="card pad" id="adQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+<section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="lSet" role="group" aria-label="Schéma"></div>
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 400" role="img" aria-label="Schéma à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount"></span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les dessins du récepteur, de la fibre et du nerf sont illustratifs ; les durées et les courbes de simulation sont accélérées ou illustratives, seuls les sens de variation et les valeurs de la fiche (− 70 mV, ≈ − 50 mV, + 30 mV) sont ceux de la fiche. Contenu tiré de la fiche 31/77 (Séquence VII, séance 3). Les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='sti';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+const T2=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+const GM='#7C8995',WM='#F3ECDC',GMs='#5F6C77';
+const LD=(x1,y1,x2,y2)=>`<path class="leader" d="M${f1(x1)},${f1(y1)}L${f1(x2)},${f1(y2)}"/><circle cx="${f1(x2)}" cy="${f1(y2)}" r="3" fill="var(--accent)"/>`;
+const CNA='#E0A030',CKK='var(--o2)';
+/* ================= COURBE DU POTENTIEL D'ACTION ================= */
+function monoF(keys){
+  const n=keys.length,x=keys.map(k=>k[0]),y=keys.map(k=>k[1]),d=[],m=new Array(n).fill(0);
+  for(let i=0;i<n-1;i++)d.push((y[i+1]-y[i])/(x[i+1]-x[i]));
+  m[0]=d[0];m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++)m[i]=(d[i-1]*d[i]<=0)?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=0;m[i+1]=0;continue;}const a=m[i]/d[i],b=m[i+1]/d[i],s=a*a+b*b;if(s>9){const t=3/Math.sqrt(s);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
+  return t=>{if(t<=x[0])return y[0];if(t>=x[n-1])return y[n-1];let i=0;while(t>x[i+1])i++;const h=x[i+1]-x[i],s=(t-x[i])/h,s2=s*s,s3=s2*s;
+    return (2*s3-3*s2+1)*y[i]+(s3-2*s2+s)*h*m[i]+(-2*s3+3*s2)*y[i+1]+(s3-s2)*h*m[i+1];};
+}
+const PAK=[[0,-70],[.8,-70],[1.15,-50],[1.45,30],[1.65,30],[2.45,-80],[3.2,-70],[4,-70]];
+const paV=monoF(PAK);
+const PAKR=[[0,-70],[.8,-70],[1.15,-50],[1.45,-5],[1.65,-5],[2.45,-80],[3.2,-70],[4,-70]];
+const paVR=monoF(PAKR);
+const PH_R=[[0,.8],[1.15,1.45],[1.45,1.65],[1.65,2.2],[2.2,3.0],[3.0,3.8]];
+/* tracé générique : fonction f(t) sur [0,4] dans un cadre */
+function paPlot(f,fr,o){ // fr = {x,y,w,h,v0,v1}
+  const X=t=>fr.x+t/4*fr.w,Y=v=>fr.y+(fr.v1-v)/(fr.v1-fr.v0)*fr.h;
+  let d='';for(let i=0;i<=120;i++){const t=i/30;d+=(i?'L':'M')+f1(X(t))+','+f1(Y(f(t)));}
+  return {d,X,Y};}
+/* ================= OUTILS DE TRACÉS ================= */
+const panel=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+const bgR=`<rect width="640" height="400" fill="var(--stage)"/>`;
+const trcPath=(fn,fr,n)=>{let d='';n=n||240;for(let i=0;i<=n;i++){const t=i/n;d+=(i?'L':'M')+f1(fr.x+t*fr.w)+','+f1(fr.y+(fr.v1-fn(t))/(fr.v1-fr.v0)*fr.h);}return d;};
+const trcY=(fr,v)=>fr.y+(fr.v1-v)/(fr.v1-fr.v0)*fr.h;
+const trcLine=(d,col,r,w)=>`<path d="${d}" pathLength="100" fill="none" stroke="${col}" stroke-width="${w||5}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${f1(100*clamp(r))} 100"/>`;
+const hLine=(fr,v,lab)=>{const y=trcY(fr,v);return `<line x1="${fr.x}" y1="${f1(y)}" x2="${fr.x+fr.w}" y2="${f1(y)}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 4"/>`+(lab?T2(fr.x-4,y+4,lab,'var(--muted)',10.5,'end'):'');};
+const spkFn=(ts,Wd)=>t=>{let v=-70;for(const ti of ts){const tau=.8+(t-ti)/Wd*3;if(tau>.8&&tau<3.8)v+=paV(tau)+70;}return v;};
+const prFn=(t,d)=>t<.1?-70:t<.6?-70+d*(1-Math.exp(-(t-.1)*14)):-70+d*(1-Math.exp(-7))*Math.exp(-(t-.6)*9);
+const CRC='#E0A030',CPA='var(--accent)';
+const arrowDown=(x,y1,y2,c)=>`<path d="M${x},${y1}L${x},${y2-8}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M${x-9},${y2-10}L${x},${y2}L${x+9},${y2-10}Z" fill="${c}"/>`;
+
+/* ================= DU STIMULUS AU PA ================= */
+const ST={k:0,t0:0};
+const STN=[
+ {n:'① Le stimulus',sub:'Une énergie agit sur le récepteur sensoriel',b:['Le stimulus est une énergie : mécanique, thermique, chimique ou lumineuse.','Il agit sur le site transducteur du récepteur sensoriel.','Rien n\'est encore électrique.'],keep:'<b>Stimulus :</b> énergie mécanique, thermique, chimique ou lumineuse.',more:['Selon le récepteur, l\'énergie est une pression (peau), une variation de température, une molécule (odorat, goût) ou un photon (œil). Chaque récepteur est spécialisé dans un seul type de stimulus.']},
+ {n:'② La transduction',sub:'L\'énergie devient un signal électrique',b:['Au site transducteur, l\'énergie du stimulus est convertie en signal électrique : c\'est la transduction.','Ce signal est le potentiel de récepteur : une dépolarisation locale, graduée.'],keep:'<b>Transduction :</b> énergie du stimulus → potentiel de récepteur.',more:['Exemple d\'un mécanorécepteur : la déformation de la membrane ouvre des canaux ioniques ; des cations entrent et dépolarisent la terminaison. Chez certains récepteurs (photorécepteurs), le potentiel de récepteur est une hyperpolarisation ; la fiche étudie le cas de la dépolarisation.']},
+ {n:'③ Propagation locale',sub:'Le potentiel de récepteur s\'amortit',b:['Le potentiel de récepteur se propage localement en s\'amortissant.','Il est gradué et décrémentiel : son amplitude diminue avec la distance.'],keep:'<b>Potentiel de récepteur :</b> gradué, décrémentiel.',more:['Le signal diminue parce que la membrane est « fuyante » : une partie du courant ressort par les canaux de fuite le long de la fibre. C\'est pourquoi le site générateur doit être proche du site transducteur.']},
+ {n:'④ Le seuil au site générateur',sub:'− 50 mV atteints : un PA naît',b:['Le potentiel de récepteur atteint le site générateur de l\'axone.','Ce site est riche en premiers canaux voltage-dépendants.','Si la dépolarisation atteint − 50 mV (le seuil), un potentiel d\'action naît.'],keep:'<b>Seuil :</b> − 50 mV au site générateur → naissance du PA.',more:['Le site générateur est le premier point de l\'axone où la densité de canaux Na⁺ voltage-dépendants est suffisante : c\'est là que la dépolarisation graduée est « convertie » en tout ou rien.']},
+ {n:'⑤ Le message nerveux',sub:'Un train de PA se propage sans s\'amortir',b:['Le message nerveux est un train de potentiels d\'action.','Chaque PA se propage sans amortissement : tout ou rien.','Tous les PA ont la même amplitude.'],keep:'<b>Message nerveux :</b> train de PA, amplitude constante, sans amortissement.',more:['Contrairement au potentiel de récepteur, chaque PA est régénéré de proche en proche le long de l\'axone : il arrive au bout avec la même amplitude qu\'au départ.']}
+];
+const STA=[40,31,24];
+function stDraw(Tm){
+  const k=ST.k,el=Tm-ST.t0,ph=clamp(el/2.2);
+  let s=bgR+panel(10,8,620,176);
+  s+=`<rect x="170" y="92" width="440" height="22" rx="11" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.4"/><ellipse cx="110" cy="103" rx="58" ry="34" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.4"/>`;
+  s+=`<rect x="276" y="86" width="56" height="34" rx="8" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 4"/>`;
+  s+=T2(110,150,'site transducteur','var(--ink)',11.5)+T2(304,150,'site générateur','var(--accent)',11.5)+T2(500,78,'axone','var(--ink)',11.5);
+  // stimulus
+  const pul=k===0?.5+.5*Math.sin(el*5):1;
+  s+=arrowDown(110,22,62,CRC).replace('<path','<path opacity="'+f1(.55+.45*pul)+'"')+T2(110,20,'stimulus','#B07A10',11.5)+T2(172,44,'énergie','var(--muted)',10.5,'start');
+  const pts=[[110,'A'],[205,'B'],[304,'C']];
+  if(k>=1&&k<=3){pts.forEach(p=>{s+=`<circle cx="${p[0]}" cy="130" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>`+T2(p[0],134,p[1],'var(--ink)',10.5);});}
+  if(k===1)s+=`<ellipse cx="110" cy="103" rx="${f1(10+48*ph)}" ry="${f1(6+26*ph)}" fill="${CRC}" opacity=".75"/>`;
+  if(k===2||k===3){
+    pts.forEach((p,i)=>{const a=k===3?(i===2?1:0):clamp(ph*3-i*.8);
+      const rr=STA[i]/40;s+=`<ellipse cx="${p[0]}" cy="103" rx="${f1((i?14:48)*rr*Math.max(a,.001)+2)}" ry="${f1((i?9:26)*Math.max(a,.001)+1)}" fill="${CRC}" opacity="${f1(.35+.5*rr*a)}"/>`;});
+  }
+  if(k===3){const a=clamp(ph*2);s+=`<ellipse cx="304" cy="103" rx="${f1(8+22*a)}" ry="${f1(10+14*a)}" fill="${CRC}" opacity=".8"/>`;
+    if(ph>.55)s+=`<circle cx="304" cy="103" r="${f1(14+26*clamp((ph-.55)*3))}" fill="none" stroke="${CPA}" stroke-width="4" opacity="${f1(1-clamp((ph-.55)*2.2))}"/>`+T2(304,54,'− 50 mV : PA !','var(--ink)',12);}
+  if(k===4){for(let i=0;i<3;i++){const p=(Tm*.55+i*.33)%1,x=304+p*290;s+=`<rect x="${f1(x-8)}" y="${86}" width="16" height="34" rx="8" fill="${CPA}" stroke="var(--ink)" stroke-width="2"/>`;}}
+  // enregistrement
+  s+=panel(10,192,620,200);
+  const f={x:70,y:216,w:540,h:128,v0:-90,v1:40};
+  s+=hLine(f,-50,'− 50')+hLine(f,-70,'− 70');
+  s+=T2(320,208,'enregistrement (illustratif)','var(--muted)',11)+T2(340,380,'temps','var(--muted)',10.5);
+  const r=ease(ph);
+  if(k===0)s+=trcLine(trcPath(t=>-70,f),'var(--muted)',1)+T2(340,238,'au repos : aucun signal enregistré en A','var(--muted)',12);
+  if(k===1)s+=trcLine(trcPath(t=>prFn(t,STA[0]),f),CRC,r)+T2(560,trcY(f,-70+STA[0])-10,'potentiel de récepteur (A)','#B07A10',12,'end');
+  if(k===2){[0,1,2].forEach(i=>{s+=trcLine(trcPath(t=>prFn(t,STA[i]),f),['#E0A030','#C98B24','#9C6A18'][i],r)+T2(f.x+f.w*.6+8,trcY(f,-70+STA[i])+5,'ABC'[i],['#E0A030','#C98B24','#9C6A18'][i],13,'start');});
+    s+=T2(580,250,'amplitude de plus en plus faible : A > B > C','var(--ink)',12,'end');}
+  if(k===3){const fn=t=>t<.228?prFn(t,24):(()=>{const tau=1.15+(t-.228)*6;return tau>=3.2?-70:paV(tau);})();
+    s+=trcLine(trcPath(fn,f),CPA,r)+T2(580,352,'en C : seuil atteint → PA','var(--ink)',12,'end');}
+  if(k===4){s+=trcLine(trcPath(spkFn([.08,.38,.68],.2),f),CPA,r)+T2(580,352,'train de PA, amplitude constante','var(--ink)',12,'end');}
+  return s;
+}
+function stFill(){const o=STN[ST.k];fillInfo('st',o,o.b);$('#stMore').hidden=!o.more.length;$$('#stChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===ST.k?'true':'false'));}
+renderers.sti=function(Tm){$('#stSvg').innerHTML=stDraw(Tm);};
+(function(){
+  $('#stChips').innerHTML=['① Stimulus','② Transduction','③ Propagation locale','④ Seuil','⑤ Train de PA'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#stChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ST.k=+b.dataset.k;ST.t0=T;stFill();});
+  $('#stNext').addEventListener('click',()=>{ST.k=(ST.k+1)%5;ST.t0=T;stFill();});
+  mcq('#stQ',{q:'Prédis : le potentiel de récepteur se propage du site transducteur vers le site générateur. Que devient son amplitude ?',o:['Elle diminue : propagation décrémentielle','Elle augmente','Elle reste constante','Elle devient celle d\'un PA'],a:0,fb:'Oui : il est gradué et s\'amortit. Seul le PA se propage sans amortissement.'});
+  stFill();
+})();
+
+/* ================= INTENSITÉ CROISSANTE ================= */
+const IT={I:70,t0:-9};
+const IV=[30,50,70,90,100];
+const itD0=I=>I*.5+9,itN=I=>itD0(I)*.6>=20?Math.round(3+(I-50)*.16):0;
+function itDraw(Tm,I,r){
+  I=I==null?IT.I:I;r=r==null?clamp((Tm-IT.t0)/2.6):r;
+  let s=bgR+panel(10,8,620,124)+panel(10,140,620,120)+panel(10,268,620,126);
+  const X=t=>70+t*540;
+  // stimulus
+  const h=I*.78,y0=112;
+  s+=`<path d="M70,${y0}L${X(.1)},${y0}L${X(.1)},${f1(y0-h)}L${X(.8)},${f1(y0-h)}L${X(.8)},${y0}L610,${y0}" fill="none" stroke="${CRC}" stroke-width="5" stroke-linejoin="round"/>`+T2(70,26,'stimulus','#B07A10',12,'start')+T2(610,26,'intensité '+I+' %','var(--ink)',12,'end');
+  // PR
+  const f2={x:70,y:158,w:540,h:90,v0:-76,v1:-6};
+  s+=hLine(f2,-70)+T2(70,154,'potentiel de récepteur','#B07A10',12,'start');
+  s+=trcLine(trcPath(t=>prFn(t,itD0(I)),f2),CRC,r);
+  // PA
+  const f3={x:70,y:292,w:540,h:80,v0:-90,v1:40},n=itN(I);
+  s+=hLine(f3,-70)+T2(70,284,'potentiel d\'action (une fibre)','var(--accent)',12,'start');
+  const ts=[];for(let i=0;i<n;i++)ts.push(.04+i/n*.92);
+  s+=trcLine(trcPath(spkFn(ts,.045),f3,540),CPA,r,4);
+  s+=T2(610,284,n?`${n} PA par seconde · amplitude identique`:'aucun PA : seuil non atteint','var(--ink)',12,'end');
+  s+=`<line x1="${f1(X(clamp(r)))}" y1="14" x2="${f1(X(clamp(r)))}" y2="386" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 4" opacity=".5"/>`+T2(340,388,'temps : 1 s','var(--muted)',10.5);
+  return s;
+}
+function itInfo(){const I=IT.I,n=itN(I);
+  const o=n===0?{n:'Stimulus faible ('+I+' %)',sub:'Potentiel de récepteur, mais pas de PA',b:['Le potentiel de récepteur est faible.','Il n\'atteint pas − 50 mV au site générateur : aucun PA.'],keep:'<b>Sous le seuil :</b> le potentiel de récepteur existe, mais aucun PA ne naît.',more:['Ce cas n\'est pas détaillé dans la fiche : il illustre la loi du tout ou rien au seuil. Dans l\'enregistrement, on ne voit pas de PA, seulement un potentiel gradué au site transducteur.']}
+  :{n:'Stimulus d\'intensité '+I+' %',sub:'Plus fort : potentiel de récepteur plus grand, PA plus fréquents',b:['Le potentiel de récepteur est proportionnel à l\'intensité : amplitude plus grande.','Le train de PA est plus fréquent : '+n+' PA en 1 s.','Amplitude des PA : constante.'],keep:'<b>Dans une fibre, l\'intensité se lit dans la fréquence, jamais dans la hauteur du PA.</b>',more:['Plus le potentiel de récepteur est grand, plus il dépasse vite le seuil après chaque PA : la fibre « redéclenche » plus souvent. Les nombres de PA par seconde sont illustratifs.']};
+  fillInfo('it',o,o.b);$('#itMore').hidden=!o.more.length;
+  $$('#itChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===I?'true':'false'));}
+renderers.int=function(Tm){$('#itSvg').innerHTML=itDraw(Tm);};
+(function(){
+  $('#itChips').innerHTML=IV.map((I,i)=>`<button class="chip" data-k="${I}" aria-pressed="false">${['Très faible','Faible','Moyen','Fort','Très fort'][i]}</button>`).join('');
+  $('#itChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;IT.I=+b.dataset.k;IT.t0=T;itInfo();});
+  $('#itGo').addEventListener('click',()=>{IT.t0=T;});
+  mcq('#itQ',{q:'Prédis : l\'intensité du stimulus augmente. Que change-t-il dans le train de PA d\'une fibre ?',o:['La fréquence augmente, l\'amplitude reste constante','L\'amplitude des PA augmente','La durée de chaque PA augmente','Rien ne change'],a:0,fb:'Oui : modulation de fréquence. L\'amplitude des PA ne varie jamais.'});
+  itInfo();
+})();
+
+/* ================= POTENTIEL DE RÉCEPTEUR OU PA ================= */
+const RC={k:0,t0:0};
+const RCN=[
+ {n:'Nature du signal',sub:'Dépolarisation locale ou influx propagé',b:['Potentiel de récepteur : dépolarisation locale du récepteur.','Potentiel d\'action : influx propagé le long de la fibre.'],keep:'<b>Nature :</b> récepteur = dépolarisation locale ; PA = influx propagé.',more:['Les deux signaux sont des variations du potentiel de membrane, mais ils ne reposent pas sur les mêmes canaux : le potentiel de récepteur dépend du stimulus, le PA dépend de la tension (canaux voltage-dépendants).']},
+ {n:'Amplitude',sub:'Graduée ou tout ou rien',b:['Potentiel de récepteur : amplitude proportionnelle à l\'intensité du stimulus (graduée).','Potentiel d\'action : amplitude constante (tout ou rien).'],keep:'<b>Récepteur = gradué (proportionnel) · PA = tout ou rien.</b>',more:[]},
+ {n:'Propagation',sub:'Il s\'amortit ou non',b:['Potentiel de récepteur : il se propage en s\'amortissant.','Potentiel d\'action : propagation sans amortissement.'],keep:'<b>Propagation :</b> récepteur décrémentiel · PA non décrémentiel.',more:['C\'est cette différence qui explique pourquoi le PA est le signal des longues distances, alors que le potentiel de récepteur reste un signal local.']}
+];
+function rcDraw(Tm){
+  const k=RC.k,r=clamp((Tm-RC.t0)/1.8);
+  let s=bgR+panel(10,16,304,368)+panel(326,16,304,368);
+  s+=T2(162,44,'Potentiel de récepteur','#B07A10',14)+T2(478,44,'Potentiel d\'action','var(--accent)',14);
+  if(k===0){
+    [[0,'dépolarisation locale','au site transducteur'],[1,'influx propagé','sur toute la fibre']].forEach(([i,l1,l2])=>{
+      const x0=i?326:10,fr={x:x0+24,y:70,w:256,h:150,v0:-90,v1:40};
+      s+=hLine(fr,-70)+trcLine(trcPath(i?spkFn([.1,.55],.3):(t=>prFn(t,34)),fr),i?CPA:CRC,ease(r));
+      s+=T2(x0+152,246,l1,'var(--ink)',13)+T2(x0+152,264,l2,'var(--muted)',11);
+      s+=`<rect x="${x0+24}" y="310" width="256" height="22" rx="11" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.4"/>`;
+      const p=(Tm*.45)%1;
+      if(i===0)s+=`<ellipse cx="${f1(x0+40+p*90)}" cy="321" rx="${f1(16*(1-p)+1)}" ry="${f1(8*(1-p)+1)}" fill="${CRC}" opacity="${f1(.85*(1-p))}"/>`+T2(x0+152,356,'s\'amortit : reste local','var(--muted)',11);
+      else s+=`<rect x="${f1(x0+32+p*232)}" y="306" width="14" height="30" rx="7" fill="${CPA}" stroke="var(--ink)" stroke-width="2"/>`+T2(x0+152,356,'amplitude conservée','var(--muted)',11);
+    });
+  }
+  if(k===1){
+    [[0,'proportionnelle à l\'intensité'],[1,'constante : tout ou rien']].forEach(([i,l])=>{
+      const x0=i?326:10;
+      s+=T2(x0+152,70,l,'var(--ink)',12.5);
+      [['faible',.4],['moyen',.7],['fort',1]].forEach(([n,g],j)=>{const bx=x0+46+j*80,hh=(i?1:g)*200*ease(r);
+        s+=`<rect x="${bx}" y="${f1(320-hh)}" width="52" height="${f1(hh)}" rx="8" fill="${i?CPA:CRC}" stroke="var(--ink)" stroke-width="2.2"/>`+T2(bx+26,342,n,'var(--muted)',11.5)+T2(bx+26,368,i?'= =':'↑','var(--muted)',11);});
+      s+=`<path d="M${x0+30},320L${x0+284},320" stroke="var(--muted)" stroke-width="2"/>`;
+    });
+    s+=T2(162,98,'stimulus : faible · moyen · fort','var(--muted)',10.5)+T2(478,98,'même hauteur pour les trois','var(--muted)',10.5);
+  }
+  if(k===2){
+    const gx=d=>40+d/5*540,gy=a=>340-a*5;
+    s=bgR+panel(10,16,620,368)+T2(320,44,'amplitude en fonction de la distance parcourue','var(--muted)',12)+`<path d="M40,340L600,340M40,340L40,70" stroke="var(--muted)" stroke-width="2" fill="none"/>`+T2(320,368,'distance','var(--muted)',11);
+    let d1='',d2='';for(let i=0;i<=40;i++){const d=i/8;d1+=(i?'L':'M')+f1(gx(d))+','+f1(gy(40*Math.exp(-d/1.1)));d2+=(i?'L':'M')+f1(gx(d))+','+f1(gy(40));}
+    s+=trcLine(d1,CRC,r)+trcLine(d2,CPA,r);
+    const dd=r*5;s+=`<circle cx="${f1(gx(dd))}" cy="${f1(gy(40*Math.exp(-dd/1.1)))}" r="7" fill="#FFD36B" stroke="var(--ink)" stroke-width="2"/><circle cx="${f1(gx(dd))}" cy="${f1(gy(40))}" r="7" fill="#FFD36B" stroke="var(--ink)" stroke-width="2"/>`;
+    s+=T2(300,gy(40)-14,'potentiel d\'action : amplitude constante','var(--accent)',12.5)+T2(580,300,'potentiel de récepteur : s\'amortit','#B07A10',12.5,'end');
+  }
+  return s;
+}
+function rcFill(){const o=RCN[RC.k];fillInfo('rc',o,o.b);$('#rcMore').hidden=!o.more.length;$$('#rcChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===RC.k?'true':'false'));}
+renderers.rec=function(Tm){$('#rcSvg').innerHTML=rcDraw(Tm);};
+(function(){
+  $('#rcChips').innerHTML=['① Nature','② Amplitude','③ Propagation'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#rcChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;RC.k=+b.dataset.k;RC.t0=T;rcFill();});
+  $('#rcNext').addEventListener('click',()=>{RC.k=(RC.k+1)%3;RC.t0=T;rcFill();});
+  mcq('#rcQ',{q:'Prédis : un signal enregistré a une amplitude proportionnelle à l\'intensité du stimulus et s\'amortit. De quoi s\'agit-il ?',o:['D\'un potentiel de récepteur','D\'un potentiel d\'action','Du potentiel de repos','D\'un potentiel d\'équilibre'],a:0,fb:'Oui : gradué et décrémentiel = potentiel de récepteur. Le PA est tout ou rien et ne s\'amortit pas.'});
+  rcFill();
+})();
+
+/* ================= FIBRE OU NERF ================= */
+const CD={k:0,lv:0,t0:0};
+const CDF=[3,6,10],CDL=['faible','moyen','fort'];
+const CDT=[1,0,2,2,1,0,0,2,1];
+const CDN=[
+ {n:'Dans une fibre : fréquence',sub:'Modulation de fréquence',b:['Dans une fibre, l\'intensité augmente la fréquence des PA.','L\'amplitude des PA reste constante.','Type de codage : modulation de fréquence.'],keep:'<b>Une fibre :</b> l\'intensité augmente la fréquence, pas l\'amplitude.',more:['Appuie sur « Intensité suivante » pour faire varier le stimulus. Les fréquences affichées (3, 6, 10 PA par seconde) sont illustratives.']},
+ {n:'Dans un nerf : recrutement',sub:'Plus de fibres entrent en activité',b:['Un nerf contient de nombreuses fibres, de seuils différents.','Quand l\'intensité augmente, plus de fibres sont recrutées.','La réponse globale du nerf augmente (étudiée à la fiche 32).'],keep:'<b>Un nerf :</b> l\'intensité augmente le nombre de fibres recrutées.',more:['Les fibres d\'un nerf n\'ont pas toutes le même seuil : une stimulation faible n\'en active que quelques-unes, une stimulation forte les active presque toutes. Le nombre de fibres est ici illustratif.']}
+];
+function cdDraw(Tm){
+  const k=CD.k,lv=CD.lv,r=clamp((Tm-CD.t0)/2.4);
+  let s=bgR;
+  if(k===0){
+    s+=panel(10,8,620,110)+panel(10,126,620,150)+panel(10,284,620,108);
+    const h=[28,56,86][lv];
+    s+=`<path d="M70,104L120,104L120,${104-h}L360,${104-h}L360,104L610,104" fill="none" stroke="${CRC}" stroke-width="5" stroke-linejoin="round"/>`+T2(70,26,'stimulus '+CDL[lv],'#B07A10',12.5,'start');
+    const n=CDF[lv],ts=[];for(let i=0;i<n;i++)ts.push(.04+i/n*.92);
+    const f={x:70,y:150,w:540,h:104,v0:-90,v1:40};
+    s+=hLine(f,-70)+trcLine(trcPath(spkFn(ts,.045),f,540),CPA,r,4)+T2(70,144,'une fibre','var(--accent)',12,'start')+T2(610,144,n+' PA par seconde','var(--ink)',12.5,'end');
+    s+=T2(340,300,'amplitude des PA : constante','var(--ink)',13);
+    CDF.forEach((q,i)=>{const x=130+i*190;s+=`<rect x="${x-70}" y="314" width="140" height="54" rx="10" fill="${i===lv?'var(--accent)':'var(--surface)'}" fill-opacity="${i===lv?.25:1}" stroke="${i===lv?'var(--accent)':'var(--line)'}" stroke-width="2.4"/>`+T2(x,336,CDL[i],'var(--muted)',12)+T2(x,356,q+' PA/s','var(--ink)',13);});
+  }else{
+    s+=panel(10,8,380,384)+panel(398,8,232,384);
+    const cx=200,cy=200;
+    s+=`<circle cx="${cx}" cy="${cy}" r="140" fill="#F7EBC2" stroke="var(--ink)" stroke-width="3"/>`+T2(cx,40,'coupe d\'un nerf','var(--muted)',11.5);
+    let na=0;CDT.forEach((th,i)=>{const x=cx+(i%3-1)*74,y=cy+(Math.floor(i/3)-1)*74,on=th<=lv;if(on)na++;
+      const pr=on?(Tm*.9+i*.17)%1:0;
+      s+=`<circle cx="${x}" cy="${y}" r="26" fill="${on?CPA:'var(--line)'}" stroke="var(--ink)" stroke-width="2.4"/>`+(on?`<circle cx="${x}" cy="${y}" r="${f1(26+12*pr)}" fill="none" stroke="${CPA}" stroke-width="3" opacity="${f1(1-pr)}"/>`:'');});
+    s+=T2(cx,362,'fibres actives : '+na+' / 9 · stimulus '+CDL[lv],'var(--ink)',13);
+    s+=T2(514,40,'réponse globale','var(--ink)',13);
+    [3,6,9].forEach((n,i)=>{const bx=422+i*66,hh=n*28*ease(r),on=i<=lv;
+      s+=`<rect x="${bx}" y="${f1(330-hh)}" width="46" height="${f1(hh)}" rx="8" fill="${on?CPA:'var(--line)'}" opacity="${on?1:.5}" stroke="var(--ink)" stroke-width="2"/>`+T2(bx+23,352,CDL[i],'var(--muted)',10.5);});
+    s+=`<path d="M414,330L620,330" stroke="var(--muted)" stroke-width="2"/>`+T2(514,376,'amplitude des PA : inchangée','var(--muted)',10.5);
+  }
+  return s;
+}
+function cdFill(){const o=CDN[CD.k];fillInfo('cd',o,o.b);$('#cdMore').hidden=!o.more.length;$$('#cdChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===CD.k?'true':'false'));$('#cdNext').textContent='Intensité suivante';}
+renderers.cod=function(Tm){$('#cdSvg').innerHTML=cdDraw(Tm);};
+(function(){
+  $('#cdChips').innerHTML=['Dans une fibre','Dans un nerf'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#cdChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;CD.k=+b.dataset.k;CD.t0=T;cdFill();});
+  $('#cdNext').addEventListener('click',()=>{CD.lv=(CD.lv+1)%3;CD.t0=T;});
+  mcq('#cdQ',{q:'Prédis : l\'intensité du stimulus augmente. Comment est-elle codée dans un nerf ?',o:['Par le nombre de fibres recrutées','Par l\'amplitude de chaque PA','Par la durée de chaque PA','Par la vitesse de la lumière'],a:0,fb:'Oui : recrutement dans un nerf, modulation de fréquence dans une fibre.'});
+  cdFill();
+})();
+
+/* ================= ADAPTATION ET LECTURE DE TRACÉ ================= */
+const AD={k:0,t0:0};
+const ADTS=(()=>{const a=[];let ph=0;for(let t=0;t<4;t+=.002){ph+=(2+10*Math.exp(-t/1.5))*.002;if(ph>=1){a.push(t/4);ph-=1;}}return a;})();
+const ADN=[
+ {n:'Stimulus maintenu : adaptation',sub:'La fréquence diminue peu à peu',b:['Le stimulus reste constant.','La fréquence des PA diminue peu à peu : c\'est l\'adaptation sensorielle.'],keep:'<b>Adaptation sensorielle :</b> pour un stimulus maintenu, la fréquence diminue.',more:['L\'adaptation explique pourquoi on ne sent plus un vêtement après quelques minutes : le message nerveux s\'affaiblit même si le stimulus persiste. Certains récepteurs s\'adaptent vite, d\'autres lentement.']},
+ {n:'Je lis un tracé',sub:'Compter les PA par unité de temps',b:['Sur un tracé enregistré pour plusieurs intensités, on compte les PA par unité de temps.','L\'amplitude ne change pas ; la fréquence augmente avec l\'intensité.'],keep:'<b>Je sais faire :</b> compter les PA par seconde pour comparer les intensités.',more:['Méthode : choisir une durée fixe (ici 1 s), numéroter les PA, comparer le nombre de PA entre les tracés, puis vérifier que les hauteurs sont identiques.']},
+ {n:'Le cerveau interprète',sub:'Un message codé, pas « la douleur »',b:['Le message nerveux est un train de PA codé en fréquence.','Le cerveau interprète ce code.','Piège : la peau n\'envoie pas « la douleur » au cerveau.'],keep:'<b>Piège :</b> la peau n\'envoie pas la douleur ; le cerveau interprète un message codé.',more:['La même fréquence de PA peut être interprétée différemment selon la voie nerveuse et la zone du cerveau qui la reçoit : l\'interprétation se fait dans le système nerveux central.']}
+];
+function adDraw(Tm){
+  const k=AD.k,r=clamp((Tm-AD.t0)/(k===0?4:2.4));
+  let s=bgR;
+  if(k===0){
+    s+=panel(10,8,620,96)+panel(10,112,620,140)+panel(10,260,620,132);
+    s+=`<path d="M70,88L90,88L90,32L610,32" fill="none" stroke="${CRC}" stroke-width="5" stroke-linejoin="round"/>`+T2(70,24,'stimulus maintenu','#B07A10',12,'start');
+    const f={x:70,y:140,w:540,h:90,v0:-90,v1:40};
+    s+=hLine(f,-70)+trcLine(trcPath(spkFn(ADTS,.011),f,1080),CPA,r,3.5)+T2(70,132,'PA d\'une fibre (4 s)','var(--accent)',12,'start');
+    const g={x:70,y:280,w:540,h:84},gv=t=>2+10*Math.exp(-t*4/1.5);
+    let d='';for(let i=0;i<=100;i++){const t=i/100;d+=(i?'L':'M')+f1(g.x+t*g.w)+','+f1(g.y+g.h-gv(t)/12*g.h);}
+    s+=`<path d="M70,280L70,364L610,364" stroke="var(--muted)" stroke-width="2" fill="none"/>`+trcLine(d,'var(--o2)',r)+T2(70,274,'fréquence des PA','var(--o2)',12,'start')+T2(600,300,'la fréquence diminue','var(--ink)',12.5,'end')+T2(340,384,'temps','var(--muted)',10.5);
+    s+=`<line x1="${f1(70+r*540)}" y1="14" x2="${f1(70+r*540)}" y2="364" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 4" opacity=".5"/>`;
+  }
+  if(k===1){
+    [[3,'faible'],[6,'moyen'],[9,'fort']].forEach(([n,l],i)=>{
+      const y=8+i*132;s+=panel(10,y,620,124);
+      const f={x:70,y:y+44,w:540,h:70,v0:-90,v1:40},ts=[];for(let j=0;j<n;j++)ts.push(.04+j/n*.92);
+      s+=hLine(f,-70)+trcLine(trcPath(spkFn(ts,.045),f,540),CPA,r,4)+T2(70,y+22,'stimulus '+l,'#B07A10',12,'start')+T2(610,y+22,r>.95?n+' PA en 1 s':'je compte…','var(--ink)',12.5,'end');
+      ts.forEach((t,j)=>{if(r>t+.05)s+=T2(70+(t+.0225)*540,y+40,String(j+1),'var(--ink)',11.5);});
+    });
+  }
+  if(k===2){
+    s+=panel(10,8,620,384);
+    s+=`<rect x="30" y="196" width="90" height="40" rx="10" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.4"/>`+T2(75,262,'peau','var(--ink)',12)+arrowDown(75,150,188,CRC)+T2(75,142,'pression','#B07A10',11.5);
+    s+=`<rect x="120" y="208" width="320" height="16" rx="8" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.4"/>`+T2(280,248,'fibre sensitive','var(--ink)',12);
+    for(let i=0;i<4;i++){const p=(Tm*.5+i*.25)%1;s+=`<rect x="${f1(124+p*300)}" y="203" width="10" height="26" rx="5" fill="${CPA}" stroke="var(--ink)" stroke-width="2"/>`;}
+    s+=`<ellipse cx="520" cy="210" rx="82" ry="60" fill="#E7C6D8" stroke="var(--ink)" stroke-width="2.6"/>`+T2(520,214,'cerveau','var(--ink)',14);
+    s+=T2(320,60,'train de PA codé en fréquence','var(--accent)',14)+T2(320,100,'le cerveau interprète le message','var(--ink)',13.5);
+    s+=T2(320,336,'« la peau envoie la douleur » : faux','var(--bad)',14)+T2(320,360,'ce qui voyage, c\'est un code de fréquence de PA','var(--muted)',12);
+  }
+  return s;
+}
+function adFill(){const o=ADN[AD.k];fillInfo('ad',o,o.b);$('#adMore').hidden=!o.more.length;$$('#adChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===AD.k?'true':'false'));}
+renderers.ada=function(Tm){$('#adSvg').innerHTML=adDraw(Tm);};
+(function(){
+  $('#adChips').innerHTML=['① Stimulus maintenu','② Je lis un tracé','③ Le cerveau interprète'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#adChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;AD.k=+b.dataset.k;AD.t0=T;adFill();});
+  $('#adNext').addEventListener('click',()=>{AD.k=(AD.k+1)%3;AD.t0=T;adFill();});
+  mcq('#adQ',{q:'Prédis : un stimulus d\'intensité constante est maintenu longtemps. Que devient la fréquence des PA ?',o:['Elle diminue peu à peu : adaptation sensorielle','Elle augmente sans cesse','Elle reste rigoureusement constante','L\'amplitude des PA diminue'],a:0,fb:'Oui : c\'est l\'adaptation sensorielle.'});
+  adFill();
+})();
+/* ================= JE LÉGENDE ================= */
+const strip=s=>s.replace(/<text[\s\S]*?<\/text>/g,'');
+function stBare(){const k0=ST.k,t0=ST.t0;ST.k=2;ST.t0=-9;const s=strip(stDraw(0));ST.k=k0;ST.t0=t0;return s;}
+function schBare(){return strip(itDraw(0,90,1));}
+const LGS={
+ cha:{chip:'Chaîne de la transduction',draw:stBare,L:[
+  {k:'stimulus',mx:165,y:34,side:'R',px:110,py:40},{k:'site transducteur',mx:110,y:165,side:'R',px:110,py:134},{k:'site générateur',mx:360,y:165,side:'R',px:304,py:120},
+  {k:'axone',mx:470,y:60,side:'R',px:470,py:92},{k:'potentiel de récepteur',mx:250,y:368,side:'R',px:232,py:287}],
+  ok:'Chaîne : stimulus → site transducteur (potentiel de récepteur) → propagation locale décrémentielle → site générateur (seuil − 50 mV) → axone.'},
+ sch:{chip:'Schéma à savoir faire',draw:schBare,L:[
+  {k:'stimulus',mx:540,y:90,side:'R',px:313,py:42},{k:'potentiel de récepteur',mx:300,y:252,side:'R',px:286,py:172},{k:'train de PA',mx:120,y:280,side:'R',px:97,py:298},
+  {k:'fréquence',mx:360,y:380,side:'R',px:311,py:360}],
+  ok:'Stimulus d\'intensité croissante → potentiel de récepteur (amplitude croissante) → trains de PA de fréquence croissante, amplitude identique.'}
+};
+const LG={set:'cha',sel:null,done:{},opts:[]};
+function lDraw(){
+  const S=LGS[LG.set];
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`+S.draw();
+  S.L.forEach((m,i)=>{const id=i+1,ok=LG.done[id],sel=LG.sel===id,mx=m.mx;
+    s+=`<path class="leader" d="M${mx},${m.y}L${m.px},${m.py}"/><circle cx="${m.px}" cy="${m.py}" r="3" fill="var(--accent)"/>`;
+    s+=`<g class="mkb" data-id="${id}"><circle cx="${mx}" cy="${m.y}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${mx}" y="${m.y+5}" text-anchor="middle" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--ink)'}">${id}</text></g>`;
+    if(ok)s+=`<text class="lab" x="${m.side==='L'?mx-20:mx+20}" y="${m.y+4}" text-anchor="${m.side==='L'?'end':'start'}">${m.k}</text>`;});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${S.L.length}`;
+  $$('#lSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===LG.set?'true':'false'));
+}
+function lNew(){LG.done={};LG.sel=null;LG.opts=shuffle(LGS[LG.set].L.map(m=>m.k));$('#lMsg').className='msg';$('#lMsg').textContent='';lDraw();}
+(function(){
+  $('#lSet').innerHTML=Object.keys(LGS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${LGS[k].chip}</button>`).join('');
+  $('#lSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LG.set=b.dataset.k;lNew();});
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const S=LGS[LG.set],m=S.L[LG.sel-1];
+    if(b.dataset.t===m.k){LG.done[LG.sel]=m.k;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.k}.`;lDraw();
+      if(Object.keys(LG.done).length===S.L.length)$('#lMsg').textContent=S.ok;}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : regarde la position et le rôle de la structure.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',lNew);lNew();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"Le potentiel de récepteur est gradué.",a:1,fb:"Vrai : son amplitude est proportionnelle à l'intensité du stimulus."},
+ {t:"L'amplitude d'un PA est proportionnelle à l'intensité du stimulus.",a:0,fb:"Piège : le PA est tout ou rien ; l'intensité se lit dans la fréquence."},
+ {t:"Dans une fibre, un stimulus plus intense augmente la fréquence des PA.",a:1,fb:"Vrai : modulation de fréquence."},
+ {t:"Dans une fibre, un stimulus plus intense augmente la hauteur des PA.",a:0,fb:"Piège : jamais dans la hauteur du PA."},
+ {t:"Dans un nerf, l'intensité est codée par le nombre de fibres recrutées.",a:1,fb:"Vrai : c'est le recrutement."},
+ {t:"Codage en fréquence et recrutement, c'est la même chose.",a:0,fb:"Piège : fréquence = une fibre ; recrutement = un nerf."},
+ {t:"La peau envoie la douleur au cerveau.",a:0,fb:"Piège : un message nerveux codé en fréquence est interprété par le cerveau."},
+ {t:"Le potentiel de récepteur se propage sans s'amortir.",a:0,fb:"Piège : il est décrémentiel ; seul le PA ne s'amortit pas."},
+ {t:"Le PA naît au site générateur de l'axone si − 50 mV sont atteints.",a:1,fb:"Vrai."},
+ {t:"Le site générateur est riche en premiers canaux voltage-dépendants.",a:1,fb:"Vrai."},
+ {t:"La transduction convertit l'énergie du stimulus en signal électrique.",a:1,fb:"Vrai : ce signal est le potentiel de récepteur."},
+ {t:"Pour un stimulus maintenu, la fréquence des PA reste constante.",a:0,fb:"Piège : elle diminue peu à peu : adaptation sensorielle."},
+ {t:"Le potentiel de récepteur naît au site générateur.",a:0,fb:"Piège : il naît au site transducteur ; le PA naît au site générateur."},
+ {t:"Le stimulus peut être mécanique, thermique, chimique ou lumineux.",a:1,fb:"Vrai."},
+ {t:"Si le seuil n'est pas atteint au site générateur, aucun PA ne naît.",a:1,fb:"Vrai : tout ou rien."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ cha:{chip:"Du stimulus au PA",steps:["Un stimulus (énergie) agit sur le récepteur", "Transduction au site transducteur : potentiel de récepteur", "Propagation locale : le potentiel s'amortit", "Seuil (− 50 mV) atteint au site générateur", "Un train de PA se propage sans amortissement"]},
+ int:{chip:"Intensité croissante",steps:["L'intensité du stimulus augmente", "Le potentiel de récepteur a une amplitude plus grande", "Le train de PA devient plus fréquent", "L'amplitude des PA reste constante"]}
+};
+let oSet='cha',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Qu'est-ce que la transduction sensorielle ?",o:["La conversion de l'énergie d'un stimulus en signal électrique : le potentiel de récepteur", "La propagation d'un PA le long d'une fibre", "Le recrutement des fibres d'un nerf", "La diminution de la fréquence des PA"],a:0,e:"C'est la question flash n° 1."},
+ {q:"Comment l'intensité du stimulus est-elle codée dans une fibre ?",o:["Par la fréquence des PA, amplitude constante", "Par l'amplitude des PA", "Par la durée des PA", "Par la vitesse des PA"],a:0,e:"Modulation de fréquence."},
+ {q:"Comment l'intensité est-elle codée dans un nerf ?",o:["Par le nombre de fibres recrutées", "Par l'amplitude de chaque PA", "Par la durée du PA", "Elle n'est pas codée"],a:0,e:"Recrutement."},
+ {q:"Compare potentiel de récepteur et potentiel d'action.",o:["Potentiel de récepteur : gradué ; PA : tout ou rien", "Potentiel de récepteur : tout ou rien ; PA : gradué", "Les deux sont gradués", "Les deux sont tout ou rien"],a:0,e:"C'est la question flash n° 3."},
+ {q:"Où naît le potentiel d'action ?",o:["Au site générateur de l'axone, riche en premiers canaux voltage-dépendants", "Au site transducteur", "Dans le cerveau seulement", "Dans le stimulus"],a:0,e:"Seuil : − 50 mV."},
+ {q:"Quelle valeur de seuil doit être atteinte au site générateur ?",o:["− 50 mV", "− 70 mV", "+ 30 mV", "0 mV"],a:0,e:"Le seuil est ≈ − 50 mV."},
+ {q:"Que devient le potentiel de récepteur en se propageant ?",o:["Il s'amortit (décrémentiel)", "Il garde la même amplitude", "Il devient plus grand", "Il devient un PA de plus grande amplitude"],a:0,e:"Il est gradué et décrémentiel."},
+ {q:"Sur un tracé, trois stimuli donnent 3, 6 puis 9 PA par seconde de même hauteur. Que conclure ?",o:["La fréquence augmente avec l'intensité, l'amplitude est constante", "L'amplitude augmente avec l'intensité", "La fréquence diminue", "Les PA sont gradués"],a:0,e:"Compter les PA par unité de temps."},
+ {q:"Qu'est-ce que l'adaptation sensorielle ?",o:["La diminution progressive de la fréquence des PA pour un stimulus maintenu", "L'augmentation de l'amplitude des PA", "Le recrutement de nouvelles fibres", "La disparition du seuil"],a:0,e:"Le stimulus persiste, le message diminue."},
+ {q:"Que dire de « la peau envoie la douleur au cerveau » ?",o:["C'est faux : c'est un message nerveux codé en fréquence que le cerveau interprète", "C'est vrai : la douleur voyage", "C'est vrai : par le sang", "C'est faux : il n'y a pas de message"],a:0,e:"Le cerveau interprète le code."},
+ {q:"Quelles énergies peuvent constituer un stimulus ?",o:["Mécanique, thermique, chimique ou lumineuse", "Seulement mécanique", "Seulement lumineuse", "Aucune énergie"],a:0,e:"Un récepteur est spécialisé dans un type de stimulus."},
+ {q:"Où agit le stimulus sur le récepteur ?",o:["Au site transducteur", "Au site générateur", "Au bout de l'axone", "Dans le cerveau"],a:0,e:"Le potentiel de récepteur y naît."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises la naissance du message nerveux.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Du stimulus au PA » et « Intensité croissante », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":31,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

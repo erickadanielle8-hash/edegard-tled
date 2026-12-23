@@ -1,0 +1,998 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Potentiel d'action</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+.tcH{text-align:center;font-size:1rem;padding:4px;color:var(--muted);line-height:1.2}
+.tcH small{font-size:.72rem}
+.tcC{text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface);line-height:1.25}
+.tcC small{font-size:.75rem;color:var(--muted)}
+.sdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--muted)}
+.cmp td.hl,.cmp th.hl{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.pcell{display:inline-block}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence VII · Séance 2</p>
+      <h1>Le potentiel d'action</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-cou" aria-selected="true" data-tab="cou">Le PA en phases</button>
+      <button class="tab" role="tab" id="t-loc" aria-selected="false" data-tab="loc">Local ou tout ou rien</button>
+      <button class="tab" role="tab" id="t-per" aria-selected="false" data-tab="per">Perméabilités</button>
+      <button class="tab" role="tab" id="t-cmp" aria-selected="false" data-tab="cmp">PL et PA</button>
+      <button class="tab" role="tab" id="t-bac" aria-selected="false" data-tab="bac">Pour le Bac</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="cou" role="tabpanel" aria-labelledby="t-cou">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="coSvg" viewBox="0 0 640 400" role="img" aria-label="Le potentiel d'action : membrane et courbe"></svg></div>
+        <div class="ctrls"><div class="chips" id="coChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="coNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="coName"></h2><p class="sub" id="coSub"></p><ul id="coBul"></ul>
+          <div class="retenir" id="coKeep"></div>
+          <details class="more" id="coMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="coMoreT"></div></details>
+        </div>
+        <div class="card pad" id="coQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="loc" role="tabpanel" aria-labelledby="t-loc" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="lcSvg" viewBox="0 0 640 400" role="img" aria-label="Potentiel local et potentiel d'action selon l'intensité"></svg></div>
+        <div class="ctrls"><div class="chips" id="lcChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="lcGo">Stimuler</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="lcName"></h2><p class="sub" id="lcSub"></p><ul id="lcBul"></ul>
+          <div class="retenir" id="lcKeep"></div>
+          <details class="more" id="lcMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="lcMoreT"></div></details>
+        </div>
+        <div class="card pad" id="lcQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="per" role="tabpanel" aria-labelledby="t-per" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="prSvg" viewBox="0 0 640 400" role="img" aria-label="Perméabilités au Na⁺ et au K⁺ pendant le PA"></svg></div>
+        <div class="ctrls"><div class="chips" id="prChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="prNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="prName"></h2><p class="sub" id="prSub"></p><ul id="prBul"></ul>
+          <div class="retenir" id="prKeep"></div>
+          <details class="more" id="prMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="prMoreT"></div></details>
+        </div>
+        <div class="card pad" id="prQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cmp" role="tabpanel" aria-labelledby="t-cmp" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="cmSvg" viewBox="0 0 640 400" role="img" aria-label="Comparaison potentiel local et potentiel d'action"></svg></div>
+        <div class="ctrls"><div class="chips" id="cmChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="cmNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="cmName"></h2><p class="sub" id="cmSub"></p><ul id="cmBul"></ul>
+          <div class="retenir" id="cmKeep"></div>
+          <details class="more" id="cmMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="cmMoreT"></div></details>
+        </div>
+        <div class="card pad" id="cmQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bac" role="tabpanel" aria-labelledby="t-bac" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="baSvg" viewBox="0 0 640 400" role="img" aria-label="Naissance d'un PA post-synaptique et codage en fréquence"></svg></div>
+        <div class="ctrls"><div class="chips" id="baChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="baNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="baName"></h2><p class="sub" id="baSub"></p><ul id="baBul"></ul>
+          <div class="retenir" id="baKeep"></div>
+          <details class="more" id="baMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="baMoreT"></div></details>
+        </div>
+        <div class="card pad" id="baQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+<section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="lSet" role="group" aria-label="Schéma"></div>
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 400" role="img" aria-label="Schéma à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount"></span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les dessins de la membrane et des canaux sont illustratifs ; les durées et les courbes de simulation sont accélérées ou illustratives, seuls les sens de variation et les valeurs de la fiche (− 70 mV, ≈ − 50 mV, + 30 mV, ≈ 1 ms, ≈ 100 m/s) sont ceux de la fiche. Contenu tiré de la fiche 30/77 (Séquence VII, séance 2). Les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='cou';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+const T2=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+const GM='#7C8995',WM='#F3ECDC',GMs='#5F6C77';
+const LD=(x1,y1,x2,y2)=>`<path class="leader" d="M${f1(x1)},${f1(y1)}L${f1(x2)},${f1(y2)}"/><circle cx="${f1(x2)}" cy="${f1(y2)}" r="3" fill="var(--accent)"/>`;
+const CNA='#E0A030',CKK='var(--o2)';
+/* ================= COURBE DU POTENTIEL D'ACTION ================= */
+function monoF(keys){
+  const n=keys.length,x=keys.map(k=>k[0]),y=keys.map(k=>k[1]),d=[],m=new Array(n).fill(0);
+  for(let i=0;i<n-1;i++)d.push((y[i+1]-y[i])/(x[i+1]-x[i]));
+  m[0]=d[0];m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++)m[i]=(d[i-1]*d[i]<=0)?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=0;m[i+1]=0;continue;}const a=m[i]/d[i],b=m[i+1]/d[i],s=a*a+b*b;if(s>9){const t=3/Math.sqrt(s);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
+  return t=>{if(t<=x[0])return y[0];if(t>=x[n-1])return y[n-1];let i=0;while(t>x[i+1])i++;const h=x[i+1]-x[i],s=(t-x[i])/h,s2=s*s,s3=s2*s;
+    return (2*s3-3*s2+1)*y[i]+(s3-2*s2+s)*h*m[i]+(-2*s3+3*s2)*y[i+1]+(s3-s2)*h*m[i+1];};
+}
+const PAK=[[0,-70],[.8,-70],[1.15,-50],[1.45,30],[1.65,30],[2.45,-80],[3.2,-70],[4,-70]];
+const paV=monoF(PAK);
+const PAKR=[[0,-70],[.8,-70],[1.15,-50],[1.45,-5],[1.65,-5],[2.45,-80],[3.2,-70],[4,-70]];
+const paVR=monoF(PAKR);
+const PH_R=[[0,.8],[1.15,1.45],[1.45,1.65],[1.65,2.2],[2.2,3.0],[3.0,3.8]];
+/* tracé générique : fonction f(t) sur [0,4] dans un cadre */
+function paPlot(f,fr,o){ // fr = {x,y,w,h,v0,v1}
+  const X=t=>fr.x+t/4*fr.w,Y=v=>fr.y+(fr.v1-v)/(fr.v1-fr.v0)*fr.h;
+  let d='';for(let i=0;i<=120;i++){const t=i/30;d+=(i?'L':'M')+f1(X(t))+','+f1(Y(f(t)));}
+  return {d,X,Y};}
+const COU={k:0,t0:0};
+const CON=[
+ {n:'① Repos',sub:'− 70 mV : fuite + pompe',b:['Potentiel : − 70 mV.','Canaux : fuite et pompe.','Ion : sortie passive de K⁺.'],keep:'<b>Repos :</b> − 70 mV, entretenu par la fuite de K⁺ et la pompe.',more:[]},
+ {n:'② Dépolarisation',sub:'De − 50 à + 30 mV : Na⁺ entre',b:['Au seuil (≈ − 50 mV), les canaux Na⁺ voltage-dépendants s\'ouvrent.','Na⁺ entre : le potentiel monte de − 50 à + 30 mV.'],keep:'<b>Na⁺ entre = la montée.</b>',more:['Quand le seuil est atteint, l\'ouverture de quelques canaux Na⁺ fait entrer du Na⁺, ce qui dépolarise davantage et ouvre d\'autres canaux Na⁺ : cet emballement explique le tout ou rien.']},
+ {n:'③ Pic',sub:'+ 30 mV : les canaux Na⁺ s\'inactivent',b:['Potentiel : + 30 mV.','Les canaux Na⁺ s\'inactivent : l\'entrée de Na⁺ s\'arrête.'],keep:'<b>Pic :</b> + 30 mV, canaux Na⁺ inactivés.',more:['Un canal inactivé ne peut pas se rouvrir tout de suite, même si la membrane reste dépolarisée : c\'est l\'une des explications de la période réfractaire vue à la séance précédente.']},
+ {n:'④ Repolarisation',sub:'Le potentiel redescend vers − 70 mV : K⁺ sort',b:['Les canaux K⁺ voltage-dépendants s\'ouvrent.','K⁺ sort : le potentiel redescend vers − 70 mV.'],keep:'<b>K⁺ sort = la descente.</b>',more:[]},
+ {n:'⑤ Hyperpolarisation',sub:'≈ − 80 mV, transitoire',b:['Potentiel : environ − 80 mV (transitoire).','Les canaux K⁺ restent ouverts un peu trop longtemps : K⁺ continue de sortir.'],keep:'<b>Hyperpolarisation :</b> potentiel plus négatif que le repos, transitoire.',more:[]},
+ {n:'⑥ Retour au repos',sub:'− 70 mV : fuite et pompe',b:['Potentiel : − 70 mV.','Canaux de fuite et pompe rétablissent le repos.'],keep:'<b>Un PA :</b> bref (≈ 1 ms), de − 70 à + 30 puis retour à − 70 mV.',more:['Un potentiel d\'action ne déplace qu\'une très petite quantité d\'ions : les gradients ne sont que légèrement modifiés, et la pompe les rétablit.']}
+];
+const NA_ST=['closed','open','inact','inact','inact','closed'],K_ST=['closed','closed','closed','open','open','closed'];
+function chan(x,y,st,col,lab){let s=`<rect x="${x-12}" y="${y}" width="24" height="26" fill="var(--stage)"/>`;
+  s+=`<path d="M${x-12},${y} v26 M${x+12},${y} v26" stroke="${col}" stroke-width="4"/>`;
+  if(st==='closed')s+=`<rect x="${x-12}" y="${y+10}" width="24" height="7" fill="${col}"/>`;
+  if(st==='inact')s+=`<circle cx="${x}" cy="${y+22}" r="7" fill="${col}" stroke="var(--ink)" stroke-width="1.6"/><path d="M${x-5},${y+22} h10" stroke="#fff" stroke-width="1.6"/>`;
+  s+=T2(x,y-7,lab,'var(--ink)',10.5);return s;}
+const dotI=(x,y,c,t)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="8" fill="${c}" stroke="var(--ink)" stroke-width="1.4"/><text x="${f1(x)}" y="${f1(y+3.2)}" text-anchor="middle" style="font:800 9px var(--body);fill:#fff">${t}</text>`;
+function couDraw(Tm){
+  const k=COU.k,ph=(Tm*.33)%1,[r0,r1]=PH_R[k],td=lerp(r0,r1,ph),V=paV(td);
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  s+=`<rect x="10" y="10" width="620" height="206" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  const fr={x:70,y:30,w:540,h:166,v0:-90,v1:40},P=paPlot(paV,fr);
+  [[30,'+ 30'],[-50,'seuil − 50'],[-70,'− 70']].forEach(l=>{const y=P.Y(l[0]);s+=`<line x1="70" y1="${f1(y)}" x2="610" y2="${f1(y)}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 4"/>`+T2(64,y+4,l[1],'var(--muted)',10.5,'end');});
+  s+=`<path d="${P.d}" fill="none" stroke="var(--muted)" stroke-width="3" opacity=".55"/>`;
+  let d='';for(let i=0;i<=30;i++){const t=lerp(r0,r1,i/30);d+=(i?'L':'M')+f1(P.X(t))+','+f1(P.Y(paV(t)));}
+  s+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round"/><circle cx="${f1(P.X(td))}" cy="${f1(P.Y(V))}" r="8" fill="#FFD36B" stroke="var(--ink)" stroke-width="2.4"/>`;
+  s+=T2(340,208,'temps (ms)','var(--muted)',10.5)+T2(600,50,Math.round(V)+' mV','var(--accent)',20,'end');
+  // membrane
+  const my=300;
+  s+=`<rect x="10" y="226" width="620" height="166" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=`<rect x="14" y="${my}" width="612" height="22" fill="#E6C98E" stroke="var(--ink)" stroke-width="2"/>`;
+  for(let x=24;x<620;x+=18)s+=`<circle cx="${x}" cy="${my+5}" r="3.8" fill="#B88A3C"/><circle cx="${x}" cy="${my+17}" r="3.8" fill="#B88A3C"/>`;
+  s+=T2(28,246,'EXTÉRIEUR','var(--muted)',10.5,'start')+T2(28,386,'INTÉRIEUR','var(--muted)',10.5,'start');
+  // canaux
+  s+=`<rect x="98" y="${my-2}" width="24" height="26" fill="var(--stage)"/><path d="M98,${my-2} v26 M122,${my-2} v26" stroke="var(--ink)" stroke-width="3"/>`+T2(110,my-10,'fuite','var(--ink)',10.5);
+  s+=chan(250,my-2,NA_ST[k],CNA,'canal Na⁺')+chan(400,my-2,K_ST[k],CKK,'canal K⁺');
+  s+=`<rect x="508" y="${my-4}" width="60" height="30" rx="8" fill="#C9B4E8" stroke="var(--ink)" stroke-width="2.4"/>`+T2(538,my+16,'pompe','var(--ink)',10.5);
+  // charges
+  const pos=V>-5;
+  for(let i=0;i<5;i++){const x=170+i*70+(i>=3?0:0);if(Math.abs(x-250)<40||Math.abs(x-400)<40)continue;
+    s+=`<text x="${x}" y="${my-8}" text-anchor="middle" style="font:800 15px var(--body);fill:${pos?'var(--o2)':'var(--bad)'}">${pos?'−':'+'}</text><text x="${x}" y="${my+40}" text-anchor="middle" style="font:800 15px var(--body);fill:${pos?'var(--bad)':'var(--o2)'}">${pos?'+':'−'}</text>`;}
+  // flux
+  const fp=(Tm*.9)%1;
+  if(k===1){for(let i=0;i<3;i++){const p=(fp+i/3)%1;s+=dotI(250,lerp(my-40,my+50,p),CNA,'Na⁺');}}
+  if(k===3||k===4){for(let i=0;i<3;i++){const p=(fp+i/3)%1;s+=dotI(400,lerp(my+50,my-40,p),CKK,'K⁺');}}
+  if(k===0||k===5){const p=fp;s+=dotI(110,lerp(my+40,my-30,p),CKK,'K⁺');}
+  return s;}
+function couFill(){const o=CON[COU.k];fillInfo('co',o,o.b);$('#coMore').hidden=!o.more.length;$$('#coChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===COU.k?'true':'false'));}
+renderers.cou=function(Tm){$('#coSvg').innerHTML=couDraw(Tm);};
+(function(){
+  $('#coChips').innerHTML=['① Repos','② Dépolarisation','③ Pic','④ Repolarisation','⑤ Hyperpolarisation','⑥ Retour'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#coChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;COU.k=+b.dataset.k;COU.t0=T;couFill();});
+  $('#coNext').addEventListener('click',()=>{COU.k=(COU.k+1)%6;COU.t0=T;couFill();});
+  mcq('#coQ',{q:'Prédis : quel ion entre dans la cellule pendant la montée du potentiel d\'action ?',o:['Na⁺','K⁺','Les deux en même temps','Aucun : c\'est la pompe qui agit'],a:0,fb:'Oui : Na⁺ entre (montée), K⁺ sort (descente).'});
+  couFill();
+})();
+/* ================= LOCAL OU TOUT OU RIEN ================= */
+const LC={I:100,t0:-9,pts:{}};
+const LIN=[25,50,75,100,150,200];
+const lcPeak=I=>I<100?-70+20*I/100:30;
+function lcFn(I){return t=>{ // t en ms depuis 0
+  if(I>=100)return paV(t);
+  const A=20*I/100,u=Math.max(0,t-.8);return -70+A*Math.pow(u/.7,1)*Math.exp(1-u/.7);};}
+function lcDraw(Tm){
+  const el=Tm-LC.t0,r=clamp(el/1.6);
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  // tracé haut
+  s+=`<rect x="10" y="10" width="620" height="190" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  const fr={x:70,y:30,w:540,h:140,v0:-90,v1:40},f=lcFn(LC.I),P=paPlot(f,fr);
+  [[30,'+ 30'],[-50,'seuil'],[-70,'− 70']].forEach(l=>{const y=P.Y(l[0]);s+=`<line x1="70" y1="${f1(y)}" x2="610" y2="${f1(y)}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 4"/>`+T2(64,y+4,l[1],'var(--muted)',10.5,'end');});
+  s+=`<path d="${P.d}" pathLength="100" fill="none" stroke="${LC.I>=100?'var(--accent)':'var(--o2)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${f1(100*r)} 100"/>`;
+  s+=`<line x1="${f1(P.X(.8))}" y1="22" x2="${f1(P.X(.8))}" y2="${f1(22+LC.I/200*30)}" stroke="#F0C060" stroke-width="4"/>`+T2(P.X(.8)-6,34,'stimulus','var(--muted)',10.5,'end');
+  s+=T2(500,64,LC.I>=100?'PA : amplitude identique':'potentiel local : gradué','var(--ink)',12.5);
+  s+=T2(340,194,'temps (ms)','var(--muted)',10.5);
+  // amplitude vs intensité
+  s+=`<rect x="10" y="212" width="304" height="180" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=T2(162,232,'Pic atteint selon l\'intensité','var(--muted)',11.5);
+  const gx=I=>40+I/200*250,gy=v=>356-(v+70)/100*100;
+  s+=`<path d="M40,360 L40,246 M40,356 L296,356" stroke="var(--muted)" stroke-width="2" fill="none"/>`;
+  s+=`<line x1="${gx(100)}" y1="250" x2="${gx(100)}" y2="356" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 4"/>`+T2(gx(100),372,'seuil','var(--muted)',10.5)+T2(gx(0),372,'0','var(--muted)',10.5)+T2(gx(200)+4,372,'intensité','var(--muted)',10.5,'end');
+  s+=T2(34,gy(30)+4,'+30','var(--muted)',10,'end')+T2(34,gy(-70)+4,'−70','var(--muted)',10,'end');
+  LIN.forEach(I=>{if(LC.pts[I]!=null){const v=lcPeak(I);s+=`<circle cx="${gx(I)}" cy="${f1(gy(v))}" r="${I===LC.I?8:6}" fill="${I>=100?'var(--accent)':'var(--o2)'}" stroke="var(--ink)" stroke-width="2"/>`;}});
+  // train de PA
+  s+=`<rect x="326" y="212" width="304" height="180" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  s+=T2(478,232,'Pics par seconde','var(--muted)',11.5);
+  const n=LC.I<100?0:LC.I<150?2:LC.I<200?4:7;
+  s+=`<line x1="342" y1="340" x2="614" y2="340" stroke="var(--line)" stroke-width="2"/>`;
+  for(let i=0;i<n;i++){const x=360+(i+.5)*(250/Math.max(n,1));s+=`<line x1="${f1(x)}" y1="${f1(340-96*clamp((el*1.2-i/n*1.4)*3))}" x2="${f1(x)}" y2="340" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>`;}
+  s+=T2(478,364,n?'plus d\'intensité : fréquence plus élevée':'aucun PA','var(--ink)',11.5)+T2(478,380,n?'amplitude inchangée':'','var(--muted)',10.5);
+  return s;}
+function lcInfo(){const I=LC.I;
+  const o=I<100?{n:'Stimulation infraliminaire ('+I+' %)',sub:'Potentiel local',b:['Aucun PA.','Le potentiel local est gradué : son amplitude est proportionnelle à l\'intensité.'],keep:'<b>Infraliminaire :</b> aucun PA.',more:[]}:{n:I===100?'Stimulation liminaire (seuil)':'Stimulation supraliminaire ('+I+' %)',sub:'Potentiel d\'action',b:['Un PA d\'amplitude identique apparaît.','L\'amplitude ne dépend pas de l\'intensité : c\'est le tout ou rien.',I>100?'Une intensité plus forte change la fréquence des PA, pas leur amplitude.':'Le seuil est atteint : le PA se déclenche.'],keep:'<b>Tout ou rien :</b> sous le seuil, aucun PA ; au seuil ou au-dessus, PA d\'amplitude identique.',more:['Une fibre nerveuse fonctionne comme un interrupteur : l\'intensité d\'un stimulus est donc codée par le nombre de PA par seconde.']};
+  fillInfo('lc',o,o.b);$('#lcMore').hidden=!o.more.length;
+  $$('#lcChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===LC.I?'true':'false'));}
+renderers.loc=function(Tm){$('#lcSvg').innerHTML=lcDraw(Tm);};
+(function(){
+  const go=I=>{LC.I=I;LC.t0=T;LC.pts[I]=1;lcInfo();};
+  $('#lcChips').innerHTML=LIN.map(I=>`<button class="chip" data-k="${I}" aria-pressed="false">${I<100?'Infra '+I+' %':I===100?'Seuil 100 %':'Supra '+I+' %'}</button>`).join('');
+  $('#lcChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;go(+b.dataset.k);});
+  $('#lcGo').addEventListener('click',()=>{LC.t0=T;});
+  mcq('#lcQ',{q:'Prédis : on double l\'intensité d\'un stimulus déjà supraliminaire. Que devient l\'amplitude du PA ?',o:['Elle reste identique : c\'est le tout ou rien','Elle double','Elle diminue','Elle devient nulle'],a:0,fb:'Oui : l\'intensité change la fréquence des PA, pas leur amplitude.'});
+  LC.pts[100]=1;lcInfo();
+})();
+/* ================= PERMÉABILITÉS Na⁺ / K⁺ ================= */
+const gNa=t=>Math.exp(-Math.pow((t-1.35)/.2,2)),gK=t=>.7*Math.exp(-Math.pow((t-2.2)/.55,2));
+const PR={k:0,t0:0};
+const PRN=[
+ {n:'Le potentiel d\'action seul',sub:'Lis d\'abord la courbe du potentiel',b:['Repos − 70 mV, montée jusqu\'à + 30 mV, descente, léger creux, retour à − 70 mV.','Ensuite, superpose une seule courbe de perméabilité à la fois.'],keep:'<b>Méthode :</b> lire les courbes une à une : d\'abord Na⁺ seul, puis K⁺ seul.',more:[]},
+ {n:'Perméabilité au Na⁺ seul',sub:'Elle augmente avant le pic',b:['La perméabilité au Na⁺ augmente brutalement au moment de la montée.','Elle retombe au niveau du pic : les canaux Na⁺ s\'inactivent.','Na⁺ entre : c\'est la montée.'],keep:'<b>Na⁺ entre = la montée</b> (dépolarisation).',more:[]},
+ {n:'Perméabilité au K⁺ seul',sub:'Elle augmente plus tard et dure plus longtemps',b:['La perméabilité au K⁺ augmente après celle du Na⁺.','Elle reste élevée pendant la descente et un peu au-delà : d\'où l\'hyperpolarisation.','K⁺ sort : c\'est la descente.'],keep:'<b>K⁺ sort = la descente</b> (repolarisation).',more:[]},
+ {n:'Les deux courbes ensemble',sub:'Relier chaque courbe à une phase',b:['Montée : perméabilité Na⁺ élevée.','Descente : perméabilité K⁺ élevée.','L\'ordre des deux courbes explique la forme du PA.'],keep:'<b>Na⁺ entre = la montée · K⁺ sort = la descente.</b>',more:['Les deux perméabilités sont commandées par le potentiel : elles dépendent de la dépolarisation, d\'où le nom de canaux voltage-dépendants. Ceux du Na⁺ s\'ouvrent plus vite que ceux du K⁺.']},
+ {n:'[Na⁺] extérieur diminuée',sub:'L\'amplitude du PA diminue',b:['Si la concentration extérieure de Na⁺ baisse, l\'amplitude du PA baisse.','C\'est la preuve que Na⁺ est responsable de la dépolarisation.'],keep:'<b>Preuve :</b> moins de Na⁺ dehors, PA plus petit : Na⁺ entre pendant la montée.',more:['Cette expérience se fait en remplaçant une partie du Na⁺ du liquide extérieur par un autre cation qui ne passe pas par les canaux Na⁺ : seule la montée est modifiée, pas le potentiel de repos.']}
+];
+function prDraw(Tm){
+  const k=PR.k,tc=(Tm*.45)%4;
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  s+=`<rect x="10" y="8" width="620" height="188" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><rect x="10" y="204" width="620" height="188" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  const fr={x:70,y:34,w:540,h:130,v0:-90,v1:40},P=paPlot(paV,fr),PRd=paPlot(paVR,fr);
+  [[30,'+ 30'],[-70,'− 70']].forEach(l=>{const y=P.Y(l[0]);s+=`<line x1="70" y1="${f1(y)}" x2="610" y2="${f1(y)}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 4"/>`+T2(64,y+4,l[1],'var(--muted)',10.5,'end');});
+  s+=T2(340,24,'potentiel (mV)','var(--muted)',11);
+  s+=`<path d="${P.d}" fill="none" stroke="var(--accent)" stroke-width="${k===4?3:5}" opacity="${k===4?.45:1}" stroke-linecap="round"/>`;
+  if(k===4)s+=`<path d="${PRd.d}" fill="none" stroke="var(--bad)" stroke-width="5" stroke-linecap="round"/>`+T2(P.X(2.9),P.Y(-5),'[Na⁺]ext ↓','var(--bad)',12.5)+T2(P.X(2.9),P.Y(30),'normal','var(--accent)',12);
+  s+=`<circle cx="${f1(P.X(tc))}" cy="${f1((k===4?PRd:P).Y((k===4?paVR:paV)(tc)))}" r="7" fill="#FFD36B" stroke="var(--ink)" stroke-width="2.2"/>`;
+  // perméabilités
+  const gy=g=>372-g*140,gx=t=>70+t/4*540;
+  s+=`<line x1="70" y1="372" x2="610" y2="372" stroke="var(--muted)" stroke-width="2"/><line x1="70" y1="226" x2="70" y2="372" stroke="var(--muted)" stroke-width="2"/>`;
+  s+=T2(340,222,'perméabilité de la membrane','var(--muted)',11)+T2(340,388,'temps (ms)','var(--muted)',10.5);
+  const curve=(f,c)=>{let d='';for(let i=0;i<=120;i++){const t=i/30;d+=(i?'L':'M')+f1(gx(t))+','+f1(gy(f(t)));}return `<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;};
+  if(k===1||k===3)s+=curve(gNa,CNA)+T2(gx(1.0),gy(.9),'Na⁺','#E0A030',14,'end');
+  if(k===2||k===3)s+=curve(gK,CKK)+T2(gx(2.9),gy(.55),'K⁺','#9A7BD1',14,'start');
+  if(k>=1&&k<=3){s+=`<line x1="${f1(gx(tc))}" y1="226" x2="${f1(gx(tc))}" y2="372" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 4" opacity=".6"/>`;
+    s+=`<line x1="${f1(P.X(tc))}" y1="34" x2="${f1(P.X(tc))}" y2="164" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 4" opacity=".6"/>`;}
+  if(k===3){s+=T2(P.X(1.4),52,'montée : Na⁺ entre','#E0A030',11.5)+T2(P.X(2.9),52,'descente : K⁺ sort','#9A7BD1',11.5);}
+  return s;}
+function prFill(){const o=PRN[PR.k];fillInfo('pr',o,o.b);$('#prMore').hidden=!o.more.length;$$('#prChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===PR.k?'true':'false'));}
+renderers.per=function(Tm){$('#prSvg').innerHTML=prDraw(Tm);};
+(function(){
+  $('#prChips').innerHTML=['Potentiel','Na⁺ seul','K⁺ seul','Les deux','[Na⁺] ext ↓'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#prChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;PR.k=+b.dataset.k;PR.t0=T;prFill();});
+  $('#prNext').addEventListener('click',()=>{PR.k=(PR.k+1)%5;PR.t0=T;prFill();});
+  mcq('#prQ',{q:'Prédis : on abaisse la concentration extérieure de Na⁺. Que devient le PA ?',o:['Son amplitude diminue : Na⁺ est responsable de la dépolarisation','Son amplitude augmente','Sa descente disparaît','Rien ne change'],a:0,fb:'Oui : c\'est la preuve que Na⁺ entre pendant la montée.'});
+  prFill();
+})();
+/* ================= PL / PA : PROPAGATION ET SOMMATION ================= */
+const CM={k:0,t0:0};
+const bump=(u,A,tp)=>u<=0?0:A*(u/tp)*Math.exp(1-u/tp);
+const CMN=[
+ {n:'Propagation',sub:'Le PL s\'amortit, le PA non',b:['Potentiel local : propagation décrémentielle, il s\'amortit avec la distance.','Potentiel d\'action : propagation non décrémentielle, son amplitude reste la même.','Le potentiel de repos est stable et ne se propage pas.'],keep:'<b>QCM Bac :</b> une amplitude qui décroît le long de la fibre décrit le potentiel local, pas le PA.',more:['Le PA est régénéré à chaque point de la fibre par l\'ouverture de nouveaux canaux : c\'est pourquoi son amplitude ne diminue pas. Il se propage à 30-100 m/s, bien plus lentement que le courant dans un fil (≈ 3·10⁸ m/s) : ce n\'est donc pas un simple courant électrique.']},
+ {n:'Sommation',sub:'Le PL est sommable, le PA ne l\'est pas',b:['Potentiel local : sommable. Si la somme atteint le seuil, elle déclenche un PA.','Potentiel d\'action : non sommable.'],keep:'<b>Sommation :</b> deux potentiels locaux peuvent s\'additionner jusqu\'au seuil ; deux PA ne s\'additionnent pas.',more:[]},
+ {n:'Récapitulatif',sub:'Repos, potentiel local, potentiel d\'action',b:['Repos : − 70 mV, stable, entretenu par la pompe (ATP), permanent.','Potentiel local : stimulation infraliminaire, amplitude graduée, décrémentiel, sommable.','Potentiel d\'action : atteint le seuil, tout ou rien, non décrémentiel, non sommable, ≈ 1 ms, canaux Na⁺ et K⁺ voltage-dépendants.'],keep:'<b>Trois notions :</b> potentiel de repos, potentiel local, potentiel d\'action.',more:[]}
+];
+function cmDraw(Tm){
+  const k=CM.k,ph=(Tm*.3)%1;let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  if(k===0){
+    s+=T2(60,24,'potentiel local','var(--o2)',13,'start')+T2(60,114,'potentiel d\'action','var(--accent)',13,'start');
+    [[44,'var(--o2)'],[134,'var(--accent)']].forEach((f,i)=>{s+=`<rect x="60" y="${f[0]}" width="520" height="28" rx="14" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.4"/>`;
+      const x=60+ph*520,r=i===0?3+13*Math.exp(-(x-60)/110):16;
+      s+=`<circle cx="${f1(x)}" cy="${f[0]+14}" r="${f1(r)}" fill="${f[1]}" opacity=".85" stroke="var(--ink)" stroke-width="1.6"/>`;});
+    const gx=d=>60+d/5*520,gy=a=>372-a*1.4;
+    s+=`<rect x="10" y="190" width="620" height="204" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+    s+=T2(320,207,'amplitude en fonction de la distance parcourue','var(--muted)',11.5)+`<path d="M60,372 L580,372 M60,372 L60,236" stroke="var(--muted)" stroke-width="2" fill="none"/>`+T2(320,388,'distance','var(--muted)',10.5);
+    let d1='',d2='';for(let i=0;i<=40;i++){const d=i/8;d1+=(i?'L':'M')+f1(gx(d))+','+f1(gy(20*Math.exp(-d/1.1)+0));d2+=(i?'L':'M')+f1(gx(d))+','+f1(gy(100));}
+    s+=`<path d="${d1}" fill="none" stroke="var(--o2)" stroke-width="5" stroke-linecap="round"/><path d="${d2}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>`;
+    const dd=ph*5;s+=`<circle cx="${f1(gx(dd))}" cy="${f1(gy(20*Math.exp(-dd/1.1)))}" r="7" fill="#FFD36B" stroke="var(--ink)" stroke-width="2"/><circle cx="${f1(gx(dd))}" cy="${f1(gy(100))}" r="7" fill="#FFD36B" stroke="var(--ink)" stroke-width="2"/>`;
+    s+=T2(500,gy(20*Math.exp(-4/1.1))-12,'décrémentiel : s\'amortit','var(--o2)',12)+T2(320,gy(100)-12,'non décrémentiel : amplitude constante','var(--accent)',12);
+    s+=T2(320,268,'(le potentiel de repos est stable et ne se propage pas)','var(--muted)',11);
+  }else if(k===1){
+    const r=clamp(Tm*.35*1.25);
+    [[10,'Potentiels locaux sommés'],[326,'Potentiels d\'action : pas de sommation']].forEach((p,i)=>{
+      s+=`<rect x="${p[0]}" y="16" width="304" height="370" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`+T2(p[0]+152,40,p[1],'var(--ink)',12.5);
+      const fr={x:p[0]+46,y:92,w:240,h:230,v0:-90,v1:40};
+      const f=i===0?(()=>{const A=15,sum=t=>bump(t-.6,A,.7)+bump(t-1.0,A,.7);let tc=null;for(let t=0;t<4;t+=.01)if(sum(t)>=20){tc=t;break;}
+        return t=>{const v=-70+sum(t);if(tc==null||t<tc)return v;return paV(1.15+t-tc);};})():(t=>paV(t));
+      const P=paPlot(f,fr);
+      [[-50,'seuil'],[-70,'− 70']].forEach(l=>{const y=P.Y(l[0]);s+=`<line x1="${fr.x}" y1="${f1(y)}" x2="${fr.x+fr.w}" y2="${f1(y)}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 4"/>`+T2(fr.x-4,y+4,l[1],'var(--muted)',10,'end');});
+      s+=`<path d="${P.d}" pathLength="100" fill="none" stroke="${i?'var(--accent)':'var(--o2)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${f1(100*r)} 100"/>`;
+      const ticks=i===0?[.6,1.0]:[.6,1.0];ticks.forEach(t=>{s+=`<line x1="${f1(P.X(t))}" y1="${i?330:330}" x2="${f1(P.X(t))}" y2="350" stroke="#F0C060" stroke-width="4"/>`;});
+      s+=T2(fr.x+fr.w/2,372,'2 stimulations proches','var(--muted)',10.5);
+    });
+    s+=T2(162,66,'la somme atteint le seuil','var(--ink)',11.5)+T2(478,66,'un seul PA, même amplitude','var(--ink)',11.5);
+  }else{
+    const c=[{n:'Repos',c:'var(--muted)',f:t=>-70,l:['− 70 mV','stable','ne se propage pas']},{n:'Potentiel local',c:'var(--o2)',f:t=>-70+16*bump(t-.8,1,.7),l:['gradué','décrémentiel','sommable']},{n:'Potentiel d\'action',c:'var(--accent)',f:t=>paV(t),l:['tout ou rien','non décrémentiel','non sommable']}];
+    c.forEach((q,i)=>{const x0=10+i*208;s+=`<rect x="${x0}" y="16" width="204" height="368" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`+T2(x0+102,42,q.n,q.c,14);
+      const fr={x:x0+14,y:64,w:176,h:150,v0:-90,v1:40},P=paPlot(q.f,fr);
+      s+=`<line x1="${fr.x}" y1="${f1(P.Y(-70))}" x2="${fr.x+fr.w}" y2="${f1(P.Y(-70))}" stroke="var(--line)" stroke-width="1.4" stroke-dasharray="4 4"/><path d="${P.d}" fill="none" stroke="${q.c}" stroke-width="4.5" stroke-linecap="round"/>`;
+      q.l.forEach((t,j)=>{s+=T2(x0+102,254+j*34,t,'var(--ink)',13);});});
+  }
+  return s;}
+function cmFill(){const o=CMN[CM.k];fillInfo('cm',o,o.b);$('#cmMore').hidden=!o.more.length;$$('#cmChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===CM.k?'true':'false'));}
+renderers.cmp=function(Tm){$('#cmSvg').innerHTML=cmDraw(Tm);};
+(function(){
+  $('#cmChips').innerHTML=['Propagation','Sommation','Récapitulatif'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#cmChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;CM.k=+b.dataset.k;CM.t0=T;cmFill();});
+  $('#cmNext').addEventListener('click',()=>{CM.k=(CM.k+1)%3;CM.t0=T;cmFill();});
+  mcq('#cmQ',{q:'Prédis : un enregistrement montre une amplitude qui décroît le long de la fibre. Que décrit-il ?',o:['Un potentiel local','Un potentiel d\'action','Le potentiel de repos','Un PA qui se propage'],a:0,fb:'Oui : le PA ne s\'amortit pas ; un potentiel de repos ne se propage pas.'});
+  cmFill();
+})();
+/* ================= COMPLÉMENT BAC : NAISSANCE DU PA ================= */
+const BA={k:0,t0:0,buf:[]};
+const BAN=[
+ {n:'Sous le seuil',sub:'Un seul potentiel post-synaptique',b:['Un potentiel post-synaptique (PPS) isolé n\'atteint pas le seuil d\'excitabilité.','Aucun PA ne naît.'],keep:'<b>Condition de naissance :</b> un PA naît si la dépolarisation atteint le seuil d\'excitabilité.',more:['Un PPSE (potentiel post-synaptique excitateur) est une petite dépolarisation graduée, comme un potentiel local.']},
+ {n:'La somme atteint le seuil',sub:'Naissance d\'un PA',b:['Les potentiels post-synaptiques se somment.','La somme atteint le seuil : un PA naît, d\'amplitude toujours identique (tout ou rien).'],keep:'<b>PA post-synaptiques :</b> naissent seulement si la somme des PPS atteint le seuil.',more:[]},
+ {n:'Stimulation plus forte',sub:'Codage en modulation de fréquence',b:['Une stimulation plus forte donne plus de PA par seconde.','L\'amplitude de chaque PA reste la même : le codage se fait en modulation de fréquence, non en amplitude.'],keep:'<b>Codage :</b> fréquence des PA, pas amplitude. À retenir pour le Bac.',more:['La méthode de lecture d\'un enregistrement à deux électrodes est traitée à la fiche 32.']}
+];
+function baV(Tm,k){
+  const P=[1.8,1.8,.7][k],A=[11,26,40][k],tau=(((Tm-BA.t0)%P)+P)%P*10,u=tau-2;
+  if(u<=0)return -70;
+  const ppse=-70+bump(u,A,1.2);
+  if(k===0)return ppse;
+  let tc=null;for(let x=0;x<8;x+=.02)if(-70+bump(x,A,1.2)>=-50){tc=x;break;}
+  if(tc==null||u<tc)return ppse;
+  return paV(1.15+u-tc);}
+function baDraw(Tm){
+  const k=BA.k;BA.buf.push({t:Tm,v:baV(Tm,k)});BA.buf=BA.buf.filter(p=>Tm-p.t<4);
+  const P=[1.8,1.8,.7][k],ph=(((Tm-BA.t0)%P)+P)%P/P;
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  // neurones
+  const act=[ph<.25,k>0&&ph<.25];
+  [[56,0],[126,1]].forEach(l=>{const on=l[1]===0?true:k>0;s+=`<path d="M30,${l[0]} L300,${l[0]} L350,100" fill="none" stroke="${on?'var(--accent)':'var(--line)'}" stroke-width="4.5" stroke-linecap="round" opacity="${on?1:.55}"/><circle cx="300" cy="${l[0]}" r="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.4"/>`;
+    if(on&&ph<.3){const q=ph/.3;const x=lerp(30,300,q);s+=`<circle cx="${f1(x)}" cy="${l[0]}" r="7" fill="#FFD36B" stroke="var(--ink)" stroke-width="2"/>`;}});
+  s+=`<circle cx="400" cy="100" r="38" fill="#F7B6C0" stroke="var(--ink)" stroke-width="3"/><path d="M438,100 H620" stroke="var(--rbc)" stroke-width="6" stroke-linecap="round"/>`;
+  s+=T2(400,152,'neurone post-synaptique','var(--ink)',11.5)+T2(120,26,k>0?'deux neurones stimulés':'un neurone stimulé','var(--muted)',11.5);
+  if(k>0&&baV(Tm,k)>=-50&&BA.buf.length)s+=`<circle cx="400" cy="100" r="46" fill="none" stroke="#FFD36B" stroke-width="4" opacity=".8"/>`;
+  // tracé
+  s+=`<rect x="10" y="186" width="620" height="206" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  const y0=-90,y1=40,Y=v=>206+(y1-v)/(y1-y0)*160;
+  [[30,'+ 30'],[-50,'seuil'],[-70,'− 70']].forEach(l=>{const y=Y(l[0]);s+=`<line x1="70" y1="${f1(y)}" x2="610" y2="${f1(y)}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 4"/>`+T2(64,y+4,l[1],'var(--muted)',10.5,'end');});
+  let d='';BA.buf.forEach((p,i)=>{const x=610-(Tm-p.t)/4*540;d+=(i?'L':'M')+f1(x)+','+f1(Y(p.v));});
+  s+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>`;
+  s+=T2(340,386,['aucun PA','un PA, amplitude + 30 mV','PA plus fréquents, même amplitude'][k],'var(--ink)',12.5);
+  return s;}
+function baFill(){const o=BAN[BA.k];fillInfo('ba',o,o.b);$('#baMore').hidden=!o.more.length;$$('#baChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===BA.k?'true':'false'));}
+renderers.bac=function(Tm){$('#baSvg').innerHTML=baDraw(Tm);};
+(function(){
+  $('#baChips').innerHTML=['Sous le seuil','Somme au seuil','Plus fort : fréquence'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#baChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;BA.k=+b.dataset.k;BA.t0=T;BA.buf=[];baFill();});
+  $('#baNext').addEventListener('click',()=>{BA.k=(BA.k+1)%3;BA.t0=T;BA.buf=[];baFill();});
+  mcq('#baQ',{q:'Prédis : une stimulation plus forte arrive sur un neurone post-synaptique déjà excité. Comment le message est-il codé ?',o:['En modulation de fréquence des PA, amplitude inchangée','En amplitude croissante des PA','En durée croissante des PA','Il n\'est pas codé'],a:0,fb:'Oui : PA identiques, plus fréquents.'});
+  baFill();
+})();
+/* ================= JE LÉGENDE ================= */
+const strip=s=>s.replace(/<text[\s\S]*?<\/text>/g,'');
+function paBare(){
+  let s=`<rect x="10" y="10" width="620" height="380" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+  const fr={x:60,y:30,w:550,h:330,v0:-90,v1:40},P=paPlot(paV,fr);
+  [[30,'+ 30'],[-50,'− 50'],[-70,'− 70']].forEach(l=>{const y=P.Y(l[0]);s+=`<line x1="60" y1="${f1(y)}" x2="610" y2="${f1(y)}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 4"/>`+T2(54,y+4,l[1],'var(--muted)',11,'end');});
+  s+=`<path d="${P.d}" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>`+T2(335,382,'temps (ms)','var(--muted)',11)+T2(30,200,'mV','var(--muted)',11);
+  return s;}
+function prBare(){const k0=PR.k;PR.k=3;const s=prDraw(.2);PR.k=k0;return strip(s);}
+const LGS={
+ pa:{chip:'Courbe du potentiel d\'action',draw:paBare,L:[
+  {k:'repos',mx:110,y:240,side:'R',px:115,py:309},{k:'seuil',mx:150,y:170,side:'R',px:218,py:258},{k:'dépolarisation',mx:120,y:90,side:'R',px:239,py:170},{k:'pic',mx:400,y:50,side:'R',px:273,py:55},
+  {k:'repolarisation',mx:460,y:150,side:'R',px:335,py:195},{k:'hyperpolarisation',mx:470,y:350,side:'R',px:397,py:335},{k:'retour au repos',mx:500,y:250,side:'R',px:555,py:309}],
+  ok:'Courbe du PA : repos (− 70 mV), seuil (− 50 mV), dépolarisation, pic (+ 30 mV), repolarisation, hyperpolarisation transitoire (≈ − 80 mV), retour au repos.'},
+ per:{chip:'Courbes de perméabilité',draw:prBare,L:[
+  {k:'potentiel d\'action',mx:420,y:60,side:'R',px:286,py:44},{k:'perméabilité Na⁺',mx:215,y:262,side:'L',px:252,py:232},{k:'perméabilité K⁺',mx:440,y:250,side:'R',px:367,py:274},
+  {k:'montée Na⁺',mx:60,y:100,side:'R',px:245,py:79},{k:'descente K⁺',mx:470,y:100,side:'R',px:340,py:99}],
+  ok:'Perméabilité au Na⁺ élevée pendant la montée, perméabilité au K⁺ élevée pendant la descente.'}
+};
+const LG={set:'pa',sel:null,done:{},opts:[]};
+function lDraw(){
+  const S=LGS[LG.set];
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`+S.draw();
+  S.L.forEach((m,i)=>{const id=i+1,ok=LG.done[id],sel=LG.sel===id,mx=m.mx;
+    s+=`<path class="leader" d="M${mx},${m.y}L${m.px},${m.py}"/><circle cx="${m.px}" cy="${m.py}" r="3" fill="var(--accent)"/>`;
+    s+=`<g class="mkb" data-id="${id}"><circle cx="${mx}" cy="${m.y}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${mx}" y="${m.y+5}" text-anchor="middle" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--ink)'}">${id}</text></g>`;
+    if(ok)s+=`<text class="lab" x="${m.side==='L'?mx-20:mx+20}" y="${m.y+4}" text-anchor="${m.side==='L'?'end':'start'}">${m.k}</text>`;});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${S.L.length}`;
+  $$('#lSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===LG.set?'true':'false'));
+}
+function lNew(){LG.done={};LG.sel=null;LG.opts=shuffle(LGS[LG.set].L.map(m=>m.k));$('#lMsg').className='msg';$('#lMsg').textContent='';lDraw();}
+(function(){
+  $('#lSet').innerHTML=Object.keys(LGS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${LGS[k].chip}</button>`).join('');
+  $('#lSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LG.set=b.dataset.k;lNew();});
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const S=LGS[LG.set],m=S.L[LG.sel-1];
+    if(b.dataset.t===m.k){LG.done[LG.sel]=m.k;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.k}.`;lDraw();
+      if(Object.keys(LG.done).length===S.L.length)$('#lMsg').textContent=S.ok;}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : regarde la position et le rôle de la structure.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',lNew);lNew();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"Le potentiel d'action est une brève inversion du potentiel de repos, de − 70 à + 30 mV.",a:1,fb:"Vrai : environ 1 ms."},
+ {t:"La dépolarisation du PA est due à la sortie de K⁺.",a:0,fb:"Piège : la dépolarisation est due à l'entrée de Na⁺."},
+ {t:"La repolarisation est due à la sortie de K⁺.",a:1,fb:"Vrai : K⁺ sort = la descente."},
+ {t:"Plus le stimulus est fort, plus le PA est grand.",a:0,fb:"Piège : tout ou rien. L'intensité change la fréquence, pas l'amplitude."},
+ {t:"Sous le seuil, aucun PA ne naît.",a:1,fb:"Vrai : c'est la loi du tout ou rien."},
+ {t:"Le potentiel local a une amplitude graduée, proportionnelle à l'intensité du stimulus.",a:1,fb:"Vrai."},
+ {t:"Le potentiel local se propage sans s'amortir.",a:0,fb:"Piège : sa propagation est décrémentielle ; c'est le PA qui garde son amplitude."},
+ {t:"Une amplitude qui décroît le long de la fibre décrit un potentiel d'action.",a:0,fb:"Piège du Bac : c'est un potentiel local."},
+ {t:"Les potentiels locaux sont sommables ; les potentiels d'action ne le sont pas.",a:1,fb:"Vrai."},
+ {t:"Si la concentration extérieure de Na⁺ baisse, l'amplitude du PA baisse.",a:1,fb:"Vrai : preuve que Na⁺ est responsable de la dépolarisation."},
+ {t:"Le PA se propage comme un simple courant électrique dans un fil.",a:0,fb:"Piège : il se propage à 30-100 m/s, très loin de 3·10⁸ m/s."},
+ {t:"Au pic du PA, les canaux Na⁺ s'inactivent.",a:1,fb:"Vrai."},
+ {t:"L'hyperpolarisation est un potentiel moins négatif que le repos.",a:0,fb:"Piège : elle est plus négative (≈ − 80 mV)."},
+ {t:"Les PA post-synaptiques sont codés en modulation de fréquence.",a:1,fb:"Vrai : ils obéissent au tout ou rien et naissent si le seuil est atteint."},
+ {t:"Le potentiel de repos est stable et ne se propage pas.",a:1,fb:"Vrai : à ne pas confondre avec le PA."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ pa:{chip:"Phases du potentiel d'action",steps:["Repos : − 70 mV", "Dépolarisation : Na⁺ entre, de − 50 à + 30 mV", "Pic : + 30 mV, canaux Na⁺ inactivés", "Repolarisation : K⁺ sort", "Hyperpolarisation transitoire : ≈ − 80 mV", "Retour au repos : − 70 mV"]},
+ nai:{chip:"Naissance d'un PA post-synaptique",steps:["Des potentiels post-synaptiques apparaissent", "Ils se somment", "La somme atteint le seuil (≈ − 50 mV)", "Les canaux Na⁺ voltage-dépendants s'ouvrent", "Un PA naît, d'amplitude toujours identique"]}
+};
+let oSet='pa',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Énonce la loi du tout ou rien.",o:["Sous le seuil, aucun PA ; au seuil ou au-dessus, PA d'amplitude toujours identique", "Plus le stimulus est fort, plus le PA est grand", "Le PA diminue avec la distance", "Le PA n'apparaît jamais"],a:0,e:"L'intensité change la fréquence, pas l'amplitude."},
+ {q:"Quel ion est responsable de la dépolarisation ? De la repolarisation ?",o:["Dépolarisation : entrée de Na⁺ ; repolarisation : sortie de K⁺", "Dépolarisation : sortie de K⁺ ; repolarisation : entrée de Na⁺", "Dépolarisation : entrée de K⁺ ; repolarisation : sortie de Na⁺", "Les deux par la pompe"],a:0,e:"Na⁺ entre = la montée ; K⁺ sort = la descente."},
+ {q:"Une amplitude qui décroît avec la distance décrit-elle un PA ?",o:["Non : c'est un potentiel local (gradué, décrémentiel)", "Oui : c'est un PA", "Oui : c'est le potentiel de repos", "Non : c'est un potentiel d'équilibre"],a:0,e:"Un PA garde son amplitude."},
+ {q:"Comment les PA post-synaptiques sont-ils codés ?",o:["En modulation de fréquence ; ils obéissent au tout ou rien et naissent si le seuil est atteint", "En modulation d'amplitude", "En durée du pic", "Ils ne sont pas codés"],a:0,e:"Fréquence, pas amplitude."},
+ {q:"Quelles sont les valeurs de repos, de seuil et de pic ?",o:["− 70 mV, − 50 mV, + 30 mV", "− 90 mV, − 70 mV, + 30 mV", "0 mV, − 50 mV, + 70 mV", "− 70 mV, + 30 mV, − 50 mV"],a:0,e:"Repos − 70, seuil ≈ − 50, pic + 30 mV."},
+ {q:"Que se passe-t-il aux canaux Na⁺ au moment du pic ?",o:["Ils s'inactivent", "Ils s'ouvrent pour la première fois", "Ils sont remplacés par la pompe", "Ils n'existent pas"],a:0,e:"Les canaux K⁺ voltage-dépendants s'ouvrent ensuite."},
+ {q:"À quoi correspond l'hyperpolarisation ?",o:["Un potentiel plus négatif que le repos (≈ − 80 mV), transitoire", "Un potentiel plus positif que le repos", "Le pic du PA", "Le seuil"],a:0,e:"Les canaux K⁺ restent ouverts un peu trop longtemps."},
+ {q:"Quelle différence de propagation entre PL et PA ?",o:["PL : décrémentielle ; PA : non décrémentielle", "PL : non décrémentielle ; PA : décrémentielle", "Aucune", "Le PL se propage plus vite"],a:0,e:"Le PA garde son amplitude."},
+ {q:"Que prouve la baisse d'amplitude du PA quand [Na⁺] extérieure diminue ?",o:["Que Na⁺ est responsable de la dépolarisation", "Que K⁺ est responsable de la dépolarisation", "Que la pompe crée le pic", "Que le potentiel de repos disparaît"],a:0,e:"La montée dépend du Na⁺ qui entre."},
+ {q:"Quelle est la durée d'un PA ?",o:["Environ 1 ms", "Environ 1 s", "Environ 1 min", "Permanent"],a:0,e:"Le potentiel de repos, lui, est permanent."},
+ {q:"Pourquoi le PA n'est-il pas un simple courant électrique dans un fil ?",o:["Il se propage à 30-100 m/s, très inférieur à ≈ 3·10⁸ m/s", "Il se propage plus vite qu'un courant électrique", "Il ne se propage pas", "Il consomme toujours de l'ATP"],a:0,e:"Il est régénéré le long de la fibre."},
+ {q:"Si l'intensité d'un stimulus supraliminaire augmente, que change-t-il ?",o:["La fréquence des PA, pas leur amplitude", "L'amplitude des PA", "La valeur du seuil", "La valeur du repos"],a:0,e:"Tout ou rien."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises le potentiel d'action.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Courbe du PA » et « Perméabilités », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":30,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6e78">
+<title>Le phénomène de la méiose</title>
+<style>
+:root{--teal:#0f6e78;--teal2:#0b5960;--tl:#e0f1f2;--ink:#15242a;--mut:#5a6a70;--line:#d6dfe2;--bg:#eef3f4;--card:#fff;--ok:#1e8a4c;--okl:#e2f4e9;--bad:#c0392b;--badl:#fbe7e5;--vio:#6b46c1;--wat:#1f6fd1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,Arial,sans-serif;font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px 40px}
+header{padding:14px 4px 8px}
+.eyebrow{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700}
+h1{font-size:22px;line-height:1.15;margin:4px 0 8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
+.bar{flex:1;height:8px;background:#d9e3e5;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .5s}
+.banner{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff6dc;border:1px solid #f0d27a;font-size:14px;display:none}
+.banner b{color:#8a5a00}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 12px;margin:0 -12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tab[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab .ck{display:none;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;line-height:16px;text-align:center}
+.tab.done .ck{display:inline-block}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.card h2{font-size:19px;margin:0 0 4px;line-height:1.25}
+.card h3{font-size:16px;margin:12px 0 6px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+.t8{font-size:8px}.t9{font-size:9px}.t10{font-size:10px}.t11{font-size:11px}.t12{font-size:12px}.t13{font-size:13px}.b{font-weight:700}.it{font-style:italic}.mut{fill:#5a6a70}
+.lvl{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:2px 2px 3px}
+.lvl span:last-child{font-weight:600;text-transform:none;letter-spacing:0}
+.svgbox{border:1px solid var(--line);border-radius:12px;background:#fbfdfd;padding:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);margin:10px 2px 0}
+.legend span{display:flex;align-items:center;gap:5px}
+.sw{width:14px;height:10px;border-radius:3px;display:inline-block}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row .btn{flex:1 1 auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-top:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--tl);border-color:var(--teal);color:var(--teal2)}
+.stepcard h2 .n{display:inline-block;min-width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:28px;font-size:15px;margin-right:6px;vertical-align:2px;padding:0 6px}
+.actor{color:var(--teal);font-weight:700;font-size:14.5px;margin-bottom:6px}
+ul.pts{margin:6px 0;padding-left:20px}ul.pts li{margin:3px 0}
+.ret{background:var(--tl);border-radius:10px;padding:9px 11px;font-size:14.5px;margin-top:8px}
+.ret b{color:var(--teal2)}
+.box{margin-top:8px;border:1px solid #f1c9c4;background:#fff7f6;border-radius:10px;padding:8px 11px;font-size:14px}
+.warn{margin-top:8px;border-left:4px solid #d4900f;background:#fff8e6;border-radius:8px;padding:8px 11px;font-size:14px}
+details{margin-top:10px;border:1px solid #e4dcf5;border-radius:10px;padding:8px 11px;background:#faf8ff}
+details summary{color:var(--vio);font-weight:700;cursor:pointer;font-size:14.5px}
+details p{margin:6px 0 2px;font-size:14.5px}
+#filmBox{scroll-margin-top:58px;padding:10px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:5px;margin:5px 0 7px}
+.mini div{border:1px solid var(--line);border-radius:8px;padding:3px 6px;font-size:11.5px;color:var(--mut);line-height:1.2}
+.mini b{display:block;font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini i{display:block;height:4px;border-radius:3px;margin-top:2px;transition:width .15s}
+.capt{font-size:14px;font-weight:600;color:var(--teal2);background:var(--tl);border-radius:8px;padding:6px 9px;margin-top:6px;min-height:34px;line-height:1.3}
+.goal{background:var(--okl)!important;border-color:#bfe3cc!important}
+.audio{display:none}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;cursor:pointer;color:var(--ink)}
+.opt.good{background:var(--okl);border-color:var(--ok)}
+.opt.wrong{background:var(--badl);border-color:var(--bad)}
+.fb{border-radius:10px;padding:9px 11px;font-size:14.5px;margin-top:8px;background:var(--tl)}
+.fb.good{background:var(--okl)}.fb.wrong{background:var(--badl)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #edf1f2;font-size:14.5px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--teal);flex:0 0 auto}
+.score{font-size:15px;font-weight:700;margin-top:8px}
+.sent{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:6px 0;font:inherit;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.shake{animation:sh .35s;border-color:var(--bad)!important;background:var(--badl)!important}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.para{background:#f6fafa;border:1px dashed #b9cfd2;border-radius:12px;padding:10px 12px;font-size:15px;min-height:60px}
+.para span{background:var(--okl);border-radius:4px;padding:0 2px}
+.kw{display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:999px;background:#eef2f3;font-size:13px}
+.big{font-size:17px;font-weight:600;margin:6px 0 10px}
+.vf{display:flex;gap:8px}.vf .btn{flex:1}
+.revlist{list-style:none;padding:0;margin:8px 0}
+.revlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f2;font-size:14.5px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef2f3;color:var(--mut)}
+.tag.due{background:#fff1c9;color:#8a5a00}.tag.ok{background:var(--okl);color:var(--ok)}
+.foot{font-size:12.5px;color:var(--mut);margin:16px 4px}
+input[type=range]{width:100%;accent-color:var(--teal);height:28px}
+.lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;gap:8px}
+.lab b{color:var(--teal)}
+.seg{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.seg .chip{flex:1;text-align:center}
+.hidden{display:none!important}
+.sn{cursor:pointer}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cats .btn:disabled{opacity:1;color:var(--mut)}
+.cats .btn{font-size:14px;padding:9px 8px;min-height:48px;line-height:1.2}
+.item{font-size:17px;font-weight:600;background:#f6fafa;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 10px;text-align:center}
+.mat{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+.mat span{font-size:13px;background:#eef4f5;border-radius:999px;padding:3px 9px}
+ol.steps{margin:6px 0;padding-left:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:flex;gap:9px;padding:7px 0;border-bottom:1px solid #edf1f2;font-size:14.5px}
+ol.steps li::before{content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:var(--tl);color:var(--teal2);font-weight:700;text-align:center;line-height:24px;font-size:13px}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+table.t th{background:#f1f6f7}
+.num{width:110px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.calc{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#f6fafa;border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.6}
+</style>
+</head>
+<body>
+<noscript>Active JavaScript pour utiliser cette animation.</noscript>
+<script>
+"use strict";
+/* petits outils SVG communs */
+const SV={
+ cl:(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),
+ lp:(a,b,t)=>a+(b-a)*t,
+ t:(x,y,s,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" class="${o.c||'t11'}"${o.a?` text-anchor="${o.a}"`:''} fill="${o.f||'#15242a'}"${o.op!==undefined?` opacity="${(+o.op).toFixed(2)}"`:''}>${s}</text>`,
+ arr:(x1,y1,x2,y2,col,w,op)=>{col=col||'#1f6fd1';w=w||2.4;op=op===undefined?1:op;if(op<=.02)return '';const a=Math.atan2(y2-y1,x2-x1),h=4+w*1.6,f=n=>n.toFixed(1);
+   return `<g opacity="${op.toFixed(2)}"><line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2-h*.7*Math.cos(a))}" y2="${f(y2-h*.7*Math.sin(a))}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${f(x2)},${f(y2)} ${f(x2-h*Math.cos(a-.5))},${f(y2-h*Math.sin(a-.5))} ${f(x2-h*Math.cos(a+.5))},${f(y2-h*Math.sin(a+.5))}" fill="${col}"/></g>`;},
+ ld:(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'#555'}" stroke-width=".9"/>`,
+ rnd:(seed)=>{let s=seed;return ()=>{s=(s*9301+49297)%233280;return s/233280;};}
+};
+/* petits insectes schématiques (fiches 71-72) */
+const INS={
+ leg:(x1,y1,x2,y2,c)=>`<path d="M${x1},${y1} L${x2},${y2}" stroke="${c||'#333'}" stroke-width="1.6" stroke-linecap="round"/>`,
+ draw(k,x,y,s=1,rot=0){const g=b=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s})">${b}</g>`;let b='';
+  if(k==='termite'){b+=[-6,0,6].map(dx=>INS.leg(dx,0,dx-4,-12)+INS.leg(dx,0,dx-4,12)).join('')+`<ellipse cx="12" cy="0" rx="6" ry="5" fill="#b9770e"/><ellipse cx="0" cy="0" rx="7" ry="5" fill="#f5deb3" stroke="#b9770e"/><ellipse cx="-14" cy="0" rx="11" ry="7" fill="#fbeed7" stroke="#b9770e"/>`+INS.leg(16,-2,24,-8)+INS.leg(16,2,24,8);}
+  else if(k==='criquet'){b+=`<path d="M-4,2 L-18,-14 L-30,8" fill="none" stroke="#2e7d32" stroke-width="3"/>`+INS.leg(4,2,0,12)+INS.leg(10,2,12,12)+`<ellipse cx="-8" cy="0" rx="22" ry="6" fill="#7cb342" stroke="#33691e"/><path d="M-26,-4 L10,-8 L-22,-10Z" fill="#9ccc65" opacity=".9"/><ellipse cx="16" cy="-1" rx="7" ry="6" fill="#8bc34a" stroke="#33691e"/><circle cx="19" cy="-3" r="1.6" fill="#222"/>`+INS.leg(20,-5,32,-14);}
+  else if(k==='chenille'){for(let i=0;i<7;i++)b+=`<circle cx="${-24+i*8}" cy="${(Math.sin(i)*2).toFixed(1)}" r="6" fill="${i===6?'#5d4037':'#8d6e63'}" stroke="#4e342e"/>`;b+=`<circle cx="26" cy="-2" r="1.5" fill="#fff"/>`;}
+  else if(k==='larve'){b+=`<ellipse cx="0" cy="0" rx="18" ry="11" fill="#fff3d6" stroke="#c49a5a"/>`+[-10,-4,2,8].map(dx=>`<path d="M${dx},-10 q2,10 0,20" fill="none" stroke="#c49a5a"/>`).join('')+`<circle cx="18" cy="0" r="5" fill="#8d6e63"/>`;}
+  else if(k==='fourmi'){b+=[-2,2,6].map(dx=>INS.leg(dx,0,dx-6,-10)+INS.leg(dx,0,dx-6,10)).join('')+`<circle cx="-12" cy="0" r="6" fill="#3e2723"/><circle cx="2" cy="0" r="3.5" fill="#3e2723"/><circle cx="12" cy="0" r="4.5" fill="#3e2723"/>`+INS.leg(15,-2,22,-9)+INS.leg(15,2,22,9);}
+  else if(k==='mouche'){b+=`<ellipse cx="-4" cy="-8" rx="10" ry="5" fill="#d6eaf8" opacity=".85" stroke="#7fb3d5"/><ellipse cx="-4" cy="8" rx="10" ry="5" fill="#d6eaf8" opacity=".85" stroke="#7fb3d5"/><ellipse cx="-4" cy="0" rx="9" ry="5" fill="#a1887f"/><circle cx="8" cy="0" r="5" fill="#c0392b"/>`;}
+  else if(k==='cafard'){b+=[-6,0,6].map(dx=>INS.leg(dx,0,dx-6,-13)+INS.leg(dx,0,dx-6,13)).join('')+`<ellipse cx="0" cy="0" rx="17" ry="9" fill="#6d4c41" stroke="#3e2723"/><ellipse cx="16" cy="0" rx="5" ry="6" fill="#4e342e"/>`+INS.leg(19,-2,34,-12)+INS.leg(19,2,34,12);}
+  else if(k==='abeille'){b+=`<ellipse cx="-2" cy="-9" rx="9" ry="5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-2" cy="9" rx="9" ry="5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-6" cy="0" rx="11" ry="7" fill="#f4c430"/><path d="M-10,-6 v12 M-4,-7 v14" stroke="#222" stroke-width="2.5"/><circle cx="8" cy="0" r="5" fill="#222"/>`;}
+  else if(k==='coccinelle'){b+=INS.leg(-4,0,-8,-10)+INS.leg(-4,0,-8,10)+INS.leg(3,0,3,-11)+INS.leg(3,0,3,11)+`<circle cx="0" cy="0" r="10" fill="#e53935" stroke="#7f0000"/><path d="M-10,0 H10" stroke="#222"/><circle cx="-4" cy="-4" r="2" fill="#222"/><circle cx="-4" cy="4" r="2" fill="#222"/><circle cx="4" cy="-5" r="2" fill="#222"/><circle cx="4" cy="5" r="2" fill="#222"/><circle cx="11" cy="0" r="4" fill="#222"/>`;}
+  else if(k==='puceron'){b+=`<ellipse cx="0" cy="0" rx="6" ry="4" fill="#9ccc65" stroke="#558b2f"/>`;}
+  else if(k==='guepe'){b+=`<ellipse cx="-2" cy="-7" rx="8" ry="3.5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-2" cy="7" rx="8" ry="3.5" fill="#ebf5fb" opacity=".9" stroke="#aed6f1"/><ellipse cx="-8" cy="0" rx="7" ry="3.5" fill="#212121"/><circle cx="2" cy="0" r="2.5" fill="#212121"/><circle cx="7" cy="0" r="3" fill="#ff8f00"/>`;}
+  else if(k==='cochenille'){b+=`<ellipse cx="0" cy="0" rx="7" ry="5" fill="#fafafa" stroke="#bdbdbd"/><path d="M-6,-3 h12 M-6,0 h12 M-6,3 h12" stroke="#e0e0e0"/>`;}
+  else if(k==='libellule'){b+=`<ellipse cx="2" cy="-12" rx="6" ry="14" fill="#e1f5fe" opacity=".8" stroke="#81d4fa" transform="rotate(-20 2 -12)"/><ellipse cx="2" cy="12" rx="6" ry="14" fill="#e1f5fe" opacity=".8" stroke="#81d4fa" transform="rotate(20 2 12)"/><rect x="-34" y="-2" width="36" height="4" rx="2" fill="#1e88e5"/><ellipse cx="6" cy="0" rx="6" ry="4" fill="#1565c0"/><circle cx="13" cy="0" r="4" fill="#0d47a1"/>`;}
+  return g(b);}
+};
+/* chaînes de procédés et petites icônes (fiches 69-77) */
+const FL={
+ ic(k,x,y,s=1){const g=b=>`<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`;const P={
+  sun:`<circle r="8" fill="#f4c430"/>`+[0,1,2,3,4,5,6,7].map(i=>{const a=i*.785;return `<line x1="${(11*Math.cos(a)).toFixed(1)}" y1="${(11*Math.sin(a)).toFixed(1)}" x2="${(15*Math.cos(a)).toFixed(1)}" y2="${(15*Math.sin(a)).toFixed(1)}" stroke="#e6a800" stroke-width="2"/>`;}).join(''),
+  drop:`<path d="M0,-11 C6,-3 8,2 8,5 A8,8 0 0 1 -8,5 C-8,2 -6,-3 0,-11Z" fill="#5dade2"/>`,
+  flame:`<path d="M0,-12 C8,-2 9,4 6,9 Q0,13 -6,9 C-9,4 -5,-2 0,-12Z" fill="#e67e22"/><path d="M0,-2 C3,3 3,6 0,9 C-3,6 -3,3 0,-2Z" fill="#f9e79f"/>`,
+  snow:[0,1,2].map(i=>`<line x1="${(-11*Math.cos(i*1.047)).toFixed(1)}" y1="${(-11*Math.sin(i*1.047)).toFixed(1)}" x2="${(11*Math.cos(i*1.047)).toFixed(1)}" y2="${(11*Math.sin(i*1.047)).toFixed(1)}" stroke="#2e86c1" stroke-width="2.5" stroke-linecap="round"/>`).join(''),
+  flask:`<path d="M-4,-11 h8 v6 l7,13 q2,4 -3,4 h-16 q-5,0 -3,-4 l7,-13z" fill="#d6eaf8" stroke="#2e86c1" stroke-width="1.5"/><path d="M-8,3 h16 l3,6 q1,3 -3,3 h-16 q-4,0 -3,-3z" fill="#8e44ad" opacity=".6"/>`,
+  leaf:`<path d="M-10,8 C-10,-8 6,-12 11,-11 C10,2 2,10 -10,8Z" fill="#58d68d" stroke="#1e8449" stroke-width="1.2"/><path d="M-10,8 L6,-6" stroke="#1e8449"/>`,
+  gear:`<circle r="9" fill="#95a5a6"/><circle r="4" fill="#fff"/>`+[0,1,2,3,4,5].map(i=>`<rect x="-2.5" y="-13" width="5" height="6" fill="#95a5a6" transform="rotate(${i*60})"/>`).join(''),
+  money:`<rect x="-12" y="-7" width="24" height="14" rx="2" fill="#a9dfbf" stroke="#1e8449"/><circle r="4" fill="none" stroke="#1e8449"/>`,
+  fungus:`<path d="M-10,0 A10,9 0 0 1 10,0Z" fill="#7d6608"/><rect x="-2.5" y="0" width="5" height="9" fill="#d4ac0d"/><circle cx="-4" cy="-4" r="1.5" fill="#f9e79f"/><circle cx="3" cy="-5" r="1.5" fill="#f9e79f"/>`,
+  mango:`<path d="M-9,-6 C-2,-14 12,-8 10,4 C8,13 -6,13 -10,4 C-12,-1 -11,-4 -9,-6Z" fill="#f5b041" stroke="#ca6f1e" stroke-width="1.2"/><path d="M-2,-11 q3,-5 7,-4" stroke="#1e8449" stroke-width="2" fill="none"/>`,
+  tomato:`<circle r="10" fill="#e74c3c" stroke="#922b21" stroke-width="1.2"/><path d="M-6,-9 L0,-5 L6,-9 L3,-4 L0,-11 L-3,-4Z" fill="#27ae60"/>`,
+  jar:`<rect x="-9" y="-8" width="18" height="20" rx="3" fill="#fadbd8" stroke="#7f8c8d" stroke-width="1.5"/><rect x="-10" y="-12" width="20" height="5" rx="1" fill="#7f8c8d"/><circle cx="-3" cy="3" r="4" fill="#e74c3c"/><circle cx="4" cy="6" r="3.5" fill="#e74c3c"/>`,
+  bottle:`<path d="M-4,-14 h8 v5 l4,5 v18 q0,2 -2,2 h-12 q-2,0 -2,-2 v-18 l4,-5z" fill="#aed6f1" stroke="#2874a6" stroke-width="1.5"/>`,
+  brick:`<rect x="-13" y="-8" width="26" height="16" rx="2" fill="#7f8c8d" stroke="#424949"/><path d="M-13,0 h26 M0,-8 v8 M-6,0 v8 M7,0 v8" stroke="#424949"/>`,
+  paper:`<path d="M-9,-12 h13 l5,5 v19 h-18z" fill="#fdfefe" stroke="#7f8c8d" stroke-width="1.3"/><path d="M-5,-4 h10 M-5,0 h10 M-5,4 h7" stroke="#aab7b8"/>`,
+  factory:`<path d="M-13,10 V-2 l7,-5 v5 l7,-5 v5 l7,-5 V10z" fill="#aab7b8" stroke="#566573"/><rect x="8" y="-14" width="4" height="12" fill="#566573"/>`,
+  recycle:[0,1,2].map(i=>`<path d="M0,-11 L8,2" stroke="#27ae60" stroke-width="3.5" fill="none" stroke-linecap="round" transform="rotate(${i*120})"/><polygon points="8,2 2,1 9,-4" fill="#27ae60" transform="rotate(${i*120})"/>`).join(''),
+  wind:`<line x1="0" y1="0" x2="0" y2="14" stroke="#7f8c8d" stroke-width="2"/>`+[0,1,2].map(i=>`<ellipse cx="0" cy="-7" rx="2.5" ry="7" fill="#d5dbdb" stroke="#7f8c8d" transform="rotate(${i*120})"/>`).join(''),
+  wave:`<path d="M-12,0 q3,-5 6,0 t6,0 t6,0 t6,0" stroke="#2e86c1" stroke-width="2.5" fill="none"/><path d="M-12,6 q3,-5 6,0 t6,0 t6,0 t6,0" stroke="#2e86c1" stroke-width="2.5" fill="none"/>`,
+  earth:`<path d="M-13,6 A13,13 0 0 1 13,6Z" fill="#a04000"/><path d="M-8,6 A8,8 0 0 1 8,6Z" fill="#e67e22"/><path d="M-1,-1 q-3,-6 0,-12 M3,-1 q3,-6 0,-12" stroke="#bdc3c7" stroke-width="2" fill="none"/>`,
+  oil:`<path d="M-8,12 v-14 q0,-4 4,-4 h8 q4,0 4,4 v14z" fill="#212f3d"/><rect x="-3" y="-10" width="6" height="4" fill="#212f3d"/>`,
+  bag:`<path d="M-9,-6 h18 l2,17 h-22z" fill="#d6eaf8" stroke="#5d6d7e" stroke-width="1.3"/><path d="M-5,-6 q0,-7 5,-7 q5,0 5,7" fill="none" stroke="#5d6d7e" stroke-width="1.5"/>`,
+  compost:`<path d="M-13,10 L-8,-4 H8 L13,10Z" fill="#6e2c00"/><path d="M-3,-4 q-4,-8 2,-12 M3,-4 q4,-7 -1,-11" stroke="#27ae60" stroke-width="2" fill="none"/>`,
+  tool:`<rect x="-2" y="-2" width="4" height="16" rx="1" fill="#a04000" transform="rotate(-40)"/><path d="M-12,-12 l8,0 l4,4 l-4,4 l-8,0 l3,-4z" fill="#7f8c8d" transform="rotate(-40)"/>`,
+  shop:`<path d="M-13,-4 h26 l-2,-7 h-22z" fill="#e74c3c"/><rect x="-11" y="-4" width="22" height="15" fill="#fdebd0" stroke="#935116"/><rect x="-4" y="2" width="8" height="9" fill="#935116"/>`,
+  bin:`<rect x="-9" y="-8" width="18" height="20" rx="2" fill="#566573"/><rect x="-11" y="-12" width="22" height="4" rx="1" fill="#2c3e50"/>`
+  };return g(P[k]||'');},
+ /* chaîne en zigzag : items [{t,s,ic,c}], n éléments visibles (restent affichés), hl : élément actif */
+ flow(items,n,hl,o={}){const cols=o.cols||3,w=o.w||104,h=o.h||52,gx=o.gx||124,gy=o.gy||74,x0=o.x0||8,y0=o.y0||34;let s='';
+  const pos=i=>{const r=Math.floor(i/cols),c=i%cols,cc=r%2?cols-1-c:c;return [x0+cc*gx,y0+r*gy];};
+  items.forEach((it,i)=>{if(i>=n)return;const [x,y]=pos(i),on=i===hl,col=it.c||'#0f6e78';
+   if(i>0){const [px,py]=pos(i-1);if(py===y)s+=SV.arr(px+(x>px?w:0),y+h/2,x+(x>px?0:w),y+h/2,'#7f8c8d',2,1);else s+=SV.arr(px+w/2,py+h,x+w/2,y,'#7f8c8d',2,1);}
+   s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${on?'#fff6d8':'#fff'}" stroke="${col}" stroke-width="${on?3:1.6}"/>`;
+   s+=SV.t(x+8,y+14,String(i+1),{c:'t9 b',f:col});if(it.ic)s+=FL.ic(it.ic,x+w-14,y+15,.8);
+   s+=`<text x="${x+w/2}" y="${y+(it.s?32:35)}" text-anchor="middle" class="t10 b" fill="#15242a">${it.t}</text>`+(it.s?`<text x="${x+w/2}" y="${y+45}" text-anchor="middle" class="t8" fill="#5a6a70">${it.s}</text>`:'');});
+  return s;}
+};
+
+/* ===== Séance 12 · Le phénomène de la méiose (2n = 4) ===== */
+const MZ={
+ C:{Lp:['#2c6fd1',62,.5],Lm:['#d0453c',62,.5],Sp:['#2c6fd1',37,.4],Sm:['#d0453c',37,.4]},
+ chrom(key,x,y,P,o={}){const [col,L0,cpos]=MZ.C[key],cond=P.cond,L=L0*(1+.5*(1-cond)),w=2.5+6*cond,amp=5*(1-cond),f=n=>n.toFixed(1);
+  const other=col==='#2c6fd1'?'#d0453c':'#2c6fd1';
+  const sis=P.dup>.02?[-1,1]:[0];let s='';
+  sis.forEach((d,k)=>{const off=d*(P.sep/2+(o.a2===undefined?P.a2:o.a2)*82);const xx=x+off,op=d===1&&sis.length>1?SV.cl(P.dup):1;
+    const top=y-L*cpos,cut=top+L*.68;
+    // segment colors (crossing-over: chromatide interne)
+    let c2=col;if(P.co>.5&&((key==='Lp'&&d===1)||(key==='Lm'&&d===-1)))c2=other;
+    const seg=(y0,y1,c)=>{let p='';const n=8;for(let i=0;i<=n;i++){const yy=y0+(y1-y0)*i/n;p+=(i?'L':'M')+f(xx+amp*Math.sin(i*1.7+k))+' '+f(yy);}return `<path d="${p}" fill="none" stroke="${c}" stroke-width="${f(w)}" stroke-linecap="round" opacity="${op.toFixed(2)}"/>`;};
+    s+=seg(top,cut,col)+seg(cut,top+L,c2);});
+  if(cond>.4)s+=`<circle cx="${f(x+(sis.length>1?0:0))}" cy="${f(y-L*cpos+L*cpos)}" r="${P.dup>.5&&P.a2<.05?3.4:0}" fill="#333"/>`;
+  return s;},
+ cells(P){const f=n=>n.toFixed(1);let C=[];
+  if(P.div2<.02){const t=SV.cl(P.div1);if(t<.02)C=[[180,150,150,128]];else C=[[180,SV.lp(150,80,t),SV.lp(150,145,t),SV.lp(128,66,t)],[180,SV.lp(150,220,t),SV.lp(150,145,t),SV.lp(128,66,t)]];}
+  else{const t=SV.cl(P.div2);[80,220].forEach(y=>{C.push([SV.lp(180,95,t),y,SV.lp(145,78,t),64],[SV.lp(180,265,t),y,SV.lp(145,78,t),64]);});}
+  let s=C.map(([x,y,rx,ry])=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}" fill="#fdf3e3" stroke="#c48a2c" stroke-width="3"/>`).join('');
+  s+=C.map(([x,y,rx,ry])=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rx-2)}" ry="${f(ry-2)}" fill="#fdf3e3"/>`).join('');return s;},
+ spindle(P){let s='';const f=n=>n.toFixed(1);
+  if(P.sp1>.02){const op=P.sp1;[[180,30],[180,270]].forEach(([px,py])=>{s+=`<circle cx="${px}" cy="${py}" r="4" fill="#5a6a70" opacity="${op}"/>`;for(let x=90;x<=270;x+=30)s+=`<line x1="${px}" y1="${py}" x2="${x}" y2="150" stroke="#9aa7ab" stroke-width="1" opacity="${(op*.7).toFixed(2)}"/>`;});}
+  if(P.sp2>.02){const op=P.sp2;[80,220].forEach(cy=>{[[95,cy],[265,cy]].forEach(([px,py])=>{s+=`<circle cx="${px}" cy="${py}" r="3.5" fill="#5a6a70" opacity="${op}"/>`;for(let y=cy-40;y<=cy+40;y+=20)s+=`<line x1="${px}" y1="${py}" x2="180" y2="${y}" stroke="#9aa7ab" stroke-width="1" opacity="${(op*.7).toFixed(2)}"/>`;});});}
+  return s;},
+ render(P){let s=MZ.cells(P);
+  if(P.nuc>.02)s+=`<circle cx="180" cy="155" r="62" fill="none" stroke="#7b6aa8" stroke-width="2" stroke-dasharray="${P.nuc<.98?'6 6':'0'}" opacity="${P.nuc.toFixed(2)}"/>`;
+  s+=MZ.spindle(P);
+  if(P.plate1>.02)s+=`<line x1="40" y1="150" x2="320" y2="150" stroke="#0f6e78" stroke-width="1.6" stroke-dasharray="6 5" opacity="${P.plate1}"/>`;
+  if(P.plate2>.02)s+=`<line x1="180" y1="22" x2="180" y2="278" stroke="#0f6e78" stroke-width="1.6" stroke-dasharray="6 5" opacity="${P.plate2}"/>`;
+  ['Lp','Lm','Sp','Sm'].forEach(k=>{s+=MZ.chrom(k,P[k+'x'],P[k+'y'],P);});
+  if(P.chi>.05){s+=`<g opacity="${P.chi.toFixed(2)}"><circle cx="180" cy="${(P.Lpy+12).toFixed(1)}" r="11" fill="none" stroke="#f2a900" stroke-width="2.5"/></g>`;}
+  return s;},
+ dna(P){const lv=[1,2,2,2,2,1,1,1,.5],X=i=>30+i*38,Y=v=>100-v*36;let s=`<line x1="30" y1="104" x2="345" y2="104" stroke="#333"/><line x1="30" y1="10" x2="30" y2="104" stroke="#333"/>`;
+  [[2,'2Q'],[1,'Q'],[.5,'Q/2']].forEach(([v,t])=>s+=SV.t(26,Y(v)+4,t,{c:'t11 b',a:'end'})+`<line x1="30" y1="${Y(v)}" x2="345" y2="${Y(v)}" stroke="#ddd" stroke-dasharray="3 3"/>`);
+  const n=Math.round(P.st);let d='';for(let i=0;i<=n;i++){d+=(i?'L':'M')+X(i)+' '+Y(i?lv[i-1]:lv[0]);d+=' L'+(X(i)+38)+' '+Y(lv[i]);}
+  s+=`<path d="${d}" fill="none" stroke="#0f6e78" stroke-width="3"/>`;
+  const lab=['G1','S','PI','MI','AI','TI','MII','AII','TII'];lab.forEach((t,i)=>s+=SV.t(X(i)+19,118,t,{c:'t10',a:'middle',f:i===n?'#0f6e78':'#5a6a70'}));
+  s+=`<rect x="${X(5)}" y="12" width="${38*4}" height="94" fill="#0f6e78" opacity=".05"/>`+SV.t(X(5)+76,24,'méiose II',{c:'t10 b',a:'middle',f:'#0f6e78'})+SV.t(X(2)+57,24,'méiose I',{c:'t10 b',a:'middle',f:'#0f6e78'});
+  return s;}
+};
+const MZS=(o)=>Object.assign({Lpx:150,Lpy:125,Lmx:212,Lmy:140,Spx:158,Spy:185,Smx:205,Smy:190,dup:0,cond:0,sep:7,a2:0,co:0,chi:0,nuc:1,sp1:0,sp2:0,div1:0,div2:0,plate1:0,plate2:0,st:0},o);
+const PI_={Lpx:170,Lpy:128,Lmx:190,Lmy:128,Spx:170,Spy:198,Smx:190,Smy:198};
+const MI_={Lpx:140,Lpy:112,Lmx:140,Lmy:188,Spx:220,Spy:125,Smx:220,Smy:168};
+const AI_={Lpx:140,Lpy:62,Lmx:140,Lmy:238,Spx:220,Spy:228,Smx:220,Smy:72};
+const TI_={Lpx:150,Lpy:80,Lmx:150,Lmy:220,Spx:212,Spy:220,Smx:212,Smy:84};
+const MII_={Lpx:180,Lpy:49,Smx:180,Smy:117,Lmx:180,Lmy:189,Spx:180,Spy:257};
+const ST=[
+ MZS({}),
+ MZS({dup:1,cond:.15,st:1}),
+ MZS(Object.assign({},PI_,{dup:1,cond:1,co:1,chi:1,nuc:.4,st:2})),
+ MZS(Object.assign({},MI_,{dup:1,cond:1,co:1,nuc:0,sp1:1,plate1:1,st:3})),
+ MZS(Object.assign({},AI_,{dup:1,cond:1,co:1,nuc:0,sp1:1,st:4})),
+ MZS(Object.assign({},TI_,{dup:1,cond:.85,co:1,nuc:0,sp1:.2,div1:1,st:5})),
+ MZS(Object.assign({},MII_,{dup:1,cond:1,co:1,nuc:0,div1:1,sp2:1,plate2:1,st:6})),
+ MZS(Object.assign({},MII_,{dup:1,cond:1,co:1,nuc:0,div1:1,sp2:1,a2:1,st:7})),
+ MZS(Object.assign({},MII_,{dup:1,cond:.92,co:1,nuc:0,div1:1,div2:1,a2:1.05,st:8}))];
+const INFO=[['1','2n = 4','1','Q'],['1','2n = 4','2','2Q'],['1','2n = 4','2','2Q'],['1','2n = 4','2','2Q'],['1 → 2','2n → n','2','2Q'],['2','n = 2','2','Q'],['2','n = 2','2','Q'],['2 → 4','n = 2','1','Q'],['4','n = 2','1','Q/2']];
+window.CFG={
+key:"s12",eyebrow:"SVTEEHB Tle D · Module I · Séquence III · Fiche 12/77",title:"Le phénomène de la méiose",
+jesais:"① nommer les organes où a lieu la méiose et reconnaître ses étapes sur des photographies · ② décrire le comportement des chromosomes en méiose I et en méiose II · ③ interpréter la courbe de la quantité d'ADN (2Q → Q → Q/2).",
+foot:"Schéma d'une cellule 2n = 4 : chromosomes d'origine paternelle en bleu, maternelle en rouge. Contenu conforme à la fiche 12/77.",
+tabs:[{id:"film",label:"Le film"},{id:"lab",label:"Reconnais la phase"},{id:"tri",label:"Méiose I ou II ?"},{id:"tp",label:"TP 10"},{id:"sch",label:"Schéma du Bac"},{id:"leg",label:"Je légende"},{id:"red",label:"Je rédige"},{id:"pie",label:"Vrai ou piège ?"},{id:"quiz",label:"Bilan et révision"}],
+film:{views:[{label:"Une cellule 2n = 4",vb:"0 0 360 300",side:P=>['interphase (G1)','interphase (S)','prophase I','métaphase I','anaphase I','télophase I','métaphase II','anaphase II','télophase II'][Math.round(P.st)],render:MZ.render},
+  {label:"Quantité d'ADN par cellule",vb:"0 0 360 124",render:MZ.dna}],
+ mini:P=>{const i=INFO[Math.round(P.st)];return [["Cellules",i[0]],["Chromosomes",i[1]],["Chromatides",i[2]+" / chr."],["ADN",i[3]]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');},
+ legend:`<span><i class="sw" style="background:#2c6fd1"></i>chromosome d'origine paternelle</span><span><i class="sw" style="background:#d0453c"></i>d'origine maternelle</span><span><i class="sw" style="background:#9aa7ab;height:2px"></i>fuseau</span><span><i class="sw" style="background:#0f6e78;height:2px"></i>plan équatorial</span>`,
+ base:{},
+ steps:[
+  {k:"G1",n:"0",t:"Interphase : avant la méiose",a:"Cellule diploïde 2n = 4",capt:"Interphase : 2 paires de chromosomes, encore décondensés, dans le noyau.",s:ST[0],
+   pts:["La cellule est <b>diploïde</b> : 2n = 4, soit 2 paires de chromosomes <b>homologues</b> (un d'origine paternelle, un d'origine maternelle).","Les chromosomes sont <b>décondensés</b> dans le noyau, à <b>1 chromatide</b>.","Quantité d'ADN : <b>Q</b>."],r:"Méiose = 1 réplication + 2 divisions → 4 cellules haploïdes."},
+  {k:"Réplication",n:"S",t:"Interphase : réplication de l'ADN",a:"Une seule réplication pour toute la méiose",capt:"Réplication : chaque chromosome passe à 2 chromatides. ADN : Q → 2Q.",s:ST[1],
+   pts:["L'ADN est <b>répliqué</b> : chaque chromosome a maintenant <b>2 chromatides sœurs</b> unies par le centromère.","Quantité d'ADN : <b>Q → 2Q</b>."],r:"Il n'y aura plus de réplication avant la méiose II."},
+  {k:"Prophase I",n:"1",t:"Prophase I : bivalents et crossing-over",a:"La plus longue phase",capt:"Prophase I : les homologues s'apparient (bivalents) ; chiasma et crossing-over.",s:ST[2],dur:1400,
+   pts:["Les chromosomes se <b>condensent</b>, l'enveloppe nucléaire disparaît, le fuseau se forme.","Les homologues s'<b>apparient</b> : chaque paire forme un <b>bivalent</b> (tétrade).","Au <b>chiasma</b> (cercle jaune), deux chromatides d'homologues échangent un segment : c'est le <b>crossing-over</b>. Regarde : la chromatide bleue a maintenant un bout rouge, et inversement."],
+   r:"Crossing-over = échange de segments entre chromatides d'homologues (prophase I).",more:"Le crossing-over est à l'origine du brassage intrachromosomique (fiche 18) : il crée de nouvelles combinaisons d'allèles sur un même chromosome."},
+  {k:"Métaphase I",n:"2",t:"Métaphase I : les bivalents sur la plaque",a:"Homologues de part et d'autre du plan",capt:"Métaphase I : chaque bivalent est sur la plaque, un homologue de chaque côté.",s:ST[3],
+   pts:["Les bivalents se placent sur le <b>plan équatorial</b>.","Les centromères des deux homologues sont <b>de part et d'autre</b> du plan.","L'orientation de chaque paire est <b>aléatoire</b> : ici, le grand chromosome bleu est en haut, le petit bleu en bas."],r:"Métaphase I : homologues DE PART ET D'AUTRE du plan.",
+   more:"Cette orientation au hasard de chaque paire est à l'origine du brassage interchromosomique (fiche 17)."},
+  {k:"Anaphase I",n:"3",t:"Anaphase I : les homologues se séparent",a:"Centromères non clivés",capt:"Anaphase I : les homologues migrent vers les pôles opposés, chacun avec ses 2 chromatides.",s:ST[4],
+   pts:["Les <b>homologues se séparent</b> et migrent vers les pôles opposés.","Chaque chromosome garde ses <b>2 chromatides</b> : les centromères ne se clivent pas.","Chaque pôle reçoit <b>n = 2</b> chromosomes."],r:"Anaphase I sépare les homologues (≠ anaphase II, qui sépare les chromatides)."},
+  {k:"Télophase I",n:"4",t:"Télophase I : 2 cellules haploïdes",a:"Fin de la division réductionnelle",capt:"Télophase I : 2 cellules à n = 2 chromosomes à 2 chromatides. ADN : 2Q → Q.",s:ST[5],
+   pts:["La cellule se divise : <b>2 cellules</b> à <b>n chromosomes à 2 chromatides</b>.","Quantité d'ADN par cellule : <b>2Q → Q</b>.","La méiose I est <b>réductionnelle</b> : 2n → n."],r:"I = Réduction : 2n → n."},
+  {k:"Métaphase II",n:"5",t:"Prophase II et métaphase II",a:"Sans réplication",capt:"Métaphase II : dans chaque cellule, les chromosomes s'alignent, centromères DANS le plan.",s:ST[6],
+   pts:["Prophase II : courte, <b>sans réplication</b> ; un nouveau fuseau se forme dans chaque cellule.","Métaphase II : les n chromosomes à 2 chromatides s'alignent, centromères <b>dans</b> le plan équatorial."],r:"Métaphase II : centromères DANS le plan (≠ métaphase I)."},
+  {k:"Anaphase II",n:"6",t:"Anaphase II : les chromatides se séparent",a:"Les centromères se clivent",capt:"Anaphase II : les centromères se clivent, les chromatides sœurs migrent vers les pôles.",s:ST[7],
+   pts:["Les centromères se <b>clivent</b> : les <b>chromatides sœurs se séparent</b>.","Chaque chromatide devient un chromosome à 1 chromatide et migre vers un pôle."],r:"Méiose II : on sépare les deux moitiés de chaque chromosome."},
+  {k:"Télophase II",n:"7",t:"Télophase II : 4 cellules haploïdes",a:"Fin de la division équationnelle",capt:"Télophase II : 4 cellules à n = 2 chromosomes à 1 chromatide. ADN : Q → Q/2.",s:ST[8],
+   pts:["On obtient <b>4 cellules haploïdes</b> (n = 2), à chromosomes à <b>1 chromatide</b>.","Quantité d'ADN : <b>Q → Q/2</b>. Depuis 2Q, l'ADN a été divisé par <b>4</b>.","Grâce au crossing-over et à l'orientation au hasard, les 4 cellules sont <b>toutes différentes</b>."],
+   r:"II = Équation : n → n. ADN : 2Q → Q → Q/2.",box:`<div class="box"><b>Où a lieu la méiose ?</b> Mammifères : tubes séminifères du testicule (♂, dès la puberté) et ovaires (♀). Spermaphytes : anthère (♂) et ovule dans l'ovaire (♀).</div>`}
+ ]},
+tri:{title:"Méiose I, méiose II, ou les deux ?",sub:"Mémo : I sépare les « jumeaux » (homologues), II sépare les moitiés (chromatides).",cats:["Méiose I","Méiose II","Les deux"],
+ items:[["Les homologues s'apparient en bivalents.",0,"Prophase I."],["Crossing-over au niveau des chiasmas.",0,"Prophase I."],["Centromères des homologues de part et d'autre du plan équatorial.",0,"Métaphase I."],["Centromères dans le plan équatorial.",1,"Métaphase II."],["Séparation des chromatides sœurs.",1,"Anaphase II : les centromères se clivent."],["Séparation des chromosomes homologues.",0,"Anaphase I."],["Division réductionnelle : 2n → n.",0,"Méiose I."],["Elle n'est pas précédée d'une réplication.",1,"La seule réplication a lieu avant la méiose I."],["Un fuseau de division se forme.",2,"Dans chaque division."],["La quantité d'ADN par cellule est divisée par 2.",2,"2Q → Q, puis Q → Q/2."]]},
+tp:{intro:"TP 10 : observer les étapes de la méiose au microscope ou sur des planches de photographies.",
+ blocks:[{title:"TP 10 · Observer la méiose",mat:["microscope optique","lames préparées (coupe de testicule ou d'anthère en division)","ou planches de photographies des étapes","lame de coupe de testicule de rongeur"],
+   steps:["Placer la lame sur la platine, fixée par les valets.","Au faible grossissement, repérer une zone de cellules en division : chromosomes condensés, plus foncés.","Passer au grossissement supérieur sur cette zone.","Observer la disposition des chromosomes : dispersés, alignés au centre, ou écartés en 2 groupes.","Comparer aux schémas du cours et nommer le stade.","Sur photographies : noter pour chaque planche le nombre de groupes, la position et l'état des chromosomes, puis remettre les planches dans l'ordre en justifiant."],
+   q:"Tu vois deux groupes de chromosomes ENTIERS (à 2 chromatides) qui s'écartent vers les pôles. Quel stade ?",opts:["Anaphase I","Anaphase II","Métaphase I","Télophase II"],res:"Deux lots de chromosomes à 2 chromatides vers les pôles : <b>anaphase I</b>. En anaphase II, ce sont des chromatides isolées qui migrent."},
+  {title:"Repères pour nommer un stade",mat:["schémas du cours","tableau « Je sais faire » de la fiche"],steps:["Prophase I : bivalents.","Métaphase I : bivalents au centre, homologues de part et d'autre.","Anaphase I : 2 groupes de chromosomes entiers.","Métaphase II : dans chaque cellule, chromosomes à 2 chromatides alignés.","Anaphase II : chromatides isolées qui migrent.","Télophase II : 4 noyaux haploïdes."],
+   q:"Quatre noyaux haploïdes dans une même tétrade. Quel stade ?",opts:["Télophase II","Télophase I","Prophase I","Métaphase II"],res:"Quatre noyaux haploïdes : <b>télophase II</b>."}]},
+schema:{title:"Schéma du Bac",tip:"<b>Conseil :</b> deux couleurs pour les deux origines (paternelle et maternelle), et un chiasma bien visible en prophase I.",items:[
+ {label:"Méiose 2n = 4",ask:"Schématise la méiose d'une cellule 2n = 4 : prophase I, métaphase I, anaphase I, télophase I, métaphase II, anaphase II, télophase II.",vb:"0 0 360 330",
+  svg:()=>[2,3,4,5,6,7,8].map((k,i)=>{const x=(i%4)*90,y=Math.floor(i/4)*165;return `<svg x="${x+1}" y="${y+2}" width="88" height="140" viewBox="0 20 360 270">${MZ.render(ST[k])}</svg>`+SV.t(x+45,y+156,['prophase I','métaphase I','anaphase I','télophase I','métaphase II','anaphase II','télophase II'][i],{c:'t10 b',a:'middle',f:'#0b5960'});}).join(''),
+  checks:["Prophase I : bivalents, chiasma et crossing-over visibles","Métaphase I : homologues de part et d'autre du plan équatorial","Anaphase I : chromosomes entiers (2 chromatides) vers les pôles","Télophase I : 2 cellules à n chromosomes à 2 chromatides","Métaphase II : chromosomes alignés DANS le plan","Anaphase II : chromatides séparées","Télophase II : 4 cellules à n chromosomes à 1 chromatide","Deux couleurs pour les origines + titre"]}]},
+leg:{modes:[{label:"Métaphase I",vb:"0 0 360 300",svg:()=>MZ.render(Object.assign({},ST[3],{nuc:0})),
+ items:[[1,"chromosome à 2 chromatides",116,121],[2,"centromère",140,121],[3,"bivalent (paire d'homologues)",250,150],[4,"plan équatorial",300,150],[5,"fuseau de division",180,40],[6,"pôle du fuseau",200,30],[7,"segment échangé (crossing-over)",152,193]]}]},
+red:{title:"Je décris la méiose",intro:"Décris le comportement des chromosomes pendant la méiose d'une cellule 2n = 4. Touche les phrases dans l'ordre.",
+ sents:["Pendant l'interphase, l'ADN est répliqué : chaque chromosome possède deux chromatides.","En prophase I, les chromosomes homologues s'apparient en bivalents ; des crossing-over ont lieu au niveau des chiasmas.","En métaphase I, les bivalents se placent sur le plan équatorial, les homologues de part et d'autre.","En anaphase I, les homologues se séparent et migrent vers les pôles opposés.","La télophase I donne deux cellules haploïdes à chromosomes à deux chromatides.","En métaphase II, les chromosomes s'alignent, centromères dans le plan équatorial.","En anaphase II, les centromères se clivent et les chromatides sœurs se séparent.","La télophase II donne quatre cellules haploïdes à chromosomes à une chromatide."],
+ kw:["réplication","bivalents","chiasmas","crossing-over","homologues","haploïdes","chromatides","quatre cellules"]},
+pie:[["La méiose comporte deux réplications de l'ADN.",false,"Une seule réplication, avant la méiose I."],["En métaphase I, les centromères des homologues sont de part et d'autre du plan.",true,"En métaphase II, ils sont dans le plan."],["L'anaphase I sépare les chromatides sœurs.",false,"Elle sépare les homologues ; les chromatides se séparent en anaphase II."],["La méiose I est réductionnelle.",true,"Elle fait passer de 2n à n."],["Le crossing-over a lieu en anaphase I.",false,"Il a lieu en prophase I, au niveau des chiasmas."],["De 2Q à Q/2, l'ADN est divisé par 4.",true,"÷ 2 à la fin de chaque division."],["Les 4 cellules issues de la méiose sont identiques.",false,"Le brassage les rend toutes différentes."],["Chez les Spermaphytes, la méiose a lieu dans l'anthère et dans l'ovule.",true,"Elle forme les grains de pollen et le sac embryonnaire."]],
+quiz:[["Que sépare la méiose I ?",["Les chromosomes homologues","Les chromatides sœurs","Les noyaux","Les centromères"],"film:4"],
+ ["Que sépare la méiose II ?",["Les chromatides sœurs","Les homologues","Les bivalents","Les chiasmas"],"film:7"],
+ ["Pourquoi dit-on que la méiose I est réductionnelle ?",["Elle fait passer de 2n à n chromosomes","Elle réduit l'ADN de moitié seulement","Elle réduit la taille des cellules","Elle supprime un chromosome"],"film:5"],
+ ["Quelles valeurs d'ADN à la fin de la méiose I puis de la méiose II ?",["Q puis Q/2","2Q puis Q","Q/2 puis Q/4","Q puis Q"],"film:8"],
+ ["Où se fait le crossing-over ?",["Au niveau des chiasmas, en prophase I","En métaphase II","En anaphase I","Pendant la réplication"],"film:2"],
+ ["Bivalents au centre, homologues de part et d'autre du plan : quel stade ?",["Métaphase I","Métaphase II","Anaphase I","Prophase II"],"lab"],
+ ["Où a lieu la méiose chez un Mammifère mâle ?",["Dans les tubes séminifères du testicule","Dans l'épididyme","Dans la prostate","Dans les vésicules séminales"],"film:8"],
+ ["Combien de cellules, et de quelle ploïdie, à la fin de la méiose ?",["4 cellules haploïdes","2 cellules diploïdes","4 cellules diploïdes","2 cellules haploïdes"],"film:8"]],
+custom:{lab:{html:`<div class="card"><h2>Reconnais la phase</h2><p class="sub">Comme au microscope : observe la cellule et nomme le stade. 8 cellules au hasard.</p><p class="sub" id="rN"></p><div class="svgbox" style="max-width:320px;margin:0 auto"><svg id="rSvg" viewBox="0 0 360 300"></svg></div><div id="rO" class="cats" style="margin-top:8px"></div><div id="rFb"></div><div class="row"><button class="btn pri hidden" id="rNext">Suivant ▶</button></div></div>`,
+ init(A){const NM=['prophase I','métaphase I','anaphase I','télophase I','métaphase II','anaphase II','télophase II'],WHY=['bivalents (homologues appariés), chiasma','bivalents au centre, homologues de part et d\'autre du plan','2 groupes de chromosomes ENTIERS vers les pôles','2 cellules à n chromosomes à 2 chromatides','chromosomes à 2 chromatides alignés DANS le plan, dans chaque cellule','chromatides isolées qui migrent','4 cellules haploïdes'];let set,i,good;
+  const nw=()=>{set=A.shuffle([0,1,2,3,4,5,6,1,4,2]).slice(0,8);i=0;good=0;};
+  const show=()=>{if(i>=set.length){A.$('#rN').textContent='';A.$('#rSvg').innerHTML='';A.$('#rO').innerHTML='';A.$('#rFb').innerHTML=`<div class="fb good"><b>Terminé : ${good} / ${set.length}</b></div>`;A.$('#rNext').textContent='Recommencer';A.$('#rNext').classList.remove('hidden');A.markDone('lab');return;}
+   const k=set[i];A.$('#rN').textContent=`${i+1} / ${set.length}`;A.$('#rSvg').innerHTML=MZ.render(Object.assign({},ST[k+2],{plate1:0,plate2:0,chi:0}));
+   const ops=A.shuffle([k,...A.shuffle([0,1,2,3,4,5,6].filter(x=>x!==k)).slice(0,3)]);A.$('#rO').innerHTML=ops.map(o=>`<button class="btn" data-k="${o}">${NM[o]}</button>`).join('');A.$('#rFb').innerHTML='';A.$('#rNext').classList.add('hidden');
+   A.$$('#rO .btn').forEach(b=>b.onclick=()=>{const o=+b.dataset.k,ok=o===k;if(ok)good++;else A.addErr('lab'+k,'Reconnaître : '+NM[k]+' = '+WHY[k]+'.','lab');A.$$('#rO .btn').forEach(x=>{x.disabled=true;if(+x.dataset.k===k)x.style.background='var(--okl)';});if(!ok)b.classList.add('shake');
+    A.$('#rFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Oui':'Non'} : ${NM[k]}.</b> Indice : ${WHY[k]}.</div>`;A.$('#rNext').textContent='Suivant ▶';A.$('#rNext').classList.remove('hidden');});};
+  A.$('#rNext').onclick=()=>{if(i>=set.length)nw();else i++;show();};nw();show();}}}
+};
+
+</script>
+<script>
+"use strict";
+/* ===== Moteur commun Edegard · animations SVTEEHB Tle D ===== */
+(function(){
+const C=window.CFG;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='edegard_tled_'+C.key;
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+ST.done=ST.done||{};ST.err=ST.err||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=(x,d=1)=>(+x).toFixed(d).replace('.',',');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const TABS=C.tabs.map(t=>t.id);
+function markDone(k){if(!ST.done[k]){ST.done[k]=1;save();}updProg();}
+function updProg(){const n=TABS.filter(t=>ST.done[t]).length;$('#progBar').style.width=(n/TABS.length*100)+'%';$('#progTxt').textContent=n+'/'+TABS.length+' activités';
+  $$('.tab').forEach(b=>b.classList.toggle('done',!!ST.done[b.dataset.tab]));}
+function addErr(k,txt,go){ST.err[k]={t:txt,go:go||''};save();renderErr();}
+function clearErr(k){if(ST.err[k]){delete ST.err[k];save();renderErr();}}
+function openTab(t){$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+  const b=$(`.tab[data-tab="${t}"]`);if(b)b.scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:0});}
+function goTo(g){if(!g)return;const [t,n]=String(g).split(':');openTab(t);if(t==='film'&&n!==undefined&&FILM)FILM.go(+n);}
+window.API={ST,save,markDone,addErr,clearErr,shuffle,fr,$,$$,openTab,wait};
+
+/* ---------- squelette ---------- */
+document.title=C.title;
+document.body.innerHTML=`<div class="wrap"><header><div class="eyebrow">${C.eyebrow}</div><h1>${C.title}</h1>
+<div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt"></span></div><div class="banner" id="banner"></div></header>
+<nav class="tabs" role="tablist" aria-label="Activités">${C.tabs.map((t,i)=>`<button class="tab" role="tab" data-tab="${t.id}" aria-selected="${i===0}"><span class="ck">✓</span>${t.label}</button>`).join('')}</nav>
+${C.tabs.map((t,i)=>`<section class="panel ${i===0?'on':''}" id="p-${t.id}"></section>`).join('')}
+<p class="foot">${C.foot||''} Ta progression est enregistrée sur cet appareil.</p></div>`;
+$$('.tab').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+
+/* ================= FILM ================= */
+let FILM=null;
+function buildFilm(){
+  const F=C.film,el=$('#p-film');const S=F.steps.map(s=>({...F.base,...s.s}));
+  el.innerHTML=`<div class="card" id="filmBox">${F.views.map((v,i)=>`<div class="lvl"><span>${v.label}</span><span id="vl${i}"></span></div><div class="svgbox"><svg id="fv${i}" viewBox="${v.vb}" role="img" aria-label="${v.label.replace(/<[^>]+>/g,'')}"></svg></div>${i===0&&F.mini?'<div class="mini" id="fmini"></div>':''}`).join('')}
+  <div class="capt" id="capt"></div><div class="chips" id="stepChips">${F.steps.map(s=>`<button class="chip">${s.k}</button>`).join('')}</div>
+  <div class="row"><button class="btn" id="bPrev">◀ Précédent</button><button class="btn pri" id="bNext">Suivant ▶</button></div>
+  <div class="row"><button class="btn" id="bPlay">▶ ${F.playLabel||'Film complet'}</button><button class="btn audio" id="bAudio">🔈 Voix : non</button></div>
+  ${F.legend?`<div class="legend">${F.legend}</div>`:''}</div>
+  <div class="card stepcard" id="stepCard"></div><div class="card goal"><b>À la fin, je sais :</b> ${C.jesais}</div>`;
+  let P={...S[0]},cur=0,anim=null,playing=false,voice=false,frV=null;
+  const draw=()=>{F.views.forEach((v,i)=>{$('#fv'+i).innerHTML=v.render(P);$('#vl'+i).textContent=v.side?v.side(P):'';});if(F.mini)$('#fmini').innerHTML=F.mini(P);if(F.after)F.after(P);};
+  const tween=(tg,dur)=>new Promise(res=>{if(anim)cancelAnimationFrame(anim);const from={...P},t0=performance.now();
+    Object.keys(tg).forEach(k=>{if(typeof tg[k]!=='number')P[k]=tg[k];});
+    const stp=now=>{const t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      Object.keys(tg).forEach(k=>{if(typeof tg[k]==='number')P[k]=from[k]+(tg[k]-from[k])*e;});P._e=t;draw();
+      if(t<1)anim=requestAnimationFrame(stp);else{anim=null;res();}};anim=requestAnimationFrame(stp);});
+  function card(i){const s=F.steps[i];
+    $('#stepCard').innerHTML=`<h2><span class="n">${s.n!==undefined?s.n:i}</span>${s.t}</h2>${s.a?`<div class="actor">${s.a}</div>`:''}<ul class="pts">${s.pts.map(x=>'<li>'+x+'</li>').join('')}</ul>${s.r?`<div class="ret"><b>À retenir :</b> ${s.r}</div>`:''}${s.box||''}${s.more?`<details><summary>Aller plus loin · pour comprendre</summary><p>${s.more}</p></details>`:''}`;
+    $('#capt').innerHTML=s.capt||s.t;$$('#stepChips .chip').forEach((c,j)=>c.classList.toggle('on',j===i));
+    const on=$('#stepChips .chip.on');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.clientWidth/2+on.clientWidth/2;
+    $('#bPrev').disabled=i===0;$('#bNext').disabled=i===F.steps.length-1;speak(s.narr||s.capt||s.t);}
+  const readT=i=>{const st=F.steps[i];const txt=((st.t||'')+' '+(st.capt||'')+' '+(st.pts||[]).join(' ')+' '+(st.r||'')+' '+(st.box||'')).replace(/<[^>]+>/g,'');return Math.min(14000,Math.max(4500,txt.length*55));};
+  async function go(i,dur){if(F.steps[i].pre)Object.assign(P,F.steps[i].pre);cur=i;card(i);await tween(S[i],dur||F.steps[i].dur||900);if(i===F.steps.length-1)markDone('film');}
+  const frame=()=>{const r=$('#filmBox').getBoundingClientRect();if(r.top<40||r.top>120)$('#filmBox').scrollIntoView({behavior:'smooth',block:'start'});};
+  const stop=()=>{playing=false;$('#bPlay').textContent='▶ '+(F.playLabel||'Film complet');};
+  $$('#stepChips .chip').forEach((c,i)=>c.onclick=()=>{stop();P={...S[Math.max(0,i-1)]};go(i);});
+  $('#bNext').onclick=()=>{stop();frame();if(cur<F.steps.length-1)go(cur+1);};
+  $('#bPrev').onclick=()=>{stop();if(cur>0){P={...S[Math.max(0,cur-2)]};go(cur-1,400);}};
+  $('#bPlay').onclick=async()=>{if(playing){stop();return;}playing=true;$('#bPlay').textContent='■ Arrêter';frame();
+    P={...S[0]};cur=0;card(0);draw();await wait(voice?3500:readT(0));if(voice&&window.__finVoix)await window.__finVoix();
+    for(let i=1;i<F.steps.length;i++){if(!playing)return;if(F.steps[i].noplay)continue;await go(i);await wait(voice?3200:(F.steps[i].hold||readT(i)));if(voice&&window.__finVoix)await window.__finVoix();}
+    stop();};
+  const pick=()=>{if(!('speechSynthesis' in window))return;frV=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang))||null;if(frV)$('#bAudio').classList.remove('audio');};
+  if('speechSynthesis' in window){pick();speechSynthesis.onvoiceschanged=pick;}
+  function speak(t){if(!voice||!frV)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.voice=frV;u.lang=frV.lang;u.rate=.95;speechSynthesis.speak(u);}catch(e){}}
+  $('#bAudio').onclick=()=>{voice=!voice;$('#bAudio').textContent=voice?'🔊 Voix : oui':'🔈 Voix : non';if(voice){const s=F.steps[cur];speak(s.narr||s.capt||s.t);}else speechSynthesis.cancel();};
+  card(0);draw();
+  FILM={go:i=>{stop();P={...S[Math.max(0,i-1)]};go(i);},state:()=>P};
+}
+
+/* ================= JE CLASSE ================= */
+function buildTri(){const T=C.tri,el=$('#p-tri');let ord=shuffle(T.items.map((x,i)=>i)),i=0,good=0;
+  el.innerHTML=`<div class="card"><h2>${T.title}</h2><p class="sub">${T.sub}</p><p class="sub" id="triN"></p><div class="item" id="triItem"></div><div class="cats" id="triCats">${T.cats.map((c,k)=>`<button class="btn" data-k="${k}">${c}</button>`).join('')}</div><div id="triFb"></div><div class="row"><button class="btn pri hidden" id="triNext">Suivant ▶</button></div></div>${T.after?`<div class="card">${T.after}</div>`:''}`;
+  const show=()=>{if(i>=ord.length){$('#triItem').textContent=`Terminé : ${good} / ${ord.length}`;$('#triCats').classList.add('hidden');$('#triFb').innerHTML='';$('#triN').textContent='';$('#triNext').textContent='Recommencer';$('#triNext').classList.remove('hidden');markDone('tri');return;}
+    const it=T.items[ord[i]];$('#triN').textContent=`${i+1} / ${ord.length}`;$('#triItem').innerHTML=it[0];$('#triCats').classList.remove('hidden');$$('#triCats .btn').forEach(b=>{b.disabled=false;b.classList.remove('shake');b.style.background='';});$('#triFb').innerHTML='';$('#triNext').classList.add('hidden');};
+  $$('#triCats .btn').forEach(b=>b.onclick=()=>{const it=T.items[ord[i]],k=+b.dataset.k,ok=k===it[1];if(ok)good++;else addErr('tri'+ord[i],`Classer « ${it[0].replace(/<[^>]+>/g,'')} » : ${T.cats[it[1]]}.`,'tri');
+    $$('#triCats .btn').forEach(x=>{x.disabled=true;if(+x.dataset.k===it[1])x.style.background='var(--okl)';});if(!ok)b.classList.add('shake');
+    $('#triFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Oui.':'Non : '+T.cats[it[1]]+'.'}</b> ${it[2]||''}</div>`;$('#triNext').textContent='Suivant ▶';$('#triNext').classList.remove('hidden');});
+  $('#triNext').onclick=()=>{if(i>=ord.length){ord=shuffle(ord);i=0;good=0;}else i++;show();};show();}
+
+/* ================= TP ================= */
+function buildTP(){const T=C.tp,el=$('#p-tp');ST.tp=ST.tp||{};
+  el.innerHTML=(T.intro?`<div class="card"><p class="sub" style="margin:0">${T.intro}</p></div>`:'')+T.blocks.map((b,bi)=>`<div class="card"><h2>${b.title}</h2>${b.goal?`<p class="sub">${b.goal}</p>`:''}<h3>Matériel</h3><div class="mat">${b.mat.map(m=>'<span>'+m+'</span>').join('')}</div><h3>Je fais</h3><ol class="steps">${b.steps.map(s=>'<li><span>'+s+'</span></li>').join('')}</ol>${b.q?`<h3>Je prédis le résultat</h3><div class="big" style="font-size:15.5px">${b.q}</div><div id="tpq${bi}">${shuffle(b.opts.map((o,k)=>k)).map(k=>`<button class="opt" data-k="${k}">${b.opts[k]}</button>`).join('')}</div><div id="tpr${bi}"></div>`:''}${b.extra||''}</div>`).join('')+(T.safety?`<div class="card warn" style="border-radius:12px"><b>Précautions :</b> ${T.safety}</div>`:'');
+  T.blocks.forEach((b,bi)=>{if(!b.q)return;$$(`#tpq${bi} .opt`).forEach(o=>o.onclick=()=>{const k=+o.dataset.k,ok=k===0;$$(`#tpq${bi} .opt`).forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('good');});if(!ok){o.classList.add('wrong');addErr('tp'+bi,`TP « ${b.title} » : ${b.opts[0]}`,'tp');}
+    $(`#tpr${bi}`).innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Bien prédit.':'Pas tout à fait.'}</b> ${b.res}</div>`;ST.tp[bi]=1;save();if(T.blocks.every((x,j)=>!x.q||ST.tp[j]))markDone('tp');});});}
+
+/* ================= SCHEMAS DU BAC ================= */
+function buildSchema(){const T=C.schema,el=$('#p-sch');ST.sch=ST.sch||{};let s=0;
+  el.innerHTML=`<div class="card"><h2>${T.title||'Schémas à savoir faire'}</h2><div class="seg" id="schSeg">${T.items.map((it,i)=>`<button class="chip ${i?'':'on'}">${it.label}</button>`).join('')}</div><p class="sub" id="schAsk"></p><button class="btn pri" id="schShow">J'ai dessiné : voir le modèle</button><div id="schModel" class="hidden"><div class="svgbox"><svg id="schSvg"></svg></div><h3>Je corrige mon dessin</h3><div id="schChecks"></div><div class="score" id="schScore"></div></div></div>${T.tip?`<div class="card goal">${T.tip}</div>`:''}`;
+  const sel=i=>{s=i;$$('#schSeg .chip').forEach((c,j)=>c.classList.toggle('on',j===i));$('#schAsk').innerHTML='<b>Consigne :</b> '+T.items[i].ask+' Dessine d\'abord sur ta feuille.';$('#schModel').classList.add('hidden');$('#schShow').classList.remove('hidden');};
+  $$('#schSeg .chip').forEach((c,i)=>c.onclick=()=>sel(i));
+  $('#schShow').onclick=()=>{const it=T.items[s];$('#schShow').classList.add('hidden');$('#schModel').classList.remove('hidden');$('#schSvg').setAttribute('viewBox',it.vb);$('#schSvg').innerHTML=it.svg();
+    $('#schChecks').innerHTML=it.checks.map(c=>`<label class="check"><input type="checkbox"><span>${c}</span></label>`).join('');
+    const upd=()=>{const cb=$$('#schChecks input'),n=cb.filter(c=>c.checked).length;$('#schScore').textContent=`${n} / ${cb.length} éléments présents sur mon dessin`+(n===cb.length?' : bravo !':'');ST.sch[s]=1;save();if(T.items.every((x,j)=>ST.sch[j]))markDone('sch');};
+    $$('#schChecks input').forEach(c=>c.onchange=upd);upd();};
+  sel(0);}
+
+/* ================= JE LEGENDE ================= */
+function buildLeg(){const T=C.leg,el=$('#p-leg');let m=0,sel=null,ok={},cache={};ST.leg=ST.leg||{};
+  el.innerHTML=`<div class="card"><h2>Schémas à savoir légender</h2>${T.modes.length>1?`<div class="seg" id="legSeg">${T.modes.map((x,i)=>`<button class="chip ${i?'':'on'}">${x.label} (${x.items.length})</button>`).join('')}</div>`:''}<p class="sub">Touche un numéro, puis choisis son nom.</p><div class="svgbox"><svg id="legSvg"></svg></div><div class="score" id="legScore"></div><div id="legNames" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div><div id="legFb"></div><div class="row"><button class="btn" id="legReset">Recommencer</button></div></div>`;
+  function draw(){const M=T.modes[m],L=M.items;$('#legSvg').setAttribute('viewBox',M.vb);let s=M.svg();
+    L.forEach(([n,,x,y])=>{const o=ok[n],sl=sel===n;s+=`<g class="sn" data-n="${n}"><circle cx="${x}" cy="${y}" r="10.5" fill="${o?'#1e8a4c':sl?'#0f6e78':'#fff'}" stroke="${o?'#1e8a4c':'#0f6e78'}" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" class="t11 b" fill="${o||sl?'#fff':'#0f6e78'}">${n}</text></g>`;});
+    $('#legSvg').innerHTML=s;$('#legScore').textContent=`${Object.keys(ok).length} / ${L.length}`;
+    $$('#legSvg .sn').forEach(g=>g.onclick=()=>{const n=+g.dataset.n;if(ok[n])return;sel=n;draw();$('#legFb').innerHTML=`<div class="fb">Repère <b>${n}</b> : choisis son nom.</div>`;});
+    if(!cache[m])cache[m]=shuffle(L);
+    $('#legNames').innerHTML=cache[m].map(([n,name])=>`<button class="chip" data-n="${n}" ${ok[n]?'disabled style="opacity:.35"':''}>${name}</button>`).join('');
+    $$('#legNames .chip').forEach(b=>b.onclick=()=>{if(sel===null){$('#legFb').innerHTML='<div class="fb wrong">Touche d\'abord un numéro sur le schéma.</div>';return;}
+      const n=+b.dataset.n;if(n===sel){ok[n]=1;$('#legFb').innerHTML=`<div class="fb good">Oui : ${n} = ${L[n-1][1]}.</div>`;sel=null;draw();
+        if(Object.keys(ok).length===L.length){ST.leg[m]=1;save();$('#legFb').innerHTML='<div class="fb good"><b>Schéma complet !</b> Refais-le maintenant de mémoire sur ta feuille.</div>';if(T.modes.every((x,j)=>ST.leg[j]))markDone('leg');}}
+      else{$('#legFb').innerHTML=`<div class="fb wrong">Non, ce n'est pas « ${b.textContent} ».</div>`;addErr('leg'+m+'_'+sel,`Légende : repère « ${L[sel-1][1]} » à revoir.`,'leg');}});}
+  if(T.modes.length>1)$$('#legSeg .chip').forEach((c,i)=>c.onclick=()=>{$$('#legSeg .chip').forEach(x=>x.classList.toggle('on',x===c));m=i;sel=null;ok={};$('#legFb').innerHTML='';draw();});
+  $('#legReset').onclick=()=>{ok={};sel=null;cache={};$('#legFb').innerHTML='';draw();};draw();}
+
+/* ================= JE REDIGE ================= */
+function buildRed(){const T=C.red,el=$('#p-red');let n=0;
+  el.innerHTML=`<div class="card"><h2>${T.title||'Je rédige'}</h2><p class="sub">${T.intro}</p><div class="para" id="redPara"></div><div id="redList" style="margin-top:8px"></div><div id="redFb"></div><div class="row"><button class="btn" id="redReset">Recommencer</button></div></div>`;
+  function init(){n=0;$('#redPara').innerHTML='<i style="color:var(--mut)">Ton paragraphe apparaîtra ici…</i>';$('#redFb').innerHTML='';
+    $('#redList').innerHTML=shuffle(T.sents.map((s,i)=>i)).map(i=>`<button class="sent" data-i="${i}">${T.sents[i]}</button>`).join('');
+    $$('#redList .sent').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+      if(i===n){if(n===0)$('#redPara').innerHTML='';$('#redPara').innerHTML+=`<span>${T.sents[i]}</span> `;b.remove();n++;$('#redFb').innerHTML='';
+        if(n===T.sents.length){$('#redFb').innerHTML=`<div class="fb good"><b>Paragraphe complet !</b> Vérifie qu'il contient tous les mots indispensables :<br>${T.kw.map(k=>'<span class="kw">'+k+'</span>').join('')}<br>Recopie-le maintenant sans regarder.</div>`;markDone('red');}}
+      else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#redFb').innerHTML=`<div class="fb wrong">Pas encore. ${T.hints&&T.hints[n]?'Indice : '+T.hints[n]:'Quelle idée vient logiquement maintenant ?'}</div>`;addErr('red'+n,`Rédaction : « ${T.sents[n].slice(0,70)}… » vient en position ${n+1}.`,'red');}});}
+  $('#redReset').onclick=init;init();}
+
+/* ================= VRAI OU PIEGE ================= */
+function buildPie(){const Q=C.pie,el=$('#p-pie');let i=0,good=0,ord=shuffle(Q.map((x,k)=>k));
+  el.innerHTML=`<div class="card"><h2>Vrai ou piège ?</h2><p class="sub" id="pieN"></p><div class="big" id="pieQ"></div><div class="vf" id="pieVF"><button class="btn" id="pieV">Vrai</button><button class="btn" id="pieF">Faux : c'est un piège</button></div><div id="pieFb"></div><div class="row"><button class="btn pri hidden" id="pieNext">Suivant ▶</button></div></div>`;
+  const show=()=>{if(i>=Q.length){$('#pieQ').textContent=`Terminé : ${good} / ${Q.length} bonnes réponses.`;$('#pieVF').classList.add('hidden');$('#pieFb').innerHTML='';$('#pieN').textContent='';$('#pieNext').textContent='Recommencer';$('#pieNext').classList.remove('hidden');markDone('pie');return;}
+    const q=Q[ord[i]];$('#pieVF').classList.remove('hidden');$('#pieN').textContent=`Affirmation ${i+1} / ${Q.length}`;$('#pieQ').innerHTML='« '+q[0]+' »';$('#pieFb').innerHTML='';$('#pieNext').classList.add('hidden');$('#pieV').disabled=$('#pieF').disabled=false;};
+  const ans=v=>{const k=ord[i],q=Q[k],ok=v===q[1];if(ok)good++;else addErr('pie'+k,`Piège : « ${q[0]} » → ${q[1]?'VRAI':'FAUX'}. ${q[2]}`,'pie');
+    $('#pieFb').innerHTML=`<div class="fb ${ok?'good':'wrong'}"><b>${ok?'Exact.':'Raté.'}</b> ${q[1]?'C\'est vrai.':'C\'est un piège.'} ${q[2]}</div>`;$('#pieV').disabled=$('#pieF').disabled=true;$('#pieNext').textContent='Suivant ▶';$('#pieNext').classList.remove('hidden');};
+  $('#pieV').onclick=()=>ans(true);$('#pieF').onclick=()=>ans(false);
+  $('#pieNext').onclick=()=>{if(i>=Q.length){i=0;good=0;ord=shuffle(ord);}else i++;show();};show();}
+
+/* ================= BILAN ET REVISION ================= */
+const dayNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const fmtD=d=>new Date(d*864e5).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+function renderErr(){const box=$('#errList');if(!box)return;const E=Object.entries(ST.err);
+  box.innerHTML=E.length?E.map(([k,e])=>`<div class="check" style="cursor:default"><span style="flex:1">${e.t}</span>${e.go?`<button class="chip" data-go="${e.go}">Revoir</button>`:''}</div>`).join('')+`<div class="row"><button class="btn" id="errClr">Vider la liste</button></div>`:'<p class="sub">Aucune erreur enregistrée pour l\'instant. 👍</p>';
+  $$('#errList .chip').forEach(b=>b.onclick=()=>goTo(b.dataset.go));const c=$('#errClr');if(c)c.onclick=()=>{ST.err={};save();renderErr();};}
+function renderRev(){const L=$('#revList');if(!L)return;if(!ST.rev){L.innerHTML='<li>Fais le bilan une première fois : ton plan J+1, J+7, J+30 se créera automatiquement.</li>';return;}
+  const t=dayNum();L.innerHTML=[1,7,30].map(k=>{const d=ST.rev.d0+k,dn=ST.rev.done[k];return `<li><span>J+${k} · ${fmtD(d)}</span><span class="tag ${dn?'ok':t>=d?'due':''}">${dn?'fait ✓':t>=d?'à faire aujourd\'hui':'prévu'}</span></li>`;}).join('');}
+function banner(){const b=$('#banner');if(!ST.rev){b.style.display='none';return;}const t=dayNum(),due=[1,7,30].find(k=>!ST.rev.done[k]&&t>=ST.rev.d0+k);
+  if(due){b.style.display='block';b.innerHTML=`<b>Révision J+${due} :</b> c'est le moment de refaire le bilan (3 minutes). <button class="chip" id="goRev">Y aller</button>`;$('#goRev').onclick=()=>{openTab('quiz');qStart();};}else b.style.display='none';}
+let qz=null;
+function buildQuiz(){$('#p-quiz').innerHTML=`<div class="card" id="quizCard"></div><div class="card"><h2>Mon plan de révision</h2><p class="sub">On retient mieux en revenant plusieurs fois. Refais le bilan à ces dates :</p><ul class="revlist" id="revList"></ul></div><div class="card"><h2>Mes erreurs à revoir</h2><div id="errList"></div></div>`;qStart();renderRev();renderErr();}
+function qStart(){qz={i:0,good:0,ord:shuffle(C.quiz.map((x,i)=>i))};qShow();}
+function qShow(){const Q=C.quiz,Cd=$('#quizCard');
+  if(qz.i>=Q.length){const n=qz.good,N=Q.length;Cd.innerHTML=`<h2>Résultat : ${n} / ${N}</h2><p class="sub">${n===N?'Parfait ! Reviens aux dates prévues pour l\'ancrer durablement.':n>=Math.ceil(.7*N)?'Bien ! Revois les erreurs listées plus bas.':'Revois le film et les fiches, puis refais le bilan.'}</p><div class="row"><button class="btn pri" id="qAgain">Refaire le bilan</button></div>`;
+    $('#qAgain').onclick=qStart;const t=dayNum();ST.rev=ST.rev||{d0:t,done:{}};[1,7,30].forEach(k=>{if(t>=ST.rev.d0+k)ST.rev.done[k]=1;});save();if(n>=Math.ceil(.7*N))markDone('quiz');renderRev();banner();return;}
+  const k=qz.ord[qz.i],q=Q[k],ops=shuffle(q[1].map((t,i)=>i));
+  Cd.innerHTML=`<p class="sub">Question ${qz.i+1} / ${Q.length}</p><div class="big">${q[0]}</div>`+ops.map(j=>`<button class="opt" data-j="${j}">${q[1][j]}</button>`).join('')+'<div id="qFb"></div>';
+  $$('#quizCard .opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===0;$$('#quizCard .opt').forEach(x=>{x.disabled=true;if(+x.dataset.j===0)x.classList.add('good');});if(!ok)b.classList.add('wrong');
+    if(ok){qz.good++;clearErr('q'+k);}else addErr('q'+k,q[0]+' → '+q[1][0],q[2]);
+    $('#qFb').innerHTML=`${q[3]?`<div class="fb ${ok?'good':'wrong'}">${q[3]}</div>`:''}<div class="row"><button class="btn pri" id="qN">${qz.i+1<Q.length?'Question suivante ▶':'Voir mon résultat'}</button></div>`;$('#qN').onclick=()=>{qz.i++;qShow();};});}
+
+/* ---------- construction ---------- */
+const B={film:buildFilm,tri:buildTri,tp:buildTP,sch:buildSchema,leg:buildLeg,red:buildRed,pie:buildPie,quiz:buildQuiz};
+C.tabs.forEach(t=>{if(B[t.id])B[t.id]();else if(C.custom&&C.custom[t.id]){const X=C.custom[t.id];$('#p-'+t.id).innerHTML=X.html;X.init(window.API);}});
+updProg();banner();renderErr();
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":12,"gabarit":"B"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body>
+</html>

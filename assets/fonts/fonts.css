@@ -1,0 +1,49 @@
+/* Polices embarquées (licence SIL OFL 1.1, voir OFL-*.txt). Généré par scripts/build.js */
+/* atkinson-hyperlegible-latin-400-normal */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');
+}
+/* atkinson-hyperlegible-latin-ext-400-normal */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(atkinson-hyperlegible-latin-ext-400-normal.woff2) format('woff2');
+}
+/* atkinson-hyperlegible-latin-700-normal */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');
+}
+/* atkinson-hyperlegible-latin-ext-700-normal */
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(atkinson-hyperlegible-latin-ext-700-normal.woff2) format('woff2');
+}
+/* bricolage-grotesque-latin-700-normal */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(bricolage-grotesque-latin-700-normal.woff2) format('woff2');
+}
+/* bricolage-grotesque-latin-ext-700-normal */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(bricolage-grotesque-latin-ext-700-normal.woff2) format('woff2');
+}

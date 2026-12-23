@@ -1,0 +1,1684 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les échanges d'eau</title>
+<style>
+/* Même famille que « La respiration cellulaire », « La mitose » et « La méiose ». Eau et milieu bleu-vert, paroi ocre, hématie rouge. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style></head><body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence I · Séance 1</p>
+      <h1>Les échanges d'eau</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-obs" aria-selected="true" data-tab="obs">Observer</button>
+      <button class="tab" role="tab" id="t-exp" aria-selected="false" data-tab="exp">Expérimenter</button>
+      <button class="tab" role="tab" id="t-per" aria-selected="false" data-tab="per">Perméabilité</button>
+      <button class="tab" role="tab" id="t-con" aria-selected="false" data-tab="con">Je conclus</button>
+      <button class="tab" role="tab" id="t-tp" aria-selected="false" data-tab="tp">TP 1</button>
+      <button class="tab" role="tab" id="t-ges" aria-selected="false" data-tab="ges">Gestes du Bac</button>
+      <button class="tab" role="tab" id="t-mic" aria-selected="false" data-tab="mic">Microscope</button>
+      <button class="tab" role="tab" id="t-sch" aria-selected="false" data-tab="sch">Légender</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <!-- ============ OBSERVER ============ -->
+  <section id="obs" role="tabpanel" aria-labelledby="t-obs">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="oKind" role="group" aria-label="Type de cellule">
+          <button class="chip" data-k="onion" aria-pressed="true">Cellule végétale (épiderme d'oignon)</button>
+          <button class="chip" data-k="rbc" aria-pressed="false">Cellule animale (hématie)</button>
+        </div>
+        <div class="stagebox"><svg id="oSvg" viewBox="0 0 640 500" role="img" aria-label="Schéma animé : une cellule dans un milieu de concentration variable, avec les mouvements d'eau"></svg></div>
+        <div class="key" aria-label="Légende">
+          <span><i class="sw w"></i>eau</span>
+          <span><i class="sw s"></i>soluté (NaCl)</span>
+          <span><i class="sw wl"></i>paroi</span>
+          <span><i class="sw cy"></i>cytoplasme</span>
+          <span><i class="sw vc"></i>vacuole</span>
+          <span><i class="sw rb"></i>hématie</span>
+        </div>
+        <div class="ctrls">
+          <div class="chips" id="oChips" role="group" aria-label="Aller à une étape"></div>
+          <input type="range" id="oSeek" min="0" max="1000" value="0" aria-label="Avancement de l'animation">
+          <div class="row">
+            <button class="btn" id="oPrev" aria-label="Étape précédente"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="oPlay"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg><span>Lancer</span></button>
+            <button class="btn" id="oNext" aria-label="Étape suivante">Suivant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+            <label class="opt">Vitesse
+              <select id="oSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </label>
+            <label class="opt"><input type="checkbox" id="oLabels" checked> Légendes</label>
+            <label class="opt"><input type="checkbox" id="oArrows" checked> Flèches</label>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <p class="eq eqw" id="oEq"></p>
+          <h2 id="oName"></h2>
+          <p class="sub" id="oSub"></p>
+          <ul id="oBul"></ul>
+          <div class="retenir" id="oKeep"></div>
+          <details class="more" id="oMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="oMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Le milieu est</small><strong class="t" id="oR1">—</strong></div>
+          <div class="card read"><small>Flux net de l'eau</small><strong class="t" id="oR2">—</strong></div>
+          <div class="card read"><small>La cellule est</small><strong class="t" id="oR3">—</strong></div>
+        </div>
+        <div class="tip" style="margin:0"><b>À la fin, je sais :</b> 1 · identifier les états d'une cellule (turgescence, plasmolyse, hémolyse, crénelage) selon la concentration du milieu · 2 · distinguer milieu hypotonique, isotonique, hypertonique et dire où va l'eau · 3 · citer les trois modalités de perméabilité de la membrane.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPÉRIMENTER ============ -->
+  <section id="exp" role="tabpanel" aria-labelledby="t-exp" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="xSvg" viewBox="0 0 640 450" role="img" aria-label="Deux cellules, végétale et animale, dans le même milieu dont tu règles la concentration"></svg></div>
+        <div class="ctrls">
+          <div class="field">
+            <label for="xR">Concentration du milieu ÷ concentration de la cellule</label>
+            <output id="xOut">1,00</output>
+            <input type="range" id="xR" min="0" max="3" step="0.01" value="1">
+          </div>
+          <div class="chips" id="xChips" role="group" aria-label="Milieux préréglés">
+            <button class="chip" data-r="0">Eau pure</button>
+            <button class="chip" data-r="0.56">Hypotonique</button>
+            <button class="chip" data-r="1">Isotonique</button>
+            <button class="chip" data-r="2.2">Hypertonique</button>
+          </div>
+          <div class="row"><label class="opt"><input type="checkbox" id="xLabels" checked> Légendes</label><label class="opt"><input type="checkbox" id="xArrows" checked> Flèches</label></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="xName"></h2>
+          <p class="sub" id="xSub"></p>
+          <ul id="xBul"></ul>
+          <div class="retenir" id="xKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt">
+            <span class="tagp">Pour comprendre</span>
+            <p>Une <b>perfusion</b> utilise du sérum physiologique (isotonique) pour ne pas changer le volume des globules rouges.</p>
+            <p>Sur un sol très salé, les plantes <b>flétrissent</b> alors que l'eau est présente : le milieu est hypertonique pour les cellules des racines, l'eau n'y entre plus et en sort.</p>
+            <p>La flèche indique le <b>bilan</b> (flux net). Les molécules d'eau passent toujours dans les deux sens : à l'isotonie, les deux flèches sont égales.</p>
+          </div></details>
+        </div>
+        <div class="card pad" id="xPredBox" style="padding:14px">
+          <h3>Défi : prédis le sens de l'eau</h3>
+          <p id="xPredQ" style="margin:0 0 8px">Un milieu est choisi au hasard. Prédis où va l'eau avant de voir la cellule.</p>
+          <div class="opt2" id="xPredO" hidden>
+            <button class="o" data-a="in">L'eau entre</button><button class="o" data-a="none">Aucun flux net</button><button class="o" data-a="out">L'eau sort</button>
+          </div>
+          <p class="msg" id="xPredM" aria-live="polite" style="min-height:0"></p>
+          <div class="row" style="margin-top:8px"><button class="btn primary" id="xPredNew">Lancer un défi</button></div>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Flux net de l'eau</small><strong class="t" id="xR1">—</strong></div>
+          <div class="card read"><small>Cellule végétale</small><strong class="t" id="xR2">—</strong></div>
+          <div class="card read"><small>Cellule animale</small><strong class="t" id="xR3">—</strong></div>
+        </div>
+        <p class="small">Valeurs de la fiche : oignon, NaCl 0,5 % (hypotonique), ≈ 0,9 % (isotonique), ≥ 1,1 % (hypertonique) ; hématie, eau pure, 9 g/L (isotonique), 100 g/L (hypertonique). L'isotonie dépend de la cellule.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERMÉABILITÉ ============ -->
+  <section id="per" role="tabpanel" aria-labelledby="t-per" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="pChips" role="group" aria-label="Modalité de perméabilité"></div>
+        <div class="stagebox"><svg id="pSvg" viewBox="0 0 640 420" role="img" aria-label="Membrane plasmique et trois modalités de perméabilité"></svg></div>
+        <div class="ctrls">
+          <div class="row">
+            <button class="btn primary" id="pPause"><svg viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><span>Pause</span></button>
+            <label class="opt"><input type="checkbox" id="pLabels" checked> Légendes</label>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="pName"></h2>
+          <p class="sub" id="pSub"></p>
+          <ul id="pBul"></ul>
+          <div class="retenir" id="pKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="pMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small id="pl1"></small><strong class="t" id="p1"></strong></div>
+          <div class="card read"><small id="pl2"></small><strong class="t" id="p2"></strong></div>
+          <div class="card read"><small id="pl3"></small><strong class="t" id="p3"></strong></div>
+        </div>
+        <div class="warn" id="pWarn" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JE CONCLUS ============ -->
+  <section id="con" role="tabpanel" aria-labelledby="t-con" hidden>
+    <div class="cols">
+      <div class="card pad">
+        <h2>Je vois, je conclus</h2>
+        <p class="lead">Observe la cellule, puis dis quel est le milieu.</p>
+        <div class="qprog"><span id="cCount">Cas 1 / 8</span><div class="bar"><i id="cBar"></i></div></div>
+        <div class="cvs"><svg id="cSvg" viewBox="0 0 400 250" role="img" aria-label="Cellule observée dans un milieu inconnu"></svg></div>
+        <p class="qtext" id="cTxt" style="font-size:1.1rem"></p>
+        <div class="opt2" id="cOpts"></div>
+        <p class="msg" id="cMsg" aria-live="polite"></p>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="cNext" hidden>Cas suivant</button></div>
+      </div>
+      <div class="card pad">
+        <h2>Classer les solutions</h2>
+        <p class="lead">Les tubes A, B, C contiennent des cellules d'oignon. Touche les tubes dans l'ordre des concentrations <b>croissantes</b>.</p>
+        <div class="tubes3" id="bTubes"></div>
+        <p class="msg" id="bMsg" aria-live="polite"></p>
+        <div class="row" style="margin-top:10px"><button class="btn" id="bRe">Nouveau défi</button></div>
+        <div class="tip">Rappel : turgescentes → milieu <b>hypotonique</b> ; inchangées → <b>isotonique</b> ; plasmolysées → <b>hypertonique</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TP 1 ============ -->
+  <section id="tp" role="tabpanel" aria-labelledby="t-tp" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="tKind" role="group" aria-label="Choix de l'expérience">
+          <button class="chip" data-k="onion" aria-pressed="true">Cellules végétales (oignon, 4 tubes)</button>
+          <button class="chip" data-k="rbc" aria-pressed="false">Cellules animales (hématies, 3 tubes)</button>
+        </div>
+        <div class="stagebox"><svg id="tSvg" viewBox="0 0 640 440" role="img" aria-label="Expérience TP 1 : cellules dans des solutions de concentrations différentes"></svg></div>
+        <div class="ctrls">
+          <div class="row">
+            <button class="btn" id="tPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="tNext">Étape suivante<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+            <button class="btn" id="tRev" hidden>Remettre dans l'autre tube</button>
+            <span class="small" id="tCount" style="font-weight:700"></span>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="tName"></h2>
+          <p class="sub" id="tSub"></p>
+          <ul id="tBul"></ul>
+          <div class="retenir" id="tKeep"></div>
+          <details class="more" id="tMore" hidden><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="tMoreT"></div></details>
+        </div>
+        <div class="warn">Précautions : solutions diluées, blouse et gants, éviter tout contact des colorants avec les yeux, la peau et la bouche, éliminer les réactifs selon les consignes du laboratoire.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GESTES DU BAC ============ -->
+  <section id="ges" role="tabpanel" aria-labelledby="t-ges" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="gMode" role="group" aria-label="Mode">
+          <button class="chip" data-m="watch" aria-pressed="true">Regarde</button>
+          <button class="chip" data-m="err" aria-pressed="false">Trouve l'erreur</button>
+        </div>
+        <div class="chips k" id="gScenes" role="group" aria-label="Épreuve"></div>
+        <div class="stagebox"><svg id="gSvg" viewBox="0 0 640 440" role="img" aria-label="Personnage qui réalise les gestes du TP, avec un gros plan"></svg></div>
+        <div class="ctrls">
+          <div class="chips" id="gSteps" role="group" aria-label="Geste"></div>
+          <div class="row">
+            <button class="btn" id="gPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="gPlay"><svg viewBox="0 0 16 16"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg><span>Pause</span></button>
+            <button class="btn" id="gNext">Suivant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+            <label class="opt">Vitesse
+              <select id="gSpeed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="gName"></h2>
+          <p class="sub" id="gSub"></p>
+          <ul id="gBul"></ul>
+          <div class="retenir" id="gKeep"></div>
+          <details class="more" id="gMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="gMoreT"></div></details>
+        </div>
+        <div class="card pad" id="gQ" hidden style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MICROSCOPE ============ -->
+  <section id="mic" role="tabpanel" aria-labelledby="t-mic" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="mSvg" viewBox="0 0 640 440" role="img" aria-label="Microscope et champ d'observation d'un épiderme d'oignon"></svg></div>
+        <div class="ctrls">
+          <div class="row"><span class="small" style="font-weight:700">Objectif :</span>
+            <div class="chips" id="mObj" role="group" aria-label="Objectif"></div>
+            <span class="small" style="font-weight:700">Oculaire : ×10</span></div>
+          <div class="field">
+            <label for="mMac">Vis macrométrique (on descend la platine)</label><output id="mMacO">0</output>
+            <input type="range" id="mMac" min="0" max="100" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="mMic">Vis micrométrique (netteté)</label><output id="mMicO">50</output>
+            <input type="range" id="mMic" min="0" max="100" step="1" value="50">
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <p class="eq eqw" id="mEq"></p>
+          <h2>Mise au point</h2>
+          <p class="msg" id="mMsg"></p>
+          <div class="retenir"><b>À retenir :</b> grossissement total = grossissement de l'objectif × grossissement de l'oculaire. On commence toujours par le plus faible. À fort grossissement, la mise au point se termine <b>à la seule vis micrométrique</b> : l'objectif est très proche de la lame.</div>
+        </div>
+        <div class="card pad" style="padding:14px">
+          <h3>Teste-toi</h3>
+          <p id="mQ" style="margin:0 0 6px"></p>
+          <div class="ans"><input type="number" class="numi" id="mAns" inputmode="numeric" aria-label="Grossissement total"><button class="btn" id="mChk">Vérifier</button><button class="btn" id="mNew">Autre calcul</button></div>
+          <p class="msg" id="mQm" aria-live="polite" style="min-height:0"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LÉGENDER ============ -->
+  <section id="sch" role="tabpanel" aria-labelledby="t-sch" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 480" role="img" aria-label="Schéma d'interprétation d'une cellule d'épiderme d'oignon à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard">
+          <h2>Légende le schéma</h2>
+          <p class="sub" id="lSub">Touche un numéro, puis choisis son nom.</p>
+          <div class="hotlist" id="lOpts" role="group" aria-label="Noms possibles"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row" style="margin-top:12px"><button class="btn" id="lRe">Recommencer</button></div>
+        </div>
+        <div class="tip" style="margin:0"><b>Barème (2 pts) :</b> dessin de forme polygonale (0,5) · au moins 4 légendes correctes (1) · titre et grossissement (0,5). La vacuole se voit au <b>rouge neutre</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les gestes dans l'ordre</h2>
+      <p class="lead">Choisis une étape, puis touche les gestes dans l'ordre où on les fait.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Étape du protocole"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schéma simplifié, qualitatif : les molécules sont représentées par des symboles, pas à l'échelle. Dans « Expérimenter », « Je conclus » et « TP 1 », la taille des cellules et le nombre de solutés ne sont pas mesurés. Valeurs et protocoles tirés de la fiche 1/77 (Séquence I, séance 1).</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>n.toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= Boucle d'animation commune ================= */
+let T=0,last=0,active='obs';
+const renderers={};
+function loop(ts){
+  const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;
+  if(!reduce)T+=dt;
+  const r=renderers[active];if(r)r(T,dt);
+  requestAnimationFrame(loop);
+}
+
+/* ================= Géométrie des cellules ================= */
+const OW=110,OH=78,RR=62;
+function onionGeom(r){
+  const rv=clamp(r,0,3);
+  const st=rv<1?1+0.05*(1-rv):1;
+  const s=rv<=1?1:Math.max(0.42,1-0.8*(1-1/rv));
+  const wallW=OW*st,wallH=OH*st,inW=wallW-7,inH=wallH-7;
+  return {s,wallW,wallH,inW,inH,mw:inW*s,mh:inH*s,rv};
+}
+function rbcGeom(r){
+  const rv=clamp(r,0,3);
+  if(rv<=0.12)return {mode:'burst',R:RR};
+  if(rv<=1){const q=ease((rv-0.12)/0.88);return {mode:rv>=0.92?'norm':'swell',R:RR*lerp(1.42,1,q),pal:0.42*q};}
+  if(rv<=1.08)return {mode:'norm',R:RR,pal:0.42};
+  const q=clamp((rv-1.08)/1.4);
+  return {mode:'cren',R:RR*lerp(1,0.8,q),amp:0.13*ease(clamp(q*1.6)),pal:0.42*(1-q)*0.6};
+}
+/* états en mots */
+function etat(kind,r){
+  const rv=clamp(r,0,3);
+  const milieu=rv<0.92?'hypotonique':(rv<=1.08?'isotonique':'hypertonique');
+  const flux=rv<0.92?"l'eau entre":(rv<=1.08?'aucun flux net':"l'eau sort");
+  let c;
+  if(kind==='onion')c=rv<0.92?'turgescente':(rv<=1.08?'normale':'plasmolysée');
+  else c=rv<=0.12?'éclatée (hémolyse)':(rv<0.92?'gonflée':(rv<=1.08?'biconcave, normale':'crénelée'));
+  return {milieu,flux,cell:c,k:rv<0.92?'hypo':(rv<=1.08?'iso':'hyper')};
+}
+
+/* dessin local, centré en (0,0) */
+function onionMarkup(r,T,withDots){
+  const g=onionGeom(r),s=g.s;
+  const rad=Math.min(18,g.mh*0.6);
+  let o='';
+  o+=`<rect x="${f1(-(g.wallW-3.5))}" y="${f1(-(g.wallH-3.5))}" width="${f1(2*(g.wallW-3.5))}" height="${f1(2*(g.wallH-3.5))}" rx="14" fill="none" stroke="var(--wall)" stroke-width="7"/>`;
+  if(s<0.93){
+    const pts=[[-0.6,-1],[0,-1],[0.6,-1],[-0.6,1],[0,1],[0.6,1],[-1,0],[1,0]];
+    pts.forEach(p=>{
+      const mx=p[0]===-1||p[0]===1?p[0]*g.mw:p[0]*g.mw, my=p[1]*g.mh;
+      const wx=(Math.abs(p[0])===1?p[0]*g.inW:p[0]*g.inW), wy=p[1]*g.inH;
+      const bx=(mx+wx)/2+(p[1]!==0?3:0), by=(my+wy)/2+(p[0]!==0&&p[1]===0?3:0);
+      o+=`<path d="M${f1(mx)},${f1(my)}Q${f1(bx)},${f1(by)} ${f1(wx)},${f1(wy)}" stroke="var(--cytline)" stroke-width="1.8" fill="none"/>`;
+    });
+  }
+  o+=`<rect x="${f1(-g.mw)}" y="${f1(-g.mh)}" width="${f1(2*g.mw)}" height="${f1(2*g.mh)}" rx="${f1(rad)}" fill="var(--cyt2)" stroke="var(--cytline)" stroke-width="2.5"/>`;
+  const vw=Math.max(6,g.mw-13),vh=Math.max(6,g.mh-13);
+  o+=`<rect x="${f1(-vw)}" y="${f1(-vh)}" width="${f1(2*vw)}" height="${f1(2*vh)}" rx="${f1(Math.min(14,vh*0.6))}" fill="var(--vac)" stroke="var(--h2o)" stroke-width="1.5"/>`;
+  o+=`<ellipse cx="${f1(-g.mw*0.4)}" cy="${f1(-(g.mh-6.5))}" rx="12" ry="6" fill="var(--nuc)"/>`;
+  if(withDots!==false){
+    for(let i=0;i<9;i++){
+      const x=(rnd(i+200)*2-1)*(vw-6)+3*Math.sin(T*1.2+i*1.7),y=(rnd(i+260)*2-1)*(vh-6)+3*Math.cos(T*1.0+i*2.1);
+      o+=`<circle cx="${f1(clamp(x,-vw+4,vw-4))}" cy="${f1(clamp(y,-vh+4,vh-4))}" r="3" fill="var(--sol)"/>`;
+    }
+  }
+  return {svg:o,g,rho:th=>Math.min(g.mw/Math.max(Math.abs(Math.cos(th)),1e-4),g.mh/Math.max(Math.abs(Math.sin(th)),1e-4))};
+}
+function rbcMarkup(r,T,withDots){
+  const g=rbcGeom(r);let o='';
+  if(g.mode==='burst'){
+    o+=`<circle cx="0" cy="0" r="${RR*1.55}" fill="var(--rbc)" opacity=".12"/>`;
+    o+=`<circle cx="0" cy="0" r="${RR*1.4}" fill="none" stroke="var(--rbc)" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>`;
+    for(let i=0;i<10;i++){
+      const a=i/10*Math.PI*2+rnd(i)*0.4,d=RR*(0.9+0.35*((T*0.25+rnd(i+9))%1)),x=Math.cos(a)*d,y=Math.sin(a)*d;
+      o+=`<path d="M${f1(x-9*Math.sin(a))},${f1(y+9*Math.cos(a))}Q${f1(x*1.08)},${f1(y*1.08)} ${f1(x+9*Math.sin(a))},${f1(y-9*Math.cos(a))}" stroke="var(--rbc)" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    }
+    return {svg:o,g,rho:()=>RR*1.4};
+  }
+  const R=g.R;
+  if(g.mode==='cren'){
+    let d='';const N=72;
+    for(let i=0;i<N;i++){const th=i/N*Math.PI*2,k=1+g.amp*(2*Math.pow(Math.abs(Math.sin(8*th)),0.55)-1);d+=(i?'L':'M')+f1(Math.cos(th)*R*k)+','+f1(Math.sin(th)*R*k);}
+    o+=`<path d="${d}Z" fill="var(--rbc)" stroke="var(--surface)" stroke-width="1.5"/>`;
+  }else o+=`<circle cx="0" cy="0" r="${f1(R)}" fill="var(--rbc)" stroke="var(--surface)" stroke-width="1.5"/>`;
+  if(g.pal>0.02)o+=`<circle cx="0" cy="0" r="${f1(R*g.pal*1.35)}" fill="var(--rbcC)" opacity=".85"/>`;
+  if(withDots!==false)for(let i=0;i<9;i++){
+    const a=rnd(i+30)*Math.PI*2,d=Math.sqrt(rnd(i+70))*R*0.62;
+    o+=`<circle cx="${f1(Math.cos(a)*d+3*Math.sin(T*1.2+i))}" cy="${f1(Math.sin(a)*d+3*Math.cos(T+i*2))}" r="3" fill="var(--solR)"/>`;
+  }
+  return {svg:o,g,rho:()=>R};
+}
+const cellMarkup=(kind,r,T,dots)=>kind==='onion'?onionMarkup(r,T,dots):rbcMarkup(r,T,dots);
+
+/* eau : couloirs radiaux */
+const L_W=14,RANK=(()=>{const u=[];for(let i=0;i<L_W;i++)u.push([(i*0.6180339)%1,i]);u.sort((a,b)=>a[0]-b[0]);const r=[];u.forEach((p,k)=>r[p[1]]=k);return r;})();
+function waterMarkup(r,T,rho,sc){
+  const rv=clamp(r,0,3),pIn=0.5+0.5*clamp(1-rv,-1,1),nIn=Math.round(L_W*pIn);
+  let o='';
+  for(let i=0;i<L_W;i++){
+    const th=2*Math.PI*i/L_W+0.2,dirIn=RANK[i]<nIn;
+    const p=(T*0.5+i*0.37)%1,d=dirIn?46-92*p:-46+92*p,op=Math.sin(p*Math.PI);
+    const R=rho(th)+d;
+    o+=`<circle cx="${f1(Math.cos(th)*R)}" cy="${f1(Math.sin(th)*R)}" r="${f1(4.6/sc)}" fill="var(--o2)" stroke="var(--surface)" stroke-width="${f1(1/sc)}" opacity="${f1(op)}"/>`;
+  }
+  return o;
+}
+/* solutés du milieu en coordonnées de scène */
+function soluteMarkup(r,T,W,H){
+  const n=Math.round(clamp(r,0,3)/1*9),nn=Math.min(34,n);
+  let o='';
+  for(let i=0;i<nn;i++){
+    o+=`<circle cx="${f1(20+rnd(i+1)*(W-40)+4*Math.sin(T*1.1+i))}" cy="${f1(20+rnd(i+51)*(H-60)+4*Math.cos(T*0.9+i*1.7))}" r="4" fill="var(--sol)" opacity=".85"/>`;
+  }
+  return o;
+}
+function gauge(r,x0,x1,y,rLabel){
+  const X=v=>x0+(x1-x0)*clamp(v,0,3)/3;
+  let o=`<rect x="${X(0)}" y="${y}" width="${f1(X(0.92)-X(0))}" height="10" rx="3" fill="var(--h2o)" opacity=".5"/>`;
+  o+=`<rect x="${f1(X(0.92))}" y="${y}" width="${f1(X(1.08)-X(0.92))}" height="10" fill="var(--good)"/>`;
+  o+=`<rect x="${f1(X(1.08))}" y="${y}" width="${f1(X(3)-X(1.08))}" height="10" rx="3" fill="var(--sol)" opacity=".6"/>`;
+  const mx=X(r);
+  o+=`<path d="M${f1(mx)},${y-2}l-8,-12h16z" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>`;
+  o+=`<text class="gz" x="${f1((X(0)+X(0.92))/2)}" y="${y+26}">hypotonique</text><text class="gz" x="${f1(X(1))}" y="${y+26}">iso</text><text class="gz" x="${f1((X(1.08)+X(3))/2)}" y="${y+26}">hypertonique</text>`;
+  return o;
+}
+function lab(txt,tx,ty,px,py,anc){
+  const w=txt.length*7.2,sx=anc==='end'?tx+5:tx-5;
+  return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;
+}
+function labelsFor(kind,g,cx,cy,sc){
+  const X=x=>cx+sc*x,Y=y=>cy+sc*y;let o='';
+  if(kind==='onion'){
+    o+=lab('paroi',cx+sc*OW+22,cy-sc*40,X(g.wallW-3.5),Y(-30),'start');
+    o+=lab('membrane plasmique',cx+sc*OW+22,cy+sc*10,X(g.mw),Y(10),'start');
+    o+=lab('cytoplasme',cx+sc*OW+22,cy+sc*60,X(g.mw-5),Y(Math.min(g.mh-8,55)),'start');
+    o+=lab('vacuole',cx-sc*OW-22,cy+sc*40,X(-(g.mw-30)),Y(Math.min(40,g.mh-20)),'end');
+    o+=lab('noyau',cx-sc*OW-22,cy-sc*(OH-4),X(-g.mw*0.4),Y(-(g.mh-6.5)),'end');
+    if(g.s<0.93)o+=lab('tractus',cx-sc*OW-22,cy+sc*(OH-2),X(-0.6*g.mw+ (0.6*(g.inW-g.mw))/2),Y(g.mh+(g.inH-g.mh)/2),'end');
+  }else{
+    const gg=g;
+    if(gg.mode==='burst')o+=lab('fragments de membrane',cx+sc*RR+60,cy-sc*50,cx+sc*RR*0.9,cy-sc*10,'start');
+    else{
+      o+=lab('membrane plasmique',cx+sc*gg.R+34,cy-sc*gg.R*0.5,cx+sc*gg.R*0.87,cy-sc*gg.R*0.5,'start');
+      o+=lab("pas de paroi",cx-sc*gg.R-34,cy+sc*gg.R*0.6,cx-sc*gg.R*0.8,cy+sc*gg.R*0.6,'end');
+      if(gg.pal>0.1)o+=lab('zone centrale claire',cx+sc*gg.R+34,cy+sc*gg.R*0.55,cx,cy,'start');
+    }
+  }
+  return o;
+}
+
+/* flèches : bilan (flux net) de l'eau */
+function arrowV(x,yTail,yHead,wid,op,dash){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs;
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="var(--o2)" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}stroke-linecap="butt"/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="var(--o2)"/></g>`;
+}
+function arrowsMarkup(r,cx,y0,compact){
+  const rv=clamp(r,0,3),pIn=0.5+0.5*clamp(1-rv,-1,1),pOut=1-pIn;
+  const L=compact?30:44,dx=compact?38:64,iso=Math.abs(rv-1)<=0.08;
+  const wi=3+(compact?9:13)*pIn,wo=3+(compact?9:13)*pOut;
+  let o=arrowV(cx-dx,y0+L,y0,wi,pIn<0.04?0.35:0.95,pIn<0.04);
+  o+=arrowV(cx+dx,y0,y0+L,wo,pOut<0.04?0.35:0.95,pOut<0.04);
+  o+=`<text class="gz" x="${cx-dx}" y="${y0+L+15}">entre</text><text class="gz" x="${cx+dx}" y="${y0+L+15}">sort</text>`;
+  if(iso)o+=`<text class="gz" x="${cx}" y="${y0+L/2+4}" style="fill:var(--good)">égaux</text><text class="gz" x="${cx}" y="${y0+L+31}" style="fill:var(--good)">flux net = 0</text>`;
+  return o;
+}
+const OMORE={
+ 0:{any:["<b>Osmose ≠ diffusion du soluté.</b> En osmose, c'est le solvant (l'eau) qui traverse une membrane qui retient le soluté.","L'eau passe lentement à travers la double couche de lipides ; dans beaucoup de cellules, des protéines canal, les <b>aquaporines</b>, accélèrent son passage.","Le sens du flux ne dépend pas de la membrane : il dépend de la différence de concentration en solutés de part et d'autre."]},
+ 1:{onion:["Quand la vacuole se remplit, la paroi pousse en retour : cette <b>pression de turgescence</b> s'oppose à l'entrée d'eau et finit par l'équilibrer. Voilà pourquoi la cellule n'éclate pas.","C'est la turgescence qui maintient les feuilles et les tiges dressées."],
+    rbc:["L'hématie contient de l'hémoglobine et des ions. L'eau entre jusqu'à ce que la membrane, qui s'étire très peu, se rompe : l'hémoglobine passe alors dans le milieu."]},
+ 2:{any:["Isotonique ne veut pas dire immobile : les molécules d'eau passent sans cesse dans les deux sens, à débits égaux. C'est un équilibre dynamique.","Le sérum physiologique (NaCl 9 g/L, soit 0,9 %) est isotonique du sang : il ne change pas le volume des globules rouges."]},
+ 3:{onion:["La paroi laisse passer le milieu extérieur : il remplit l'espace entre la paroi et la membrane. Les tractus sont des points où la membrane reste accrochée à la paroi.","Si la plasmolyse est trop poussée ou trop longue, la cellule peut mourir et ne se déplasmolyse plus."],
+    rbc:["La cellule perd de l'eau, son volume diminue et la membrane se plisse en petites pointes : c'est le crénelage.","Même principe pour la conservation par le sel ou le sucre : l'eau sort des micro-organismes."]},
+ 4:{onion:["La plasmolyse est réversible tant que la cellule est vivante : le sens du flux suit toujours le milieu."],rbc:["Le retour n'est possible que si la membrane n'est pas trop abîmée : un crénelage très avancé ne se corrige plus."]}
+};
+function moreHtml(arr){return '<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');}
+/* ================= OBSERVER ================= */
+const OLAB={onion:['','NaCl 0,5 %','NaCl ≈ 0,9 %','NaCl 1,1 % puis 2 %','retour dans le milieu hypotonique'],rbc:['','eau pure, NaCl < 9 g/L','NaCl 9 g/L','NaCl 100 g/L','retour en milieu isotonique']};
+const KFS={
+  onion:[[0,1],[0.14,1],[0.34,0.556],[0.40,0.556],[0.47,1],[0.58,1],[0.66,1.222],[0.76,2.222],[0.82,2.222],[0.98,0.556],[1,0.556]],
+  rbc:[[0,1],[0.14,1],[0.30,0],[0.399,0],[0.40,1],[0.58,1],[0.76,2.6],[0.82,2.6],[0.98,1],[1,1]]
+};
+const OB=[0,0.14,0.40,0.58,0.82,1.0001], OTARGET=[0.07,0.36,0.55,0.80,0.995];
+const OPH=[
+ {chip:"Vue d'ensemble",nom:"La règle de l'eau",sub:"L'eau traverse la membrane, pas le soluté",
+  bul:["L'eau va du milieu le <b>moins concentré</b> vers le <b>plus concentré</b> (osmose).","C'est l'eau qui traverse la membrane, pas le soluté.","À concentrations égales, le flux net est nul.","Hypo-, iso-, hypertonique se disent du <b>milieu</b> par rapport à la cellule."],
+  keep:"<b>À retenir :</b> l'eau va vers le milieu le plus concentré. Selon le milieu, la cellule gonfle, reste normale ou rétrécit."},
+ {chip:'Hypotonique',nom:'Milieu hypotonique',sub:{onion:'NaCl à 0,5 % · moins concentré que la cellule',rbc:'Eau pure, NaCl < 9 g/L · moins concentré que la cellule'},
+  bul:{onion:["L'eau <b>entre</b> dans la cellule.","La vacuole gonfle : c'est la <b>turgescence</b>.","La paroi pecto-cellulosique empêche l'éclatement.","La turgescence n'est pas un problème : c'est l'état normal de la cellule végétale."],
+       rbc:["L'eau <b>entre</b> dans l'hématie : elle gonfle.","Sans paroi, rien ne retient la membrane : elle éclate, c'est l'<b>hémolyse</b>.","Dans le TP, chaque tube reçoit sa propre goutte de sang."]},
+  keep:{onion:"<b>À retenir :</b> hypotonique → l'eau entre → <b>turgescence</b> (la paroi protège).",rbc:"<b>À retenir :</b> hypotonique → l'eau entre → <b>hémolyse</b> (pas de paroi)."}},
+ {chip:'Isotonique',nom:'Milieu isotonique',sub:{onion:'NaCl ≈ 0,9 % · même concentration',rbc:'NaCl 9 g/L · même concentration'},
+  bul:{onion:["Même concentration : <b>aucun flux net</b>.","L'eau traverse dans les deux sens, à la même vitesse : le bilan est nul.","Aspect normal de la cellule.","L'isotonie dépend de la cellule : elle n'est pas la même pour toutes."],
+       rbc:["Même concentration : <b>aucun flux net</b>.","L'eau traverse dans les deux sens, à la même vitesse : le bilan est nul.","L'hématie garde sa <b>forme biconcave normale</b>.","C'est pourquoi on perfuse du sérum physiologique (NaCl 9 g/L)."]},
+  keep:"<b>À retenir :</b> isotonique → pas de flux net → la cellule ne change pas."},
+ {chip:'Hypertonique',nom:'Milieu hypertonique',sub:{onion:'NaCl ≥ 1,1 % · plus concentré que la cellule',rbc:'NaCl 100 g/L · plus concentré que la cellule'},
+  bul:{onion:["L'eau <b>sort</b> de la cellule.","La vacuole rétrécit et la membrane se décolle de la paroi : c'est la <b>plasmolyse</b>.","La membrane reste rattachée à la paroi par des <b>tractus cytoplasmiques</b>."],
+       rbc:["L'eau <b>sort</b> de l'hématie : elle se ratatine.","C'est le <b>crénelage</b>.","Plasmolyse ≠ crénelage : l'hématie n'a pas de paroi."]},
+  keep:{onion:"<b>À retenir :</b> hypertonique → l'eau sort → <b>plasmolyse</b>.",rbc:"<b>À retenir :</b> hypertonique → l'eau sort → <b>crénelage</b>."}},
+ {chip:'Retour en arrière',nom:'Retour en arrière',sub:{onion:'Déplasmolyse en milieu hypotonique',rbc:'Aspect normal retrouvé en milieu isotonique'},
+  bul:{onion:["Cellules du tube 4 remises dans le tube 1 : elles reprennent leur aspect.","L'eau rentre : c'est la <b>déplasmolyse</b>."],
+       rbc:["Cellules du tube 3 remises dans le tube 2 : aspect normal.","Cela marche <b>si le crénelage n'est pas trop avancé</b>."]},
+  keep:{onion:"<b>À retenir :</b> la plasmolyse est réversible : déplasmolyse en milieu hypotonique.",rbc:"<b>À retenir :</b> le crénelage se corrige en milieu isotonique, s'il n'est pas trop avancé."}}
+];
+const pick=(v,k)=>(v&&typeof v==='object'&&!Array.isArray(v))?v[k]:v;
+let oKind='onion',oT=0,oPlaying=false,oShown=-1;
+const OSTATE={}; 
+function oPhaseOf(t){for(let i=0;i<5;i++)if(t<OB[i+1])return i;return 4;}
+function oFill(i){
+  const p=OPH[i];
+  $('#oName').textContent=p.nom;
+  $('#oSub').textContent=pick(p.sub,oKind);
+  $('#oBul').innerHTML=pick(p.bul,oKind).map(b=>`<li>${b}</li>`).join('');
+  $('#oKeep').innerHTML=pick(p.keep,oKind);
+  $$('#oChips .chip').forEach((c,k)=>c.setAttribute('aria-pressed',k===i?'true':'false'));
+  const lab=OLAB[oKind][i];
+  $('#oEq').innerHTML=i===0?'Règle : l\'eau va du milieu <b>le moins concentré</b> → <b>le plus concentré</b>':'Milieu : <b>'+lab+'</b>';
+  const mo=OMORE[i];$('#oMoreT').innerHTML=moreHtml(mo.any||mo[oKind]);
+  oShown=i+'|'+oKind;
+}
+function oRender(Tm){
+  const t=oT,r=kf(t,KFS[oKind]),ph=oPhaseOf(t);
+  if(oShown!==ph+'|'+oKind)oFill(ph);
+  const sc=oKind==='onion'?1.12:1.45,cx=oKind==='onion'?272:300,cy=215;
+  let s=`<rect x="6" y="6" width="628" height="488" rx="22" fill="var(--h2o)" opacity=".09"/>`;
+  s+=`<text class="zone" x="24" y="34">Milieu extérieur : ${ph===0?'—':OLAB[oKind][ph]}</text>`;
+  s+=soluteMarkup(r,Tm,640,440);
+  const c=cellMarkup(oKind,r,Tm);
+  s+=`<g transform="translate(${cx},${cy}) scale(${sc})">${c.svg}${waterMarkup(r,Tm,c.rho,sc)}</g>`;
+  if($('#oLabels').checked)s+=labelsFor(oKind,c.g,cx,cy,sc);
+  if($('#oArrows').checked){s+=arrowsMarkup(r,cx,352,false);s+=`<text class="gz" x="24" y="58" text-anchor="start">● soluté : ne traverse pas la membrane ✕</text>`;}
+  s+=`<text class="zone" x="60" y="436">Milieu ÷ cellule</text>`+gauge(r,60,580,452,'');
+  $('#oSvg').innerHTML=s;
+  const e=etat(oKind,r);
+  $('#oR1').textContent=ph===0?'—':e.milieu;$('#oR2').textContent=ph===0?'—':e.flux;$('#oR3').textContent=e.cell;
+  $('#oSeek').value=Math.round(t*1000);
+}
+renderers.obs=function(Tm,dt){
+  if(oPlaying){oT+=dt*parseFloat($('#oSpeed').value)/32;if(oT>=1){oT=1;oSetPlay(false);}}
+  oRender(Tm);
+};
+function oSetPlay(p){oPlaying=p;$('#oPlay span').textContent=p?'Pause':(oT>=1?'Rejouer':'Lancer');}
+function oGo(i){oT=OTARGET[clamp(i,0,4)];oSetPlay(false);}
+(function(){
+  $('#oChips').innerHTML=OPH.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${p.chip}</button>`).join('');
+  $('#oChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)oGo(+b.dataset.i);});
+  $('#oKind').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oKind=b.dataset.k;$$('#oKind .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oShown=-1;});
+  $('#oPlay').addEventListener('click',()=>{if(oPlaying)oSetPlay(false);else{if(oT>=1)oT=0;oSetPlay(true);}});
+  $('#oSeek').addEventListener('input',e=>{oT=e.target.value/1000;oSetPlay(false);});
+  $('#oPrev').addEventListener('click',()=>{const p=oPhaseOf(oT);const within=oT-OB[p];oGo(within>0.03?p:p-1);});
+  $('#oNext').addEventListener('click',()=>oGo(oPhaseOf(oT)+1));
+})();
+
+/* ================= EXPÉRIMENTER ================= */
+let xr=1;const xPred={on:false,done:false,r:0};
+function xFill(){
+  const e=etat('onion',xr),b=etat('rbc',xr);
+  const kk=e.k;
+  const txt={
+   hypo:{n:'Milieu hypotonique',sub:'Moins concentré que les cellules',
+     bul:["L'eau <b>entre</b> dans les deux cellules.","Oignon : la vacuole gonfle, la paroi retient : <b>turgescence</b>.","Hématie : sans paroi, elle gonfle puis éclate : <b>hémolyse</b>."],
+     keep:"<b>Je vois → je conclus :</b> cellules végétales turgescentes ; hématies gonflées ou éclatées → milieu hypotonique."},
+   iso:{n:'Milieu isotonique',sub:'Même concentration que les cellules',
+     bul:["<b>Aucun flux net</b> : l'eau passe autant dans un sens que dans l'autre.","Oignon : aspect normal.","Hématie : forme biconcave normale."],
+     keep:"<b>Je vois → je conclus :</b> cellules inchangées ; hématies biconcaves → milieu isotonique."},
+   hyper:{n:'Milieu hypertonique',sub:'Plus concentré que les cellules',
+     bul:["L'eau <b>sort</b> des deux cellules.","Oignon : membrane décollée de la paroi, tractus cytoplasmiques : <b>plasmolyse</b>.","Hématie : ratatinée : <b>crénelage</b>."],
+     keep:"<b>Je vois → je conclus :</b> cellules végétales plasmolysées ; hématies crénelées → milieu hypertonique."}}[kk];
+  $('#xName').textContent=txt.n;$('#xSub').textContent=txt.sub;
+  $('#xBul').innerHTML=txt.bul.map(x=>`<li>${x}</li>`).join('');$('#xKeep').innerHTML=txt.keep;
+  $('#xR1').textContent=e.flux;$('#xR2').textContent=e.cell;$('#xR3').textContent=b.cell;
+  $('#xOut').textContent=fr(xr,2);
+}
+let xShown='';
+renderers.exp=function(Tm){
+  const k=etat('onion',xr).k+'|'+etat('onion',xr).cell+'|'+etat('rbc',xr).cell;
+  if(k!==xShown){xFill();xShown=k;}
+  let s=`<rect x="6" y="6" width="628" height="438" rx="22" fill="var(--h2o)" opacity=".09"/>`;
+  s+=soluteMarkup(xr,Tm,640,400);
+  const so=0.82,sr=1.02,c1=cellMarkup('onion',xr,Tm),c2=cellMarkup('rbc',xr,Tm);
+  s+=`<text class="mid" x="170" y="34">Cellule végétale</text><text class="mid" x="480" y="34">Cellule animale</text>`;
+  s+=`<g transform="translate(170,190) scale(${so})">${c1.svg}${waterMarkup(xr,Tm,c1.rho,so)}</g>`;
+  s+=`<g transform="translate(480,190) scale(${sr})">${c2.svg}${waterMarkup(xr,Tm,c2.rho,sr)}</g>`;
+  if($('#xLabels').checked){
+    s+=lab('paroi',170+so*OW+30,92,170+so*(c1.g.wallW-3.5),190-so*40,'start');
+  }
+  const veil=xPred.on&&!xPred.done;
+  if(veil){s+=`<rect x="20" y="50" width="600" height="300" rx="16" fill="var(--stage)" opacity=".94"/><text class="big" x="320" y="190">Prédis d'abord</text><text class="gz" x="320" y="216">Choisis le sens de l'eau dans le panneau de droite.</text>`;}
+  else{
+    if($('#xArrows').checked||xPred.on){s+=arrowsMarkup(xr,170,290,true)+arrowsMarkup(xr,480,290,true);}
+    s+=`<text class="big" x="170" y="66" style="font-size:19px">${etat('onion',xr).cell}</text><text class="big" x="480" y="66" style="font-size:19px">${etat('rbc',xr).cell}</text>`;
+  }
+  s+=gauge(xr,60,580,392,'');
+  $('#xSvg').innerHTML=s;
+};
+(function(){
+  $('#xR').addEventListener('input',e=>{xr=parseFloat(e.target.value);});
+  const PRQ={0.556:["NaCl à 0,5 %","l'eau entre","Oui. NaCl à 0,5 % est moins concentré que la cellule (hypotonique) : l'eau entre."],1:["NaCl ≈ 0,9 %","aucun flux net","Oui. Même concentration que la cellule (isotonique) : aucun flux net, l'eau passe autant dans un sens que dans l'autre."],2.222:["NaCl à 2 %","l'eau sort","Oui. NaCl à 2 % est plus concentré que la cellule (hypertonique) : l'eau sort."]};
+  const KEY={0.556:'in',1:'none',2.222:'out'};
+  $('#xPredNew').addEventListener('click',()=>{
+    const ks=[0.556,1,2.222].filter(k=>k!==xPred.r);xPred.r=ks[Math.floor(Math.random()*ks.length)];xPred.on=true;xPred.done=false;
+    xr=1;$('#xR').value=1;$('#xR').disabled=true;$$('#xChips .chip').forEach(c=>c.disabled=true);
+    $('#xPredQ').innerHTML=`Des cellules d'oignon sont placées dans une solution de <b>${PRQ[xPred.r][0]}</b>. La cellule équivaut à NaCl ≈ 0,9 %. Où va l'eau ?`;
+    $('#xPredO').hidden=false;$$('#xPredO .o').forEach(b=>{b.disabled=false;b.className='o';});
+    $('#xPredM').className='msg';$('#xPredM').textContent='';$('#xPredNew').textContent='Nouveau défi';xShown='';
+  });
+  $('#xPredO').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||!xPred.on||xPred.done)return;
+    const ok=b.dataset.a===KEY[xPred.r];xPred.done=true;xr=xPred.r;$('#xR').value=xr;$('#xR').disabled=false;$$('#xChips .chip').forEach(c=>c.disabled=false);
+    $$('#xPredO .o').forEach(x=>{x.disabled=true;if(x.dataset.a===KEY[xPred.r])x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#xPredM').className='msg '+(ok?'good':'bad');$('#xPredM').textContent=(ok?'':'Pas tout à fait. ')+PRQ[xPred.r][2].replace(/^Oui\. /,ok?'Oui. ':'');
+    xShown='';
+  });
+  $('#xChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;xr=parseFloat(b.dataset.r);$('#xR').value=xr;});
+})();
+
+
+/* ================= PERMÉABILITÉ ================= */
+const PSC={
+ S:{chip:'Sélective',nom:'Perméabilité sélective',sub:'La membrane trie ce qui passe',
+  bul:["<b>O₂</b> et <b>eau</b> traversent la membrane.","Le <b>glucose</b> et les <b>acides aminés</b> passent avec l'aide de protéines.","Les <b>protéines</b> et le <b>glycogène</b> ne passent pas."],
+  keep:"<b>À retenir :</b> sélective = la membrane trie ce qui passe. S-O-D : <b>S</b>élective, Orientée, Différentielle.",
+  more:["Les petites molécules non polaires comme O₂ traversent directement la double couche de lipides.","Les molécules polaires ou chargées (glucose, acides aminés, ions) ont besoin de protéines de transport.","Les grosses molécules (protéines, glycogène) ne traversent pas la membrane."],
+  warn:"Le manuel cite le glucose « seulement entrant » pour la perméabilité orientée : en réalité, le sens du glucose dépend des transporteurs présents et de son gradient (le foie, par exemple, le libère).",
+  r:[['Passent librement','O₂ · eau'],['Avec une protéine','glucose · acides aminés'],['Ne passent pas','protéines · glycogène']]},
+ O:{chip:'Orientée',nom:'Perméabilité orientée',sub:'Une substance passe dans un seul sens',
+  bul:["La <b>pompe Na⁺/K⁺</b> fait <b>sortir le Na⁺</b> et <b>entrer le K⁺</b>.","Chaque ion ne voyage que dans un sens : jamais en sens inverse par cette voie."],
+  keep:"<b>À retenir :</b> orientée = un seul sens. Exemple : pompe Na⁺/K⁺ (Na⁺ vers l'extérieur, K⁺ vers l'intérieur).",
+  more:["La pompe Na⁺/K⁺ travaille contre les gradients de concentration : elle consomme de l'énergie (ATP).","Elle maintient plus de Na⁺ dehors et plus de K⁺ dedans, ce qui sert à la suite du cours (potentiel de repos, fiche 29)."],
+  r:[['Na⁺','sort'],['K⁺','entre'],['Sens','unique']]},
+ D:{chip:'Différentielle',nom:'Perméabilité différentielle',sub:'Les substances passent à des vitesses différentes',
+  bul:["La membrane est <b>plus perméable au K⁺ qu'au Na⁺</b>.","Les deux ions peuvent passer, mais pas à la même vitesse."],
+  keep:"<b>À retenir :</b> différentielle = des vitesses différentes. Exemple : K⁺ passe plus vite que Na⁺.",
+  more:["La différence vient des canaux ioniques : ceux qui laissent passer le K⁺ sont plus nombreux ou plus ouverts au repos.","C'est la base du potentiel de repos, que tu verras avec la fiche 29."],
+  r:[['K⁺ ayant traversé','0'],['Na⁺ ayant traversé','0'],['Vitesse','K⁺ > Na⁺']]}
+};
+let pSc='S',pPaused=false,PT=0,pT0=0,pShown='';
+const MY=210;
+function memBase(){
+  let s='';
+  for(let x=14;x<640;x+=15){
+    s+=`<line x1="${x}" y1="205" x2="${x}" y2="215" stroke="var(--muted)" stroke-width="2" opacity=".6"/>`;
+    s+=`<circle cx="${x}" cy="199" r="6.2" fill="var(--accent)" opacity=".85"/><circle cx="${x}" cy="221" r="6.2" fill="var(--accent)" opacity=".85"/>`;
+  }
+  return s;
+}
+function prot(x,w,h,lit,gap){
+  const o=lit?1:.85;
+  if(gap){return `<rect x="${x-w/2}" y="${MY-h/2}" width="${(w-gap)/2}" height="${h}" rx="6" fill="var(--enz)" opacity="${o}"/><rect x="${x+gap/2}" y="${MY-h/2}" width="${(w-gap)/2}" height="${h}" rx="6" fill="var(--enz)" opacity="${o}"/>`;}
+  return `<rect x="${x-w/2}" y="${MY-h/2}" width="${w}" height="${h}" rx="8" fill="var(--enz)" opacity="${o}" stroke="var(--surface)" stroke-width="${lit?3:1}"/>`;
+}
+function part(kind,x,y,op){
+  const g=`<g opacity="${f1(op)}">`;
+  switch(kind){
+   case 'O2':return g+`<circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="var(--o2)"/><text class="mol-lab" x="${f1(x)}" y="${f1(y+3.5)}" style="font-size:9px">O₂</text></g>`;
+   case 'H2O':return g+`<circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="var(--h2o)"/><text class="mol-lab" x="${f1(x)}" y="${f1(y+3.5)}" style="font-size:8px">H₂O</text></g>`;
+   case 'GLC':return g+`<polygon points="${f1(x)},${f1(y-10)} ${f1(x+9)},${f1(y-5)} ${f1(x+9)},${f1(y+5)} ${f1(x)},${f1(y+10)} ${f1(x-9)},${f1(y+5)} ${f1(x-9)},${f1(y-5)}" fill="var(--glc)"/><text class="mol-lab" x="${f1(x)}" y="${f1(y+3.5)}" style="font-size:8px">Glc</text></g>`;
+   case 'AA':return g+`<rect x="${f1(x-8)}" y="${f1(y-8)}" width="16" height="16" rx="4" fill="var(--rbc)"/><text class="mol-lab" x="${f1(x)}" y="${f1(y+3.5)}" style="font-size:8px">AA</text></g>`;
+   case 'PRO':return g+`<path d="M${f1(x-14)},${f1(y)}c0,-14 14,-18 22,-8c10,2 8,18 -2,20c-6,10 -22,6 -20,-12z" fill="var(--nuc)"/><text class="mol-lab" x="${f1(x)}" y="${f1(y+3.5)}" style="font-size:8px">prot.</text></g>`;
+   case 'GLY':return g+[[-8,-5],[0,-9],[8,-4],[-3,4],[6,7],[-10,6]].map(p=>`<circle cx="${f1(x+p[0])}" cy="${f1(y+p[1])}" r="5" fill="var(--glc)" stroke="var(--surface)" stroke-width="1"/>`).join('')+'</g>';
+   case 'NA':return g+`<circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="var(--sol)"/><text class="mol-lab" x="${f1(x)}" y="${f1(y+3.5)}" style="font-size:9px">Na⁺</text></g>`;
+   case 'K':return g+`<circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="var(--rbc)"/><text class="mol-lab" x="${f1(x)}" y="${f1(y+3.5)}" style="font-size:9px">K⁺</text></g>`;
+  }
+  return '';
+}
+/* mouvement : 'pass' traverse de haut en bas, 'up' de bas en haut, 'block' rebondit */
+function pos(mode,p){
+  const y0=65,y1=355;
+  if(mode==='block')return {y:y0+(MY-34-y0)*Math.sin(p*Math.PI),op:1,x:0,cross:0};
+  const yy=mode==='up'?y1-(y1-y0)*p:y0+(y1-y0)*p;
+  return {y:yy,op:Math.min(1,Math.sin(p*Math.PI)*3),x:0,cross:Math.abs(yy-MY)<28?1:0};
+}
+function pRender(){
+  const lab_=$('#pLabels').checked;
+  let s=`<rect x="0" y="0" width="640" height="${MY-12}" fill="var(--h2o)" opacity=".08"/><rect x="0" y="${MY+12}" width="640" height="${420-MY-12}" fill="var(--cyt2)" opacity=".6"/>`;
+  s+=`<text class="zone" x="16" y="30">Milieu extracellulaire</text><text class="zone" x="16" y="404">Cytoplasme</text>`;
+  s+=memBase();
+  const t=PT;let cK=0,cN=0,carr=[];
+  let parts='';
+  if(pSc==='S'){
+    const L=[['O2',90,'pass',4.2,0],['H2O',160,'pass',3.6,.5],['GLC',430,'pass',5,.1],['AA',520,'pass',5.6,.55],['PRO',260,'block',4.6,.2],['GLY',350,'block',4.2,.6]];
+    s+=prot(430,30,36,false,0)+prot(520,30,36,false,0);
+    L.forEach(l=>{const p=((t/l[3])+l[4])%1,q=pos(l[2],p);if(l[2]==='pass'&&(l[0]==='GLC'||l[0]==='AA'))carr.push([l[1],q.cross]);parts+=part(l[0],l[1],q.y,q.op);});
+    if(lab_){
+      [[90,'O₂'],[160,'eau'],[260,'protéine ✕'],[350,'glycogène ✕'],[430,'glucose'],[520,'acide aminé']].forEach((l,i)=>{s+=`<text class="lab" x="${l[0]}" y="${i%2?80:56}" text-anchor="middle" style="font-size:12px">${l[1]}</text>`;});
+      s+=`<text class="lab" x="475" y="300" text-anchor="middle" style="font-size:12px">protéines de transport</text>`;
+    }
+  }else if(pSc==='O'){
+    s+=prot(320,56,54,true,0);
+    s+=`<text class="mol-lab" x="320" y="${MY+4}" style="font-size:10px">pompe</text>`;
+    for(let i=0;i<3;i++){
+      const p=((t/3.4)+i/3)%1,q=pos('up',p);parts+=part('NA',304+(i-1)*0,q.y,q.op);
+      const p2=((t/3.4)+i/3+0.17)%1,q2=pos('pass',p2);parts+=part('K',336,q2.y,q2.op);
+    }
+    s+=`<path d="M200,300 V120" stroke="var(--sol)" stroke-width="5" fill="none" marker-end="url(#arO)"/><path d="M440,120 V300" stroke="var(--rbc)" stroke-width="5" fill="none"/>`;
+    s+=`<path d="M200,112l-9,16h18z" fill="var(--sol)"/><path d="M440,308l-9,-16h18z" fill="var(--rbc)"/>`;
+    if(lab_)s+=`<text class="lab" x="200" y="326" text-anchor="middle">Na⁺ sort</text><text class="lab" x="440" y="104" text-anchor="middle">K⁺ entre</text>`;
+  }else{
+    s+=prot(200,40,40,false,10)+prot(440,40,40,false,4);
+    const tk=t-pT0;
+    for(let i=0;i<3;i++){const p=((tk/2.4)+i/3)%1,q=pos('pass',p);parts+=part('K',200,q.y,q.op);}
+    {const p=((tk/7)+.1)%1,q=pos('pass',p);parts+=part('NA',440,q.y,q.op);}
+    cK=Math.floor(tk/2.4*3);cN=Math.floor(tk/7+0.9);
+    if(lab_)s+=`<text class="lab" x="200" y="270" text-anchor="middle">canal large (K⁺)</text><text class="lab" x="440" y="270" text-anchor="middle">canal étroit (Na⁺)</text>`;
+  }
+  carr.forEach(c=>{});
+  s+=parts;
+  $('#pSvg').innerHTML=s;
+  if(pSc==='D'){$('#p1').textContent=cK;$('#p2').textContent=cN;}
+}
+function pFill(){
+  const d=PSC[pSc];
+  $('#pName').textContent=d.nom;$('#pSub').textContent=d.sub;
+  $('#pBul').innerHTML=d.bul.map(b=>`<li>${b}</li>`).join('');$('#pKeep').innerHTML=d.keep;$('#pMoreT').innerHTML=moreHtml(d.more);
+  d.r.forEach((x,i)=>{$('#pl'+(i+1)).textContent=x[0];$('#p'+(i+1)).textContent=x[1];});
+  const w=$('#pWarn');if(d.warn){w.hidden=false;w.textContent=d.warn;}else w.hidden=true;
+  $$('#pChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===pSc?'true':'false'));
+}
+renderers.per=function(Tm,dt){
+  if(!pPaused&&!reduce)PT+=dt;
+  pRender();
+};
+(function(){
+  $('#pChips').innerHTML=Object.keys(PSC).map(k=>`<button class="chip" data-s="${k}" aria-pressed="false">${PSC[k].chip}</button>`).join('');
+  $('#pChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;pSc=b.dataset.s;pT0=PT;pFill();});
+  $('#pPause').addEventListener('click',()=>{pPaused=!pPaused;$('#pPause span').textContent=pPaused?'Reprendre':'Pause';});
+  pFill();
+})();
+
+/* ================= JE CONCLUS ================= */
+const CT={hypo:'milieu hypotonique',iso:'milieu isotonique',hyper:'milieu hypertonique'};
+const CWHY={
+ onion:{hypo:"Cellules turgescentes : la vacuole a gonflé, l'eau est entrée.",iso:"Cellules inchangées : pas de flux net.",hyper:"Cellules plasmolysées : la membrane s'est décollée de la paroi, l'eau est sortie."},
+ rbc:{hypo:"Hématies gonflées ou éclatées (hémolyse) : l'eau est entrée.",iso:"Hématies biconcaves normales : pas de flux net.",hyper:"Hématies crénelées : l'eau est sortie."}};
+const CR={onion:{hypo:[0.556,0.4],iso:[1],hyper:[1.222,2.222]},rbc:{hypo:[0,0.5],iso:[1],hyper:[2.6,1.8]}};
+let cRounds=[],cI=0,cScore=0,cAns=false;
+function cNew(){
+  const ks=shuffle(['hypo','iso','hyper','hypo','iso','hyper','hypo','hyper']);
+  cRounds=ks.map((k,i)=>{const kind=i%2?'rbc':'onion';const rs=CR[kind][k];return {kind,k,r:rs[Math.floor(Math.random()*rs.length)]};});
+  cI=0;cScore=0;cShow();
+}
+function cShow(){
+  if(cI>=cRounds.length){
+    $('#cCount').textContent='Terminé';$('#cBar').style.width='100%';
+    $('#cSvg').innerHTML='';
+    $('#cTxt').innerHTML=`<span class="score">${cScore} / ${cRounds.length}</span>`;
+    $('#cOpts').innerHTML='';
+    $('#cMsg').className='msg'+(cScore>=6?' good':'');
+    $('#cMsg').textContent=cScore===cRounds.length?"Parfait : tu sais lire l'état des cellules pour trouver le milieu.":"Relis le tableau « Je vois / Je conclus », puis recommence.";
+    $('#cNext').hidden=false;$('#cNext').textContent='Recommencer';return;
+  }
+  const c=cRounds[cI];cAns=false;
+  $('#cCount').textContent=`Cas ${cI+1} / ${cRounds.length}`;$('#cBar').style.width=(cI/cRounds.length*100)+'%';
+  const m=cellMarkup(c.kind,c.r,0.3);
+  const sc=c.kind==='onion'?1.0:1.2;
+  $('#cSvg').innerHTML=`<rect x="3" y="3" width="394" height="244" rx="14" fill="var(--h2o)" opacity=".09"/><g transform="translate(200,125) scale(${sc})">${m.svg}</g>`;
+  $('#cTxt').textContent=c.kind==='onion'?"Des cellules d'épiderme d'oignon sont placées dans une solution. Quel est ce milieu ?":"Des hématies sont placées dans une solution. Quel est ce milieu ?";
+  $('#cOpts').innerHTML=[['hypo','Hypotonique','moins concentré'],['iso','Isotonique','même concentration'],['hyper','Hypertonique','plus concentré']].map(o=>`<button class="o" data-k="${o[0]}">${o[1]}<small>${o[2]}</small></button>`).join('');
+  $('#cMsg').className='msg';$('#cMsg').textContent='';$('#cNext').hidden=true;
+}
+(function(){
+  $('#cOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||cAns)return;cAns=true;
+    const c=cRounds[cI],ok=b.dataset.k===c.k;
+    $$('#cOpts .o').forEach(x=>{x.disabled=true;if(x.dataset.k===c.k)x.classList.add('right');});
+    if(!ok)b.classList.add('wrong');else cScore++;
+    $('#cMsg').className='msg '+(ok?'good':'bad');
+    $('#cMsg').innerHTML=(ok?'Oui. ':'Pas tout à fait. ')+CWHY[c.kind][c.k]+' → <b>'+CT[c.k]+'</b>.';
+    $('#cNext').hidden=false;$('#cNext').textContent=cI+1<cRounds.length?'Cas suivant':'Voir le score';
+  });
+  $('#cNext').addEventListener('click',()=>{if(cI>=cRounds.length)cNew();else{cI++;cShow();}});
+})();
+
+/* classer A, B, C */
+const BST={hypo:{r:0.556,txt:'turgescentes',w:'hypotonique'},iso:{r:1,txt:'inchangées',w:'isotonique'},hyper:{r:2.222,txt:'plasmolysées',w:'hypertonique'}};
+let bT=[],bNext=0;
+function bNew(){
+  const L=shuffle(['A','B','C']),ks=shuffle(['hypo','iso','hyper']);
+  bT=L.map((l,i)=>({l,k:ks[i]}));bNext=0;
+  $('#bTubes').innerHTML=bT.map((t,i)=>{
+    const m=onionMarkup(BST[t.k].r,0.3);
+    return `<button class="tubeb" data-i="${i}" aria-label="Tube ${t.l}, cellules ${BST[t.k].txt}"><svg viewBox="0 0 140 130"><rect x="2" y="2" width="136" height="96" rx="10" fill="var(--h2o)" opacity=".1"/><g transform="translate(70,50) scale(.56)">${m.svg}</g><text class="mid" x="70" y="120">Tube ${t.l}</text></svg><small class="small" style="display:block;text-align:center">cellules ${BST[t.k].txt}</small></button>`;
+  }).join('');
+  $('#bMsg').className='msg';$('#bMsg').textContent='Touche d\'abord le tube le moins concentré.';
+}
+(function(){
+  $('#bTubes').addEventListener('click',e=>{
+    const b=e.target.closest('.tubeb');if(!b||b.classList.contains('ok'))return;
+    const t=bT[+b.dataset.i],order=['hypo','iso','hyper'];
+    if(t.k===order[bNext]){
+      b.classList.add('ok');bNext++;
+      if(bNext===3){
+        const o=order.map(k=>bT.find(x=>x.k===k));
+        $('#bMsg').className='msg good';
+        $('#bMsg').innerHTML=`<b>${o[0].l} &lt; ${o[1].l} &lt; ${o[2].l}</b> : ${o[0].l} est hypotonique, ${o[1].l} isotonique, ${o[2].l} hypertonique.`;
+      }else{$('#bMsg').className='msg';$('#bMsg').textContent=bNext===1?'Bien. Et le suivant ?':'Plus qu\'un tube.';}
+    }else{
+      b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);
+      $('#bMsg').className='msg bad';
+      $('#bMsg').textContent=`Pas celui-là : des cellules ${BST[t.k].txt} indiquent un milieu ${BST[t.k].w}.`;
+    }
+  });
+  $('#bRe').addEventListener('click',bNew);
+  cNew();bNew();
+})();
+
+
+/* ================= TP 1 ================= */
+const TPD={
+ onion:{tubes:[{lab:'NaCl 0,5 %',r:0.556,w:'hypotonique',c:'turgescente'},{lab:'NaCl 0,9 %',r:1,w:'isotonique',c:'normale'},{lab:'NaCl 1,1 %',r:1.222,w:'hypertonique',c:'plasmolysée'},{lab:'NaCl 2 %',r:2.222,w:'hypertonique',c:'plasmolysée'}],
+  mat:"bulbe d'oignon rouge, 4 tubes de NaCl à 0,5 % · 0,9 % · 1,1 % · 2 %, lames, lamelles, microscope, pince, eau distillée",
+  st:[["numéroter les tubes 1 à 4"],["y plonger de petits fragments d'épiderme détachés d'une écaille d'oignon"],["attendre 30 min"],["monter chaque fragment entre lame et lamelle dans sa solution ; observer au microscope"],["repérer paroi, membrane plasmique, vacuole, cytoplasme"]],
+  res:"tube 1 : turgescente · tube 2 : normale · tubes 3 et 4 : plasmolysée (vacuole plus petite, membrane décollée de la paroi, tractus cytoplasmiques)",
+  rev:"cellules du tube 4 remises dans le tube 1 : elles reprennent leur aspect (déplasmolyse)",
+  concl:"milieu hypotonique : l'eau entre ; isotonique : pas de flux net ; hypertonique : l'eau sort",revFrom:3,revTo:0,revCap:'déplasmolyse'},
+ rbc:{tubes:[{lab:'eau distillée',r:0,w:'hypotonique',c:'éclatées (hémolyse)'},{lab:'NaCl 9 g/L',r:1,w:'isotonique',c:'biconcaves normales'},{lab:'NaCl 100 g/L',r:2.6,w:'hypertonique',c:'crénelées'}],
+  mat:"sang défibriné de bœuf, 3 tubes : eau distillée · NaCl 9 g/L · NaCl 100 g/L, pipette, lames, lamelles, microscope",
+  st:[["numéroter les tubes 1 à 3"],["ajouter quelques gouttes de sang défibriné dans chaque tube ; agiter"],["laisser reposer 30 min ; noter l'aspect du tube à l'œil nu (limpide ou trouble)"],["monter une goutte de chaque tube ; observer au microscope"],["repérer la forme des hématies"]],
+  res:"eau distillée : hématies gonflées et éclatées (hémolyse) · 9 g/L : biconcaves normales · 100 g/L : crénelées",
+  rev:"cellules du tube 3 remises dans le tube 2 : aspect normal",
+  concl:"la cellule animale, sans paroi, éclate en milieu hypotonique",revFrom:2,revTo:1,revCap:'aspect normal retrouvé'}
+};
+const TSTEPS=['Matériel','1 · Numéroter','2 · Préparer','3 · Attendre 30 min','4 · Monter et observer','5 · Repérer','Résultats et conclusion','Réversibilité'];
+let tKind='onion',tS=0,tClock=0,tRevP=0,tRevGo=false;
+function tFill(){
+  const d=TPD[tKind];let bul=[],sub='',keep='';
+  if(tS===0){sub='Je prépare le matériel';bul=['<b>Matériel :</b> '+d.mat+'.'];keep='<b>À retenir :</b> une même cellule, plusieurs solutions de concentrations différentes. On compare les cellules.';}
+  else if(tS<=5){sub='Je fais';bul=['<b>'+tS+' ·</b> '+d.st[tS-1][0]+'.'];
+    if(tS===5&&tKind==='onion')bul.push("Au microscope : paroi, membrane plasmique, vacuole, cytoplasme. Pour voir la vacuole, il faut le rouge neutre, pas le bleu de méthylène.");
+    keep=tS===3?'<b>Patience :</b> l\'eau a le temps de traverser la membrane.':'<b>Toujours :</b> schématiser et légender ce que l\'on observe.';}
+  else if(tS===6){sub='Je conclus';bul=['<b>Résultats :</b> '+d.res+'.','<b>Conclusion :</b> '+d.concl+'.'];keep='<b>À retenir :</b> hypotonique → l\'eau entre ; isotonique → pas de flux net ; hypertonique → l\'eau sort.';}
+  else{sub='Retour en arrière';bul=['<b>Réversibilité :</b> '+d.rev+'.'];if(tKind==='rbc')bul.push("Seulement si le crénelage n'est pas trop avancé.");keep='<b>À retenir :</b> la plasmolyse est réversible (déplasmolyse en milieu hypotonique).';}
+  const TM={onion:{2:["On prélève l'épiderme interne de l'écaille : c'est une seule couche de cellules, assez mince pour que la lumière la traverse."],3:["Les 30 min laissent à l'eau le temps de traverser les membranes jusqu'à l'équilibre avec le milieu."],5:["Le grossissement et le noyau ne servent pas ici : on regarde la position de la membrane par rapport à la paroi."]},
+    rbc:{2:["Le sang est défibriné : on a retiré la fibrine, pour qu'il ne coagule pas dans les tubes."],3:["Les 30 min laissent à l'eau le temps de traverser les membranes jusqu'à l'équilibre avec le milieu."],5:["Sans paroi, la forme de l'hématie renseigne directement sur le sens du flux d'eau."]}}[tKind][tS];
+  $('#tMore').hidden=!TM;if(TM)$('#tMoreT').innerHTML=moreHtml(TM);
+  $('#tName').textContent=TSTEPS[tS];$('#tSub').textContent=sub;
+  $('#tBul').innerHTML=bul.map(b=>`<li>${b}</li>`).join('');$('#tKeep').innerHTML=keep;
+  $('#tCount').textContent=`Étape ${tS+1} / ${TSTEPS.length}`;
+  $('#tPrev').disabled=tS===0;$('#tNext').disabled=tS===TSTEPS.length-1;
+  $('#tRev').hidden=tS!==7;$('#tRev').textContent=tKind==='onion'?'Remettre le tube 4 dans le tube 1':'Remettre le tube 3 dans le tube 2';
+}
+function tubeSvg(cx,top,fill,op,fr_,n,s){
+  let o=`<path d="M${cx-24},${top} v110 a24,24 0 0 0 48,0 v-110" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>`;
+  o+=`<path d="M${cx-22},${top+30} v82 a22,22 0 0 0 44,0 v-82z" fill="${fill}" opacity="${op}"/>`;
+  if(fr_)for(let i=0;i<5;i++)o+=`<rect x="${cx-14+rnd(i+n*7)*24}" y="${top+60+rnd(i+n*11)*60}" width="8" height="4" rx="1.5" fill="var(--wall)"/>`;
+  return o;
+}
+renderers.tp=function(Tm,dt){
+  const d=TPD[tKind],N=d.tubes.length,cw=640/N;
+  if(tS===3&&tClock<30)tClock=Math.min(30,tClock+dt*12);
+  if(tRevGo&&tRevP<1)tRevP=Math.min(1,tRevP+dt/3);
+  let s=`<rect x="4" y="4" width="632" height="432" rx="18" fill="var(--stage)"/>`;
+  d.tubes.forEach((tb,i)=>{
+    const cx=cw*(i+0.5);
+    s+=tubeSvg(cx,28,tKind==='rbc'&&tS>=2?'var(--rbc)':'var(--h2o)',tKind==='rbc'&&tS>=2?.55:.35,tKind==='onion'&&tS>=2,i,tS);
+    if(tS>=1)s+=`<circle cx="${cx}" cy="22" r="13" fill="var(--accent)"/><text x="${cx}" y="27" text-anchor="middle" style="font:800 15px var(--display);fill:var(--accent-ink)">${i+1}</text>`;
+    s+=`<text class="mid" x="${cx}" y="178" style="font-size:14px">${tb.lab}</text>`;
+    if(tS>=4){
+      let r=tb.r,cap=tb.c,mil=tb.w;
+      if(tS===7){const fromI=d.revFrom,toI=d.revTo;if(i===fromI){r=lerp(tb.r,d.tubes[toI].r,ease(tRevP));if(tRevP>=1){cap=d.revCap;mil=d.tubes[toI].w+' (tube '+(toI+1)+')';}else if(tRevP>0)cap='…';}}
+      const sc=tKind==='onion'?0.5:0.8,fcy=282;
+      const m=cellMarkup(tKind,r,Tm);
+      s+=`<clipPath id="tc${i}"><circle cx="${cx}" cy="${fcy}" r="${Math.min(64,cw/2-8)}"/></clipPath>`;
+      s+=`<circle cx="${cx}" cy="${fcy}" r="${Math.min(64,cw/2-8)}" fill="var(--h2o)" opacity=".1" stroke="var(--ink)" stroke-width="3"/>`;
+      s+=`<g clip-path="url(#tc${i})"><g transform="translate(${cx},${fcy}) scale(${sc})">${m.svg}</g></g>`;
+      if(tS===5&&i===0&&tKind==='onion'){
+        const g=m.g;
+        s+=lab('paroi',cx+60,fcy-70,cx+sc*(g.wallW-3.5),fcy-14,'start').replace('class="lab"','class="lab" style="font-size:12px"');
+        s+=lab('vacuole',cx+14,fcy+80,cx-6,fcy+14,'start');
+      }
+      if(tS>=6)s+=`<text class="mid" x="${cx}" y="${fcy+86}" style="font-size:14px;fill:var(--accent)">${cap}</text><text class="gz" x="${cx}" y="${fcy+104}">milieu ${mil}</text>`;
+    }
+  });
+  if(tS>=2&&tS<=3||tS>=4){
+    if(tS===3)s+=`<text class="big" x="320" y="236">${Math.round(tClock)} min</text><rect x="170" y="246" width="300" height="8" rx="4" fill="var(--line)"/><rect x="170" y="246" width="${300*tClock/30}" height="8" rx="4" fill="var(--accent)"/>`;
+  }
+  $('#tSvg').innerHTML=s;
+};
+(function(){
+  $('#tKind').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tKind=b.dataset.k;$$('#tKind .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));tS=0;tRevP=0;tRevGo=false;tClock=0;tFill();});
+  $('#tNext').addEventListener('click',()=>{if(tS<7){tS++;if(tS===3)tClock=0;if(tS===7){tRevP=0;tRevGo=false;}tFill();}});
+  $('#tPrev').addEventListener('click',()=>{if(tS>0){tS--;tRevP=0;tRevGo=false;tFill();}});
+  $('#tRev').addEventListener('click',()=>{tRevP=0;tRevGo=true;});
+  tFill();
+})();
+
+/* ================= MICROSCOPE ================= */
+const OBJ=[4,10,40];
+let mObjI=0,mUnlocked=0,mF0=50,mQa=0,mQb=10;
+function mReset(){mObjI=0;mUnlocked=0;mF0=35+Math.random()*30;$('#mMac').value=0;$('#mMic').value=50;$('#mMac').disabled=false;mMsg("Platine remontée au maximum, objectif ×4. Descends la platine avec la vis macrométrique jusqu'à voir l'image, puis affine à la micrométrique.");mDraw();}
+function mF(){return +$('#mMac').value+(+$('#mMic').value-50)*0.1;}
+function mMsg(t,cls){const m=$('#mMsg');m.textContent=t;m.className='msg'+(cls?' '+cls:'');}
+function mDraw(){
+  const F=mF(),d=Math.abs(F-mF0_());
+  const blur=clamp((d-0.4)*0.9,0,10),M=OBJ[mObjI]*10;
+  $('#mMacO').textContent=$('#mMac').value;$('#mMicO').textContent=$('#mMic').value;
+  $('#mEq').innerHTML=`Grossissement total = ×${OBJ[mObjI]} × ×10 = <b>×${M}</b>`;
+  const cw=M*0.22,ch=cw*2.6;
+  let cells='';
+  const cols=Math.ceil(300/cw)+2,rows=Math.ceil(300/ch)+2;
+  for(let r=-1;r<rows;r++)for(let c=-1;c<cols;c++){
+    const x=170+c*cw+(r%2?cw/2:0)-cw*0.5,y=60+r*ch-ch*0.4;
+    cells+=`<rect x="${f1(x+cw*.06)}" y="${f1(y+ch*.04)}" width="${f1(cw*.88)}" height="${f1(ch*.92)}" rx="${f1(cw*.12)}" fill="var(--vacR)" fill-opacity=".45" stroke="var(--wall)" stroke-width="${f1(Math.max(1,cw*0.07))}"/>`;
+    if(cw>12)cells+=`<ellipse cx="${f1(x+cw*.5)}" cy="${f1(y+ch*(.15+.1*rnd(r*31+c)))}" rx="${f1(cw*.13)}" ry="${f1(cw*.09)}" fill="var(--nuc)"/>`;
+  }
+  const fy=0; // surélévation platine
+  const dy=(F-50)*0.12;
+  const sel=OBJ.map((o,i)=>`<rect x="${125+i*25-6}" y="232" width="12" height="${28+i*10}" rx="3" fill="${i===mObjI?'var(--accent)':'var(--muted)'}" opacity="${i===mObjI?1:.5}"/>`).join('');
+  let s=`<rect x="4" y="4" width="632" height="432" rx="18" fill="var(--stage)"/>`;
+  s+=`<defs><filter id="mb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${f1(blur)}"/></filter><clipPath id="mfield"><circle cx="460" cy="215" r="150"/></clipPath></defs>`;
+  s+=`<rect x="40" y="396" width="230" height="22" rx="8" fill="var(--muted)"/>`;
+  s+=`<path d="M225,396 C275,340 275,200 215,125" fill="none" stroke="var(--muted)" stroke-width="24" stroke-linecap="round"/>`;
+  s+=`<rect x="130" y="70" width="40" height="168" rx="6" fill="var(--co2)"/><rect x="138" y="42" width="24" height="36" rx="5" fill="var(--ink)"/>`;
+  s+=`<ellipse cx="150" cy="238" rx="52" ry="10" fill="var(--muted)"/>`+sel;
+  s+=`<g transform="translate(0,${f1(dy)})"><rect x="70" y="308" width="160" height="10" rx="3" fill="var(--muted)"/><rect x="104" y="298" width="92" height="10" rx="2" fill="var(--surface)" stroke="var(--line)"/><ellipse cx="150" cy="298" rx="14" ry="3" fill="var(--vacR)"/></g>`;
+  s+=`<circle cx="150" cy="362" r="12" fill="#F5C242"/>`;
+  s+=`<circle cx="262" cy="320" r="19" fill="var(--accent)" opacity=".85"/><circle cx="262" cy="320" r="9" fill="var(--ink)"/>`;
+  s+=`<text class="lab" x="30" y="52" text-anchor="start">oculaire ×10</text><text class="lab" x="14" y="${232+40}" text-anchor="start">objectifs</text>`;
+  s+=`<text class="lab" x="270" y="366" text-anchor="start">macro / micro</text><text class="lab" x="30" y="352" text-anchor="start">lumière</text>`;
+  s+=`<circle cx="460" cy="215" r="154" fill="var(--surface)" stroke="var(--ink)" stroke-width="6"/>`;
+  s+=`<g clip-path="url(#mfield)"><g filter="url(#mb)">${cells}</g></g>`;
+  s+=`<text class="big" x="460" y="412">champ ×${M}</text>`;
+  $('#mSvg').innerHTML=s;
+  const sharp=d<0.6;
+  if(sharp&&mUnlocked===mObjI&&mObjI<2){mUnlocked=mObjI+1;}
+  mObjUpd();
+  return sharp;
+}
+function mF0_(){return mF0;}
+function mObjUpd(){
+  $$('#mObj .chip').forEach((c,i)=>{c.setAttribute('aria-pressed',i===mObjI?'true':'false');});
+}
+function mStatus(){
+  const sharp=Math.abs(mF()-mF0)<0.6;
+  if(!sharp){mMsg(mObjI===0?"L'image est encore floue : continue la mise au point (macrométrique, puis micrométrique).":"L'image est floue : affine avec la seule vis micrométrique.");return;}
+  if(mObjI===0)mMsg("Image nette en faible grossissement (×40). Tu peux passer à l'objectif ×10 : il faut pivoter la tourelle.",'good');
+  else if(mObjI===1)mMsg("Image nette à ×100 : parois et noyaux deviennent nets. C'est le grossissement du schéma d'interprétation.",'good');
+  else mMsg("Image nette à ×400 : fort grossissement, comme pour les cellules de la joue (TP 2).",'good');
+}
+(function(){
+  $('#mObj').innerHTML=OBJ.map((o,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">×${o}</button>`).join('');
+  $('#mObj').addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;const i=+b.dataset.i;
+    if(i===mObjI)return;
+    if(i>mUnlocked){mMsg("On commence toujours par le plus faible grossissement : fais d'abord la netteté avec l'objectif précédent.",'bad');return;}
+    mObjI=i;
+    if(i>0){mF0+=(Math.random()*3-1.5);$('#mMac').disabled=true;mMsg("Fort grossissement : l'objectif est très proche de la lame. La vis macrométrique est bloquée, affine uniquement à la vis micrométrique.");}
+    else{$('#mMac').disabled=false;}
+    mDraw();mStatus();
+  });
+  const upd=()=>{mDraw();mStatus();};
+  $('#mMac').addEventListener('input',upd);$('#mMic').addEventListener('input',upd);
+  function mq(){mQa=OBJ[Math.floor(Math.random()*3)];$('#mQ').textContent=`Objectif ×${mQa}, oculaire ×10 : quel est le grossissement total ?`;$('#mAns').value='';$('#mQm').textContent='';}
+  $('#mChk').addEventListener('click',()=>{const v=parseInt($('#mAns').value,10),m=$('#mQm');m.style.minHeight='48px';
+    if(v===mQa*10){m.className='msg good';m.textContent=`Oui : ${mQa} × 10 = ${mQa*10}.`;}
+    else{m.className='msg bad';m.textContent='Pas tout à fait : grossissement total = objectif × oculaire.';}});
+  $('#mNew').addEventListener('click',mq);
+  mq();mReset();
+})();
+
+/* ================= LÉGENDER ================= */
+const LP=[[130,150],[250,85],[430,95],[520,190],[470,340],[300,385],[160,330]],LC=[323,225];
+const sp=(k)=>LP.map(p=>f1(LC[0]+k*(p[0]-LC[0]))+','+f1(LC[1]+k*(p[1]-LC[1]))).join(' ');
+const LM=[
+ {n:1,name:'paroi squelettique (pecto-cellulosique)',mx:588,my:100,tx:475,ty:142},
+ {n:2,name:'membrane plasmique',mx:588,my:268,tx:485,ty:263},
+ {n:3,name:'cytoplasme',mx:330,my:448,tx:305,ty:352},
+ {n:4,name:'vacuole (colorée au rouge neutre)',mx:56,my:222,tx:285,ty:225},
+ {n:5,name:'noyau',mx:84,my:62,tx:265,ty:113}
+];
+const LDIS=['chloroplaste','mitochondrie'];
+let lSel=-1,lDone={},lOptsOrder=[];
+function lDraw(){
+  let s=`<rect x="4" y="4" width="632" height="472" rx="18" fill="var(--stage)"/>`;
+  s+=`<polygon points="${sp(1)}" fill="none" stroke="var(--wall)" stroke-width="11" stroke-linejoin="round"/>`;
+  s+=`<polygon points="${sp(0.94)}" fill="var(--cyt2)" stroke="var(--cytline)" stroke-width="3" stroke-linejoin="round"/>`;
+  s+=`<polygon points="${sp(0.62)}" fill="var(--vacR)" stroke="var(--rbc)" stroke-width="1.5" stroke-linejoin="round"/>`;
+  s+=`<ellipse cx="265" cy="113" rx="24" ry="14" transform="rotate(-25 265 113)" fill="var(--nuc)"/>`;
+  LM.forEach(m=>{
+    const done=lDone[m.n],sel=lSel===m.n;
+    s+=`<path class="leader" d="M${m.mx},${m.my}L${m.tx},${m.ty}"/><circle cx="${m.tx}" cy="${m.ty}" r="3.5" fill="var(--accent)"/>`;
+    s+=`<g class="mk${sel?' sel':''}${done?' done':''}" data-n="${m.n}" tabindex="0" role="button" aria-label="Repère ${m.n}${done?' : '+m.name:''}"><circle cx="${m.mx}" cy="${m.my}" r="16"/><text x="${m.mx}" y="${m.my+5}">${m.n}</text></g>`;
+    if(done){const left=m.mx<320;s+=`<text class="lab" x="${m.mx+(m.mx>320?-22:22)}" y="${m.my+(m.n===3?-2:-22)}" text-anchor="${m.mx>320?'end':'start'}" style="font-size:13px">${m.name}</text>`;}
+  });
+  if(Object.keys(lDone).length===5)s+=`<text class="mid" x="320" y="474" style="font-size:13px">Schéma d'interprétation d'une cellule d'épiderme d'oignon (×100)</text>`;
+  $('#lSvg').innerHTML=s;
+}
+function lOpts(){
+  $('#lOpts').innerHTML=lOptsOrder.map(n=>{const used=Object.keys(lDone).some(k=>LM[k-1].name===n);return `<button class="btn" data-name="${n}"${used?' disabled':''}>${n}</button>`;}).join('');
+}
+function lNew(){lSel=-1;lDone={};lOptsOrder=shuffle(LM.map(m=>m.name).concat(LDIS));$('#lMsg').className='msg';$('#lMsg').textContent='';$('#lSub').textContent='Touche un numéro, puis choisis son nom.';lDraw();lOpts();}
+(function(){
+  const pickM=e=>{const g=e.target.closest('.mk');if(!g)return;const n=+g.dataset.n;if(lDone[n])return;lSel=n;$('#lSub').textContent=`Repère ${n} : quel est son nom ?`;lDraw();};
+  $('#lSvg').addEventListener('click',pickM);
+  $('#lSvg').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickM(e);}});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.btn');if(!b||b.disabled)return;
+    if(lSel<0){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un numéro sur le schéma.";return;}
+    const m=LM[lSel-1];
+    if(b.dataset.name===m.name){
+      lDone[lSel]=1;lSel=-1;lDraw();lOpts();$('#lSub').textContent='Touche un numéro, puis choisis son nom.';
+      const n=Object.keys(lDone).length;
+      $('#lMsg').className='msg good';
+      $('#lMsg').textContent=n===5?"Schéma complet. N'oublie pas le titre et le grossissement : « Schéma d'interprétation d'une cellule d'épiderme d'oignon (×100) ».":'Oui : '+m.name+'.';
+    }else{
+      $('#lMsg').className='msg bad';
+      $('#lMsg').textContent=LDIS.includes(b.dataset.name)?"Ce n'est pas la bonne réponse : il n'y en a pas de visible dans l'épiderme d'oignon à ×100.":'Pas celui-là. Regarde où se trouve le repère : paroi, membrane, cytoplasme, vacuole, noyau.';
+    }
+  });
+  $('#lRe').addEventListener('click',lNew);
+  lNew();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ prel:{chip:'Prélèvement (2 pts)',steps:["Couper l'oignon frais en quartiers au couteau de cuisine pour séparer les écailles charnues","Casser une écaille vers l'arrière : une fine membrane transparente apparaît sur la face concave (épiderme)","Avec la pince fine et les ciseaux fins, prélever un petit fragment, sans froisser"],note:"Deux étapes suffisent pour la totalité des points."},
+ mont:{chip:'Montage (3 pts)',steps:["Déposer 1 goutte de rouge neutre (liquide d'observation) au centre d'une lame propre, à la micropipette","Poser le fragment bien à plat, sans bulles d'air","Incliner la lamelle à 45° et la descendre doucement","Absorber l'excès de colorant au papier filtre"]},
+ obs:{chip:'Observation (3 pts)',steps:["Poser la lame sur la platine, échantillon centré au-dessus de la lumière","Objectif ×4 (×40 au total) : remonter la platine au maximum","Faire la mise au point à la vis macrométrique, en descendant, puis la netteté à la vis micrométrique et régler le diaphragme","Pivoter la tourelle vers l'objectif ×10 (×100 au total)","Affiner uniquement à la vis micrométrique : parois et noyaux deviennent nets"]},
+ tp:{chip:'TP 1 · oignon',steps:["Numéroter les tubes 1 à 4","Y plonger de petits fragments d'épiderme détachés d'une écaille d'oignon","Attendre 30 min","Monter chaque fragment entre lame et lamelle dans sa solution et observer au microscope","Repérer paroi, membrane plasmique, vacuole, cytoplasme"]}
+};
+let oSet='prel',oOrd=[],oNextI=0;
+function oDraw(){
+  const S=OSETS[oSet];
+  $('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');
+  $$('#sets .chip');
+}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));if(S.steps.length>2)while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent=S.note||'';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k==='prel'}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){
+      b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : le protocole est dans le bon ordre.'+(S.note?' '+S.note:'');}
+      else{$('#omsg').className='msg';$('#omsg').textContent='Bien. Quel est le geste suivant ?';}
+    }else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : ce geste vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);
+  oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Une cellule d'oignon est placée dans une solution : sa membrane se décolle de la paroi. Que peux-tu dire du milieu ?",o:["Il est hypertonique","Il est hypotonique","Il est isotonique","On ne peut rien en dire"],a:0,e:"Le milieu est hypertonique : l'eau sort de la cellule, c'est une plasmolyse."},
+ {q:"Pourquoi une cellule végétale en milieu hypotonique n'éclate-t-elle pas, alors qu'une hématie éclate ?",o:["La paroi pecto-cellulosique résiste à la pression ; l'hématie n'a pas de paroi","La vacuole absorbe tout l'excès d'eau","Une cellule végétale n'a pas de membrane","L'eau ne peut pas entrer dans une cellule végétale"],a:0,e:"La paroi retient la cellule végétale (turgescence). L'hématie, sans paroi, subit une hémolyse."},
+ {q:"Trois tubes : cellules turgescentes (A), plasmolysées (B), inchangées (C). Classe les solutions par concentration croissante.",o:["A < C < B","B < C < A","C < A < B","A < B < C"],a:0,e:"A est hypotonique, C isotonique, B hypertonique : A < C < B."},
+ {q:"Quel est le grossissement total avec l'objectif ×10 et l'oculaire ×10 ?",o:["×100","×20","×10","×1000"],a:0,e:"Grossissement total = grossissement de l'objectif × grossissement de l'oculaire."},
+ {q:"Pourquoi finit-on la mise au point à fort grossissement avec la seule vis micrométrique ?",o:["L'objectif est très proche de la lame : la macrométrique risquerait de la casser","Elle chauffe moins la lame","Elle règle le diaphragme","Elle augmente le grossissement"],a:0,e:"On affine la netteté à la micrométrique pour ne pas casser la lame."},
+ {q:"Que désignent les mots « hypotonique » et « hypertonique » ?",o:["Le milieu, par rapport à la cellule","La cellule, par rapport au milieu","Le noyau de la cellule","La paroi de la cellule"],a:0,e:"Ces mots se disent du milieu par rapport à la cellule, pas de la cellule."},
+ {q:"Pourquoi perfuse-t-on un patient avec du sérum physiologique (NaCl 9 g/L) ?",o:["Il est isotonique : les globules rouges ne changent pas","Il est hypotonique : il fait gonfler les globules rouges","Il est hypertonique : il crénelle les globules rouges","Il est sans sel"],a:0,e:"De l'eau pure provoquerait une hémolyse."},
+ {q:"Des tomates arrosées d'eau salée flétrissent. Pourquoi ?",o:["L'eau salée est hypertonique : l'eau sort des cellules racinaires (plasmolyse)","L'eau salée est hypotonique : les cellules éclatent","Les sels minéraux bouchent les racines","L'eau salée est isotonique"],a:0,e:"Il ne faut pas confondre sels minéraux (très faibles concentrations) et sel de cuisine concentré."},
+ {q:"« La pompe Na⁺/K⁺ fait sortir le Na⁺ et entrer le K⁺ » illustre quelle perméabilité ?",o:["Orientée","Sélective","Différentielle","Isotonique"],a:0,e:"Orientée : une substance passe dans un seul sens. S-O-D : Sélective, Orientée, Différentielle."},
+ {q:"« La membrane est plus perméable au K⁺ qu'au Na⁺ » illustre quelle perméabilité ?",o:["Différentielle","Orientée","Sélective","Aucune des trois"],a:0,e:"Différentielle : les substances passent à des vitesses différentes."},
+ {q:"Quel colorant montre la vacuole d'une cellule vivante d'oignon ?",o:["Le rouge neutre","Le bleu de méthylène","La solution de Ringer","L'eau distillée"],a:0,e:"Le bleu de méthylène colore surtout le noyau ; le Ringer n'est pas un colorant ; la vacuole se voit au rouge neutre."},
+ {q:"Des hématies placées dans du NaCl à 100 g/L sont ratatinées. Comment s'appelle ce phénomène ?",o:["Le crénelage","La plasmolyse","La turgescence","L'hémolyse"],a:0,e:"Plasmolyse ≠ crénelage : l'hématie n'a pas de paroi, on parle de crénelage."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){
+    const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises les échanges d'eau.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets Observer et Je conclus, puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;
+  }
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+
+
+/* ================= GESTES DU BAC (personnage bonhomme-bâton) ================= */
+const GSX=210,GSY=215,UA=78,FA=78;
+function gk(p,keys){
+  if(p<=keys[0][0])return keys[0].slice(1);
+  for(let i=0;i<keys.length-1;i++){
+    if(p<=keys[i+1][0]){const a=keys[i],b=keys[i+1],q=ease((p-a[0])/(b[0]-a[0]));return a.slice(1).map((v,k)=>v+(b[k+1]-v)*q);}
+  }
+  return keys[keys.length-1].slice(1);
+}
+function gIK(hx,hy){
+  const dx=hx-GSX,dy=hy-GSY,d0=Math.hypot(dx,dy),d=clamp(d0,14,UA+FA-0.5),base=Math.atan2(dy,dx);
+  const A=Math.acos(clamp((UA*UA+d*d-FA*FA)/(2*UA*d),-1,1)),a=base+A;
+  return {ex:GSX+UA*Math.cos(a),ey:GSY+UA*Math.sin(a),hx:GSX+d*Math.cos(base),hy:GSY+d*Math.sin(base)};
+}
+function gFigure(Lh,Rh,expr,Tm){
+  const L=gIK(Lh[0],Lh[1]),R=gIK(Rh[0],Rh[1]);
+  let s=`<g stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
+  s+=`<path d="M${GSX},186V315"/><path d="M${GSX},315L${GSX-8},418M${GSX},315L${GSX+8},418"/>`;
+  s+=`<ellipse cx="${GSX-14}" cy="421" rx="16" ry="5" fill="var(--surface)"/><ellipse cx="${GSX+16}" cy="421" rx="16" ry="5" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(L.ex)},${f1(L.ey)}L${f1(L.hx)},${f1(L.hy)}" opacity=".75"/>`;
+  s+=`<circle cx="${GSX}" cy="160" r="26" fill="var(--surface)"/>`;
+  s+=`<path d="M${GSX},${GSY}L${f1(R.ex)},${f1(R.ey)}L${f1(R.hx)},${f1(R.hy)}"/>`;
+  s+=`</g>`;
+  const blink=(Tm%4)>3.85;
+  s+=`<circle cx="${GSX+6}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/><circle cx="${GSX+24}" cy="170" r="4.5" fill="var(--rbcC)" opacity=".6"/>`;
+  if(blink)s+=`<path d="M${GSX+3},160h7M${GSX+17},160h7" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
+  else s+=`<ellipse cx="${GSX+7}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/><ellipse cx="${GSX+21}" cy="160" rx="3" ry="3.4" fill="var(--ink)"/>`;
+  s+=`<path d="M${GSX+2},153q6,-5 12,-1M${GSX+16},152q6,-4 12,1" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(expr==='oops'){
+    s+=`<path d="M${GSX+8},176q3,-4 6,0t6,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    s+=`<path d="M${GSX+34},138q4,7 0,10q-4,-3 0,-10z" fill="var(--o2)"/>`;
+  }else if(expr==='think')s+=`<path d="M${GSX+9},176h10" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>`;
+  else s+=`<path d="M${GSX+8},175q6,5 12,0" stroke="var(--ink)" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return {svg:s,L:[L.hx,L.hy],R:[R.hx,R.hy]};
+}
+const G_TABLE=`<rect x="245" y="300" width="190" height="9" rx="3" fill="var(--wall)"/><line x1="258" y1="309" x2="258" y2="420" stroke="var(--wall)" stroke-width="6"/><line x1="422" y1="309" x2="422" y2="420" stroke="var(--wall)" stroke-width="6"/>`;
+const gSlide=(x,y,w)=>`<rect x="${f1(x-(w||26))}" y="${f1(y-4)}" width="${(w||26)*2}" height="8" rx="1.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;
+const gKnife=R=>`<g><rect x="${f1(R[0]-3)}" y="${f1(R[1]-16)}" width="6" height="16" rx="2" fill="var(--wall)"/><path d="M${f1(R[0]-3)},${f1(R[1])}h6l-1,26l-5,-4z" fill="var(--muted)"/></g>`;
+const gForceps=(R,fragment,crumple)=>{
+  const tx=R[0]-14,ty=R[1]+22;
+  let o=`<g stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"><line x1="${f1(R[0])}" y1="${f1(R[1])}" x2="${f1(tx)}" y2="${f1(ty)}"/><line x1="${f1(R[0]+3)}" y1="${f1(R[1]-1)}" x2="${f1(tx-5)}" y2="${f1(ty-2)}"/></g>`;
+  if(fragment){
+    if(crumple)o+=`<path d="M${f1(tx-5)},${f1(ty-3)}l3,-4l3,4l3,-4l3,4l-2,3l-3,-2l-3,3z" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+    else o+=`<rect x="${f1(tx-6)}" y="${f1(ty-2)}" width="10" height="3" fill="var(--rbcC)" stroke="var(--vacR)"/>`;
+  }
+  return o;
+};
+/* gros plan : repère local 184 x 180 */
+const gInset=(title,inner,extra)=>`<g class="gins" transform="translate(448,20)"><rect width="184" height="212" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><text class="gz" x="92" y="18">${title}</text><g transform="translate(0,26)" clip-path="url(#gclip)">${inner}</g></g>`;
+function gField(M,blur,cx,cy,rad){
+  const cw=M*0.22,ch=cw*2.6;let cells='';
+  const cols=Math.ceil(2*rad/cw)+2,rows=Math.ceil(2*rad/ch)+2;
+  for(let r=-1;r<rows;r++)for(let c=-1;c<cols;c++){
+    const x=cx-rad+c*cw+(r%2?cw/2:0)-cw*0.5,y=cy-rad+r*ch-ch*0.4;
+    cells+=`<rect x="${f1(x+cw*.06)}" y="${f1(y+ch*.04)}" width="${f1(cw*.88)}" height="${f1(ch*.92)}" rx="${f1(cw*.12)}" fill="var(--vacR)" fill-opacity=".45" stroke="var(--wall)" stroke-width="${f1(Math.max(1,cw*0.07))}"/>`;
+    if(cw>12)cells+=`<ellipse cx="${f1(x+cw*.5)}" cy="${f1(y+ch*(.15+.1*rnd(r*31+c)))}" rx="${f1(cw*.13)}" ry="${f1(cw*.09)}" fill="var(--nuc)"/>`;
+  }
+  return `<defs><filter id="gblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${f1(blur)}"/></filter><clipPath id="gfc"><circle cx="${cx}" cy="${cy}" r="${rad}"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="${rad+3}" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"/><g clip-path="url(#gfc)"><g filter="url(#gblur)">${cells}</g></g>`;
+}
+/* microscope sur la table (centré en x = 310) */
+function gMicro(plY,sel,knobRot){
+  let o=`<rect x="272" y="292" width="76" height="8" rx="3" fill="var(--muted)"/>`;
+  o+=`<path d="M340,292C362,262 360,222 334,196" fill="none" stroke="var(--muted)" stroke-width="11" stroke-linecap="round"/>`;
+  o+=`<rect x="302" y="188" width="16" height="64" rx="3" fill="var(--co2)"/><rect x="304" y="172" width="12" height="18" rx="3" fill="var(--ink)"/>`;
+  o+=`<ellipse cx="310" cy="252" rx="22" ry="5" fill="var(--muted)"/>`;
+  [[298,12],[310,16],[322,22]].forEach((a,i)=>{o+=`<rect x="${a[0]-3}" y="252" width="6" height="${a[1]}" rx="2" fill="${i===sel?'var(--accent)':'var(--muted)'}" opacity="${i===sel?1:.45}"/>`;});
+  o+=`<rect x="282" y="${f1(plY)}" width="56" height="5" rx="2" fill="var(--muted)"/>`;
+  o+=`<circle cx="310" cy="288" r="5" fill="#F5C242"/>`;
+  const a=knobRot*Math.PI/180;
+  o+=`<circle cx="346" cy="268" r="9" fill="var(--accent)" opacity=".9"/><line x1="346" y1="268" x2="${f1(346+8*Math.cos(a))}" y2="${f1(268+8*Math.sin(a))}" stroke="var(--ink)" stroke-width="2"/><circle cx="355" cy="268" r="4.5" fill="var(--ink)"/>`;
+  return o;
+}
+const GSCENES={
+ prel:{chip:'Prélèvement',pts:'2 pts',steps:[
+  {t:"Couper l'oignon en quartiers",fiche:"Couper l'oignon frais en quartiers au couteau de cuisine pour séparer les écailles charnues.",
+   more:["On choisit un oignon frais : ses écailles charnues sont gorgées d'eau et se séparent facilement."],
+   hands:p=>gk(p,[[0,284,282,300,238],[0.3,284,282,300,262],[0.45,284,282,300,236],[0.75,284,282,300,262],[1,284,282,300,238]]),
+   props:p=>{const c=clamp((p-0.3)/0.5);if(c<=0.001)return `<circle cx="300" cy="288" r="12" fill="var(--vacR)" stroke="var(--wall)" stroke-width="2"/>`;let o='';for(let k=0;k<4;k++){const a=(45+k*90)*Math.PI/180,g=7*ease(c);o+=`<path d="M0,0L12,0A12,12 0 0 1 0,12Z" transform="translate(${f1(300+Math.cos(a)*g)},${f1(288+Math.sin(a)*g)}) rotate(${k*90})" fill="var(--vacR)" stroke="var(--wall)" stroke-width="2"/>`;}return o;},
+   held:(p,L,R)=>gKnife(R),
+   inset:()=>{let o='';[110,88,66,44,22].forEach((r,i)=>{o+=`<path d="M30,160L${30+r},160A${r},${r} 0 0 0 30,${160-r}Z" fill="${i%2?'var(--rbcC)':'var(--vacR)'}" stroke="var(--wall)" stroke-width="2"/>`;});return o+`<text class="gz" x="108" y="46">écailles charnues</text>`;}},
+  {t:"Casser une écaille vers l'arrière",fiche:"Casser une écaille vers l'arrière : une fine membrane transparente apparaît sur la face concave (épiderme).",
+   more:["L'épiderme interne de l'écaille est une seule couche de cellules : assez mince pour laisser passer la lumière du microscope."],
+   hands:p=>gk(p,[[0,288,266,322,266],[0.35,288,266,322,266],[1,274,286,338,286]]),
+   props:()=>'',
+   held:(p,L,R)=>{const mx=(L[0]+R[0])/2,my=(L[1]+R[1])/2+26*ease(p);return `<path d="M${f1(L[0])},${f1(L[1])}Q${f1(mx)},${f1(my)} ${f1(R[0])},${f1(R[1])}" fill="none" stroke="var(--vacR)" stroke-width="8" stroke-linecap="round"/>`;},
+   inset:p=>{let o=`<path d="M20,120Q92,60 164,120" fill="none" stroke="var(--vacR)" stroke-width="16" stroke-linecap="round"/>`;const n=Math.round(30*clamp(p*1.15));let pts='';for(let i=0;i<=n;i++){const u=i/30,x=(1-u)*(1-u)*20+2*u*(1-u)*92+u*u*164,y=(1-u)*(1-u)*120+2*u*(1-u)*60+u*u*120,lift=u>0.1?Math.max(0,(i/Math.max(n,1)-0.7))*40:0;pts+=(i?'L':'M')+f1(x)+','+f1(y+11+lift);}o+=`<path d="${pts}" fill="none" stroke="var(--h2o)" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;return o+`<text class="gz" x="92" y="168">face concave : fine membrane</text><text class="gz" x="92" y="184">transparente (épiderme)</text>`;}},
+  {t:"Prélever un petit fragment",fiche:"Avec la pince fine et les ciseaux fins, prélever un petit fragment, sans froisser.",
+   more:["Un fragment de quelques millimètres suffit. Trop épais ou froissé, il superpose plusieurs couches de cellules et la lumière ne passe plus."],
+   hands:p=>gk(p,[[0,278,272,334,250],[0.4,278,272,306,274],[0.55,278,272,306,274],[1,278,272,322,250]]),
+   props:()=>`<ellipse cx="300" cy="297" rx="26" ry="3.5" fill="var(--vacR)"/>`,
+   held:(p,L,R,e)=>{const a=3+3*Math.sin(p*14);let o=`<g stroke="var(--muted)" stroke-width="3" stroke-linecap="round"><line x1="${f1(L[0])}" y1="${f1(L[1])}" x2="${f1(L[0]+18)}" y2="${f1(L[1]+14+a)}"/><line x1="${f1(L[0])}" y1="${f1(L[1])}" x2="${f1(L[0]+18)}" y2="${f1(L[1]+14-a)}"/></g>`;
+     if(p<0.5)o+=gForceps(R,false)+`<rect x="288" y="293" width="10" height="3" fill="var(--rbcC)" stroke="var(--vacR)"/>`;else o+=gForceps(R,true,e);return o;},
+   expr:(p,e)=>e&&p>0.6?'oops':'ok',
+   inset:(p,e)=>{let o='';if(e){o+=`<path d="M52,118l14,-26l16,22l16,-28l16,24l16,-24l-4,50l-18,10l-16,-12l-16,12l-16,-10z" fill="var(--rbcC)" stroke="var(--vacR)" stroke-width="3" stroke-linejoin="round"/><path d="M66,120l12,12M96,104l-4,28M120,110l14,18" stroke="var(--vacR)" stroke-width="2"/>`;}
+     else{o+=`<rect x="52" y="76" width="80" height="60" fill="var(--rbcC)" stroke="var(--vacR)" stroke-width="3"/>`;for(let r=0;r<6;r++)for(let c=0;c<8;c++)o+=`<rect x="${54+c*10}" y="${78+r*10}" width="8" height="8" fill="none" stroke="var(--vacR)" stroke-width="1"/>`;}
+     return o+`<text class="gz" x="92" y="168">≈ 5 mm × 5 mm</text>`;},
+   err:{q:"Le personnage vient de prélever le fragment. Qu'est-ce qui ne va pas ?",opts:["Le fragment est froissé","Le fragment est trop grand","Il n'utilise pas de pince"],a:0,fb:"La fiche demande de prélever un petit fragment, sans froisser. Un fragment froissé superpose les cellules et on ne voit plus la paroi ni la membrane."}}
+ ]},
+ mont:{chip:'Montage',pts:'3 pts',steps:[
+  {t:"Déposer une goutte de rouge neutre",fiche:"Déposer 1 goutte de rouge neutre (liquide d'observation) au centre d'une lame propre, à la micropipette.",
+   more:["Le rouge neutre est un colorant vital : il traverse la membrane des cellules vivantes et s'accumule dans la vacuole, qui devient rouge."],
+   hands:p=>gk(p,[[0,282,284,310,236],[0.4,282,284,310,262],[1,282,284,310,262]]),
+   props:p=>{let o=gSlide(310,296,28);if(p>0.45&&p<0.7)o+=`<circle cx="310" cy="${f1(lerp(284,291,(p-0.45)/0.25))}" r="2.6" fill="var(--rbc)"/>`;if(p>=0.7)o+=`<ellipse cx="310" cy="292" rx="9" ry="2.5" fill="var(--rbc)" opacity=".85"/>`;return o;},
+   held:(p,L,R)=>`<g><circle cx="${f1(R[0])}" cy="${f1(R[1]-22)}" r="5" fill="var(--rbc)"/><line x1="${f1(R[0])}" y1="${f1(R[1]-17)}" x2="${f1(R[0])}" y2="${f1(R[1]+20)}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g>`,
+   inset:p=>`<rect x="12" y="66" width="160" height="62" rx="3" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><ellipse cx="92" cy="97" rx="${f1(24*ease(clamp((p-0.55)/0.3)))}" ry="${f1(14*ease(clamp((p-0.55)/0.3)))}" fill="var(--rbc)" opacity=".85"/><text class="gz" x="92" y="160">au centre de la lame</text>`},
+  {t:"Poser le fragment, à plat",fiche:"Poser le fragment bien à plat, sans bulles d'air.",
+   more:["Une bulle d'air est sombre et masque les cellules : on étale donc le fragment à plat dans la goutte."],
+   hands:p=>gk(p,[[0,282,284,352,248],[0.6,282,284,322,270],[1,282,284,322,270]]),
+   props:()=>gSlide(310,296,28)+`<ellipse cx="310" cy="292" rx="10" ry="2.5" fill="var(--rbc)" opacity=".85"/>`,
+   held:(p,L,R)=>gForceps(R,true),
+   inset:p=>{const q=ease(clamp(p/0.6)),x=lerp(150,92,q),y=lerp(40,96,q),sc=lerp(1.25,1,q);return `<rect x="12" y="66" width="160" height="62" rx="3" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><ellipse cx="92" cy="97" rx="40" ry="20" fill="var(--rbc)" opacity=".7"/><g transform="translate(${f1(x)},${f1(y)}) scale(${f1(sc)})"><rect x="-22" y="-14" width="44" height="28" rx="2" fill="var(--rbcC)" stroke="var(--vacR)" stroke-width="2.5"/></g><text class="gz" x="92" y="160">à plat, sans bulles d'air</text>`;}},
+  {t:"Poser la lamelle à 45°",fiche:"Incliner la lamelle à 45° et la descendre doucement.",
+   more:["En inclinant la lamelle, le liquide avance devant elle et chasse l'air. Posée à plat d'un coup, elle piège l'air en bulles."],
+   hands:(p,e)=>{const th=e?0:45*(1-ease(clamp((p-0.15)/0.7))),h=e?lerp(34,0,ease(clamp((p-0.45)/0.15))):0;const rx=296+40*Math.cos(th*Math.PI/180),ry=292-40*Math.sin(th*Math.PI/180)-h;return [282,284,rx,ry-4];},
+   props:()=>gSlide(310,296,28)+`<ellipse cx="310" cy="292" rx="12" ry="2.5" fill="var(--rbc)" opacity=".85"/>`,
+   held:(p,L,R,e)=>{const th=e?0:45*(1-ease(clamp((p-0.15)/0.7))),h=e?lerp(34,0,ease(clamp((p-0.45)/0.15))):0;const lx=296,ly=292-h-(e?0:0),rx=lx+40*Math.cos(th*Math.PI/180),ry=ly-40*Math.sin(th*Math.PI/180);let o=`<line x1="${lx}" y1="${f1(ly)}" x2="${f1(rx)}" y2="${f1(ry)}" stroke="var(--h2o)" stroke-width="3.5" stroke-linecap="round"/>`;if(e&&p>0.6)o+=`<circle cx="304" cy="291" r="2.3" fill="var(--surface)" stroke="var(--muted)"/><circle cx="316" cy="290.5" r="2" fill="var(--surface)" stroke="var(--muted)"/><circle cx="326" cy="291" r="2.6" fill="var(--surface)" stroke="var(--muted)"/>`;return o;},
+   expr:(p,e)=>e&&p>0.6?'oops':'ok',
+   inset:(p,e)=>{const th=e?0:45*(1-ease(clamp((p-0.15)/0.7))),h=e?lerp(60,0,ease(clamp((p-0.45)/0.15))):0;const lx=52,ly=122-h,L2=84,rx=lx+L2*Math.cos(th*Math.PI/180),ry=ly-L2*Math.sin(th*Math.PI/180);
+     let o=`<rect x="12" y="122" width="160" height="8" rx="2" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><ellipse cx="92" cy="119" rx="38" ry="6" fill="var(--rbc)" opacity=".7"/><line x1="${lx}" y1="${f1(ly)}" x2="${f1(rx)}" y2="${f1(ry)}" stroke="var(--h2o)" stroke-width="5" stroke-linecap="round"/>`;
+     if(e&&p>0.6)o+=`<circle cx="70" cy="116" r="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="96" cy="115" r="3" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/><circle cx="118" cy="116" r="4.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/>`;return o;},
+   err:{q:"Le personnage pose la lamelle. Quelle est son erreur ?",opts:["Il la pose à plat d'un coup, sans l'incliner à 45°","Il met trop de colorant","Il pose la lamelle avant le fragment"],a:0,fb:"La lamelle s'incline à 45° et se descend doucement. Posée à plat d'un coup, elle emprisonne des bulles d'air qui gênent l'observation."}},
+  {t:"Absorber l'excès de colorant",fiche:"Absorber l'excès de colorant au papier filtre.",
+   more:["Le papier filtre aspire le liquide par capillarité : la préparation reste propre et la lamelle ne flotte pas."],
+   hands:p=>gk(p,[[0,282,284,356,262],[0.5,282,284,338,286],[1,282,284,338,286]]),
+   props:()=>gSlide(310,296,28)+`<ellipse cx="310" cy="292" rx="12" ry="2.5" fill="var(--rbc)" opacity=".7"/><rect x="294" y="289" width="34" height="3" rx="1" fill="var(--h2o)" opacity=".5"/>`,
+   held:(p,L,R)=>{const a=clamp((p-0.5)/0.5);return `<rect x="${f1(R[0]-2)}" y="${f1(R[1]-8)}" width="24" height="12" rx="1.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/><rect x="${f1(R[0]-2)}" y="${f1(R[1]-8)}" width="${f1(24*a)}" height="12" fill="var(--rbc)" opacity=".5"/>`;},
+   inset:p=>{const a=clamp((p-0.4)/0.6);return `<rect x="12" y="66" width="160" height="62" rx="3" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><rect x="46" y="76" width="74" height="42" fill="var(--h2o)" opacity=".25" stroke="var(--h2o)" stroke-width="2"/><ellipse cx="${f1(124+8*(1-a))}" cy="97" rx="${f1(10*(1-a))}" ry="14" fill="var(--rbc)" opacity=".75"/><rect x="${f1(lerp(150,128,ease(clamp(p/0.5))))}" y="86" width="30" height="22" rx="2" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><rect x="${f1(lerp(150,128,ease(clamp(p/0.5))))}" y="86" width="${f1(30*a)}" height="22" fill="var(--rbc)" opacity=".5"/><text class="gz" x="92" y="160">papier filtre au bord</text>`;}}
+ ]},
+ obs:{chip:'Observation',pts:'3 pts',steps:[
+  {t:"Poser la lame, centrée sur la lumière",fiche:"Poser la lame sur la platine, échantillon centré au-dessus de la lumière.",
+   more:["Le centre de la préparation doit être sur le trajet de la lumière, sinon on regarde du verre vide."],
+   hands:(p,e)=>{const q=ease(clamp(p/0.7)),fx=e?330:310;return [262,284,lerp(250,fx,q),lerp(262,270,q)];},
+   props:(p,e)=>{const q=ease(clamp(p/0.7)),fx=e?330:310,x=lerp(250,fx,q),y=lerp(262,274,q);return gMicro(284,0,0)+(p<0.7?'':'')+gSlide(x,y,22)+`<circle cx="${f1(x)}" cy="${f1(y-1)}" r="2.5" fill="var(--rbc)"/>`;},
+   held:()=>'',
+   expr:(p,e)=>e&&p>0.7?'oops':'ok',
+   inset:(p,e)=>{const q=ease(clamp(p/0.7)),fx=e?46:0,x=lerp(-60,fx,q);return `<circle cx="92" cy="96" r="70" fill="var(--muted)"/><circle cx="92" cy="96" r="20" fill="#F5C242"/><g transform="translate(${f1(92+x)},96)"><rect x="-50" y="-16" width="100" height="32" rx="3" fill="var(--surface)" opacity=".92" stroke="var(--ink)" stroke-width="2"/><circle cx="0" cy="0" r="6" fill="var(--rbc)"/></g><text class="gz" x="92" y="182">vue du dessus de la platine</text>`;},
+   err:{q:"Le personnage pose la lame sur la platine. Qu'a-t-il oublié ?",opts:["Centrer l'échantillon au-dessus de la lumière","Allumer le diaphragme","Mettre l'objectif ×40"],a:0,fb:"L'échantillon doit être centré au-dessus de la lumière : ici le fragment est à côté du trou lumineux, on ne verrait rien."}},
+  {t:"Objectif ×4 : monter la platine",fiche:"Objectif ×4 (×40 au total) : remonter la platine au maximum.",
+   more:["On commence par le plus faible grossissement : le champ est large et on retrouve facilement l'objet."],
+   hands:()=>[262,284,346,268],
+   props:p=>{const plY=lerp(284,272,ease(p));return gMicro(plY,0,p*540)+gSlide(310,plY-4,22)+`<circle cx="310" cy="${f1(plY-5)}" r="2.5" fill="var(--rbc)"/>`;},
+   held:()=>'',
+   inset:p=>{const g=lerp(12,0,ease(p));const y=66+g*7;return `<rect x="84" y="20" width="16" height="30" rx="3" fill="var(--co2)"/><rect x="88" y="50" width="8" height="12" fill="var(--accent)"/><rect x="40" y="${f1(y)}" width="104" height="8" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/><rect x="30" y="${f1(y+8)}" width="124" height="6" fill="var(--muted)"/><text class="gz" x="92" y="176">platine remontée au maximum</text>`;}},
+  {t:"Mise au point et diaphragme",fiche:"Mise au point à la vis macrométrique, en descendant, puis netteté à la vis micrométrique, et diaphragme réglé.",
+   more:["On descend la platine : en l'éloignant de l'objectif, on évite de heurter la lame. Monter en regardant dans l'oculaire est risqué."],
+   hands:p=>p<0.6?[300+4*Math.sin(p*20),292,346,268]:[300+4*Math.sin(p*20),292,355,268],
+   props:p=>{const plY=lerp(272,278,ease(clamp(p/0.6)));return gMicro(plY,0,p*720)+gSlide(310,plY-4,22)+`<circle cx="310" cy="${f1(plY-5)}" r="2.5" fill="var(--rbc)"/>`;},
+   held:()=>'',
+   expr:p=>p<0.7?'think':'ok',
+   inset:p=>gField(40,lerp(8,0,ease(p)),92,96,70)+`<text class="gz" x="92" y="182">${p<0.8?'image floue → nette':'image nette'}</text>`},
+  {t:"Passer à l'objectif ×10",fiche:"Pivoter la tourelle vers l'objectif ×10 (×100 au total).",
+   more:["Les objectifs d'un microscope sont conçus pour rester presque au point quand on tourne la tourelle : il suffit d'affiner."],
+   hands:()=>[262,284,320,254],
+   props:p=>gMicro(278,p>0.5?1:0,0)+gSlide(310,274,22)+`<circle cx="310" cy="273" r="2.5" fill="var(--rbc)"/>`,
+   held:()=>'',
+   inset:p=>{const ang=lerp(0,-120,ease(clamp(p/0.8)))*Math.PI/180;let o=`<circle cx="92" cy="92" r="64" fill="var(--surface)" stroke="var(--muted)" stroke-width="3"/>`;[['×4',0],['×10',120],['×40',240]].forEach((a,i)=>{const t=(a[1]-90)*Math.PI/180+ang,x=92+42*Math.cos(t),y=92+42*Math.sin(t),act=Math.abs(((a[1]*Math.PI/180+ang)%(2*Math.PI)+2*Math.PI)%(2*Math.PI))<0.4;o+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="17" fill="${act?'var(--accent)':'var(--muted)'}" opacity="${act?1:.6}"/><text x="${f1(x)}" y="${f1(y+4)}" text-anchor="middle" style="font:700 12px var(--body);fill:var(--surface)">${a[0]}</text>`;});return o+`<polygon points="92,18 86,6 98,6" fill="var(--ink)"/><text class="gz" x="92" y="176">×10 × ×10 = ×100</text>`;}},
+  {t:"Affiner à la vis micrométrique",fiche:"Affiner uniquement à la vis micrométrique : parois et noyaux deviennent nets.",
+   more:["À fort grossissement, l'objectif est à quelques millimètres de la lame : un faux mouvement à la macrométrique l'écrase."],
+   hands:(p,e)=>e?[262,284,346+2*Math.sin(p*14),268]:[262,284,355+2*Math.sin(p*14),268],
+   props:(p,e)=>{const plY=e?lerp(278,270,ease(clamp((p-0.2)/0.5))):278;return gMicro(plY,1,e?p*900:p*120)+gSlide(310,plY-4,22)+`<circle cx="310" cy="${f1(plY-5)}" r="2.5" fill="var(--rbc)"/>`;},
+   held:()=>'',
+   expr:(p,e)=>e?(p>0.6?'oops':'think'):'ok',
+   inset:(p,e)=>{if(e){const crash=clamp((p-0.4)/0.3);let o=`<rect x="84" y="20" width="16" height="30" rx="3" fill="var(--co2)"/><rect x="88" y="50" width="8" height="24" fill="var(--accent)"/><rect x="40" y="${f1(lerp(96,70,ease(clamp((p-0.15)/0.5))))}" width="104" height="8" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>`;if(crash>0.5)o+=`<path d="M70,78l8,10l-6,8l10,6M112,76l-6,12l8,6" stroke="var(--bad)" stroke-width="2.5" fill="none"/>`;return o;}
+     return gField(100,lerp(3,0,ease(clamp(p/0.7))),92,96,70)+`<text class="gz" x="92" y="182">parois et noyaux nets</text>`;},
+   err:{q:"À ×100, le personnage tourne la grosse vis. Pourquoi est-ce une erreur ?",opts:["L'objectif est très proche de la lame : la macrométrique risque de la casser","La macrométrique ne sert à rien","Elle change le grossissement"],a:0,fb:"À fort grossissement, on affine uniquement à la vis micrométrique : l'objectif est très proche de la lame et la macrométrique risque de la casser."}}
+ ]}
+};
+/* cas « Trouve l'erreur » */
+const GERR=[['prel',2],['mont',2],['obs',0],['obs',4]];
+let gScene='prel',gStep=0,gPlay=true,gT0=0,gMode='watch',gErr=0,gAns=false,gShuf=null,gShown='';
+const gCur=()=>gMode==='err'?GSCENES[GERR[gErr][0]].steps[GERR[gErr][1]]:GSCENES[gScene].steps[gStep];
+const gSc=()=>gMode==='err'?GSCENES[GERR[gErr][0]]:GSCENES[gScene];
+function gFill(){
+  const sc=gSc(),st=gCur(),i=gMode==='err'?GERR[gErr][1]:gStep;
+  $('#gScenes').hidden=gMode==='err';
+  $('#gSteps').innerHTML=gMode==='err'?GERR.map((e,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gErr}">Cas ${k+1}</button>`).join(''):sc.steps.map((s,k)=>`<button class="chip" data-i="${k}" aria-pressed="${k===gStep}">${k+1} · ${s.t}</button>`).join('');
+  $$('#gScenes .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.s===gScene?'true':'false'));
+  $$('#gMode .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.m===gMode?'true':'false'));
+  const q=$('#gQ');
+  if(gMode==='err'){
+    $('#gName').textContent="Trouve l'erreur du personnage";$('#gSub').textContent=`${sc.chip} · ${sc.pts}`;
+    $('#gBul').innerHTML='<li>Regarde le geste et le gros plan.</li><li>Réponds à la question, puis regarde le bon geste.</li>';
+    $('#gKeep').innerHTML='<b>Astuce :</b> les erreurs de geste coûtent des points au Bac pratique.';
+    $('#gMore').hidden=true;
+    const er=st.err;
+    if(!gAns){gShuf=shuffle(er.opts.map((t,k)=>({t,ok:k===er.a})));}
+    q.hidden=false;
+    q.innerHTML=`<h3>Question</h3><p style="margin:0 0 8px">${er.q}</p><div class="gcase">${gShuf.map((o,k)=>`<button class="o${gAns?(o.ok?' right':''):''}" data-k="${k}"${gAns?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${gAns?' good':''}" id="gFb" style="min-height:0">${gAns?er.fb:''}</p>`;
+  }else{
+    $('#gName').textContent=st.t;$('#gSub').textContent=`${sc.chip} · ${sc.pts} · geste ${i+1} / ${sc.steps.length}`;
+    $('#gBul').innerHTML=`<li><b>Fiche :</b> ${st.fiche}</li>`;
+    $('#gKeep').innerHTML=`<b>Barème :</b> ${sc.chip} = ${sc.pts}. Les gestes se notent : bien les connaître, c'est des points.`;
+    $('#gMore').hidden=false;$('#gMoreT').innerHTML=moreHtml(st.more);
+    q.hidden=true;
+  }
+  gShown=gMode+gScene+gStep+gErr+gAns;
+}
+renderers.ges=function(Tm,dt){
+  if(gPlay&&!reduce)gT0+=dt*parseFloat($('#gSpeed').value);
+  if(gShown!==gMode+gScene+gStep+gErr+gAns)gFill();
+  const st=gCur(),sc=gSc();
+  const e=gMode==='err'&&!gAns;
+  const p=reduce?0.85:(gT0/4.5)%1;
+  const hs=st.hands(p,e);
+  const Lh=[hs[0],hs[1]],Rh=[hs[2],hs[3]];
+  const expr=st.expr?st.expr(p,e):'ok';
+  const fg=gFigure(Lh,Rh,expr,Tm);
+  let s=`<rect x="4" y="4" width="632" height="432" rx="18" fill="var(--stage)"/><defs><clipPath id="gclip"><rect width="184" height="186"/></clipPath></defs>`;
+  s+=`<text class="zone" x="24" y="36">${sc.chip} · ${sc.pts}</text>`;
+  s+=`<line x1="24" y1="421" x2="440" y2="421" stroke="var(--line)" stroke-width="3"/>`;
+  s+=G_TABLE+st.props(p,e)+fg.svg+(st.held?st.held(p,fg.L,fg.R,e):'');
+  s+=gInset('Gros plan',st.inset(p,e));
+  $('#gSvg').innerHTML=s;
+};
+(function(){
+  $('#gScenes').innerHTML=Object.keys(GSCENES).map(k=>`<button class="chip" data-s="${k}" aria-pressed="false">${GSCENES[k].chip} (${GSCENES[k].pts})</button>`).join('');
+  $('#gScenes').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gScene=b.dataset.s;gStep=0;gT0=0;gFill();});
+  $('#gSteps').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(gMode==='err'){gErr=+b.dataset.i;gAns=false;}else gStep=+b.dataset.i;gT0=0;gFill();});
+  $('#gMode').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gMode=b.dataset.m;gAns=false;gT0=0;gFill();});
+  $('#gPlay').addEventListener('click',()=>{gPlay=!gPlay;$('#gPlay span').textContent=gPlay?'Pause':'Lecture';});
+  $('#gPrev').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+GERR.length-1)%GERR.length;gAns=false;}else gStep=Math.max(0,gStep-1);gT0=0;gFill();});
+  $('#gNext').addEventListener('click',()=>{if(gMode==='err'){gErr=(gErr+1)%GERR.length;gAns=false;}else gStep=Math.min(GSCENES[gScene].steps.length-1,gStep+1);gT0=0;gFill();});
+  $('#gQ').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||gAns)return;const o=gShuf[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$('#gFb');m.className='msg bad';m.textContent="Pas celui-là. Regarde encore le geste et le gros plan.";return;}
+    gAns=true;gT0=0;gFill();
+  });
+  gFill();
+})();
+/*DEBUG*/
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+  if(id==='mic')mDraw();
+  if(id==='per')pShown='';
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+startQuiz();oFill(0);oRender(0);
+requestAnimationFrame(loop);
+})();
+
+</script><script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":1,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

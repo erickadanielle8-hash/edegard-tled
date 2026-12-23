@@ -1,0 +1,1224 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Les voies de restauration de l'ATP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence II · Séance 3</p>
+      <h1>Les voies de restauration de l'ATP</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-fri" aria-selected="true" data-tab="fri">Frise du temps</button>
+      <button class="tab" role="tab" id="t-voi" aria-selected="false" data-tab="voi">Les 3 voies</button>
+      <button class="tab" role="tab" id="t-aer" aria-selected="false" data-tab="aer">La voie aérobie</button>
+      <button class="tab" role="tab" id="t-qui" aria-selected="false" data-tab="qui">Quelle voie ?</button>
+      <button class="tab" role="tab" id="t-gre" aria-selected="false" data-tab="gre">Lire les documents</button>
+      <button class="tab" role="tab" id="t-det" aria-selected="false" data-tab="det">Dette en O₂</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="fri" role="tabpanel" aria-labelledby="t-fri">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="fSvg" viewBox="0 0 640 400" role="img" aria-label="Frise du temps : part des trois voies selon la durée de l'effort"></svg></div>
+        <div class="key"><span><i class="sw va"></i>alactique (phosphocréatine)</span><span><i class="sw vl"></i>lactique</span><span><i class="sw vo"></i>aérobie</span></div>
+        <div class="ctrls">
+          <div class="field"><label for="fT">Durée de l'effort</label><output id="fTo">0 s</output><input type="range" id="fT" min="0" max="1000" value="40"></div>
+          <div class="row"><button class="btn primary" id="fPlay"><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg><span>Lancer l'effort</span></button></div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="fName"></h2><p class="sub" id="fSub"></p>
+          <ul id="fBul"></ul>
+          <div class="retenir"><b>Astuce mémo :</b> A-L-A : Alactique, Lactique, Aérobie, avec les seuils indicatifs 10 s et 2 min. Alactique = a-lactique : pas de lactate.</div>
+          <p class="small">Parts illustratives : seule la succession et le chevauchement des voies viennent de la fiche. Les seuils sont des ordres de grandeur.</p>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt"><span class="tagp">Pour comprendre</span><p>Les trois voies ne s'enchaînent pas comme des interrupteurs : elles démarrent toutes dès le début de l'effort, mais à des vitesses différentes. La plus rapide à se mettre en route (phosphocréatine) s'épuise vite ; la plus lente (aérobie) prend le relais et tient longtemps.</p><p>Plus l'effort est intense, plus la part des voies anaérobies est grande.</p></div></details>
+        </div>
+        <div class="card pad" style="padding:14px">
+          <h3>Défi : quelle voie domine ?</h3>
+          <p id="fChQ" style="margin:6px 0 8px"></p>
+          <div class="opt2 o3" id="fChO"></div>
+          <p class="msg" id="fChM" aria-live="polite"></p>
+          <div class="row" style="margin-top:8px"><button class="btn primary" id="fChNew">Nouvel effort</button></div>
+          <div class="hist" id="fChHist"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voi" role="tabpanel" aria-labelledby="t-voi" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="vSvg" viewBox="0 0 640 400" role="img" aria-label="Réactions des trois voies de restauration de l'ATP"></svg></div>
+        <div class="ctrls">
+          <div class="chips" id="vChips" role="group" aria-label="Choisir une voie">
+            <button class="chip" data-k="0" aria-pressed="true">Voie alactique</button>
+            <button class="chip" data-k="1" aria-pressed="false">Voie lactique</button>
+            <button class="chip" data-k="2" aria-pressed="false">Voie aérobie</button>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="vName"></h2><p class="sub" id="vSub"></p>
+          <ul id="vBul"></ul>
+          <div class="retenir" id="vKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="vMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Durée</small><strong class="t" id="vR1">—</strong></div>
+          <div class="card read"><small>Substrat</small><strong class="t" id="vR2">—</strong></div>
+          <div class="card read"><small>Rendement</small><strong class="t" id="vR3">—</strong></div>
+        </div>
+        <div class="tip" style="margin:0"><b>À la fin, je sais :</b> 1 · interpréter des données de biopsies (ATP, phosphocréatine) · 2 · identifier les trois voies selon la durée de l'effort · 3 · les comparer dans un tableau.</div>
+      </div>
+    </div>
+    <div class="card pad" style="margin-top:14px">
+      <h2>Comparer les trois voies</h2>
+      <div style="overflow-x:auto"><table class="cmp">
+        <thead><tr><th></th><th>Alactique</th><th>Lactique</th><th>Aérobie</th></tr></thead>
+        <tbody>
+          <tr><th>Durée</th><td>≈ 0-10 s</td><td>≈ 10 s-2 min</td><td>&gt; 2 min</td></tr>
+          <tr><th>Lieu</th><td>sarcoplasme</td><td>cytosol</td><td>mitochondries (après la glycolyse)</td></tr>
+          <tr><th>Substrat</th><td>phosphocréatine</td><td>glycogène / glucose</td><td>glucose, lipides</td></tr>
+          <tr><th>O₂</th><td>non</td><td>non</td><td>oui</td></tr>
+          <tr><th>Déchet</th><td>aucun</td><td>acide lactique</td><td>CO₂, H₂O</td></tr>
+          <tr><th>Vitesse</th><td>très rapide</td><td>rapide</td><td>lente à se mettre en route</td></tr>
+          <tr><th>Rendement</th><td>faible : réserve épuisée en 5 à 10 s</td><td>2 ATP par glucose sanguin (3 par glucose issu du glycogène)</td><td>élevé : ≈ 30-32 ATP par glucose (valeur classique du manuel : 36-38)</td></tr>
+          <tr><th>Limite</th><td>réserve de phosphocréatine</td><td>acidification du muscle</td><td>débit d'O₂ et réserves</td></tr>
+          <tr><th>Exemple</th><td>départ du 100 m, haltérophilie</td><td>400 m, 800 m</td><td>marathon, course de fond</td></tr>
+        </tbody></table></div>
+    </div>
+  </section>
+
+  <section id="aer" role="tabpanel" aria-labelledby="t-aer" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="aSvg" viewBox="0 0 640 420" role="img" aria-label="Voie aérobie : glycolyse dans le cytosol, mitochondrie"></svg></div>
+        <div class="ctrls">
+          <div class="chips" id="aChips" role="group" aria-label="Choisir une étape"></div>
+          <div class="row">
+            <button class="btn" id="aPrev"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg>Précédent</button>
+            <button class="btn primary" id="aNext">Suivant<svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2l8 6-8 6z"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="aName"></h2><p class="sub" id="aSub"></p>
+          <ul id="aBul"></ul>
+          <div class="retenir" id="aKeep"></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="aMoreT"></div></details>
+        </div>
+        <div class="reads">
+          <div class="card read"><small>Lieu</small><strong class="t" id="aR1">—</strong></div>
+          <div class="card read"><small>ATP produit</small><strong class="t" id="aR2">—</strong></div>
+          <div class="card read"><small>Cumul</small><strong class="t" id="aR3">—</strong></div>
+        </div>
+        <div class="warn"><b>Piège :</b> le compte d'ATP est classique mais discuté : 38 (ou 36 dans le muscle) dans le manuel, plutôt 30 à 32 d'après les mesures actuelles. Les lipides donnent plus d'ATP par molécule, mais demandent plus d'O₂ et sont plus lents à mobiliser.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qui" role="tabpanel" aria-labelledby="t-qui" hidden>
+    <div class="cols">
+      <div class="card pad">
+        <h2>Quelle voie ?</h2>
+        <div class="qprog"><span id="qvCount"></span><div class="bar"><i id="qvBar"></i></div></div>
+        <p class="qtext" id="qvTx" style="font-size:1.08rem"></p>
+        <div class="opt2 o3" id="qvO"><button class="o" data-a="A">Alactique</button><button class="o" data-a="L">Lactique</button><button class="o" data-a="O">Aérobie</button></div>
+        <p class="msg" id="qvM" aria-live="polite"></p>
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="qvNext" hidden>Suivant</button></div>
+        <div class="hist" id="qvHist"></div>
+      </div>
+      <div class="card pad">
+        <h2>Les réactions clés</h2>
+        <div style="overflow-x:auto"><table class="cmp" style="min-width:0">
+          <thead><tr><th>Voie</th><th>Réaction clé</th></tr></thead>
+          <tbody>
+            <tr><td>Alactique</td><td>phosphocréatine + ADP → ATP + créatine (créatine kinase, ≈ 43 kJ/mol)</td></tr>
+            <tr><td>Lactique</td><td>glycogène → glucose → glycolyse → 2 pyruvates (+ 2 ATP) → acide lactique</td></tr>
+            <tr><td>Aérobie</td><td>glucose + 6 O₂ → 6 CO₂ + 6 H₂O + ATP</td></tr>
+          </tbody></table></div>
+        <div class="tip"><b>Astuce :</b> A = pas de lactate et très rapide · L = lactate et acidification · A(érobie) = O₂ et mitochondries.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gre" role="tabpanel" aria-labelledby="t-gre" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="gChips" role="group" aria-label="Document">
+          <button class="chip" data-d="bio" aria-pressed="true">Document 1 : biopsies</button>
+          <button class="chip" data-d="gre" aria-pressed="false">Document 2 : muscles de grenouille</button>
+        </div>
+        <div class="stagebox"><svg id="gSvg" viewBox="0 0 640 400" role="img" aria-label="Document à lire"></svg></div>
+        <div class="chips k" id="gCond" role="group" aria-label="Condition" hidden></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite" id="gInfo"></div>
+        <div class="card pad" style="padding:14px" id="gChBox">
+          <h3>Défi : prédis</h3>
+          <p id="gChQ" style="margin:6px 0 8px"></p>
+          <div class="opt2 o3" id="gChO"></div>
+          <p class="msg" id="gChM" aria-live="polite"></p>
+          <div class="row" style="margin-top:8px"><button class="btn primary" id="gChNew">Nouveau défi</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="det" role="tabpanel" aria-labelledby="t-det" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="dSvg" viewBox="0 0 640 400" role="img" aria-label="Consommation d'O₂ avant, pendant et après l'effort"></svg></div>
+        <div class="key"><span><i class="sw" style="background:var(--muted);height:3px"></i>besoin en O₂ (pointillés)</span><span><i class="sw" style="background:var(--accent);height:4px"></i>consommation d'O₂</span><span><i class="sw" style="background:var(--bad);height:10px;width:12px"></i>déficit</span><span><i class="sw" style="background:var(--vo);height:10px;width:12px"></i>excès après l'effort</span></div>
+        <p class="small">Courbe qualitative : seule la forme vient de la fiche.</p>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2>La dette en O₂</h2><p class="sub">Aujourd'hui : excès de consommation d'O₂ après l'effort</p>
+          <div class="ro"><span>Début de l'effort</span><b style="text-align:right;font-family:var(--body)">la consommation d'O₂ est inférieure au besoin : un déficit</b></div>
+          <div class="ro"><span>Après l'effort</span><b style="text-align:right;font-family:var(--body)">il est remboursé</b></div>
+          <details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt"><span class="tagp">Pour comprendre</span><p>Le déficit du début s'explique par la mise en route lente de la voie aérobie : les débits respiratoire et cardiaque doivent d'abord augmenter. Pendant ce temps, les voies anaérobies couvrent le besoin en ATP.</p><p>L'excès d'O₂ consommé après l'effort sert à rembourser ces voies anaérobies et à rétablir l'état de repos.</p></div></details>
+        </div>
+        <div class="card pad" style="padding:14px">
+          <h3>Quand cela se produit-il ?</h3>
+          <div class="qprog"><span id="dtCount"></span></div>
+          <p id="dtQ" style="margin:6px 0 8px"></p>
+          <div class="opt2" id="dtO"><button class="o" data-a="D">Début de l'effort</button><button class="o" data-a="P">Après l'effort</button></div>
+          <p class="msg" id="dtM" aria-live="polite"></p>
+          <div class="row" style="margin-top:8px"><button class="btn primary" id="dtNext" hidden>Suivant</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 420" role="img" aria-label="Schéma de la voie aérobie à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount">0 / 8</span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les parts des voies, les courbes et les durées des barres sont illustratives, et les seuils de 10 s et 2 min sont des ordres de grandeur. Contenu tiré de la fiche 9/77 (Séquence II, séance 3) ; les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>n.toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='fri';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+
+const gl=(x,y,t,col,op,w)=>{w=Math.max(w||0,t.length*9.6+14);return `<g opacity="${op==null?1:op}"><rect x="${f1(x-w/2)}" y="${f1(y-13)}" width="${f1(w)}" height="26" rx="7" fill="${col}"/><text x="${f1(x)}" y="${f1(y+5.5)}" style="font:800 16px var(--body);fill:#fff;text-anchor:middle">${t}</text></g>`;};
+const fmtT=t=>t<60?Math.round(t)+' s':(t<600?Math.floor(t/60)+' min'+(Math.round(t%60)?' '+String(Math.round(t%60)).padStart(2,'0')+' s':''):Math.round(t/60)+' min');
+/* ================= FRISE DU TEMPS ================= */
+const uT=u=>u<0.35?u/0.35*10:u<0.75?10+(u-0.35)/0.4*110:120+(u-0.75)/0.25*180;
+const tU=t=>t<=10?t/10*0.35:t<=120?0.35+(t-10)/110*0.4:Math.min(1,0.75+(t-120)/180*0.25);
+function shares(t){
+  const a=Math.exp(-Math.pow(t/6,1.4))+0.01,l=0.9*Math.exp(-Math.pow((Math.log(t+1)-Math.log(35))/0.9,2))+0.02,o=1/(1+Math.exp(-(Math.log(t+1)-Math.log(90))/0.5))+0.04;
+  const s=a+l+o;return [a/s,l/s,o/s];
+}
+const FR={u:tU(25),play:false,ch:null};
+const VC=['var(--va)','var(--vl)','var(--vo)'],VN=['Voie alactique','Voie lactique','Voie aérobie'];
+function frDraw(){
+  const x0=40,y0=48,w=570,h=230;let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  const N=90,P=[[],[],[]];
+  for(let i=0;i<=N;i++){const u=i/N,sh=shares(uT(u));P[0].push([u,sh[0]]);P[1].push([u,sh[0]+sh[1]]);P[2].push([u,1]);}
+  const X=u=>x0+w*u,Y=v=>y0+h-h*v;
+  [2,1,0].forEach(k=>{
+    const top=P[k].map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('L');
+    const bot=k===0?`${X(1)},${Y(0)}L${X(0)},${Y(0)}`:P[k-1].slice().reverse().map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('L');
+    s+=`<path d="M${top}L${bot}Z" fill="${VC[k]}" opacity=".85"/>`;
+  });
+  s+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  [0.35,0.75].forEach(u=>s+=`<line x1="${X(u)}" y1="${y0-6}" x2="${X(u)}" y2="${y0+h}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>`);
+  s+=`<text class="gz" x="${X(0.175)}" y="${y0-30}" style="fill:var(--va);font-size:13px">ALACTIQUE<tspan x="${X(0.175)}" dy="18">≈ 0-10 s</tspan></text><text class="gz" x="${X(0.55)}" y="${y0-30}" style="fill:var(--vl);font-size:13px">LACTIQUE<tspan x="${X(0.55)}" dy="18">≈ 10 s-2 min</tspan></text><text class="gz" x="${X(0.875)}" y="${y0-30}" style="fill:var(--vo);font-size:13px">AÉROBIE<tspan x="${X(0.875)}" dy="18">&gt; 2 min</tspan></text>`;
+  [[0,'0'],[0.35,'10 s'],[0.75,'2 min'],[1,'5 min']].forEach(a=>s+=`<text class="gz" x="${X(a[0])}" y="${y0+h+16}">${a[1]}</text>`);
+  s+=`<text class="gz" x="${x0+w/2}" y="${y0+h+36}" style="font-size:11px">durée de l'effort (échelle non linéaire)</text><text class="gz" x="14" y="${y0+h/2}" transform="rotate(-90 14 ${y0+h/2})">part de chaque voie</text>`;
+  s+=`<text class="gz" x="${X(0.175)}" y="${y0+h+62}" style="font-size:12px;fill:var(--ink)">départ du 100 m</text><text class="gz" x="${X(0.175)}" y="${y0+h+84}" style="font-size:12px;fill:var(--ink)">haltérophilie</text><text class="gz" x="${X(0.55)}" y="${y0+h+62}" style="font-size:12px;fill:var(--ink)">400 m, 800 m</text><text class="gz" x="${X(0.875)}" y="${y0+h+62}" style="font-size:12px;fill:var(--ink)">marathon</text><text class="gz" x="${X(0.875)}" y="${y0+h+84}" style="font-size:12px;fill:var(--ink)">course de fond</text>`;
+  const cx=X(FR.u);s+=`<line x1="${f1(cx)}" y1="${y0}" x2="${f1(cx)}" y2="${y0+h}" stroke="var(--ink)" stroke-width="3.5"/><circle cx="${f1(cx)}" cy="${y0+h}" r="7" fill="var(--ink)"/>`;
+  $('#fSvg').innerHTML=s;
+}
+let frShown='';
+function frFill(){
+  const t=uT(FR.u),sh=shares(t),d=sh.indexOf(Math.max(...sh));
+  const key=Math.round(t*4);if(frShown===key)return;frShown=key;
+  $('#fTo').textContent=fmtT(t);
+  $('#fName').textContent='À '+fmtT(t)+' : '+VN[d].toLowerCase()+' dominante';
+  $('#fSub').textContent=['Phosphocréatine · très rapide · sans O₂','Glycogène / glucose · rapide · sans O₂ · acide lactique','Glucose, lipides · avec O₂ · lente à démarrer'][d];
+  $('#fBul').innerHTML=sh.map((v,i)=>`<li><b style="color:${VC[i]}">${VN[i]}</b> : environ ${Math.round(v*20)*5} %</li>`).join('');
+}
+const FE=[
+ {tx:"Le départ d'un 100 m (quelques secondes)",t:6,a:'A',fb:"≈ 0-10 s : voie alactique (phosphocréatine)."},
+ {tx:"Un soulevé d'haltérophilie",t:3,a:'A',fb:"Effort très bref : voie alactique."},
+ {tx:"Un 400 m (≈ 50 s)",t:50,a:'L',fb:"≈ 10 s-2 min : voie lactique (acide lactique)."},
+ {tx:"Un 800 m (≈ 1 min 50)",t:110,a:'L',fb:"Vers la limite des 2 min : la voie lactique domine encore, mais l'aérobie monte. Les seuils sont des ordres de grandeur."},
+ {tx:"Un marathon",t:600,a:'O',fb:"Au-delà de 2 min : voie aérobie."},
+ {tx:"Une course de fond (20 min)",t:1200,a:'O',fb:"Effort long : voie aérobie."},
+ {tx:"Un effort maximal de 25 s",t:25,a:'L',fb:"Entre 10 s et 2 min : voie lactique."}
+];
+let feI=-1,feAns=false,feHist=[];
+function feNew(){
+  let i;do{i=Math.floor(Math.random()*FE.length);}while(i===feI);feI=i;feAns=false;const c=FE[i];
+  $('#fChQ').innerHTML=`<b>${c.tx}</b> : quelle voie domine ?`;
+  $('#fChO').innerHTML=[['A','Alactique'],['L','Lactique'],['O','Aérobie']].map(x=>`<button class="o" data-a="${x[0]}">${x[1]}</button>`).join('');
+  $('#fChM').className='msg';$('#fChM').textContent='';
+}
+renderers.fri=function(Tm,dt){
+  if(FR.play){FR.u+=dt/16;if(FR.u>1)FR.u=0;$('#fT').value=Math.round(FR.u*1000);}
+  frDraw();frFill();
+};
+(function(){
+  $('#fT').addEventListener('input',e=>{FR.u=e.target.value/1000;FR.play=false;$('#fPlay span').textContent="Lancer l'effort";});
+  $('#fPlay').addEventListener('click',()=>{FR.play=!FR.play;if(FR.play&&FR.u>=1)FR.u=0;$('#fPlay span').textContent=FR.play?'Pause':"Lancer l'effort";});
+  $('#fChO').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||feAns)return;feAns=true;const c=FE[feI],ok=b.dataset.a===c.a;
+    $$('#fChO .o').forEach(x=>{x.disabled=true;if(x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    FR.u=tU(c.t);FR.play=false;$('#fT').value=Math.round(FR.u*1000);$('#fPlay span').textContent="Lancer l'effort";
+    $('#fChM').className='msg '+(ok?'good':'bad');$('#fChM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    feHist.push(ok);$('#fChHist').innerHTML=feHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+  });
+  $('#fChNew').addEventListener('click',feNew);
+  feNew();
+})();
+
+/* ================= LES 3 VOIES ================= */
+const VI=[
+ {nom:'Voie alactique (phosphocréatine)',sub:'La plus rapide · sans O₂ · sans lactate',
+  bul:["<b>Phosphocréatine + ADP → ATP + créatine</b>, catalysée par la <b>créatine kinase</b> (≈ 43 kJ/mol).","Lieu : le <b>sarcoplasme</b>. Déchet : <b>aucun</b>.","Très rapide, mais la réserve de phosphocréatine est <b>épuisée en 5 à 10 s</b>."],
+  keep:"<b>À retenir :</b> alactique = a-lactique : pas de lactate. Exemple : départ du 100 m, haltérophilie.",
+  more:["La phosphocréatine cède son groupe phosphate à l'ADP : c'est un simple transfert, sans O₂ ni chaîne de réactions, d'où la vitesse.","Cette réserve se reconstitue pendant la récupération, grâce à l'ATP fourni par la voie aérobie : c'est une partie de ce que rembourse l'excès d'O₂ après l'effort."],
+  r:['≈ 0-10 s','phosphocréatine','faible : réserve épuisée en 5 à 10 s']},
+ {nom:'Voie lactique (fermentation lactique)',sub:'Rapide · sans O₂ · acide lactique',
+  bul:["<b>Glycogène → glucose</b> (glycogénolyse) → <b>glycolyse</b> → <b>2 pyruvates</b> (+ 2 ATP) → <b>acide lactique</b> (fermentation lactique).","Lieu : le <b>cytosol</b>. Rendement : 2 ATP par glucose sanguin (3 par glucose issu du glycogène).","L'acide lactique et les H⁺ <b>abaissent le pH</b> et modifient l'activité des enzymes : la voie est <b>limitée dans le temps</b>."],
+  keep:"<b>À retenir :</b> limite de la voie lactique = acidification du muscle. Exemple : 400 m, 800 m.",
+  more:["La fermentation lactique régénère le coenzyme dont la glycolyse a besoin pour continuer sans O₂ : voilà pourquoi le pyruvate est transformé en lactate.","Le lactate n'est pas un simple déchet : il est réutilisé par le foie et par le cœur. Et les courbatures du lendemain viennent de micro-lésions, pas de lui."],
+  r:['≈ 10 s-2 min','glycogène / glucose','2 ATP par glucose sanguin']},
+ {nom:'Voie aérobie (mitochondries)',sub:'Lente à démarrer · avec O₂ · rendement élevé',
+  bul:["<b>Glucose + 6 O₂ → 6 CO₂ + 6 H₂O + ATP</b>.","Après la glycolyse, tout se passe dans les <b>mitochondries</b>. Déchets : CO₂ et H₂O.","Mise en route <b>lente</b> : les débits respiratoire et cardiaque doivent augmenter. Rendement élevé : ≈ 30-32 ATP par glucose."],
+  keep:"<b>À retenir :</b> limite de la voie aérobie = débit d'O₂ et réserves. Exemple : marathon, course de fond.",
+  more:["Elle peut aussi utiliser les lipides (acides gras), qui donnent plus d'ATP par molécule mais demandent plus d'O₂ et se mobilisent plus lentement.","L'onglet suivant détaille ses quatre étapes."],
+  r:['> 2 min','glucose, lipides','≈ 30-32 ATP par glucose (manuel : 36-38)']}
+];
+let vK=0,vShown=-1;
+function sceneV0(Tm){
+  let s=`<rect x="14" y="14" width="612" height="372" rx="16" fill="var(--stage)"/><rect x="24" y="64" width="592" height="240" rx="14" fill="var(--cyt2)" opacity=".5" stroke="var(--cytline)"/><text class="gz" x="320" y="50" style="font-size:14px;fill:var(--ink)">PCr + ADP → ATP + créatine</text><text class="gz" x="50" y="84" text-anchor="start">sarcoplasme</text>`;
+  s+=`<ellipse cx="320" cy="184" rx="52" ry="40" fill="var(--enz)"/><text class="gz" x="320" y="181" style="fill:#fff;font-size:11px">créatine</text><text class="gz" x="320" y="195" style="fill:#fff;font-size:11px">kinase</text>`;
+  for(let k=0;k<4;k++){const ph=(Tm*0.22+k*0.25)%1;
+    if(ph<0.5){const q=ease(ph/0.5);s+=gl(lerp(70,265,q),150,'PCr','var(--va)',1,34)+gl(lerp(70,265,q),220,'ADP','var(--muted)',1,34);}
+    else{const q=ease((ph-0.5)/0.5);s+=gl(lerp(375,580,q),150-q*30,'ATP','var(--pATP)',1,34)+gl(lerp(375,580,q),220+q*30,'créatine','var(--wall)',1,56);}}
+  const lev=1-((Tm*0.06)%1);
+  s+=`<text class="gz" x="50" y="334" text-anchor="start" style="fill:var(--ink)">réserve de phosphocréatine</text><rect x="50" y="344" width="400" height="16" rx="8" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="52" y="346" width="${f1(396*lev)}" height="12" rx="6" fill="var(--va)"/><text class="gz" x="612" y="384" text-anchor="end" style="font-size:11px">épuisée en 5 à 10 s</text>`;
+  return s;
+}
+function sceneV1(Tm){
+  let s=`<rect x="14" y="14" width="612" height="372" rx="16" fill="var(--stage)"/><rect x="24" y="64" width="592" height="150" rx="14" fill="var(--cyt2)" opacity=".5" stroke="var(--cytline)"/><text class="gz" x="50" y="84" text-anchor="start">cytosol</text><text class="gz" x="320" y="50" style="font-size:14px;fill:var(--ink)">glycogène → glucose → 2 pyruvates → acide lactique</text>`;
+  const bx=[34,194,354,514],lb=['glycogène','glucose','2 pyruvates','acide lactique'];
+  bx.forEach((x,i)=>s+=`<rect x="${x}" y="118" width="92" height="46" rx="10" fill="${i===3?'var(--vl)':'var(--surface)'}" stroke="var(--vl)" stroke-width="2.5"/><text x="${x+46}" y="146" style="font:700 12px var(--body);fill:${i===3?'#fff':'var(--ink)'};text-anchor:middle">${lb[i]}</text>`);
+  const ar=['glycogénolyse','glycolyse (+ 2 ATP)','fermentation lactique'];
+  [0,1,2].forEach(i=>{const x1=bx[i]+92,x2=bx[i+1];s+=`<line x1="${x1}" y1="141" x2="${x2-8}" y2="141" stroke="var(--vl)" stroke-width="3"/><polygon points="${x2-8},135 ${x2-8},147 ${x2},141" fill="var(--vl)"/><text class="gz" x="${(x1+x2)/2}" y="108" style="font-size:10.5px;fill:var(--ink)">${ar[i]}</text>`;});
+  for(let k=0;k<3;k++){const ph=(Tm*0.14+k/3)%1,seg=Math.min(2,Math.floor(ph*3)),q=ph*3-seg;s+=`<circle cx="${f1(lerp(bx[seg]+92,bx[seg+1],q))}" cy="141" r="6" fill="var(--vl)" stroke="var(--surface)" stroke-width="2"/>`;}
+  const pg=(Tm*0.05)%1;
+  s+=gl(300,190,'+ 2 ATP','var(--pATP)',0.5+0.5*Math.sin(Tm*4),56);
+  s+=`<text class="gz" x="50" y="254" text-anchor="start" style="fill:var(--ink)">acidification du muscle (acide lactique et H⁺ s'accumulent)</text>`;
+  const nH=Math.floor(8+pg*30);for(let i=0;i<nH;i++)s+=`<text class="gz" x="${f1(60+rnd(i+5)*500)}" y="${f1(278+rnd(i+55)*60)}" style="font-size:11px;fill:var(--vl)">H⁺</text>`;
+  s+=`<text class="gz" x="320" y="372" style="font-size:12px;fill:var(--bad)">le pH baisse → l'activité des enzymes est modifiée → la voie est limitée dans le temps</text>`;
+  return s;
+}
+function mitoShape(cx,cy,rx,ry,hl){
+  let s=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="var(--lipT)" stroke="var(--lipTail)" stroke-width="4"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-14}" ry="${ry-14}" fill="var(--vo)" opacity=".12" stroke="var(--vo)" stroke-width="3"/>`;
+  const n=5;for(let i=0;i<n;i++){const x=cx-rx+50+i*(2*rx-100)/(n-1);const up=i%2===0;const hh=ry*0.55;
+    s+=`<rect x="${f1(x-8)}" y="${f1(up?cy-ry+14:cy+ry-14-hh)}" width="16" height="${f1(hh)}" rx="8" fill="${hl==='ch'?'var(--vo)':'var(--vo)'}" opacity="${hl==='ch'?.85:.3}" stroke="var(--vo)" stroke-width="2"/>`;}
+  return s;
+}
+function sceneV2(Tm){
+  let s=`<rect x="14" y="14" width="612" height="372" rx="16" fill="var(--stage)"/><text class="gz" x="320" y="42" style="font-size:14px;fill:var(--ink)">glucose + 6 O₂ → 6 CO₂ + 6 H₂O + ATP</text>`;
+  s+=mitoShape(320,190,170,92)+`<text class="gz" x="320" y="200" style="font-size:13px;fill:var(--ink)">mitochondrie</text>`;
+  for(let k=0;k<3;k++){const ph=(Tm*0.2+k/3)%1;s+=gl(lerp(40,180,ph),150,'O₂','var(--o2)',clamp(ph*4,0,1)*clamp((1-ph)*4,0,1),30);s+=gl(lerp(60,200,ph),228,'glucose','var(--sol)',clamp(ph*4,0,1)*clamp((1-ph)*4,0,1),56);
+    s+=gl(lerp(460,600,ph),150,'CO₂','var(--co2)',clamp(ph*4,0,1)*clamp((1-ph)*4,0,1),34)+gl(lerp(460,600,ph),228,'H₂O','var(--h2o)',clamp(ph*4,0,1)*clamp((1-ph)*4,0,1),34);}
+  const b=(Tm*0.07)%1.3,lev=Math.min(1,b);
+  s+=gl(320,110,'ATP','var(--pATP)',0.6+0.4*Math.sin(Tm*3),34);
+  s+=`<text class="gz" x="50" y="324" text-anchor="start" style="fill:var(--ink)">débit d'O₂ (mise en route lente)</text><rect x="50" y="334" width="400" height="16" rx="8" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="52" y="336" width="${f1(396*lev)}" height="12" rx="6" fill="var(--vo)"/><text class="gz" x="50" y="372" text-anchor="start" style="font-size:11px">les débits respiratoire et cardiaque doivent augmenter</text>`;
+  return s;
+}
+function vFill(){
+  const p=VI[vK];
+  $('#vName').textContent=p.nom;$('#vSub').textContent=p.sub;$('#vBul').innerHTML=p.bul.map(b=>`<li>${b}</li>`).join('');$('#vKeep').innerHTML=p.keep;$('#vMoreT').innerHTML=moreHtml(p.more);
+  $('#vR1').textContent=p.r[0];$('#vR2').textContent=p.r[1];$('#vR3').textContent=p.r[2];
+  $$('#vChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===vK?'true':'false'));vShown=vK;
+}
+renderers.voi=function(Tm){if(vShown!==vK)vFill();$('#vSvg').innerHTML=[sceneV0,sceneV1,sceneV2][vK](Tm);};
+(function(){$('#vChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)vK=+b.dataset.k;});})();
+
+/* ================= LA VOIE AÉROBIE ================= */
+const AS=[
+ {chip:'Glycolyse',nom:'1 · Glycolyse',sub:'Dans le cytosol · 2 ATP nets',
+  bul:["Le glucose est dégradé en <b>2 pyruvates</b> dans le <b>cytosol</b>.","Bilan : <b>2 ATP nets</b>.","Les pyruvates entrent ensuite dans la mitochondrie (s'il y a de l'O₂)."],
+  keep:"<b>À retenir :</b> la glycolyse est commune à la voie lactique et à la voie aérobie.",
+  more:["Sans O₂, les pyruvates sont transformés en acide lactique (voie lactique) ; avec O₂, ils entrent dans la mitochondrie.","La glycolyse ne demande pas d'O₂ elle-même : c'est ce qui vient après qui en dépend."],
+  r:['cytosol','2 ATP','2'],hl:'cyt'},
+ {chip:'Décarboxylation oxydative',nom:'2 · Décarboxylation oxydative',sub:'Dans la matrice · 0 ATP',
+  bul:["Chaque <b>pyruvate</b> devient de l'<b>acétyl-CoA</b> en perdant du <b>CO₂</b>.","Lieu : la <b>matrice</b> de la mitochondrie.","Bilan : <b>0 ATP</b>."],
+  keep:"<b>À retenir :</b> pyruvate → acétyl-CoA + CO₂ ; aucun ATP.",
+  more:["Cette étape produit aussi des coenzymes réduits, qui seront utilisés par la chaîne respiratoire.","C'est le premier endroit où l'on retrouve le CO₂ « déchet » de la voie aérobie."],
+  r:['matrice','0 ATP','2'],hl:'mat'},
+ {chip:'Cycle de Krebs',nom:'3 · Cycle de Krebs',sub:'Dans la matrice · 2 ATP',
+  bul:["L'acétyl-CoA entre dans le <b>cycle de Krebs</b>.","Il produit du <b>CO₂</b> et des <b>coenzymes réduits</b>.","Bilan : <b>2 ATP</b>."],
+  keep:"<b>À retenir :</b> cycle de Krebs : CO₂, coenzymes réduits, 2 ATP.",
+  more:["Les coenzymes réduits sont comme des « porteurs chargés » : ils apportent leurs électrons à la chaîne respiratoire.","Le cycle de Krebs ne consomme pas directement d'O₂, mais il s'arrête si la chaîne respiratoire s'arrête, faute de coenzymes régénérés."],
+  r:['matrice','2 ATP','4'],hl:'mat'},
+ {chip:'Chaîne respiratoire',nom:'4 · Chaîne respiratoire',sub:'Dans les crêtes · le plus gros de l\'ATP',
+  bul:["Lieu : les <b>crêtes</b> (membrane interne).","L'<b>O₂</b> reçoit les électrons et forme de l'<b>eau</b>.","L'<b>ATP synthase</b> fabrique l'ATP : c'est l'étape la plus rentable."],
+  keep:"<b>À retenir :</b> glycolyse 2 + Krebs 2 + chaîne 34 = 38 ATP (classique) ; 36 dans le muscle ; plutôt 30 à 32 d'après les mesures actuelles.",
+  more:["La navette qui fait entrer les coenzymes de la glycolyse dans la mitochondrie coûte 2 ATP dans le muscle : d'où 36 au lieu de 38.","C'est ici que l'O₂ est indispensable : sans lui, la chaîne s'arrête et toute la voie aérobie avec elle."],
+  r:['crêtes (membrane interne)','le plus gros du bilan','≈ 30-32 (manuel : 36-38)'],hl:'ch'}
+];
+let aP=0,aShown=-1;
+function aFill(){
+  const p=AS[aP];
+  $('#aName').textContent=p.nom;$('#aSub').textContent=p.sub;$('#aBul').innerHTML=p.bul.map(b=>`<li>${b}</li>`).join('');$('#aKeep').innerHTML=p.keep;$('#aMoreT').innerHTML=moreHtml(p.more);
+  $('#aR1').textContent=p.r[0];$('#aR2').textContent=p.r[1];$('#aR3').textContent=p.r[2];
+  $$('#aChips .chip').forEach((c,j)=>c.setAttribute('aria-pressed',j===aP?'true':'false'));aShown=aP;
+}
+renderers.aer=function(Tm){
+  if(aShown!==aP)aFill();
+  const hl=AS[aP].hl,cx=380,cy=250;
+  let s=`<rect width="640" height="420" fill="var(--stage)"/><rect x="6" y="6" width="628" height="408" rx="14" fill="var(--cyt2)" opacity="${hl==='cyt'?.55:.25}" stroke="${hl==='cyt'?'var(--accent)':'none'}" stroke-width="3" stroke-dasharray="6 4"/><text class="gz" x="22" y="30" text-anchor="start" style="font-size:13px;fill:var(--ink)">cytosol</text>`;
+  s+=mitoShape(cx,cy,230,120,hl);
+  if(hl==='mat')s+=`<rect x="176" y="214" width="408" height="74" rx="14" fill="var(--accent)" opacity=".13" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 4"/>`;
+  s+=`<text class="gz" x="${cx}" y="${cy+120+22}" style="fill:var(--ink)">mitochondrie</text>`;
+  s+=`<text class="gz" x="${cx}" y="236" style="font-size:12px;fill:var(--ink);display:${aP===2?'none':'block'}">matrice</text>`;
+  // glycolyse (toujours visible, plus marquée au stade 0)
+  const ph=(Tm*0.25)%1;
+  s+=gl(70,120,'glucose','var(--sol)',1,60);
+  s+=`<text class="gz" x="70" y="96" style="font-size:12px;fill:var(--ink)">glycolyse</text>`;
+  for(let k=0;k<2;k++){const q=(Tm*0.25+k*0.5)%1;s+=gl(lerp(82,150,q)+12,lerp(176,250,q),'pyruvate','var(--wall)',clamp(1-Math.abs(q-0.5)*0.0,0,1),64);}
+  if(aP===0)s+=gl(190,66,'+ 2 ATP','var(--pATP)',0.55+0.45*Math.sin(Tm*4),56);
+  if(aP===1){for(let k=0;k<2;k++){const q=(Tm*0.3+k*0.5)%1;s+=gl(lerp(210,330,q),250,q<0.5?'pyruvate':'acétyl-CoA','var(--wall)',1,70);if(q>0.5)s+=gl(lerp(250,250,q),lerp(212,140,(q-0.5)*2),'CO₂','var(--co2)',1-(q-0.5)*1.2,34);}
+    s+=gl(430,60,'0 ATP','var(--muted)',1,50);}
+  if(aP===2){
+    s+=`<circle cx="${cx+20}" cy="251" r="32" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+    for(let k=0;k<4;k++){const a=Tm*1.2+k*Math.PI/2;s+=`<circle cx="${f1(cx+20+32*Math.cos(a))}" cy="${f1(251+32*Math.sin(a))}" r="6" fill="var(--accent)"/>`;}
+    s+=`<text class="gz" x="${cx+20}" y="255" style="font-size:11px;fill:var(--ink)">Krebs</text>`;
+    const q=(Tm*0.3)%1;s+=gl(cx+20,lerp(214,150,q),'CO₂','var(--co2)',1-q,34)+gl(cx+70,lerp(262,300,q),'coenz. réduits','var(--enz)',1-q*0.5,86);
+    s+=gl(cx+130,250,'+ 2 ATP','var(--pATP)',0.55+0.45*Math.sin(Tm*4),56);}
+  if(aP===3){
+    [200,380,560].forEach((x,i)=>{const q=(Tm*0.4+i*0.3)%1;s+=`<circle cx="${x}" cy="${f1(lerp(150,205,q))}" r="5" fill="var(--bad)"/>`;});
+    [290,470].forEach((x,i)=>{const q=(Tm*0.4+i*0.4)%1;s+=`<circle cx="${x}" cy="${f1(lerp(350,300,q))}" r="5" fill="var(--bad)"/>`;});
+    [200,380,560].forEach((x,i)=>{s+=`<circle cx="${x}" cy="${216}" r="9" fill="var(--pATP)" stroke="var(--surface)" stroke-width="2"/>`;});
+    const q=(Tm*0.35)%1;s+=gl(lerp(620,590,q),250,'O₂','var(--o2)',1,30)+gl(lerp(570,610,q),310,'H₂O','var(--h2o)',q,34)+gl(380,100,'ATP (synthase)','var(--pATP)',0.6+0.4*Math.sin(Tm*3),92);
+    s+=`<text class="gz" x="150" y="374" style="font-size:12px;fill:var(--ink)">e⁻ des coenzymes réduits</text>`;}
+  $('#aSvg').innerHTML=s;
+};
+(function(){
+  $('#aChips').innerHTML=AS.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${p.chip}</button>`).join('');
+  $('#aChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)aP=+b.dataset.i;});
+  $('#aPrev').addEventListener('click',()=>{aP=Math.max(0,aP-1);});$('#aNext').addEventListener('click',()=>{aP=Math.min(AS.length-1,aP+1);});
+})();
+
+/* ================= QUELLE VOIE ? ================= */
+const QV=[
+ {t:"Phosphocréatine + ADP → ATP + créatine.",a:'A',fb:"C'est la réaction de la voie alactique."},
+ {t:"Elle produit de l'acide lactique.",a:'L',fb:"La voie lactique : fermentation du pyruvate en acide lactique."},
+ {t:"Elle nécessite du dioxygène.",a:'O',fb:"Seule la voie aérobie utilise l'O₂."},
+ {t:"Un 400 m.",a:'L',fb:"≈ 10 s-2 min : voie lactique."},
+ {t:"Un marathon.",a:'O',fb:"Effort long : voie aérobie."},
+ {t:"Le départ du 100 m.",a:'A',fb:"≈ 0-10 s : voie alactique."},
+ {t:"Elle est catalysée par la créatine kinase.",a:'A',fb:"La créatine kinase catalyse la voie de la phosphocréatine (alactique)."},
+ {t:"Elle se déroule dans les mitochondries, après la glycolyse.",a:'O',fb:"Voie aérobie : décarboxylation oxydative, cycle de Krebs, chaîne respiratoire."},
+ {t:"Rendement : 2 ATP par glucose sanguin (3 par glucose issu du glycogène).",a:'L',fb:"C'est le rendement de la voie lactique."},
+ {t:"Sa limite est l'acidification du muscle.",a:'L',fb:"L'acide lactique et les H⁺ baissent le pH et modifient l'activité des enzymes."},
+ {t:"Rendement élevé : environ 30-32 ATP par glucose.",a:'O',fb:"Voie aérobie (36-38 dans le manuel)."},
+ {t:"Sa réserve est épuisée en 5 à 10 s.",a:'A',fb:"La réserve de phosphocréatine est très petite."}
+];
+let qvOrder=[],qvI=0,qvAns=false,qvHist=[];
+function qvDraw(){const c=QV[qvOrder[qvI]];qvAns=false;$('#qvTx').innerHTML=`<span class="pill">Indice</span> ${c.t}`;$('#qvCount').textContent=`Indice ${qvI+1} / ${QV.length}`;$('#qvBar').style.width=(qvI/QV.length*100)+'%';$$('#qvO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#qvM').className='msg';$('#qvM').textContent='';$('#qvNext').hidden=true;}
+(function(){
+  qvOrder=shuffle(QV.map((_,i)=>i));
+  $('#qvO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||qvAns)return;qvAns=true;const c=QV[qvOrder[qvI]],ok=b.dataset.a===c.a;
+    $$('#qvO .o').forEach(x=>{x.disabled=true;if(x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#qvM').className='msg '+(ok?'good':'bad');$('#qvM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    qvHist.push(ok);$('#qvHist').innerHTML=qvHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#qvNext').hidden=false;$('#qvNext').textContent=qvI+1<QV.length?'Suivant':'Recommencer';});
+  $('#qvNext').addEventListener('click',()=>{qvI++;if(qvI>=QV.length){qvI=0;qvOrder=shuffle(QV.map((_,i)=>i));qvHist=[];$('#qvHist').innerHTML='';}qvDraw();});
+  qvDraw();
+})();
+
+/* ================= LIRE LES DOCUMENTS ================= */
+const GC=[
+ {chip:'Témoin',lit:"contraction longue",dur:1,lights:[1,1],why:"toutes les sources d'ATP fonctionnent : le muscle se contracte longtemps."},
+ {chip:'Glycolyse bloquée',lit:"durée moyenne",dur:0.55,lights:[1,0],why:"sans la glycolyse, le muscle perd une source d'ATP : la contraction dure moins longtemps."},
+ {chip:'Glycolyse et phosphocréatine bloquées',lit:"durée très courte",dur:0.12,lights:[0,0],why:"avec deux sources bloquées, il ne reste presque rien : la contraction s'arrête très vite."}
+];
+const G={d:'bio',c:0};
+function gcurve(kind,t){return kind==='atp'?0.55-0.05*Math.sin(Math.min(1,t/0.4)*Math.PI)*(t<0.45?1:0.3):(t<0.12?0.85:0.85-0.55*ease(clamp((t-0.12)/0.33)));}
+function gDraw(Tm){
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`;
+  if(G.d==='bio'){
+    const x0=60,y0=30,w=540,h=280,prog=((Tm*0.16)%1.25),pr=Math.min(1,prog);
+    s+=`<line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0+h}" stroke="var(--ink)" stroke-width="2.2"/><line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="var(--ink)" stroke-width="2.2"/><text class="gz" x="${x0+w/2}" y="${y0+h+34}">temps d'effort</text><text class="gz" x="16" y="${y0+h/2}" transform="rotate(-90 16 ${y0+h/2})">quantité dans le muscle</text>`;
+    [['atp','var(--pATP)','ATP : quasi stable'],['pcr','var(--va)','phosphocréatine : chute puis se stabilise']].forEach((c,j)=>{let d='';for(let i=0;i<=60;i++){const t=i/60*pr;d+=(i?'L':'M')+f1(x0+w*t)+','+f1(y0+h-h*gcurve(c[0],t));}
+      s+=`<path d="${d}" fill="none" stroke="${c[1]}" stroke-width="4.5" stroke-linecap="round"/>`;});
+    s+=`<text class="gz" x="${x0+w-6}" y="${y0+h-h*0.55-14}" text-anchor="end" style="fill:var(--pATP);font-size:13px">ATP : quasi stable</text><text class="gz" x="${x0+w-6}" y="${y0+h-h*0.3+30}" text-anchor="end" style="fill:var(--va);font-size:13px">phosphocréatine : chute puis se stabilise</text>`;
+    s+=`<text class="gz" x="${x0+w/2}" y="20" style="font-size:12px">courbes qualitatives</text>`;
+  }else{
+    const C=GC[G.c],D=C.dur,T=(Tm*0.55)%1.15;const active=T<D*0.95;
+    const pulse=active?Math.abs(Math.sin(Tm*7)):0;
+    const rx=118-24*pulse,ry=34+14*pulse;
+    s+=`<line x1="20" y1="104" x2="${320-rx}" y2="104" stroke="var(--muted)" stroke-width="4"/><line x1="${320+rx}" y1="104" x2="620" y2="104" stroke="var(--muted)" stroke-width="4"/><ellipse cx="320" cy="104" rx="${f1(rx)}" ry="${f1(ry)}" fill="${active?'var(--fibI)':'var(--fibIIs)'}" opacity=".85" stroke="var(--ink)" stroke-width="2"/><text class="gz" x="320" y="108" style="fill:#fff;font-size:13px">muscle de grenouille</text>`;
+    s+=`<text class="gz" x="320" y="44" style="font-size:14px;fill:${active?'var(--good)':'var(--bad)'}">${active?'il se contracte':'il ne se contracte plus'}</text>`;
+    s+=`<text class="gz" x="120" y="190" style="fill:var(--ink)">phosphocréatine</text><circle cx="120" cy="212" r="12" fill="${C.lights[0]?'var(--good)':'var(--bad)'}"/><text class="gz" x="120" y="236" style="font-size:11px">${C.lights[0]?'active':'bloquée'}</text><text class="gz" x="320" y="190" style="fill:var(--ink)">glycolyse</text><circle cx="320" cy="212" r="12" fill="${C.lights[1]?'var(--good)':'var(--bad)'}"/><text class="gz" x="320" y="236" style="font-size:11px">${C.lights[1]?'active':'bloquée'}</text>`;
+    GC.forEach((c,i)=>{const x=60+i*180,hh=110*c.dur;s+=`<rect x="${x}" y="${f1(380-hh)}" width="120" height="${f1(hh)}" rx="4" fill="${i===G.c?'var(--accent)':'var(--muted)'}" opacity="${i===G.c?1:.45}"/><text class="gz" x="${x+60}" y="${f1(372-hh)}" style="fill:var(--ink);font-size:11px">${c.lit}</text>`;});
+    s+=`<text class="gz" x="320" y="270" style="font-size:12px">durée de la contraction (illustrative)</text>`;
+  }
+  $('#gSvg').innerHTML=s;
+}
+renderers.gre=function(Tm){gDraw(Tm);};
+let gAns=false,gQ=null;
+function gFill(){
+  $$('#gChips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.d===G.d?'true':'false'));
+  $('#gCond').hidden=G.d!=='gre';
+  if(G.d==='gre')$('#gCond').innerHTML=GC.map((c,i)=>`<button class="chip" data-c="${i}" aria-pressed="${i===G.c}">${c.chip}</button>`).join('');
+  $('#gInfo').innerHTML=G.d==='bio'
+   ?`<h2>Document 1 · biopsies</h2><div class="ro"><span>Je lis</span><b style="text-align:right;font-family:var(--body)">ATP quasi stable ; phosphocréatine qui chute puis se stabilise</b></div><div class="ro"><span>Je conclus</span><b style="text-align:right;font-family:var(--body)">l'ATP est régénéré grâce à la phosphocréatine</b></div><p style="margin:10px 0 4px"><b>Équation :</b> phosphocréatine + ADP → ATP + créatine</p><p class="small">Lecture en 4 étapes : axes → phases → ce qui change → effet.</p>`
+   :`<h2>Document 2 · muscles de grenouille</h2><p class="sub">Étude par élimination</p><div class="ro"><span>Condition</span><b style="text-align:right;font-family:var(--body)">${GC[G.c].chip}</b></div><div class="ro"><span>Je lis</span><b style="text-align:right;font-family:var(--body)">${GC[G.c].lit}</b></div><div class="ro"><span>Explication</span><b style="text-align:right;font-family:var(--body)">${GC[G.c].why}</b></div><div class="retenir"><b>Je conclus :</b> les trois voies contribuent ensemble, de façon complémentaire.</div>`;
+  gChNew();
+}
+function gChNew(){
+  gAns=false;$('#gChM').className='msg';$('#gChM').textContent='';
+  if(G.d==='bio'){gQ={opts:[['Il est régénéré, grâce à la phosphocréatine',1],["Il n'est pas utilisé pendant l'effort",0],['Le muscle en stocke énormément',0]],ans:'1',fb:"L'ATP est régénéré aussi vite qu'il est consommé : la phosphocréatine chute, l'ATP reste stable."};
+    $('#gChQ').innerHTML="L'ATP reste stable alors que la phosphocréatine chute. Pourquoi ?";}
+  else{const c=Math.floor(Math.random()*3);gQ={c,opts:[['Longue',0],['Moyenne',1],['Très courte',2]],ans:String([0,1,2][c]),fb:GC[c].why.charAt(0).toUpperCase()+GC[c].why.slice(1)};
+    $('#gChQ').innerHTML=`Muscle de grenouille : <b>${GC[c].chip.toLowerCase()}</b>. Durée de contraction ?`;}
+  $('#gChO').innerHTML=shuffle(gQ.opts).map(o=>`<button class="o" data-a="${o[1]}">${o[0]}</button>`).join('');
+}
+(function(){
+  $('#gChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){G.d=b.dataset.d;gFill();}});
+  $('#gCond').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){G.c=+b.dataset.c;gFill();}});
+  $('#gChO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||gAns)return;gAns=true;const ok=b.dataset.a===gQ.ans;
+    $$('#gChO .o').forEach(x=>{x.disabled=true;if(x.dataset.a===gQ.ans)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    if(G.d==='gre'){G.c=gQ.c;$$('#gCond .chip').forEach((c,i)=>c.setAttribute('aria-pressed',i===G.c?'true':'false'));}
+    $('#gChM').className='msg '+(ok?'good':'bad');$('#gChM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+gQ.fb;});
+  $('#gChNew').addEventListener('click',gChNew);
+  gFill();
+})();
+
+/* ================= DETTE EN O₂ ================= */
+function dBes(t){return t<0.2||t>0.6?0.2:0.85;}
+function dCons(t){const b=0.2,e0=0.2,e1=0.6;if(t<e0)return b;const hi=b+(0.85-b)*(1-Math.exp(-(Math.min(t,e1)-e0)/0.09));if(t<=e1)return hi;return b+(hi-b)*Math.exp(-(t-e1)/0.12);}
+renderers.det=function(Tm){
+  const x0=56,y0=24,w=560,h=290,prog=Math.min(1,(Tm*0.14)%1.3);
+  const X=t=>x0+w*t,Y=v=>y0+h-h*v;
+  let s=`<rect width="640" height="400" fill="var(--stage)"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${y0+h}" stroke="var(--ink)" stroke-width="2.2"/><line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="var(--ink)" stroke-width="2.2"/><text class="gz" x="${x0+w/2}" y="${y0+h+50}">temps</text><text class="gz" x="16" y="${y0+h/2}" transform="rotate(-90 16 ${y0+h/2})">consommation d'O₂</text>`;
+  s+=`<text class="gz" x="${X(0.1)}" y="${y0+h+18}">repos</text><text class="gz" x="${X(0.4)}" y="${y0+h+18}">effort</text><text class="gz" x="${X(0.8)}" y="${y0+h+18}">récupération</text><line x1="${X(0.2)}" y1="${y0}" x2="${X(0.2)}" y2="${y0+h}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/><line x1="${X(0.6)}" y1="${y0}" x2="${X(0.6)}" y2="${y0+h}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>`;
+  const N=90;let dBe='',dCo='',defA='',exA='';
+  for(let i=0;i<=N;i++){const t=i/N*prog;dBe+=(i?'L':'M')+f1(X(t))+','+f1(Y(dBes(t)));dCo+=(i?'L':'M')+f1(X(t))+','+f1(Y(dCons(t)));}
+  // zones
+  const fill=(a,b,fn,col)=>{let up='',dn='';const n=40;for(let i=0;i<=n;i++){const t=lerp(a,Math.min(b,prog),i/n);if(t>prog)break;up+=(i?'L':'M')+f1(X(t))+','+f1(Y(fn[0](t)));}for(let i=n;i>=0;i--){const t=lerp(a,Math.min(b,prog),i/n);dn+='L'+f1(X(t))+','+f1(Y(fn[1](t)));}return prog>a?`<path d="${up}${dn}Z" fill="${col}" opacity=".45"/>`:'';};
+  s+=fill(0.2,0.6,[dBes,dCons],'var(--bad)')+fill(0.6,1,[dCons,t=>0.2],'var(--vo)');
+  s+=`<path d="${dBe}" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="7 5"/><path d="${dCo}" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>`;
+  if(prog>0.4)s+=`<text class="gz" x="${X(0.4)}" y="${y0+34}" style="fill:var(--bad);font-size:13px">déficit</text>`;
+  if(prog>0.8)s+=`<text class="gz" x="${X(0.8)}" y="${Y(0.4)}" style="fill:var(--vo);font-size:13px">excès de consommation d'O₂</text>`;
+  $('#dSvg').innerHTML=s;
+};
+const DQ=[
+ {t:"La consommation d'O₂ est inférieure au besoin.",a:'D',fb:"Début de l'effort : la voie aérobie démarre lentement, c'est le déficit."},
+ {t:"Reconstitution de la phosphocréatine.",a:'P',fb:"Après l'effort : elle est remboursée."},
+ {t:"Élimination du lactate.",a:'P',fb:"Après l'effort : le lactate est éliminé (et réutilisé par le foie et le cœur)."},
+ {t:"Réoxygénation de la myoglobine.",a:'P',fb:"Après l'effort : la myoglobine retrouve son O₂."},
+ {t:"Un déficit en O₂.",a:'D',fb:"Au début de l'effort, la consommation reste inférieure au besoin."},
+ {t:"Un excès de consommation d'O₂ (anciennement « dette »).",a:'P',fb:"Après l'effort : c'est le remboursement du déficit et des voies anaérobies."}
+];
+let dtOrder=[],dtI=0,dtAns=false;
+function dtDraw(){const c=DQ[dtOrder[dtI]];dtAns=false;$('#dtQ').innerHTML=`<b>${c.t}</b>`;$('#dtCount').textContent=`Cas ${dtI+1} / ${DQ.length}`;$$('#dtO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#dtM').className='msg';$('#dtM').textContent='';$('#dtNext').hidden=true;}
+(function(){
+  dtOrder=shuffle(DQ.map((_,i)=>i));
+  $('#dtO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||dtAns)return;dtAns=true;const c=DQ[dtOrder[dtI]],ok=b.dataset.a===c.a;
+    $$('#dtO .o').forEach(x=>{x.disabled=true;if(x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#dtM').className='msg '+(ok?'good':'bad');$('#dtM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;$('#dtNext').hidden=false;$('#dtNext').textContent=dtI+1<DQ.length?'Suivant':'Recommencer';});
+  $('#dtNext').addEventListener('click',()=>{dtI++;if(dtI>=DQ.length){dtI=0;dtOrder=shuffle(DQ.map((_,i)=>i));}dtDraw();});
+  dtDraw();
+})();
+
+/* ================= JE LÉGENDE ================= */
+const LGM=[
+ {id:1,l:'cytosol',px:60,py:360},
+ {id:2,l:'membrane externe',px:380,py:130},
+ {id:3,l:'crête (membrane interne)',px:380,py:182},
+ {id:4,l:'matrice',px:470,py:250},
+ {id:5,l:'glycolyse',px:70,py:176},
+ {id:6,l:'décarboxylation oxydative',px:240,py:250},
+ {id:7,l:'cycle de Krebs',px:400,py:250},
+ {id:8,l:'chaîne respiratoire',px:560,py:178}
+];
+const LG={sel:null,done:{},opts:[]};
+function lDraw(){
+  let s=`<rect width="640" height="420" fill="var(--stage)"/><rect x="6" y="6" width="628" height="408" rx="14" fill="var(--cyt2)" opacity=".3"/>`+mitoShape(380,250,230,120,'ch')+gl(70,120,'glucose','var(--sol)',1,60)+`<line x1="90" y1="150" x2="150" y2="240" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="400" cy="250" r="32" fill="none" stroke="var(--accent)" stroke-width="3"/><line x1="214" y1="250" x2="352" y2="250" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`;
+  LGM.forEach(m=>{const ok=LG.done[m.id],sel=LG.sel===m.id;
+    s+=`<g class="mkb" data-id="${m.id}"><circle cx="${m.px}" cy="${m.py}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${m.px}" y="${m.py+5}" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--accent)'};text-anchor:middle;pointer-events:none">${m.id}</text></g>`;});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${LGM.length}`;
+}
+(function(){
+  LG.opts=shuffle(LGM.map(m=>m.l));
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const m=LGM.find(x=>x.id===LG.sel);
+    if(b.dataset.t===m.l){LG.done[m.id]=m.l;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.l}.`;lDraw();
+      if(Object.keys(LG.done).length===LGM.length)$('#lMsg').textContent="Schéma complet : glycolyse dans le cytosol ; décarboxylation oxydative et cycle de Krebs dans la matrice ; chaîne respiratoire dans les crêtes.";}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : rappelle-toi où a lieu chaque étape (cytosol, matrice, crêtes).";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',()=>{LG.done={};LG.sel=null;LG.opts=shuffle(LG.opts);$('#lMsg').textContent='';lDraw();});
+  lDraw();
+})();
+
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"La fatigue d'un effort intense vient d'un « manque d'air ».",a:0,fb:"Piège : elle vient de l'acidification du muscle (acide lactique et H⁺), pas d'un simple manque d'air."},
+ {t:"L'acide lactique est un simple déchet inutile.",a:0,fb:"Piège : il est réutilisé, par le foie et par le cœur."},
+ {t:"Les courbatures du lendemain viennent de l'acide lactique.",a:0,fb:"Piège : elles viennent de micro-lésions."},
+ {t:"Pendant un effort intense, l'ATP chute durablement.",a:0,fb:"Piège : l'ATP est régénéré, son taux reste quasi constant."},
+ {t:"Les seuils de 10 s et de 2 min sont des ordres de grandeur : les voies se chevauchent.",a:1,fb:"Vrai : les trois voies démarrent ensemble et se relaient."},
+ {t:"La voie alactique ne produit pas d'acide lactique.",a:1,fb:"Vrai : alactique = a-lactique ; elle n'a aucun déchet."},
+ {t:"La voie aérobie démarre aussi vite que la voie alactique.",a:0,fb:"Piège : elle est lente à se mettre en route (les débits respiratoire et cardiaque doivent augmenter)."},
+ {t:"La glycolyse se déroule dans les mitochondries.",a:0,fb:"Piège : elle a lieu dans le cytosol. Les étapes suivantes de la voie aérobie sont mitochondriales."},
+ {t:"Le cycle de Krebs a lieu dans la matrice de la mitochondrie.",a:1,fb:"Vrai : matrice (décarboxylation oxydative et Krebs) ; crêtes pour la chaîne respiratoire."},
+ {t:"La décarboxylation oxydative produit directement de l'ATP.",a:0,fb:"Piège : 0 ATP à cette étape (pyruvate → acétyl-CoA + CO₂)."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ temps:{chip:"Au fil de l'effort",steps:["Voie alactique : la phosphocréatine régénère l'ATP (≈ 0-10 s)","Voie lactique : glycogène / glucose → acide lactique (≈ 10 s-2 min)","Voie aérobie : le glucose et les lipides sont oxydés dans les mitochondries (> 2 min)"]},
+ aer:{chip:'La voie aérobie',steps:["Glycolyse dans le cytosol : glucose → 2 pyruvates (2 ATP)","Décarboxylation oxydative dans la matrice : pyruvate → acétyl-CoA + CO₂ (0 ATP)","Cycle de Krebs dans la matrice : CO₂, coenzymes réduits (2 ATP)","Chaîne respiratoire dans les crêtes : l'O₂ forme de l'eau, l'ATP synthase fabrique l'ATP"]},
+ lac:{chip:'La voie lactique',steps:["Le glycogène est dégradé en glucose (glycogénolyse)","Le glucose subit la glycolyse : 2 pyruvates et 2 ATP","Le pyruvate est transformé en acide lactique (fermentation lactique)","L'acide lactique et les H⁺ s'accumulent : le pH baisse","L'activité des enzymes est modifiée : la voie est limitée dans le temps"]}
+};
+let oSet='temps',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k==='temps'}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Quelle est la durée d'intervention des trois voies de restauration de l'ATP ?",o:["Alactique ≈ 0-10 s ; lactique ≈ 10 s-2 min ; aérobie > 2 min","Aérobie ≈ 0-10 s ; lactique ≈ 10 s-2 min ; alactique > 2 min","Lactique ≈ 0-10 s ; alactique ≈ 10 s-2 min ; aérobie > 2 min","Les trois voies interviennent toujours à la même durée"],a:0,e:"Ce sont des ordres de grandeur : les voies se chevauchent."},
+ {q:"Pourquoi la voie lactique provoque-t-elle une brûlure musculaire ?",o:["L'acide lactique s'accumule et fait baisser le pH, ce qui bloque les enzymes","Le muscle manque d'air","Les micro-lésions du muscle","L'ATP est épuisé"],a:0,e:"C'est l'acidification du muscle, pas un manque d'air."},
+ {q:"Un coureur s'effondre à 250 m d'un 400 m en disant « je manquais d'air ». Que lui répondre ?",o:["C'est l'acidification du muscle par l'acide lactique (voie lactique)","Il a raison : c'est un manque d'air général","C'est la réserve de phosphocréatine qui est pleine","C'est la voie aérobie qui s'est arrêtée"],a:0,e:"La fatigue d'un effort intense vient de l'acidification du muscle."},
+ {q:"Quelle est la réaction de la voie alactique ?",o:["Phosphocréatine + ADP → ATP + créatine, par la créatine kinase","Glucose → 2 pyruvates","Pyruvate → acide lactique","Glucose + 6 O₂ → 6 CO₂ + 6 H₂O + ATP"],a:0,e:"≈ 43 kJ/mol ; réserve épuisée en 5 à 10 s."},
+ {q:"Dans quel compartiment se déroule la glycolyse ?",o:["Le cytosol","La matrice mitochondriale","Les crêtes","Le noyau"],a:0,e:"Glycolyse : cytosol ; décarboxylation oxydative et Krebs : matrice ; chaîne respiratoire : crêtes."},
+ {q:"Quelle étape de la voie aérobie produit 0 ATP ?",o:["La décarboxylation oxydative","La glycolyse","Le cycle de Krebs","La chaîne respiratoire"],a:0,e:"Pyruvate → acétyl-CoA + CO₂ : 0 ATP."},
+ {q:"Où se déroule la chaîne respiratoire ?",o:["Dans les crêtes (membrane interne)","Dans le cytosol","Dans la matrice","Dans le sarcolemme"],a:0,e:"L'O₂ reçoit les électrons et forme de l'eau ; l'ATP synthase fabrique l'ATP."},
+ {q:"Le compte classique de la voie aérobie est 2 + 2 + 34. Combien d'ATP au total ?",o:["38 (36 dans le muscle ; 30 à 32 d'après les mesures actuelles)","34","40","2"],a:0,e:"La navette des coenzymes coûte 2 ATP dans le muscle : 36 ; les mesures actuelles donnent plutôt 30 à 32."},
+ {q:"Quelle est la limite de la voie alactique ?",o:["La réserve de phosphocréatine","L'acidification du muscle","Le débit d'O₂","Les réserves de lipides"],a:0,e:"Voie lactique : acidification ; voie aérobie : débit d'O₂ et réserves."},
+ {q:"Pourquoi la voie aérobie est-elle lente à se mettre en route ?",o:["Les débits respiratoire et cardiaque doivent d'abord augmenter","Elle n'a pas de substrat","Elle est bloquée par l'acide lactique","Elle attend la fin de la voie alactique"],a:0,e:"D'où le déficit en O₂ au début de l'effort."},
+ {q:"Que se passe-t-il après l'effort (excès de consommation d'O₂) ?",o:["Reconstitution de la phosphocréatine, élimination du lactate, réoxygénation de la myoglobine","Le muscle cesse toute consommation d'O₂","Le glycogène est détruit","L'ATP est stocké en grande quantité"],a:0,e:"Le déficit du début est remboursé."},
+ {q:"Les courbatures du lendemain viennent :",o:["De micro-lésions du muscle","De l'acide lactique","D'un manque d'ATP","De la voie aérobie"],a:0,e:"Piège classique : ce n'est pas l'acide lactique."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises les voies de restauration de l'ATP.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Frise du temps » et « Les 3 voies », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+
+/* ===== Séance 9 — nouvel onglet « Le défi de l'athlète » (Claude, déc. 2026) ===== */
+(function(){
+const EV=[
+ {id:'hal',n:'Haltérophilie',d:3,I:1,dist:0,ans:[0],lab:'arraché : 3 s'},
+ {id:'100',n:'100 m',d:10,I:1,dist:100,ans:[0],lab:'≈ 10 s'},
+ {id:'400',n:'400 m',d:50,I:.9,dist:400,ans:[1],lab:'≈ 50 s'},
+ {id:'800',n:'800 m',d:115,I:.8,dist:800,ans:[1,2],lab:'≈ 2 min'},
+ {id:'1500',n:'1 500 m',d:240,I:.72,dist:1500,ans:[2],lab:'≈ 4 min'},
+ {id:'mar',n:'Marathon',d:9000,I:.55,dist:42195,ans:[2],lab:'≈ 2 h 30'}];
+const VN=['alactique','lactique','aérobie'],VC=['var(--va)','var(--vl)','var(--vo)'];
+const Am=.6,TAU=40;
+let ev=EV[1],S=null,run=false,pred=null,done={};try{done=JSON.parse(localStorage.getItem('s09ath')||'{}')}catch(e){}
+function reset(){S={t:0,phase:'pret',pcr:1,gly:1,lac:0,atp:1,A:0,P:0,L:0,D:.05,need:.05,o2:.05,hist:[],rec:0,sum:[0,0,0],x:0,fat:0,slow:1};}
+function step(h){
+  const e=ev;let D;
+  if(S.phase==='course'){D=e.I*S.slow;}else D=.05;
+  S.D=D;const tt=S.phase==='course'?S.t:S.t;
+  if(S.phase==='course'){const Acap=Am*(1-Math.exp(-S.t/TAU));S.A=Math.min(D,Acap);}
+  else{S.A=Math.max(.05,S.A+(.05-S.A)*h/30);}
+  let R=Math.max(0,D-S.A);
+  S.P=S.phase==='course'?Math.min(R,1.25*Math.sqrt(S.pcr)):0;R-=S.P;
+  S.L=S.phase==='course'?Math.min(R,.9*(1-S.fat*.4)):0;R-=S.L;
+  S.atp=clamp(S.atp+(-R*.6+(1-S.atp)*.8)*h,.6,1);
+  S.pcr=clamp(S.pcr-S.P*h/9+(S.phase==='recup'?(1-S.pcr)*h/30:(R<.005&&S.P<.005?(1-S.pcr)*h/60:0)));
+  S.lac=Math.max(0,S.lac+S.L*h*.6-(S.phase==='recup'?S.lac*h/180:S.A*h*.004));
+  S.gly=clamp(S.gly-(S.L*.0035+S.A*.00016)*h);
+  S.fat=clamp((S.lac-12)/12);
+  if(S.phase==='course'){S.slow=1-.18*S.fat*(ev.d<200?1:.3);S.sum[0]+=S.P*h;S.sum[1]+=S.L*h;S.sum[2]+=S.A*h;S.x=Math.min(1,S.t/e.d);}
+  S.need=S.phase==='course'?D:.05;
+  S.o2=S.phase==='course'?S.A:(.05+(S.o2-.05)*Math.exp(-h/35));
+  S.t+=h;
+}
+function stick(x,y,ph,run){const a=run?Math.sin(ph)*0.7:0,b=run?Math.sin(ph+Math.PI)*0.7:0;const L=(ang,len,ox,oy)=>[ox+Math.sin(ang)*len,oy+Math.cos(ang)*len];
+  const hip=[x,y],k1=L(a,18,x,y),f1_=L(a-(run?.6:0),18,k1[0],k1[1]),k2=L(b,18,x,y),f2=L(b-(run?.6:0),18,k2[0],k2[1]),sh=[x+(run?4:0),y-30],h1=L(b*.9+Math.PI*.9,14,sh[0],sh[1]+4),h2=L(a*.9+Math.PI*.9,14,sh[0],sh[1]+4);
+  const p=q=>f1(q[0])+','+f1(q[1]);
+  return `<g transform="translate(${x},${y}) scale(1.1) translate(${-x},${-y})"><g stroke="var(--ink)" stroke-width="3" stroke-linecap="round" fill="none"><polyline points="${p(hip)} ${p(k1)} ${p(f1_)}"/><polyline points="${p(hip)} ${p(k2)} ${p(f2)}"/><line x1="${p(hip).split(',')[0]}" y1="${y}" x2="${f1(sh[0])}" y2="${f1(sh[1])}"/><polyline points="${p([sh[0],sh[1]+4])} ${p(h1)}"/><polyline points="${p([sh[0],sh[1]+4])} ${p(h2)}"/></g><circle cx="${f1(sh[0]+1)}" cy="${f1(sh[1]-9)}" r="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/></g>`;}
+function gauge(x,lab,v,col,txt,sub){const H=130,y0=272,h=H*clamp(v);
+  return `<rect x="${x}" y="${y0-H}" width="62" height="${H}" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><rect x="${x+4}" y="${f1(y0-4-(H-8)*clamp(v))}" width="54" height="${f1((H-8)*clamp(v))}" rx="9" fill="${col}"/>
+  <text class="gz" x="${x+31}" y="${y0-H-8}" style="fill:var(--ink)">${txt}</text><text x="${x+31}" y="${y0+22}" style="font:800 17px var(--body);fill:var(--ink);text-anchor:middle">${lab}</text>${sub?`<text x="${x+31}" y="${y0+42}" style="font:600 15px var(--body);fill:var(--muted);text-anchor:middle">${sub}</text>`:''}`;}
+function fmt(t){if(t<120)return fr(t,t<10?1:0)+' s';const m=Math.floor(t/60);return m<120?m+' min '+String(Math.floor(t%60)).padStart(2,'0'):Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');}
+function draw(Tm){
+  let s=`<rect width="640" height="480" fill="var(--stage)"/>`;
+  // piste
+  s+=`<rect x="10" y="10" width="620" height="92" rx="14" fill="#c8734f" opacity=".22"/><line x1="10" y1="64" x2="630" y2="64" stroke="#fff" stroke-width="2" stroke-dasharray="10 8" opacity=".8"/><line x1="600" y1="14" x2="600" y2="98" stroke="var(--ink)" stroke-width="3" stroke-dasharray="4 4"/>`;
+  const rx=ev.id==='hal'?320:40+560*S.x,running=S.phase==='course'&&ev.id!=='hal';
+  if(ev.id==='hal'){const up=S.phase==='course'?clamp(S.t/ev.d):S.phase==='recup'?0:0;const by=lerp(62,6,up);s+=stick(320,62,0,false)+`<line x1="270" y1="${f1(by)}" x2="370" y2="${f1(by)}" stroke="var(--ink)" stroke-width="5"/><circle cx="270" cy="${f1(by)}" r="12" fill="var(--muted)"/><circle cx="370" cy="${f1(by)}" r="12" fill="var(--muted)"/>`;}
+  else s+=stick(rx,64,Tm*(8+6*ev.I)*S.slow,running);
+  s+=`<text x="20" y="36" style="font:800 24px var(--display);fill:var(--ink)">${ev.n}</text><text x="620" y="36" style="font:800 22px var(--body);fill:var(--accent);text-anchor:end">${S.phase==='recup'?'récupération ':''}${fmt(S.phase==='recup'?S.rec:Math.min(S.t,ev.d))}</text>`;
+  if(S.fat>.3&&S.phase==='course')s+=`<text x="320" y="56" style="font:800 18px var(--body);fill:var(--bad);text-anchor:middle">jambes qui brûlent : le pH du muscle baisse</text>`;
+  // jauges
+  const o2t=S.need>S.o2+.03?'déficit':S.o2>S.need+.03?'dette':'équilibre';
+  s+=gauge(24,'ATP',S.atp,'var(--accent)',Math.round(S.atp*100)+' %','presque stable')+gauge(150,'Phosphocréatine',S.pcr,'var(--va)',Math.round(S.pcr*100)+' %')+gauge(276,'Glycogène',S.gly,'#9A5B12',Math.round(S.gly*100)+' %')+gauge(402,'Acide lactique',clamp(S.lac/32),'var(--vl)',fr(1+S.lac*.7,0)+' mmol/L');
+  const H=130,y0=272,need=clamp(S.need/Am*0.75),got=clamp(S.o2/Am*0.75);
+  s+=`<rect x="528" y="${y0-H}" width="62" height="${H}" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><rect x="532" y="${f1(y0-4-(H-8)*got)}" width="54" height="${f1((H-8)*got)}" rx="9" fill="var(--o2)"/><line x1="522" y1="${f1(y0-4-(H-8)*need)}" x2="596" y2="${f1(y0-4-(H-8)*need)}" stroke="var(--bad)" stroke-width="3" stroke-dasharray="6 3"/><text x="559" y="${y0+22}" style="font:800 17px var(--body);fill:var(--ink);text-anchor:middle">O₂ consommé</text><text x="559" y="${y0+42}" style="font:600 15px var(--body);fill:var(--bad);text-anchor:middle">--- besoin</text><text class="gz" x="559" y="${y0-H-8}" style="fill:var(--ink)">${S.phase==='pret'?'repos':o2t}</text>`;
+  // graphe des parts
+  const gx=40,gw=580,gy=352,gh=100,hist=S.hist,Tt=ev.d,Rr=Math.max(20,ev.d*.6),tot=Tt+Rr,X=t=>gx+gw*Math.min(1,t/tot);
+  s+=`<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="var(--surface)" stroke="var(--line)"/><rect x="${f1(X(Tt))}" y="${gy}" width="${f1(gx+gw-X(Tt))}" height="${gh}" fill="var(--line)" opacity=".35"/><text class="gz" x="${f1((X(Tt)+gx+gw)/2)}" y="${gy+16}" style="font-size:12px;fill:var(--muted)">récupération</text><text class="gz" x="${gx}" y="${gy-6}" text-anchor="start" style="font-size:12px;fill:var(--ink)">part de chaque voie pendant l'effort</text>`;
+  if(hist.length>1){[2,1,0].forEach(k=>{let top='',bot='';hist.forEach(h=>{const sh=h.s,c=k===0?sh[0]:k===1?sh[0]+sh[1]:1;top+=`${f1(X(h.t))},${f1(gy+gh-gh*c)} `;});
+      for(let i=hist.length-1;i>=0;i--){const h=hist[i],sh=h.s,c=k===0?0:k===1?sh[0]:sh[0]+sh[1];bot+=`${f1(X(h.t))},${f1(gy+gh-gh*c)} `;}
+      s+=`<polygon points="${top}${bot}" fill="${VC[k]}" opacity=".85"/>`;});}
+  s+=`<text x="${gx}" y="${gy+gh+18}" style="font:600 12px var(--body);fill:var(--muted)">0</text><text x="${f1(X(Tt))}" y="${gy+gh+18}" style="font:700 12px var(--body);fill:var(--ink);text-anchor:middle">arrivée</text>`;
+  $('#athSvg').innerHTML=s;
+}
+function panel(){const sm=S.sum,tot=sm[0]+sm[1]+sm[2]||1,pc=sm.map(v=>Math.round(v/tot*100));
+  $('#athRes').innerHTML=S.phase==='pret'?'':`<div class="reads"><div class="card read"><small>Alactique</small><strong class="t" style="color:var(--va)">${pc[0]} %</strong></div><div class="card read"><small>Lactique</small><strong class="t" style="color:var(--vl)">${pc[1]} %</strong></div><div class="card read"><small>Aérobie</small><strong class="t" style="color:var(--vo)">${pc[2]} %</strong></div></div>`;}
+const TXT={
+ hal:["L'effort dure 3 s : la <b>phosphocréatine</b> suffit, la voie <b>alactique</b> fait tout.","PCr + ADP → ATP + créatine (créatine kinase)."],
+ '100':["La <b>phosphocréatine</b> fournit l'essentiel, mais sa réserve est presque vide à l'arrivée.","La voie lactique démarre déjà : les voies se <b>chevauchent</b>."],
+ '400':["La phosphocréatine est vite épuisée : la voie <b>lactique</b> prend le relais.","L'acide lactique s'accumule, le pH baisse : c'est la « brûlure » des 100 derniers mètres, <b>pas un manque d'air</b>."],
+ '800':["Le manuel classe le 800 m dans la voie lactique. En réalité, <b>lactique et aérobie y sont presque à égalité</b>.","C'est l'exemple parfait du <b>chevauchement</b> des voies : les seuils 10 s et 2 min sont des ordres de grandeur."],
+ '1500':["Au-delà de 2 min, la voie <b>aérobie</b> domine : il a fallu du temps pour augmenter les débits respiratoire et cardiaque.","Au départ, l'O₂ consommé est inférieur au besoin : c'est le <b>déficit</b>, comblé par les deux autres voies."],
+ mar:["La voie <b>aérobie</b> fournit presque tout : rendement élevé (≈ 30-32 ATP par glucose), mais allure modérée.","Le glycogène finit par baisser fortement : c'est « le mur » des marathoniens. Les lipides prennent alors une plus grande part."]};
+function setEv(id){ev=EV.find(e=>e.id===id);run=false;reset();pred=null;
+  $$('#athEv .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.e===id?'true':'false'));
+  $('#athName').textContent=ev.n+' · '+ev.lab;$('#athSub').textContent='Prédis d\'abord, puis lance l\'épreuve';
+  $('#athBul').innerHTML='<li>Quelle voie fournira le plus d\'ATP pendant l\'épreuve ?</li>';
+  $('#athPred').innerHTML=VN.map((v,k)=>`<button class="chip" data-k="${k}" aria-pressed="false">voie ${v}</button>`).join('');$('#athMsg').className='msg';$('#athMsg').textContent='';
+  $('#athGo').disabled=true;$('#athGoL').textContent='Lancer l\'épreuve';panel();}
+let acc=0;
+renderers.ath=function(Tm,dt){
+  if(run){const sp=ev.d/14*(S.phase==='recup'?.6:1)*(ev.id==='hal'?.25:1);let h=dt*Math.max(1,sp);acc+=h;
+    while(acc>0){const st=Math.min(.25,Math.max(.05,ev.d/400));step(st);acc-=st;
+      if(S.phase==='course'&&S.t-(S.lp||-1e9)>=ev.d/160){S.lp=S.t;const D=S.P+S.L+S.A||1;S.hist.push({t:S.t,s:[S.P/D,S.L/D,S.A/D]});}
+      if(S.phase==='course'&&S.t>=ev.d){S.phase='recup';S.rec=0;finish();}
+      if(S.phase==='recup'){S.rec+=st;if(S.rec>Math.max(20,ev.d*.6)){run=false;$('#athGoL').textContent='Rejouer';$('#athGo').disabled=false;break;}}}}
+  draw(Tm);};
+function finish(){panel();const sm=S.sum,best=sm.indexOf(Math.max(...sm)),ok=pred!==null&&ev.ans.includes(pred);
+  $('#athSub').textContent='Résultat de l\'épreuve';$('#athBul').innerHTML=TXT[ev.id].map(t=>`<li>${t}</li>`).join('');
+  $('#athMsg').className='msg '+(ok?'good':'bad');$('#athMsg').innerHTML=(ok?'<b>Bien prédit !</b> ':'<b>Pas tout à fait.</b> ')+'Voie principale : <b>'+VN[best]+'</b>'+(ev.id==='800'?' (lactique presque à égalité)':'')+'. Regarde la récupération : la phosphocréatine se reconstitue et l\'O₂ consommé reste au-dessus du besoin.';
+  done[ev.id]=1;try{localStorage.setItem('s09ath',JSON.stringify(done))}catch(e){}
+  $('#athDone').textContent=`Épreuves réussies : ${Object.keys(done).length} / 6`;}
+const sec=document.createElement('section');sec.id='ath';sec.setAttribute('role','tabpanel');sec.hidden=true;
+sec.innerHTML=`<div class="obs"><div class="card stagecard"><div class="stagebox"><svg id="athSvg" viewBox="0 0 640 480" role="img" aria-label="Simulation d'une épreuve sportive"></svg></div>
+<div class="ctrls"><div class="chips" id="athEv">${EV.map(e=>`<button class="chip" data-e="${e.id}" aria-pressed="false">${e.n}</button>`).join('')}</div>
+<div class="row"><button class="btn primary" id="athGo" disabled><svg viewBox="0 0 16 16"><path d="M3 1.5v13L14 8z"/></svg><span id="athGoL">Lancer l'épreuve</span></button></div></div></div>
+<div class="info"><div class="card phasecard" aria-live="polite"><h2 id="athName"></h2><p class="sub" id="athSub"></p><ul id="athBul"></ul><div class="chips" id="athPred"></div><p class="msg" id="athMsg"></p><div id="athRes"></div>
+<div class="retenir"><b>À retenir :</b> l'ATP reste presque stable : il est régénéré en permanence. La phosphocréatine part en premier, l'acide lactique monte ensuite, la voie aérobie s'installe lentement.</div>
+<details class="more"><summary>Aller plus loin · pour comprendre</summary><div class="mt"><span class="tagp">Pour comprendre</span><p>Simulation qualitative : les ordres de grandeur suivent la fiche 9 (réserve de phosphocréatine épuisée en 5 à 10 s, voie aérobie lente à démarrer). Les pourcentages exacts varient selon les athlètes.</p><p>L'acide lactique n'est pas un simple déchet : il est réutilisé par le foie et le cœur. Les courbatures du lendemain viennent de micro-lésions, pas de l'acide lactique.</p></div></details></div>
+<div class="card pad" style="padding:14px"><h3>Missions</h3><p id="athDone" style="margin:6px 0 0">Épreuves réussies : ${Object.keys(done).length} / 6</p><p class="small">Fais courir les 6 épreuves : compare la jauge de phosphocréatine, la montée de l'acide lactique et le déficit en O₂.</p></div></div></div>`;
+const first=$('section[role=tabpanel]');first.parentNode.insertBefore(sec,first);
+const tb=document.createElement('button');tb.className='tab';tb.setAttribute('role','tab');tb.id='t-ath';tb.dataset.tab='ath';tb.textContent="Le défi de l'athlète";tb.setAttribute('aria-selected','false');
+const ft=$('.tab');ft.parentNode.insertBefore(tb,ft);tb.addEventListener('click',()=>showTab('ath'));
+$('#athEv').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setEv(b.dataset.e);});
+$('#athPred').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||run)return;pred=+b.dataset.k;$$('#athPred .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));$('#athGo').disabled=false;});
+$('#athGo').addEventListener('click',()=>{if(run)return;if(S.phase!=='pret'){const p=pred;reset();pred=p;}S.phase='course';run=true;acc=0;$('#athGo').disabled=true;$('#athSub').textContent='Épreuve en cours…';$('#athRes').innerHTML='';});
+reset();setEv('100');showTab('ath');
+})();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":9,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>

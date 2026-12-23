@@ -1,0 +1,995 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><!--app:debut-->
+<link rel="stylesheet" href="../assets/fonts/fonts.css" data-app>
+<script src="../assets/cadence.js" data-app></script>
+<script src="../assets/voix.js" data-app></script>
+<!--app:fin--><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Fonctionnement des synapses</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Même famille que les séances 1 et 2 (Les échanges d'eau). Eau bleu-vert, soluté ocre, cuivre bleu. */
+:root{
+  --bg:#EDF1F3; --surface:#FFFFFF; --stage:#F8FAFC; --ink:#14222B; --muted:#4E616D; --line:#CBD5DC;
+  --accent:#0B6E80; --accent-ink:#FFFFFF; --accent-soft:#D9EEF2;
+  --pG:#2F86C6; --pNa:#D9731A; --pK:#1F9A66; --pATP:#C8423B; --lipH:#D9A441; --lipT:#F3E3B8; --lipTail:#9A7A2E; --cu:#2E9BE6; --cuD:#0B4F8A; --co2:#6B7A85; --glc:#9A5B12; --o2:#1F6FD0; --h2o:#1B9AB8; --enz:#7A4FB5;
+  --wall:#8A6A2F; --cyt2:#DCEBD2; --cytline:#5E8453; --vac:#CFE8F2; --vacR:#EBA3B5; --nuc:#6B4FA0; --rbc:#C8334F; --rbcC:#EE9AAB; --sol:#9A5B12; --solR:#FFF1BF;
+  --good:#17703F; --good-soft:#DDF2E6; --bad:#B3261E; --bad-soft:#FBE3E0;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1418; --surface:#16212A; --stage:#0A1115; --ink:#E7EEF2; --muted:#9BAEBA; --line:#2B3B47;
+  --accent:#5CD0E8; --accent-ink:#06232B; --accent-soft:#123039;
+  --pG:#78B8E6; --pNa:#F5A25D; --pK:#5FD3A0; --pATP:#FF8F82; --lipH:#EBBD66; --lipT:#4A3E1E; --lipTail:#CFA85A; --cu:#6CC0FF; --cuD:#9AD0FF; --co2:#9BAEBA; --glc:#E3A24A; --o2:#7FB2FF; --h2o:#5CD0E8; --enz:#B79CF0;
+  --wall:#D8B866; --cyt2:#1F3524; --cytline:#8DBB80; --vac:#19394A; --vacR:#8A3350; --nuc:#B79CF0; --rbc:#E5546F; --rbcC:#FFB0BF; --sol:#E3A24A; --solR:#FFF1BF;
+  --good:#4CD28A; --good-soft:#12301F; --bad:#FF8A80; --bad-soft:#3A1916; color-scheme:dark}
+
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:18px}
+.eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-width:100%;overflow-x:auto}
+.tab{border:0;background:transparent;padding:9px 16px;border-radius:9px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.obs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.obs{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.stagecard{padding:12px}
+.stagebox{background:var(--stage);border-radius:10px;border:1px solid var(--line);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px 2px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:22px;height:5px;border-radius:3px}
+.sw.b{background:var(--chm)}.sw.r{background:var(--chp)}.sw.n{background:var(--nw)}.sw.p{background:var(--prim)}
+.sw.e{height:11px;width:11px;border-radius:50%;background:var(--enz)}.sw.pl{height:9px;width:15px;border-radius:50%;background:var(--pol)}
+.ctrls{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding-inline:20px}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+.opt{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted)}
+select{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+.info{display:flex;flex-direction:column;gap:16px}
+.phasecard{padding:18px}
+.phasecard h2{font-size:1.7rem;font-weight:800}
+.sub{margin:4px 0 10px;color:var(--accent);font-weight:700;min-height:1.5em}
+.phasecard ul{margin:0 0 12px;padding-left:1.15em;display:grid;gap:6px}
+.retenir{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.95rem}
+.retenir b{color:var(--accent)}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.read{padding:10px 12px}
+.read small{display:block;color:var(--muted);font-size:.78rem;line-height:1.25;min-height:2.5em}
+.read strong{font-family:var(--display);font-size:1.15rem;font-weight:700}
+/* schéma réplication */
+.tpl{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tpl.b{stroke:var(--chm)}.tpl.r{stroke:var(--chp)}
+.nwp{fill:none;stroke-width:5;stroke-linejoin:round}
+.rung{stroke:var(--muted);stroke-width:1.5;opacity:.55}
+.lab{font:700 15px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.leader{stroke:var(--accent);stroke-width:1.6;fill:none}
+.end{font:700 13px var(--body)}
+/* activités */
+.pad{padding:18px}
+.lead{color:var(--muted);margin:6px 0 14px;max-width:66ch}
+.pad h3{font-size:1.1rem;margin-bottom:8px}
+.msg{margin:14px 0 0;padding:11px 14px;border-radius:10px;background:var(--accent-soft);min-height:48px}
+.msg.good{background:var(--good-soft)}.msg.bad{background:var(--bad-soft)}
+.steps{display:grid;gap:10px}
+.stepc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;min-height:56px}
+.stepc:hover:not(:disabled){border-color:var(--accent)}
+.stepc:disabled{cursor:default}
+.stepc.ok{border-color:var(--good);background:var(--good-soft)}
+.stepc .num{flex:none;background:var(--good);color:#fff;font-weight:700;border-radius:999px;min-width:28px;height:28px;display:grid;place-items:center}
+.stepc.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qprog{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;margin-bottom:10px}
+.bar{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qtext{font-family:var(--display);font-size:1.35rem;font-weight:700;margin:6px 0 14px;line-height:1.25}
+.opts{display:grid;gap:8px}
+.o{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px;text-align:left;min-height:48px}
+.o:hover:not(:disabled){border-color:var(--accent)}
+.o.right{border-color:var(--good);background:var(--good-soft)}
+.o.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.o:disabled{cursor:default}
+.expl{margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--accent-soft)}
+.score{font-family:var(--display);font-size:3rem;font-weight:800;color:var(--accent)}
+.qwrap{max-width:720px}
+/* Meselson */
+.hyp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.tubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tubes.sel button{display:block;width:100%;border:2px solid transparent;border-radius:10px;background:var(--stage);padding:4px}
+.tubes button[aria-pressed="true"]{border-color:var(--accent)}
+.tubes{max-width:640px}
+.tubes svg{display:block;width:100%;height:auto}
+.rowlab{font-weight:700;margin:16px 0 6px;font-family:var(--display)}
+.verdicts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px;text-align:center}
+.vd{font-weight:700;border-radius:8px;padding:4px 2px;font-size:.9rem}
+.vd.y{background:var(--good-soft);color:var(--good)}.vd.n{background:var(--bad-soft);color:var(--bad)}
+.mols{display:flex;flex-wrap:wrap;gap:8px 10px;margin:10px 0}
+.mol{display:inline-flex;flex-direction:column;gap:3px;padding:4px 5px;border:1px solid var(--line);border-radius:6px;background:var(--stage)}
+.st{display:flex;width:52px;height:6px;border-radius:3px;overflow:hidden}
+.st i{display:block;height:100%}
+.st .hv{background:var(--ink)}.st .lt{background:#9BC7E8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st .lt{background:#6FA9D4}}
+:root[data-theme="dark"] .st .lt{background:#6FA9D4}
+.legend2{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.legend2 span{display:inline-flex;align-items:center;gap:6px}
+.legend2 i{display:inline-block;width:22px;height:6px;border-radius:3px}
+.legend2 .hv{background:var(--ink)}.legend2 .lt{background:#9BC7E8}
+/* complémentarité */
+.seqrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}
+.seqlab{flex:none;width:92px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.base{flex:none;width:38px;height:42px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}
+.base.A{background:#C8334F}.base.T{background:#E08A1E}.base.G{background:#27389C}.base.C{background:#2F9A52}
+.base.empty{background:transparent;border:2px dashed var(--line);color:transparent}
+.base.cur{border-color:var(--accent)}
+.bonds{display:flex;gap:6px;padding:0 2px}
+.bond{flex:none;width:38px;text-align:center;color:var(--muted);font-weight:700;font-size:.8rem;height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pick .btn{min-width:64px;justify-content:center;font-size:1.2rem;font-family:var(--display)}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--display);background:var(--accent-soft);color:var(--accent)}
+.tbl tr:last-child td{border-bottom:0}
+.bk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;color:#fff;font-weight:700;font-size:.8rem;font-style:normal}
+.bk.A{background:#C8334F}.bk.T{background:#E08A1E}.bk.G{background:#27389C}.bk.C{background:#2F9A52}
+.zl{font:700 14px var(--body);fill:var(--muted)}
+.zl.a{fill:var(--accent)}
+.foot{margin-top:26px;color:var(--muted);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.stepc.shake{animation:none}.bar i{transition:none}}
+
+
+/* ===== respiration ===== */
+.sw.g{background:var(--glc)}.sw.v{height:10px;width:10px;border-radius:2px;background:var(--red)}
+.sw.v0{height:10px;width:10px;border-radius:2px;background:transparent;border:2px solid var(--red)}
+.sw.k{height:10px;width:10px;border-radius:50%;background:var(--co2)}
+.sw.ox{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.a1{background:var(--prim)}.sw.a2{background:var(--chp)}.sw.a3{background:var(--nw)}
+.mol-lab{font:700 12px var(--body);fill:#fff;text-anchor:middle}
+.zone{font:700 15px var(--display);fill:var(--muted);letter-spacing:.02em}
+.atpn{font:700 13px var(--body);fill:var(--ink)}
+.flag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 7px;font-weight:700}
+.eq{background:var(--stage);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--display);font-size:1.05rem;margin:0 0 12px;overflow-x:auto;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.sub-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.sub-card h3{margin-bottom:6px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin:10px 0}
+.field label{font-weight:700;font-size:.92rem}
+.field output{font-family:var(--display);font-weight:700;color:var(--accent);min-width:5ch;text-align:right}
+.field input[type=range]{grid-column:1 / -1}
+.result{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--accent);margin:8px 0 2px}
+.small{color:var(--muted);font-size:.9rem}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.ans input[type=text],.ans input[type=number]{border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;min-height:44px;width:11ch;font-weight:700}
+.bars{display:grid;gap:10px;margin:12px 0}
+.bars .b{display:grid;grid-template-columns:130px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.bars .track{height:22px;background:var(--line);border-radius:7px;overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:7px}
+.bars .nm{font-weight:700;font-size:.92rem}.bars .vl{font-family:var(--display);font-weight:700;text-align:right}
+@media(max-width:520px){.bars .b{grid-template-columns:minmax(0,1fr) 62px}.bars .nm{grid-column:1 / -1}}
+.sortbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:700px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.bin{border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:110px}
+.bin h4{font-family:var(--display);margin:0 0 6px;font-size:1rem}
+.bin.r h4{color:var(--accent)}.bin.f h4{color:var(--red)}.bin.b h4{color:var(--muted)}
+.tag{display:inline-block;margin:3px 4px 3px 0;padding:4px 10px;border-radius:999px;background:var(--stage);border:1px solid var(--line);font-size:.88rem;font-weight:700}
+.card-item{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:14px 16px;font-family:var(--display);font-size:1.25rem;font-weight:700;text-align:center;margin:10px 0}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.warn{border-left:5px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.93rem}
+.tip{border-left:5px solid var(--good);background:var(--good-soft);padding:10px 14px;border-radius:8px;margin-top:14px;font-size:.95rem}
+.mk{cursor:pointer}
+.mk circle{fill:var(--accent);stroke:#fff;stroke-width:2}
+.mk text{font:700 15px var(--display);fill:var(--accent-ink);text-anchor:middle}
+.mk.sel circle{fill:var(--chm)}
+.mk.done circle{fill:var(--good)}
+.hotlist{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tl{font:700 12px var(--body);fill:var(--muted)}
+.axis{stroke:var(--muted);stroke-width:1.5;fill:none}
+.vcard{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:10px}
+.sw.f{height:10px;width:10px;border-radius:2px;background:var(--fad)}
+.reads5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+@media(max-width:560px){.reads5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reads5 .read{padding:8px 10px}.reads5 .read strong{font-size:1.05rem}
+.eq.eqw{white-space:normal;line-height:1.5;font-size:.98rem}
+.eq.eqw b{color:var(--accent)}
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+/* ===== échanges d'eau ===== */
+
+.sw.w{height:10px;width:10px;border-radius:50%;background:var(--o2)}
+.sw.s{height:10px;width:10px;border-radius:50%;background:var(--sol)}
+.sw.wl{height:8px;width:18px;border-radius:2px;background:var(--wall)}
+.sw.cy{height:10px;width:14px;border-radius:3px;background:var(--cyt2);border:1px solid var(--cytline)}
+.sw.vc{height:10px;width:14px;border-radius:3px;background:var(--vac);border:1px solid var(--h2o)}
+.sw.rb{height:10px;width:10px;border-radius:50%;background:var(--rbc)}
+.gz{font:700 12px var(--body);fill:var(--muted);text-anchor:middle}
+.big{font:800 22px var(--display);fill:var(--accent);text-anchor:middle}
+.mid{font:700 15px var(--display);fill:var(--ink);text-anchor:middle}
+.read strong.t{font-size:.98rem;line-height:1.2;display:block}
+.reads.r2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips.k{margin-bottom:8px}
+input[type=range]:disabled{opacity:.4}
+.numi{width:11ch}
+.tubeb{display:block;width:100%;border:2px solid var(--line);border-radius:12px;background:var(--stage);padding:4px;min-height:44px}
+.tubeb:hover:not(:disabled){border-color:var(--accent)}
+.tubeb.ok{border-color:var(--good);background:var(--good-soft)}
+.tubeb.shake{animation:shake .35s;border-color:var(--bad)}
+.tubes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt2{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2{grid-template-columns:minmax(0,1fr)}}
+.o small{display:block;color:var(--muted);font-weight:400}
+.cvs{background:var(--stage);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cvs svg{display:block;width:100%;height:auto}
+.stepnote{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+@media(prefers-reduced-motion:reduce){.tubeb.shake{animation:none}}
+
+.more{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.more summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--enz);min-height:44px;display:flex;align-items:center;gap:8px}
+.more summary::marker{color:var(--enz)}
+.more .mt{border-left:4px solid var(--enz);margin:0 14px 12px;padding:2px 0 2px 12px;font-size:.95rem}
+.more .mt p{margin:0 0 8px}
+.more .tagp{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-bottom:6px}
+.gcase{display:grid;gap:8px}
+.sw.en{height:12px;width:12px;border-radius:50%;background:var(--enz)}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{background:var(--accent-soft);color:var(--accent)}
+.cmp tbody th{background:var(--stage);width:16%}
+.opt2.o4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o4{grid-template-columns:minmax(0,1fr)}}
+.four{margin:8px 0 0;padding-left:22px;display:grid;gap:8px}
+.steps2{display:grid;gap:10px;margin-top:8px}
+.hist{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.9rem}
+.hd.ok{background:var(--good-soft);color:var(--good)}.hd.ko{background:var(--bad-soft);color:var(--bad)}
+.msg:empty{display:none}
+.sw.d{background:var(--cuD);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.sw.dg{background:var(--sol);transform:rotate(45deg);border-radius:2px;width:11px;height:11px}
+.gz[text-anchor=end]{text-anchor:end}.gz[text-anchor=start]{text-anchor:start}
+.sw.pg{background:var(--pG)}.sw.pna{background:var(--pNa)}.sw.pk{background:var(--pK)}.sw.patp{background:var(--pATP);border-radius:3px}.sw.lip{background:var(--lipH)}.sw.pr{background:var(--enz);border-radius:3px}
+.svgc{cursor:crosshair}
+.mkb{cursor:pointer}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.85rem}
+.opt2.o3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:620px){.opt2.o3{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== muscle ===== */
+:root{--act:#D9731A;--myo:#2B5FA8;--zc:#14222B;--fibI:#C8423B;--fibII:#F1E4D2;--fibIIs:#A88F70;--mito:#C77D2E;--gly:#7A4FB5;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}}
+:root[data-theme="dark"]{--act:#F5A25D;--myo:#7FB2FF;--zc:#E7EEF2;--fibI:#E5605A;--fibII:#E8DCCB;--fibIIs:#C9B596;--mito:#E3A24A;--gly:#B79CF0}
+.sw.act{height:4px;width:22px;background:var(--act)}.sw.myo{height:9px;width:22px;border-radius:5px;background:var(--myo)}.sw.zc{height:12px;width:4px;background:var(--zc)}
+.sw.fi{height:11px;width:11px;border-radius:50%;background:var(--fibI)}.sw.fii{height:11px;width:11px;border-radius:50%;background:var(--fibII);border:1.5px solid var(--fibIIs)}
+.sw.mi{height:8px;width:14px;border-radius:50%;background:var(--mito)}.sw.nu{height:9px;width:14px;border-radius:50%;background:var(--nuc)}
+.sw.gl{height:10px;width:10px;border-radius:50%;background:var(--gly)}.sw.tg{height:10px;width:10px;border-radius:50%;background:var(--lipH)}
+.sw.bd{height:10px;width:14px;border-radius:2px;background:var(--ink);opacity:.8}
+.ro{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 2px}
+.ro:last-child{border-bottom:0}.ro b{font-family:var(--display)}.ro .d{font-size:.84rem;font-weight:700;margin-left:6px}
+.ro .d.dn{color:var(--bad)}.ro .d.eq{color:var(--good)}
+input[type=range]{width:100%}
+.sw.ca{height:10px;width:10px;border-radius:50%;background:var(--o2)}.sw.tn{height:10px;width:14px;border-radius:50%;background:var(--enz)}.sw.tm{height:4px;width:22px;background:var(--wall)}
+.sw.atpg{height:10px;width:16px;border-radius:3px;background:var(--pATP)}.sw.st{height:10px;width:10px;transform:rotate(45deg);background:var(--solR);border:2px solid var(--sol);border-radius:2px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{margin-top:4px;width:20px;height:20px;flex:none}.ck:last-child{border-bottom:0}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--accent);color:var(--accent);font-weight:700;text-align:center;padding:0 4px}
+.gap.cur{background:var(--accent-soft)}.gap.ok{border-color:var(--good);color:var(--good)}
+.par{font-size:1.06rem;line-height:2}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.82rem}
+/* ===== voies ATP ===== */
+:root{--va:#D9731A;--vl:#7A4FB5;--vo:#1F8A5B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}}
+:root[data-theme="dark"]{--va:#F5A25D;--vl:#B79CF0;--vo:#4CD28A}
+.sw.va{height:10px;width:16px;border-radius:3px;background:var(--va)}.sw.vl{height:10px;width:16px;border-radius:3px;background:var(--vl)}.sw.vo{height:10px;width:16px;border-radius:3px;background:var(--vo)}
+.pillA{background:var(--va);color:#fff}.pillL{background:var(--vl);color:#fff}.pillO{background:var(--vo);color:#fff}
+.opt2 .o{overflow-wrap:anywhere;hyphens:auto}
+/* ===== reproduction ===== */
+:root{--pet:#E36B9A;--sep:#4F9A4A;--sta:#E9B730;--ovu:#F2E6D8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}}
+:root[data-theme="dark"]{--pet:#F08DB4;--sep:#6DBB68;--sta:#F2C94C}
+.read strong,.read .t{overflow-wrap:anywhere;hyphens:auto;min-width:0}.reads .read{min-width:0}
+.tcH{text-align:center;font-size:1rem;padding:4px;color:var(--muted);line-height:1.2}
+.tcH small{font-size:.72rem}
+.tcC{text-align:center;padding:10px 4px;border-radius:10px;background:var(--surface);line-height:1.25}
+.tcC small{font-size:.75rem;color:var(--muted)}
+.sdot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid var(--muted)}
+.cmp td.hl,.cmp th.hl{background:var(--accent-soft);color:var(--ink);font-weight:700}
+.pcell{display:inline-block}
+
+
+/* ===== Couche « rendu téléphone » (Claude, déc. 2026) : ne modifie pas le déroulé ===== */
+:root{--display:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (max-width:640px){
+ body{padding-block:10px 28px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+ h1{font-size:1.55rem!important;letter-spacing:-.01em}
+ .top{margin-bottom:8px;gap:8px}
+ .tabs{position:sticky;top:0;z-index:30;box-shadow:0 2px 6px rgba(0,0,0,.06);scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:9px 13px}
+ .stagebox{margin-inline:-4px;border-radius:12px}
+ .stagebox svg text.lab{font-size:19px!important;stroke-width:6px}
+ .stagebox svg text.mid{font-size:19px!important}
+ .stagebox svg text.gz{font-size:20px!important}
+ .stagebox svg text.big{font-size:25px!important}
+ .stagebox svg text.zone{font-size:19px!important}
+ .stagebox svg text.mol-lab{font-size:11px!important}
+ .btn,.chip{min-height:42px}
+ .stagebox svg g.mkb circle{r:17px}
+ .stagebox svg g.mkb text{font-size:19px!important;transform:translateY(1px)}
+ .stagebox svg .gins text.gz,.stagebox svg .gins text.lab{font-size:15px!important}
+}
+.stagebox svg text.gz,.stagebox svg text.zone{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stagebox svg text.gz[style*="#fff"],.stagebox svg text.gz[style*="fill:white"]{stroke:none;font-size:15px!important}
+svg text[style*="fill:#fff"],svg text[style*="fill:#FFF"],svg text[style*="fill:white"],svg text[style*="fill: rgb(255, 255, 255)"],svg text[style*="fill: #fff"]{stroke:none!important}
+.stagebox svg text[text-anchor="start"]{text-anchor:start}
+.stagebox svg text[text-anchor="end"]{text-anchor:end}
+
+</style>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">SVTEEHB · Module I · Séquence VII · Séance 7</p>
+      <h1>Fonctionnement des synapses</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activités">
+      <button class="tab" role="tab" id="t-etp" aria-selected="true" data-tab="etp">Les 5 étapes</button>
+      <button class="tab" role="tab" id="t-pps" aria-selected="false" data-tab="pps">PPSE et PPSI</button>
+      <button class="tab" role="tab" id="t-som" aria-selected="false" data-tab="som">Sommations</button>
+      <button class="tab" role="tab" id="t-drg" aria-selected="false" data-tab="drg">Substances et toxines</button>
+      <button class="tab" role="tab" id="t-bac" aria-selected="false" data-tab="bac">Complément Bac</button>
+      <button class="tab" role="tab" id="t-leg" aria-selected="false" data-tab="leg">Je légende</button>
+      <button class="tab" role="tab" id="t-pie" aria-selected="false" data-tab="pie">Vrai ou piège ?</button>
+      <button class="tab" role="tab" id="t-ord" aria-selected="false" data-tab="ord">Remettre en ordre</button>
+      <button class="tab" role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+    </div>
+  </header>
+
+  <section id="etp" role="tabpanel" aria-labelledby="t-etp">
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="etSvg" viewBox="0 0 640 400" role="img" aria-label="Les cinq étapes de la transmission synaptique"></svg></div>
+        <div class="ctrls"><div class="chips" id="etChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="etNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="etName"></h2><p class="sub" id="etSub"></p><ul id="etBul"></ul>
+          <div class="retenir" id="etKeep"></div>
+          <details class="more" id="etMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="etMoreT"></div></details>
+        </div>
+        <div class="card pad" id="etQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pps" role="tabpanel" aria-labelledby="t-pps" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="ppSvg" viewBox="0 0 640 400" role="img" aria-label="Potentiels postsynaptiques excitateur et inhibiteur"></svg></div>
+        <div class="ctrls"><div class="chips" id="ppChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="ppNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="ppName"></h2><p class="sub" id="ppSub"></p><ul id="ppBul"></ul>
+          <div class="retenir" id="ppKeep"></div>
+          <details class="more" id="ppMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="ppMoreT"></div></details>
+        </div>
+        <div class="card pad" id="ppQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="som" role="tabpanel" aria-labelledby="t-som" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="smSvg" viewBox="0 0 640 400" role="img" aria-label="Sommation temporelle et spatiale"></svg></div>
+        <div class="ctrls"><div class="chips" id="smChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="smNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="smName"></h2><p class="sub" id="smSub"></p><ul id="smBul"></ul>
+          <div class="retenir" id="smKeep"></div>
+          <details class="more" id="smMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="smMoreT"></div></details>
+        </div>
+        <div class="card pad" id="smQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="drg" role="tabpanel" aria-labelledby="t-drg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="drSvg" viewBox="0 0 640 400" role="img" aria-label="Effet de substances sur la synapse"></svg></div>
+        <div class="ctrls"><div class="chips" id="drChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="drNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="drName"></h2><p class="sub" id="drSub"></p><ul id="drBul"></ul>
+          <div class="retenir" id="drKeep"></div>
+          <details class="more" id="drMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="drMoreT"></div></details>
+        </div>
+        <div class="card pad" id="drQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bac" role="tabpanel" aria-labelledby="t-bac" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="stagebox"><svg id="bcSvg" viewBox="0 0 640 400" role="img" aria-label="Adrénaline, drogues et motricité"></svg></div>
+        <div class="ctrls"><div class="chips" id="bcChips" role="group" aria-label="Étape"></div><div class="row"><button class="btn primary" id="bcNext">Suivant</button></div></div>
+      </div>
+      <div class="info">
+        <div class="card phasecard" aria-live="polite">
+          <h2 id="bcName"></h2><p class="sub" id="bcSub"></p><ul id="bcBul"></ul>
+          <div class="retenir" id="bcKeep"></div>
+          <details class="more" id="bcMore"><summary>Aller plus loin · pour comprendre</summary><div class="mt" id="bcMoreT"></div></details>
+        </div>
+        <div class="card pad" id="bcQ" style="padding:14px"></div>
+      </div>
+    </div>
+  </section>
+
+<section id="leg" role="tabpanel" aria-labelledby="t-leg" hidden>
+    <div class="obs">
+      <div class="card stagecard">
+        <div class="chips k" id="lSet" role="group" aria-label="Schéma"></div>
+        <div class="stagebox"><svg id="lSvg" viewBox="0 0 640 400" role="img" aria-label="Schéma à légender"></svg></div>
+      </div>
+      <div class="info">
+        <div class="card pad">
+          <h2>Schéma à savoir faire</h2>
+          <p class="lead">Touche un repère numéroté, puis choisis son nom.</p>
+          <div class="qprog"><span id="lCount"></span></div>
+          <div class="opt2" id="lOpts"></div>
+          <p class="msg" id="lMsg" aria-live="polite"></p>
+          <div class="row"><button class="btn" id="lReset">Recommencer</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pie" role="tabpanel" aria-labelledby="t-pie" hidden>
+    <div class="card pad" style="max-width:760px;margin:0 auto">
+      <h2>Vrai ou piège ?</h2>
+      <div class="qprog"><span id="pCount"></span><div class="bar"><i id="pBar"></i></div></div>
+      <p class="qtext" id="pTx" style="font-size:1.1rem"></p>
+      <div class="opt2" id="pO"><button class="o" data-a="1">Vrai</button><button class="o" data-a="0">Faux : c'est un piège</button></div>
+      <p class="msg" id="pM" aria-live="polite"></p>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="pNext" hidden>Suivant</button></div>
+      <div class="hist" id="pHist"></div>
+    </div>
+  </section>
+
+  <section id="ord" role="tabpanel" aria-labelledby="t-ord" hidden>
+    <div class="card pad">
+      <h2>Remets les étapes dans l'ordre</h2>
+      <p class="lead">Choisis une série, puis touche les étapes dans l'ordre.</p>
+      <div class="chips k" id="oSets" role="group" aria-label="Série"></div>
+      <div class="row" style="margin-bottom:14px"><button class="btn" id="reshuffle">Mélanger à nouveau</button></div>
+      <div class="steps" id="steps"></div>
+      <p class="msg" id="omsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="t-quiz" hidden>
+    <div class="card pad qwrap" id="qbox"></div>
+  </section>
+
+  <p class="foot">Schémas simplifiés, pas à l'échelle ; les dessins de la synapse et du neurone sont schématiques ; les valeurs de PPS (mV, ms) et le nombre de vésicules sont illustratifs ; les substances, étapes et effets viennent de la fiche ; les durées et les courbes de simulation sont accélérées ou illustratives, seuls les sens de variation et les valeurs de la fiche (− 70 mV, ≈ − 50 mV, + 30 mV) sont ceux de la fiche. Contenu tiré de la fiche 35/77 (Séquence VII, séance 7). Les parties « pour comprendre » sont des compléments.</p>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const f1=n=>(+n).toFixed(1);
+const fr=(n,d=1)=>n.toFixed(d).replace('.',',');
+const kf=(t,p)=>{if(t<=p[0][0])return p[0][1];for(let i=0;i<p.length-1;i++){if(t<=p[i+1][0]){const a=p[i],b=p[i+1];return a[1]+(b[1]-a[1])*ease((t-a[0])/(b[0]-a[0]));}}return p[p.length-1][1];};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=0,last=0,active='etp';
+const renderers={};
+function loop(ts){const dt=Math.min(0.05,((ts-last)/1000)||0);last=ts;if(!reduce)T+=dt;const r=renderers[active];if(r)r(T,dt);requestAnimationFrame(loop);}
+const moreHtml=arr=>'<span class="tagp">Pour comprendre</span>'+arr.map(t=>`<p>${t}</p>`).join('');
+function lab(txt,tx,ty,px,py,anc){const sx=anc==='end'?tx+5:tx-5;return `<g><path class="leader" d="M${f1(sx)},${f1(ty-5)}L${f1(px)},${f1(py)}"/><circle cx="${f1(px)}" cy="${f1(py)}" r="3.2" fill="var(--accent)"/><text class="lab" x="${tx}" y="${ty}" text-anchor="${anc||'start'}">${txt}</text></g>`;}
+function arrowV(x,yTail,yHead,wid,op,dash,col){
+  const dir=yHead<yTail?-1:1,hs=wid*1.5+6,yb=yHead-dir*hs,c=col||'var(--o2)';
+  return `<g opacity="${op}"><line x1="${x}" y1="${yTail}" x2="${x}" y2="${f1(yb)}" stroke="${c}" stroke-width="${f1(wid)}" ${dash?'stroke-dasharray="5 4" ':''}/><polygon points="${x-hs*0.8},${f1(yb)} ${x+hs*0.8},${f1(yb)} ${x},${yHead}" fill="${c}"/></g>`;
+}
+
+/* ================= OUTILS COMMUNS ================= */
+function fillInfo(p,o,list){
+  $(`#${p}Name`).textContent=o.n;$(`#${p}Sub`).textContent=o.sub;
+  $(`#${p}Bul`).innerHTML=list.map(t=>`<li>${t}</li>`).join('');
+  $(`#${p}Keep`).innerHTML=o.keep;$(`#${p}MoreT`).innerHTML=moreHtml(o.more);
+}
+function mcq(id,Q,onRight){
+  let sh=null,ans=false;
+  function draw(){
+    if(!sh)sh=shuffle(Q.o.map((t,i)=>({t,ok:i===Q.a})));
+    $(id).innerHTML=`<h3>Défi : prédis</h3><p style="margin:0 0 8px">${Q.q}</p><div class="gcase">${sh.map((o,k)=>`<button class="o${ans&&o.ok?' right':''}" data-k="${k}"${ans?' disabled':''}>${o.t}</button>`).join('')}</div><p class="msg${ans?' good':''}" style="min-height:0">${ans?Q.fb:''}</p>`;
+  }
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||ans)return;const o=sh[+b.dataset.k];
+    if(!o.ok){b.classList.add('wrong');b.disabled=true;const m=$(id+' .msg');m.className='msg bad';m.textContent='Pas celui-là. Relis la fiche et réessaie.';return;}
+    ans=true;draw();if(onRight)onRight();});
+  draw();
+}
+const T2=(x,y,t,c,sz,an)=>`<text x="${x}" y="${y}" text-anchor="${an||'middle'}" style="font:800 ${sz||12}px var(--body);fill:${c||'var(--ink)'};paint-order:stroke;stroke:var(--stage);stroke-width:4px">${t}</text>`;
+const GM='#7C8995',WM='#F3ECDC',GMs='#5F6C77';
+const LD=(x1,y1,x2,y2)=>`<path class="leader" d="M${f1(x1)},${f1(y1)}L${f1(x2)},${f1(y2)}"/><circle cx="${f1(x2)}" cy="${f1(y2)}" r="3" fill="var(--accent)"/>`;
+const CNA='#E0A030',CKK='var(--o2)';
+/* ================= COURBE DU POTENTIEL D'ACTION ================= */
+function monoF(keys){
+  const n=keys.length,x=keys.map(k=>k[0]),y=keys.map(k=>k[1]),d=[],m=new Array(n).fill(0);
+  for(let i=0;i<n-1;i++)d.push((y[i+1]-y[i])/(x[i+1]-x[i]));
+  m[0]=d[0];m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++)m[i]=(d[i-1]*d[i]<=0)?0:(d[i-1]+d[i])/2;
+  for(let i=0;i<n-1;i++){if(d[i]===0){m[i]=0;m[i+1]=0;continue;}const a=m[i]/d[i],b=m[i+1]/d[i],s=a*a+b*b;if(s>9){const t=3/Math.sqrt(s);m[i]=t*a*d[i];m[i+1]=t*b*d[i];}}
+  return t=>{if(t<=x[0])return y[0];if(t>=x[n-1])return y[n-1];let i=0;while(t>x[i+1])i++;const h=x[i+1]-x[i],s=(t-x[i])/h,s2=s*s,s3=s2*s;
+    return (2*s3-3*s2+1)*y[i]+(s3-2*s2+s)*h*m[i]+(-2*s3+3*s2)*y[i+1]+(s3-s2)*h*m[i+1];};
+}
+const PAK=[[0,-70],[.8,-70],[1.15,-50],[1.45,30],[1.65,30],[2.45,-80],[3.2,-70],[4,-70]];
+const paV=monoF(PAK);
+const PAKR=[[0,-70],[.8,-70],[1.15,-50],[1.45,-5],[1.65,-5],[2.45,-80],[3.2,-70],[4,-70]];
+const paVR=monoF(PAKR);
+const PH_R=[[0,.8],[1.15,1.45],[1.45,1.65],[1.65,2.2],[2.2,3.0],[3.0,3.8]];
+/* tracé générique : fonction f(t) sur [0,4] dans un cadre */
+function paPlot(f,fr,o){ // fr = {x,y,w,h,v0,v1}
+  const X=t=>fr.x+t/4*fr.w,Y=v=>fr.y+(fr.v1-v)/(fr.v1-fr.v0)*fr.h;
+  let d='';for(let i=0;i<=120;i++){const t=i/30;d+=(i?'L':'M')+f1(X(t))+','+f1(Y(f(t)));}
+  return {d,X,Y};}
+/* ================= OUTILS DE TRACÉS ================= */
+const panel=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>`;
+const bgR=`<rect width="640" height="400" fill="var(--stage)"/>`;
+const trcPath=(fn,fr,n)=>{let d='';n=n||240;for(let i=0;i<=n;i++){const t=i/n;d+=(i?'L':'M')+f1(fr.x+t*fr.w)+','+f1(fr.y+(fr.v1-fn(t))/(fr.v1-fr.v0)*fr.h);}return d;};
+const trcY=(fr,v)=>fr.y+(fr.v1-v)/(fr.v1-fr.v0)*fr.h;
+const trcLine=(d,col,r,w)=>`<path d="${d}" pathLength="100" fill="none" stroke="${col}" stroke-width="${w||5}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${f1(100*clamp(r))} 100"/>`;
+const hLine=(fr,v,lab)=>{const y=trcY(fr,v);return `<line x1="${fr.x}" y1="${f1(y)}" x2="${fr.x+fr.w}" y2="${f1(y)}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="4 4"/>`+(lab?T2(fr.x-4,y+4,lab,'var(--muted)',10.5,'end'):'');};
+const spkFn=(ts,Wd)=>t=>{let v=-70;for(const ti of ts){const tau=.8+(t-ti)/Wd*3;if(tau>.8&&tau<3.8)v+=paV(tau)+70;}return v;};
+const prFn=(t,d)=>t<.1?-70:t<.6?-70+d*(1-Math.exp(-(t-.1)*14)):-70+d*(1-Math.exp(-7))*Math.exp(-(t-.6)*9);
+const CRC='#E0A030',CPA='var(--accent)';
+const arrowDown=(x,y1,y2,c)=>`<path d="M${x},${y1}L${x},${y2-8}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M${x-9},${y2-10}L${x},${y2}L${x+9},${y2-10}Z" fill="${c}"/>`;
+
+/* ================= SCÈNE DE SYNAPSE COMMUNE ================= */
+const CCA='#B084E8',CNT='#4A9FD8';
+const SVX=[190,240,290,340,390,430],SRX=[160,215,270,325,380,435];
+const NTX=[185,215,245,275,305,335,365,395,425,455];
+/* cfg : ca(bool), ves('rest'|'fuse'|'blocked'), nt('none'|'diffuse'|'bind'|'accum'|'clear'|'recap'|'accumHi'), rec('rest'|'open'|'blocked'|'morph'), enz(''|'on'|'off'), tr(''|'on'|'off'), ions('Na'|'Cl'|'') */
+function synScene(Tm,cfg,fix){
+  const cyc=(Tm/4)%1;let s=bgR+panel(10,8,620,384);
+  // bouton
+  s+=`<path d="M20,66L120,66Q140,30 220,30L420,30Q520,30 520,90Q520,160 420,160L220,160Q140,160 120,120L20,120Z" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.6"/>`;
+  [[470,100],[150,130]].forEach(([x,y])=>{s+=`<ellipse cx="${x}" cy="${y}" rx="28" ry="14" fill="#D9B38C" stroke="var(--ink)" stroke-width="2"/><path d="M${x-14},${y-8}L${x-14},${y+4}M${x-2},${y-11}L${x-2},${y+8}M${x+10},${y-9}L${x+10},${y+6}" stroke="var(--ink)" stroke-width="1.8"/>`;});
+  // vésicules
+  SVX.forEach((x,i)=>{const y0=[70,112,66,108,70,112][i];let y=y0,show=1;
+    const act=cfg.ves==='fuse'&&i%2===1;
+    if(act&&!fix){const u=clamp((cyc-.1)/.3);y=y0+(150-y0)*ease(u);if(cyc>.45)show=0;}
+    if(cfg.ves==='blocked'&&i%2===1)y=y0+(150-y0)*.9;
+    s+=`<g opacity="${show}"><circle cx="${x}" cy="${f1(y)}" r="14" fill="#E8F2FA" stroke="var(--ink)" stroke-width="2"/><circle cx="${x-4}" cy="${f1(y-3)}" r="3" fill="${CNT}"/><circle cx="${x+4}" cy="${f1(y+3)}" r="3" fill="${CNT}"/></g>`;});
+  if(cfg.ves==='blocked')s+=`<path d="M255,140L285,166M285,140L255,166" stroke="#C0504D" stroke-width="6" stroke-linecap="round"/>`;
+  // canaux Ca²⁺
+  [230,300,370,440].forEach((x,i)=>{s+=`<rect x="${x}" y="154" width="14" height="12" rx="2" fill="${cfg.ca&&!fix?'#E0A030':'#4A9FD8'}" stroke="var(--ink)" stroke-width="1.6"/>`;});
+  if(cfg.ca&&!fix){[230,300,370,440].forEach((x,i)=>{for(let d=0;d<2;d++){const u=(Tm*.9+i*.2+d*.5)%1;s+=`<circle cx="${x+7}" cy="${f1(130+(1-u)*-0+ (1-u)*40-(u)*0)}" r="4.4" fill="${CCA}" opacity="${f1(.9*(1-u*.6))}"/>`;}});}
+  // fente
+  s+=`<path d="M566,166L566,196M559,172L566,166L573,172M559,190L566,196L573,190" stroke="var(--ink)" stroke-width="2.4" fill="none"/>`;
+  // post
+  s+=`<path d="M70,196L560,196L560,370Q560,384 546,384L84,384Q70,384 70,370Z" fill="#EFD9E6" stroke="var(--ink)" stroke-width="2.6"/>`;
+  SRX.forEach((x,i)=>{const op=cfg.rec==='open'&&!fix;const col=cfg.rec==='blocked'?'#7A7A7A':cfg.rec==='morph'?'#B05AA0':op?'var(--ok)':'#E0A030';
+    s+=`<path d="M${x-9},196L${x-9},186L${x-3},180L${x-3},190L${x+3},190L${x+3},180L${x+9},186L${x+9},196Z" fill="${col}" stroke="var(--ink)" stroke-width="1.8"/>`;
+    if(cfg.rec==='blocked')s+=`<circle cx="${x}" cy="180" r="8" fill="#C0504D" stroke="var(--ink)" stroke-width="1.6"/>`;
+    if(cfg.rec==='morph')s+=`<circle cx="${x}" cy="180" r="8" fill="#B05AA0" stroke="var(--ink)" stroke-width="1.6"/>`;});
+  // ions postsynaptiques
+  if(cfg.ions&&!fix&&cfg.rec==='open'){SRX.forEach((x,i)=>{const u=(Tm*.8+i*.17)%1;const down=cfg.ions==='Na';const y=down?190+u*50:230-u*40;
+    s+=`<circle cx="${x}" cy="${f1(y)}" r="5" fill="${cfg.ions==='Na'?CNA:'#59C2B0'}" stroke="var(--ink)" stroke-width="1" opacity="${f1(1-u*.4)}"/>`;});}
+  // neurotransmetteur
+  if(!fix&&cfg.nt!=='none'){NTX.forEach((rx,i)=>{const tx=SRX[Math.min(5,Math.round((rx-160)/55))],ph=(cyc*1+i*.06)%1;let x,y,al=1;
+    if(cfg.nt==='diffuse'){const u=clamp(ph*1.3);x=rx+Math.sin(u*8+i)*4;y=160+u*28;al=u>.98?0:1;}
+    else if(cfg.nt==='bind'){x=tx+((i%3)-1)*4;y=187-(i%2)*2;}
+    else if(cfg.nt==='accum'||cfg.nt==='accumHi'){x=rx+Math.sin(Tm*2+i)*4;y=170+(i%3)*9+Math.cos(Tm*1.7+i)*2;al=.95;}
+    else if(cfg.nt==='clear'){x=tx+((i%3)-1)*4;y=187-(i%2)*2;al=1-clamp(cyc*1.4-i*.05);}
+    else if(cfg.nt==='recap'){const u=clamp(cyc*1.6-i*.04);x=tx+(rx-tx)*u;y=187-u*40;al=1-clamp(u-.8)*5;}
+    else {x=rx;y=175;}
+    s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="4" fill="${CNT}" stroke="var(--ink)" stroke-width=".8" opacity="${f1(al)}"/>`;});}
+  // enzyme
+  if(cfg.enz){const ec=cfg.enz==='on'?'#6BAE5A':'#7A7A7A';[[250,178],[350,178]].forEach(([x,y],i)=>{s+=`<path d="M${x},${y}L${x+14},${y-6}A14,14 0 1,0 ${x+14},${y+6}Z" fill="${ec}" stroke="var(--ink)" stroke-width="1.6" transform="rotate(${cfg.enz==='on'?f1(Math.sin(Tm*5+i)*15):0} ${x} ${y})"/>`;});if(cfg.enz==='off')s+=`<path d="M246,168L278,190M278,168L246,190M346,168L378,190M378,168L346,190" stroke="#C0504D" stroke-width="4"/>`;}
+  // transporteur de recapture
+  if(cfg.tr){s+=`<rect x="480" y="152" width="16" height="16" rx="3" fill="${cfg.tr==='on'?'#6BAE5A':'#7A7A7A'}" stroke="var(--ink)" stroke-width="1.8"/>`+(cfg.tr==='off'?`<path d="M474,146L502,174M502,146L474,174" stroke="#C0504D" stroke-width="4"/>`:'');}
+  // PA axone
+  if(cfg.pa&&!fix){const u=clamp(cyc/.25);if(cyc<.3)s+=`<rect x="${f1(20+u*160-10)}" y="76" width="20" height="34" rx="9" fill="${CPA}" stroke="var(--ink)" stroke-width="2"/>`;}
+  return s;
+}
+function texts(list){return list.map(([x,y,t,c,sz,an])=>T2(x,y,t,c||'var(--ink)',sz||12,an)).join('');}
+
+/* ================= LES 5 ÉTAPES ================= */
+const ET={k:0,t0:0};
+const ETN=[
+ {n:'① Arrivée du PA',sub:'Ouverture des canaux Ca²⁺',b:['Un PA arrive au bouton présynaptique.','Les canaux Ca²⁺ s\'ouvrent : du Ca²⁺ entre.'],keep:'<b>①</b> arrivée du PA → ouverture des canaux Ca²⁺ → entrée de Ca²⁺.',more:['Les canaux Ca²⁺ du bouton sont voltage-dépendants : ils s\'ouvrent quand le PA dépolarise la membrane. Sans Ca²⁺, pas d\'exocytose.']},
+ {n:'② Exocytose',sub:'Libération du neurotransmetteur',b:['Les vésicules fusionnent avec la membrane présynaptique.','Le neurotransmetteur est libéré dans la fente : c\'est l\'exocytose.'],keep:'<b>②</b> exocytose : les vésicules fusionnent avec la membrane et libèrent le neurotransmetteur.',more:['Le Ca²⁺ qui est entré déclenche la fusion des vésicules avec la membrane. L\'animation montre quelques vésicules seulement : leur nombre est illustratif.']},
+ {n:'③ Diffusion',sub:'Dans la fente synaptique',b:['Le neurotransmetteur diffuse dans la fente synaptique.','Il se dirige vers la membrane postsynaptique.'],keep:'<b>③</b> diffusion du neurotransmetteur dans la fente.',more:[]},
+ {n:'④ Fixation',sub:'Récepteurs postsynaptiques → PPSE ou PPSI',b:['Le neurotransmetteur se fixe sur les récepteurs postsynaptiques.','Des canaux s\'ouvrent : un PPSE ou un PPSI apparaît.'],keep:'<b>④</b> fixation sur les récepteurs : ouverture de canaux → PPSE ou PPSI.',more:[]},
+ {n:'⑤ Élimination',sub:'Enzyme ou recapture : fin du signal',b:['Le neurotransmetteur est éliminé : l\'enzyme (acétylcholinestérase) le dégrade, ou le bouton le récupère (recapture).','Le signal prend fin.'],keep:'<b>⑤</b> élimination : enzyme (acétylcholinestérase) ou recapture → fin du signal.',more:['Sans élimination, le neurotransmetteur resterait dans la fente : la stimulation serait permanente. C\'est ce que provoquent certaines substances (étape suivante).']}
+];
+const ETC=[{ca:true,ves:'rest',nt:'none',rec:'rest',pa:true},{ves:'fuse',nt:'none',rec:'rest'},{ves:'rest',nt:'diffuse',rec:'rest'},{ves:'rest',nt:'bind',rec:'open',ions:'Na'},{ves:'rest',nt:'clear',rec:'rest',enz:'on',tr:'on'}];
+function etDraw(Tm){const k=ET.k;let s=synScene(Tm,ETC[k]);
+  s+=texts([[300,18,'bouton présynaptique'],[30,150,'axone','var(--ink)',11.5,'start'],[330,300,'neurone postsynaptique (ou cellule cible)','var(--ink)',12.5]]);
+  const lab=['Ca²⁺ : violet · PA : bleu clair','vésicules → fente · neurotransmetteur (bleu)','neurotransmetteur (bleu) dans la fente','récepteurs vert : canaux ouverts (Na⁺ ici = PPSE)','enzyme (vert) · transporteur de recapture (carré vert)'][k];
+  s+=T2(330,340,lab,'var(--accent)',12.5);return s;}
+function etFill(){const o=ETN[ET.k];fillInfo('et',o,o.b);$('#etMore').hidden=!o.more.length;$$('#etChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===ET.k?'true':'false'));}
+renderers.etp=function(Tm){$('#etSvg').innerHTML=etDraw(Tm);};
+(function(){
+  $('#etChips').innerHTML=['① PA / Ca²⁺','② Exocytose','③ Diffusion','④ Fixation','⑤ Élimination'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#etChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;ET.k=+b.dataset.k;ET.t0=T;etFill();});
+  $('#etNext').addEventListener('click',()=>{ET.k=(ET.k+1)%5;ET.t0=T;etFill();});
+  mcq('#etQ',{q:'Prédis : on supprime le Ca²⁺ du milieu extérieur du bouton. Quelle étape est bloquée ?',o:['L\'exocytose (donc pas de libération du neurotransmetteur)','La fixation sur les récepteurs','La dégradation par l\'enzyme','La diffusion dans la fente'],a:0,fb:'Oui : sans Ca²⁺, pas d\'exocytose.'});
+  etFill();
+})();
+
+/* ================= PPSE ET PPSI ================= */
+const PP={k:0,t0:0};
+const PPN=[
+ {n:'① PPSE : excitateur',sub:'Entrée de Na⁺ : dépolarisation locale',b:['Canaux Na⁺ : entrée de Na⁺.','Effet : dépolarisation locale.','Neurotransmetteurs : glutamate (principal excitateur du SNC), acétylcholine (plaque motrice).'],keep:'<b>PPSE :</b> entrée de Na⁺ → dépolarisation locale.',more:['Un PPSE rapproche le potentiel du seuil (− 50 mV), sans l\'atteindre à lui seul : il est local et gradué.']},
+ {n:'② PPSI : inhibiteur',sub:'Entrée de Cl⁻ et/ou sortie de K⁺ : hyperpolarisation',b:['Canaux Cl⁻ (entrée) et/ou K⁺ (sortie).','Effet : hyperpolarisation.','Neurotransmetteurs : GABA, glycine.'],keep:'<b>PPSI :</b> entrée de Cl⁻ et/ou sortie de K⁺ → hyperpolarisation.',more:['Un PPSI éloigne le potentiel du seuil : il rend le déclenchement d\'un PA plus difficile.']},
+ {n:'③ Comparer',sub:'Excitateur ou inhibiteur : le récepteur décide',b:['PPSE : dépolarisation · PPSI : hyperpolarisation.','Leur amplitude s\'amortit avec la distance.','Un neurotransmetteur n\'est pas excitateur ou inhibiteur en soi : c\'est le récepteur qui décide.'],keep:'<b>C\'est le récepteur qui décide :</b> l\'acétylcholine excite le muscle squelettique et ralentit le cœur.',more:[]}
+];
+const ppsF=(ms,t0,A)=>{const d=ms-t0;return d<=0?0:A*(Math.exp(-d/5)-Math.exp(-d/.8))/.5925;};
+function ppDraw(Tm){
+  const k=PP.k,r=clamp((Tm-PP.t0)/2.2);
+  let s=bgR+panel(10,8,620,184)+panel(10,200,620,192);
+  const one=(x0,type)=>{
+    let o=`<path d="M${x0},90L${x0+260},90" stroke="var(--ink)" stroke-width="8"/>`+`<rect x="${x0}" y="20" width="260" height="68" rx="10" fill="#F7EBC2" opacity=".5"/><rect x="${x0}" y="94" width="260" height="90" rx="10" fill="#EFD9E6" opacity=".6"/>`;
+    [0,1,2].forEach(i=>{const rx=x0+50+i*80;o+=`<path d="M${rx-14},90L${rx-14},82L${rx},76L${rx+14},82L${rx+14},90Z" fill="${type?'#59C2B0':'#E0A030'}" stroke="var(--ink)" stroke-width="2"/>`;
+      const u=(Tm*.7+i*.31)%1;o+=`<circle cx="${rx+(i-1)*3}" cy="${f1(40+u*44)}" r="4.5" fill="${CNT}" opacity="${f1(1-u*.2)}"/>`;
+      const v=(Tm*.6+i*.23)%1;if(!type)o+=`<circle cx="${rx}" cy="${f1(90+v*60)}" r="6" fill="${CNA}" stroke="var(--ink)" stroke-width="1"/>`+T2(rx,f1(90+v*60+3.5),'+','#fff',8);
+      else o+=`<circle cx="${rx-6}" cy="${f1(150-v*60)}" r="6" fill="#59C2B0" stroke="var(--ink)" stroke-width="1"/>`+T2(rx-6,f1(150-v*60+3),'−','#fff',9);});
+    return o;};
+  const f={x:70,y:216,w:540,h:150,v0:-90,v1:-40};
+  const dep=t=>-70+ppsF(t*30,4,10),hyp=t=>-70-ppsF(t*30,4,6);
+  s+=hLine(f,-70,'− 70')+hLine(f,-50,'− 50');
+  if(k===0||k===2)s+=one(k===2?20:190,0)+trcLine(trcPath(dep,f,300),CRC,r,5);
+  if(k===1)s+=one(190,1)+trcLine(trcPath(hyp,f,300),'var(--o2)',r,5);
+  if(k===2){s=s.replace(one(20,0),one(20,0))+one(350,1)+trcLine(trcPath(hyp,f,300),'var(--o2)',r,5);
+    s+=T2(40,16,'PPSE : Na⁺ entre','#E7B13A',12,'start')+T2(370,16,'PPSI : Cl⁻ entre / K⁺ sort','var(--o2)',12,'start');
+    s+=T2(600,236,'dépolarisation','#E7B13A',12,'end')+T2(600,356,'hyperpolarisation','var(--o2)',12,'end');}
+  if(k===0)s+=T2(320,16,'PPSE : synapse excitatrice','#E7B13A',13)+T2(600,236,'dépolarisation locale (illustratif)','var(--ink)',12,'end');
+  if(k===1)s+=T2(320,16,'PPSI : synapse inhibitrice','var(--o2)',13)+T2(600,356,'hyperpolarisation (illustratif)','var(--ink)',12,'end');
+  s+=T2(340,386,'temps','var(--muted)',10.5);
+  return s;
+}
+function ppFill(){const o=PPN[PP.k];fillInfo('pp',o,o.b);$('#ppMore').hidden=!o.more.length;$$('#ppChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===PP.k?'true':'false'));}
+renderers.pps=function(Tm){$('#ppSvg').innerHTML=ppDraw(Tm);};
+(function(){
+  $('#ppChips').innerHTML=['① PPSE','② PPSI','③ Comparer'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#ppChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;PP.k=+b.dataset.k;PP.t0=T;ppFill();});
+  $('#ppNext').addEventListener('click',()=>{PP.k=(PP.k+1)%3;PP.t0=T;ppFill();});
+  mcq('#ppQ',{q:'Prédis : l\'ouverture de canaux Cl⁻ (entrée de Cl⁻) sur la membrane postsynaptique provoque :',o:['Un PPSI : hyperpolarisation','Un PPSE : dépolarisation','Un PA','Rien du tout'],a:0,fb:'Oui : entrée de Cl⁻ et/ou sortie de K⁺ → PPSI, hyperpolarisation.'});
+  ppFill();
+})();
+
+/* ================= SOMMATIONS ================= */
+const SM={k:0,t0:0};
+const SMN=[
+ {n:'① Sommation temporelle',sub:'PPS successifs d\'une même synapse',b:['La même synapse est stimulée plusieurs fois de suite.','Les PPS successifs s\'additionnent.','La somme atteint le seuil : un PA naît.'],keep:'<b>Temporelle :</b> PPS successifs d\'une même synapse.',more:[]},
+ {n:'② Sommation spatiale',sub:'PPS simultanés de synapses différentes',b:['Plusieurs synapses sont stimulées en même temps.','Leurs PPS s\'additionnent.'],keep:'<b>Spatiale :</b> PPS simultanés de synapses différentes.',more:[]},
+ {n:'③ Spatio-temporelle',sub:'Les deux à la fois',b:['Plusieurs synapses, plusieurs fois de suite.','C\'est le cas le plus fréquent dans un neurone.'],keep:'<b>Spatio-temporelle :</b> les deux à la fois.',more:['Les valeurs de PPS de l\'animation sont illustratives : elles montrent l\'ordre de grandeur, pas des mesures.']},
+ {n:'④ 5 ms contre 8 ms',sub:'L\'intervalle fait la différence',b:['Intervalle trop long (8 ms) : les PPS ne s\'additionnent pas assez, pas de PA.','Intervalle court (5 ms) : sommation efficace, un PA est déclenché.'],keep:'<b>Je sais faire :</b> 8 ms = pas de sommation efficace · 5 ms = PA déclenché.',more:['Un PPS décroît avec le temps : si la seconde stimulation arrive trop tard, le premier PPS s\'est déjà effacé.']},
+ {n:'⑤ Résultante algébrique',sub:'PPSE + PPSI',b:['Le neurone additionne PPSE et PPSI : résultante algébrique.','Si elle atteint le seuil (− 50 mV) : PA, en un seul point.','Ici le PPSI retranche : le seuil n\'est pas atteint.'],keep:'<b>Résultante ≥ seuil (− 50 mV) → PA</b>, en un seul point (segment initial).',more:['Rôle intégrateur : les dendrites reçoivent, le corps cellulaire somme, le segment initial décide, l\'axone conduit, les terminaisons libèrent le neurotransmetteur.']}
+];
+const SMEV=[
+ [{t:4,s:0,A:13},{t:8,s:0,A:13},{t:12,s:0,A:13}],
+ [{t:6,s:0,A:8},{t:6,s:1,A:8},{t:6,s:2,A:8}],
+ [{t:4,s:0,A:9},{t:6,s:1,A:9},{t:8,s:0,A:9},{t:10,s:1,A:9}],
+ null,
+ [{t:6,s:0,A:12},{t:6,s:1,A:12},{t:6,s:2,A:-10}]
+];
+function smFn(ev){const f=ms=>-70+ev.reduce((a,e)=>a+ppsF(ms,e.t,e.A),0);let tc=null;for(let ms=0;ms<30;ms+=.05)if(f(ms)>=-50){tc=ms;break;}
+  return{f:ms=>{if(tc==null||ms<tc)return f(ms);const tau=1.15+(ms-tc)*1;return tau>=3.2?-70:paV(tau);},tc,raw:f};}
+function smDraw(Tm,k,r){
+  k=k==null?SM.k:k;r=r==null?clamp((Tm-SM.t0)/2.6):r;
+  let s=bgR+panel(10,8,620,176)+panel(10,192,620,200);
+  // neurone
+  s+=`<rect x="300" y="88" width="310" height="18" rx="9" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.4"/><path d="M246,66L300,90L300,104L246,128Z" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.4"/><circle cx="210" cy="97" r="38" fill="#F7EBC2" stroke="var(--ink)" stroke-width="2.4"/>`;
+  const sy=[[60,36],[56,97],[60,158]];
+  sy.forEach(([x,y],i)=>{s+=`<path d="M${x+42},${y}L174,97" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" fill="none"/>`;});
+  const nowMs=r*30;
+  const evs=k===3?SMEV[0].slice(0,0):SMEV[k]||[];
+  const act=new Set();(k===3?[{t:6,s:0},{t:14,s:0}]:evs).forEach(e=>{if(Math.abs(nowMs-e.t)<1.6)act.add(e.s);});
+  sy.forEach(([x,y],i)=>{const inh=k===4&&i===2;s+=`<circle cx="${x+42}" cy="${y}" r="11" fill="${act.has(i)?(inh?'#4A9FD8':CRC):'var(--surface)'}" stroke="var(--ink)" stroke-width="2.2"/>`+T2(x+14,y+4,'S'+(i+1),'var(--ink)',11.5);});
+  s+=T2(210,150,'corps cellulaire','var(--muted)',10.5)+T2(275,52,'cône axonique','var(--accent)',10.5)+T2(470,78,'axone','var(--muted)',10.5);
+  const mk=(ev,fy,fh,lab)=>{const o=smFn(ev),f={x:70,y:fy,w:540,h:fh,v0:-90,v1:40};
+    let g=hLine(f,-50,'− 50')+hLine(f,-70)+trcLine(trcPath(t=>o.f(t*30),f,540),o.tc!=null?CPA:CRC,r,4.5);
+    ev.forEach(e=>{const x=70+e.t/30*540;g+=`<path d="M${x},${fy-2}L${x},${fy+8}" stroke="${e.A<0?'#4A9FD8':CRC}" stroke-width="3"/>`;});
+    return g+T2(610,fy+12,lab(o),'var(--ink)',11.5,'end');};
+  if(k!==3){s+=mk(SMEV[k],214,150,o=>o.tc!=null?'seuil atteint : un PA naît':'seuil non atteint : pas de PA');
+    if(k===4)s+=T2(70,386,'PPSE (S1 + S2) − PPSI (S3) < seuil','var(--muted)',11,'start');}
+  else{const A=15;s+=mk([{t:6,s:0,A},{t:14,s:0,A}],212,70,o=>'intervalle 8 ms : pas de PA')+mk([{t:6,s:0,A},{t:11,s:0,A}],296,70,o=>'intervalle 5 ms : un PA naît');}
+  s+=T2(340,388,'temps (ms)','var(--muted)',10.5);
+  return s;
+}
+function smFill(){const o=SMN[SM.k];fillInfo('sm',o,o.b);$('#smMore').hidden=!o.more.length;$$('#smChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===SM.k?'true':'false'));}
+renderers.som=function(Tm){$('#smSvg').innerHTML=smDraw(Tm);};
+(function(){
+  $('#smChips').innerHTML=['① Temporelle','② Spatiale','③ Spatio-temporelle','④ 5 ms / 8 ms','⑤ PPSE + PPSI'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#smChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;SM.k=+b.dataset.k;SM.t0=T;smFill();});
+  $('#smNext').addEventListener('click',()=>{SM.k=(SM.k+1)%5;SM.t0=T;smFill();});
+  mcq('#smQ',{q:'Prédis : deux PPSE de la même synapse sont séparés de 8 ms (trop long). Que se passe-t-il ?',o:['Pas de sommation efficace : pas de PA','Un PA naît toujours','Le PPSE devient un PPSI','Le seuil disparaît'],a:0,fb:'Oui : un intervalle de 8 ms est trop long. À 5 ms, la sommation est efficace et un PA est déclenché.'});
+  smFill();
+})();
+
+/* ================= SUBSTANCES ET TOXINES ================= */
+const DR={k:0,t0:0};
+const DRN=[
+ {n:'Toxine botulique',sub:'Étape ② : exocytose de l\'ACh bloquée',b:['La libération de l\'acétylcholine est bloquée.','Effet : paralysie flasque.'],keep:'<b>Toxine botulique → ② exocytose bloquée → paralysie flasque.</b>',more:[]},
+ {n:'Curare',sub:'Étape ④ : récepteurs de l\'ACh bloqués',b:['Le curare occupe les récepteurs de l\'acétylcholine.','L\'acétylcholine ne peut plus se fixer : paralysie.'],keep:'<b>Curare → ④ récepteurs bloqués → paralysie.</b> « Curare = Coupe le signal. »',more:[]},
+ {n:'Atropine',sub:'Récepteurs muscariniques de l\'ACh bloqués',b:['L\'atropine bloque les récepteurs muscariniques de l\'acétylcholine.','Effets parasympathiques supprimés : cœur accéléré, pupille dilatée.'],keep:'<b>Atropine → récepteurs muscariniques bloqués → effets parasympathiques supprimés.</b>',more:['Rappel (fiche 34) : l\'acétylcholine ralentit le cœur par ces récepteurs ; les bloquer lève ce frein et accélère le cœur.']},
+ {n:'Organophosphorés',sub:'Étape ⑤ : acétylcholinestérase inhibée',b:['L\'enzyme qui dégrade l\'acétylcholine est inhibée.','L\'acétylcholine s\'accumule : hyperactivation, contractions involontaires.'],keep:'<b>Organophosphorés → ⑤ enzyme inhibée → ACh accumulée.</b> « Overdose d\'ACh. »',more:[]},
+ {n:'Morphine',sub:'Étape ④ : récepteurs opioïdes',b:['La morphine prend la place des endorphines sur les récepteurs opioïdes.','Effets : analgésie, dépendance.'],keep:'<b>Morphine → ④ récepteurs opioïdes (prend la place des endorphines).</b>',more:[]},
+ {n:'Cocaïne',sub:'Étape ⑤ : recapture de la dopamine bloquée',b:['La cocaïne bloque la recapture de la dopamine.','La dopamine reste dans la fente : euphorie, dépendance.'],keep:'<b>Cocaïne → ⑤ recapture de la dopamine bloquée.</b>',more:['Ici, le neurotransmetteur est la dopamine. L\'animation reprend la même scène : seul l\'élément bloqué change.']}
+];
+const DRC=[{ves:'blocked',nt:'none',rec:'rest',ca:true},{ves:'rest',nt:'accum',rec:'blocked'},{ves:'rest',nt:'accum',rec:'blocked'},{ves:'rest',nt:'accumHi',rec:'open',enz:'off',tr:'on',ions:'Na'},{ves:'rest',nt:'accum',rec:'morph'},{ves:'rest',nt:'accumHi',rec:'open',tr:'off',ions:'Na'}];
+const DRL=['exocytose bloquée (croix) : pas de neurotransmetteur dans la fente','récepteurs occupés par le curare (rouge) : l\'ACh ne se fixe plus','récepteurs muscariniques occupés par l\'atropine (rouge)','enzyme inhibée (croix) : l\'ACh s\'accumule, canaux ouverts en permanence','morphine (violet) sur les récepteurs opioïdes, à la place des endorphines','transporteur de recapture bloqué (croix) : la dopamine s\'accumule'];
+function drDraw(Tm){const k=DR.k;let s=synScene(Tm,DRC[k]);
+  s+=texts([[300,18,'bouton présynaptique'],[330,300,'neurone postsynaptique (ou cellule cible)','var(--ink)',12.5],[330,340,DRL[k],'var(--accent)',12.5]]);
+  return s;}
+function drFill(){const o=DRN[DR.k];fillInfo('dr',o,o.b);$('#drMore').hidden=!o.more.length;$$('#drChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===DR.k?'true':'false'));}
+renderers.drg=function(Tm){$('#drSvg').innerHTML=drDraw(Tm);};
+(function(){
+  $('#drChips').innerHTML=['Botulique','Curare','Atropine','Organophosphorés','Morphine','Cocaïne'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#drChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;DR.k=+b.dataset.k;DR.t0=T;drFill();});
+  $('#drNext').addEventListener('click',()=>{DR.k=(DR.k+1)%6;DR.t0=T;drFill();});
+  mcq('#drQ',{q:'Prédis : un insecticide organophosphoré inhibe l\'acétylcholinestérase. Que devient l\'acétylcholine dans la fente ?',o:['Elle s\'accumule : hyperactivation, contractions involontaires','Elle disparaît plus vite','Elle ne se fixe plus sur les récepteurs','Elle n\'est plus libérée'],a:0,fb:'Oui : étape ⑤ bloquée. Sans élimination, la stimulation est permanente.'});
+  drFill();
+})();
+
+/* ================= COMPLÉMENT BAC ================= */
+const BC={k:0,t0:0};
+const BCN=[
+ {n:'① L\'adrénaline',sub:'Médiateur excitateur',b:['L\'adrénaline est un médiateur excitateur.','Elle ouvre, sur la membrane postsynaptique, des canaux Na⁺.'],keep:'<b>Adrénaline :</b> médiateur excitateur · ouvre des canaux Na⁺ postsynaptiques.',more:['Précision : en réalité, l\'adrénaline agit sur des récepteurs couplés à des protéines G, qui modifient l\'ouverture de canaux de façon indirecte ; selon le récepteur, l\'effet peut même être inhibiteur. Au Bac, retiens la version du programme : médiateur excitateur, dépolarisation postsynaptique.']},
+ {n:'② La méthode',sub:'Effet d\'une drogue sur une synapse',b:['① Décrire le schéma de chaque drogue.','② Repérer l\'étape touchée : libération, fixation sur le récepteur, recapture, dégradation.','③ Conclure : excès ou défaut de transmission.','④ Relier à la motricité volontaire et à la baisse des performances.'],keep:'<b>Méthode :</b> décrire → repérer l\'étape → conclure (excès ou défaut) → relier à la motricité.',more:['Production attendue (fiche) : exposé ou texte (15 lignes maximum dans le sujet S) ; affiche : message court sur les méfaits des drogues (format : annexe A).']},
+ {n:'③ Défaut de transmission',sub:'Du cerveau au muscle',b:['Aire motrice → voie motrice → synapse neuro-musculaire → muscle.','Si la libération ou la fixation est bloquée : défaut de transmission.','Conséquence : mouvement affaibli, baisse des performances.'],keep:'<b>Défaut :</b> le signal n\'arrive plus au muscle → baisse des performances.',more:['Exemples de la fiche : toxine botulique (libération bloquée), curare (récepteurs bloqués).']},
+ {n:'④ Excès de transmission',sub:'Du cerveau au muscle',b:['Si l\'élimination est bloquée : excès de transmission.','Conséquence : contractions involontaires, incoordination, baisse des performances.'],keep:'<b>Excès :</b> stimulation permanente → contractions involontaires.',more:['Exemple de la fiche : organophosphorés (acétylcholinestérase inhibée).']}
+];
+function bcDraw(Tm){
+  const k=BC.k;let s=bgR;
+  if(k===0){s=synScene(Tm,{ves:'fuse',nt:'diffuse',rec:'open',ions:'Na'});
+    s+=texts([[300,18,'bouton présynaptique'],[330,300,'adrénaline → canaux Na⁺ ouverts','var(--ink)',12.5],[330,340,'médiateur excitateur : dépolarisation postsynaptique','var(--accent)',12.5]]);}
+  if(k===1){s+=panel(10,8,620,384);
+    ['Décrire le schéma de chaque drogue','Repérer l\'étape touchée','Conclure : excès ou défaut','Relier à la motricité volontaire'].forEach((t,i)=>{const y=40+i*82,a=clamp((Tm-BC.t0)*1.2-i*.45);
+      s+=`<g opacity="${f1(.25+.75*a)}"><rect x="60" y="${y}" width="520" height="58" rx="12" fill="var(--surface)" stroke="${i===3?'var(--accent)':'var(--line)'}" stroke-width="2.4"/><circle cx="96" cy="${y+29}" r="16" fill="var(--accent)" fill-opacity=".25" stroke="var(--accent)" stroke-width="2"/>`+T2(96,y+34,String(i+1),'var(--ink)',15)+T2(130,y+34,t,'var(--ink)',15,'start')+'</g>';});}
+  if(k>=2){s+=panel(10,8,620,384);
+    const bx=[['aire motrice',40],['voie motrice',190],['synapse neuro-musculaire',340],['muscle',500]];
+    bx.forEach(([t,x],i)=>{const w=i===2?140:100;s+=`<rect x="${x}" y="140" width="${w}" height="70" rx="12" fill="${i===2?'#EFD9E6':'var(--surface)'}" stroke="${i===2?'var(--accent)':'var(--line)'}" stroke-width="2.6"/>`+T2(x+w/2,170,t.split(' ')[0],'var(--ink)',12.5)+T2(x+w/2,188,t.split(' ').slice(1).join(' '),'var(--ink)',12.5);});
+    [[140,190],[290,340],[480,500]].forEach(([a,b])=>{s+=`<path d="M${a},175L${b},175M${b-8},169L${b},175L${b-8},181" stroke="var(--muted)" stroke-width="3" fill="none"/>`;});
+    const p=(Tm*.4)%1,x=60+p*500;
+    if(k===2){const blocked=x>340;s+=`<circle cx="${f1(Math.min(x,330))}" cy="108" r="${blocked?6:9}" fill="${CPA}" opacity="${blocked?.3:1}"/><path d="M345,100L365,120M365,100L345,120" stroke="#C0504D" stroke-width="5"/>`;
+      s+=T2(320,270,'défaut : le signal n\'arrive plus au muscle','var(--ink)',14)+T2(320,300,'→ mouvement affaibli → baisse des performances','var(--accent)',13);}
+    if(k===3){const jit=Math.sin(Tm*18)*5;s+=`<circle cx="${f1(Math.min(x,330))}" cy="108" r="9" fill="${CPA}"/>`;
+      for(let i=0;i<4;i++)s+=`<circle cx="${f1(360+i*40+jit)}" cy="${f1(100+Math.sin(Tm*9+i)*8)}" r="5" fill="${CRC}"/>`;
+      s+=T2(320,270,'excès : stimulation permanente du muscle','var(--ink)',14)+T2(320,300,'→ contractions involontaires → baisse des performances','var(--accent)',13);}
+  }
+  return s;
+}
+function bcFill(){const o=BCN[BC.k];fillInfo('bc',o,o.b);$('#bcMore').hidden=!o.more.length;$$('#bcChips .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.k===BC.k?'true':'false'));}
+renderers.bac=function(Tm){$('#bcSvg').innerHTML=bcDraw(Tm);};
+(function(){
+  $('#bcChips').innerHTML=['① Adrénaline','② Méthode','③ Défaut','④ Excès'].map((t,i)=>`<button class="chip" data-k="${i}" aria-pressed="false">${t}</button>`).join('');
+  $('#bcChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;BC.k=+b.dataset.k;BC.t0=T;bcFill();});
+  $('#bcNext').addEventListener('click',()=>{BC.k=(BC.k+1)%4;BC.t0=T;bcFill();});
+  mcq('#bcQ',{q:'Prédis : la dégradation d\'un neurotransmetteur excitateur est bloquée. Que conclure sur la transmission ?',o:['Excès de transmission : stimulation permanente','Défaut de transmission','Aucun effet','La synapse devient électrique'],a:0,fb:'Oui : sans élimination, le neurotransmetteur s\'accumule et stimule en permanence.'});
+  bcFill();
+})();
+
+/* ================= JE LÉGENDE ================= */
+const strip=s=>s.replace(/<text[\s\S]*?<\/text>/g,'');
+function cinqBare(){return strip(synScene(0,{ves:'rest',nt:'accum',rec:'rest',enz:'on',tr:'on'}));}
+function somBare(){return strip(smDraw(0,0,1));}
+const LGS={
+ cinq:{chip:'Synapse : les 5 étapes',draw:cinqBare,L:[
+  {k:'vésicule',mx:110,y:240,side:'R',px:240,py:112},{k:'canaux Ca²⁺',mx:110,y:275,side:'R',px:237,py:160},{k:'récepteur chimio-dépendant',mx:110,y:310,side:'R',px:270,py:188},
+  {k:'neurotransmetteur',mx:400,y:240,side:'R',px:275,py:168},{k:'acétylcholinestérase',mx:400,y:275,side:'R',px:258,py:178},{k:'transporteur de recapture',mx:400,y:310,side:'R',px:488,py:160}],
+  ok:'Synapse chimique : canaux Ca²⁺, vésicules (exocytose), neurotransmetteur, récepteurs chimio-dépendants, enzyme (acétylcholinestérase) et recapture.'},
+ som:{chip:'Sommation au cône axonique',draw:somBare,L:[
+  {k:'PPSE',mx:100,y:360,side:'R',px:170,py:326},{k:'seuil (− 50 mV)',mx:410,y:360,side:'R',px:420,py:318},{k:'PA',mx:330,y:240,side:'R',px:241,py:226},
+  {k:'cône axonique',mx:420,y:150,side:'R',px:275,py:97},{k:'corps cellulaire',mx:150,y:150,side:'R',px:210,py:112}],
+  ok:'Les PPSE se somment ; si la résultante atteint le seuil (− 50 mV) au cône axonique, un PA naît.'}
+};
+const LG={set:'cinq',sel:null,done:{},opts:[]};
+function lDraw(){
+  const S=LGS[LG.set];
+  let s=`<rect width="640" height="400" fill="var(--stage)"/>`+S.draw();
+  S.L.forEach((m,i)=>{const id=i+1,ok=LG.done[id],sel=LG.sel===id,mx=m.mx;
+    s+=`<path class="leader" d="M${mx},${m.y}L${m.px},${m.py}"/><circle cx="${m.px}" cy="${m.py}" r="3" fill="var(--accent)"/>`;
+    s+=`<g class="mkb" data-id="${id}"><circle cx="${mx}" cy="${m.y}" r="13" fill="${ok?'var(--good)':sel?'var(--accent)':'var(--surface)'}" stroke="${ok?'var(--good)':'var(--accent)'}" stroke-width="2.5"/><text x="${mx}" y="${m.y+5}" text-anchor="middle" style="font:800 14px var(--body);fill:${ok||sel?'#fff':'var(--ink)'}">${id}</text></g>`;
+    if(ok)s+=`<text class="lab" x="${m.side==='L'?mx-20:mx+20}" y="${m.y+4}" text-anchor="${m.side==='L'?'end':'start'}">${m.k}</text>`;});
+  $('#lSvg').innerHTML=s;
+  $('#lOpts').innerHTML=LG.opts.map(t=>{const used=Object.values(LG.done).includes(t);return `<button class="o${used?' right':''}" data-t="${t}"${used?' disabled':''}>${t}</button>`;}).join('');
+  $('#lCount').textContent=`${Object.keys(LG.done).length} / ${S.L.length}`;
+  $$('#lSet .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===LG.set?'true':'false'));
+}
+function lNew(){LG.done={};LG.sel=null;LG.opts=shuffle(LGS[LG.set].L.map(m=>m.k));$('#lMsg').className='msg';$('#lMsg').textContent='';lDraw();}
+(function(){
+  $('#lSet').innerHTML=Object.keys(LGS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="false">${LGS[k].chip}</button>`).join('');
+  $('#lSet').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;LG.set=b.dataset.k;lNew();});
+  $('#lSvg').addEventListener('click',e=>{const g=e.target.closest('.mkb');if(!g)return;const id=+g.dataset.id;if(LG.done[id])return;LG.sel=id;$('#lMsg').className='msg';$('#lMsg').textContent=`Repère ${id} : choisis son nom.`;lDraw();});
+  $('#lOpts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||b.disabled)return;
+    if(!LG.sel){$('#lMsg').className='msg';$('#lMsg').textContent="Touche d'abord un repère numéroté sur le schéma.";return;}
+    const S=LGS[LG.set],m=S.L[LG.sel-1];
+    if(b.dataset.t===m.k){LG.done[LG.sel]=m.k;LG.sel=null;$('#lMsg').className='msg good';$('#lMsg').textContent=`Oui : ${m.k}.`;lDraw();
+      if(Object.keys(LG.done).length===S.L.length)$('#lMsg').textContent=S.ok;}
+    else{b.classList.add('wrong');$('#lMsg').className='msg bad';$('#lMsg').textContent="Pas celui-là : regarde la position et le rôle de la structure.";setTimeout(()=>b.classList.remove('wrong'),700);}
+  });
+  $('#lReset').addEventListener('click',lNew);lNew();
+})();
+/* ================= VRAI OU PIÈGE ? ================= */
+const PQ=[
+ {t:"La transmission synaptique chimique comporte cinq étapes.",a:1,fb:"Vrai : PA/Ca²⁺, exocytose, diffusion, fixation, élimination."},
+ {t:"Sans Ca²⁺, l'exocytose n'a pas lieu.",a:1,fb:"Vrai."},
+ {t:"Le neurotransmetteur est éliminé par une enzyme ou par recapture.",a:1,fb:"Vrai."},
+ {t:"Un PPSE est une hyperpolarisation.",a:0,fb:"Piège : PPSE = dépolarisation (entrée de Na⁺) ; PPSI = hyperpolarisation."},
+ {t:"Un PPSI résulte de l'entrée de Cl⁻ et/ou de la sortie de K⁺.",a:1,fb:"Vrai."},
+ {t:"Un neurotransmetteur est excitateur ou inhibiteur en soi.",a:0,fb:"Piège : c'est le récepteur qui décide."},
+ {t:"La sommation temporelle concerne des PPS successifs d'une même synapse.",a:1,fb:"Vrai."},
+ {t:"La sommation spatiale concerne des PPS successifs d'une même synapse.",a:0,fb:"Piège : spatiale = PPS simultanés de synapses différentes."},
+ {t:"Si la résultante atteint − 50 mV au segment initial, un PA naît.",a:1,fb:"Vrai."},
+ {t:"Le curare bloque l'enzyme qui dégrade l'acétylcholine.",a:0,fb:"Piège : le curare bloque les récepteurs de l'acétylcholine ; ce sont les organophosphorés qui inhibent l'enzyme."},
+ {t:"Les organophosphorés provoquent une accumulation d'acétylcholine.",a:1,fb:"Vrai : hyperactivation."},
+ {t:"La toxine botulique bloque l'exocytose de l'acétylcholine.",a:1,fb:"Vrai : paralysie flasque."},
+ {t:"La cocaïne bloque la recapture de la dopamine.",a:1,fb:"Vrai."},
+ {t:"La morphine agit sur les récepteurs opioïdes à la place des endorphines.",a:1,fb:"Vrai."},
+ {t:"L'adrénaline ouvre des canaux Na⁺ postsynaptiques : c'est un médiateur excitateur.",a:1,fb:"Vrai."}
+];
+let pqOrder=[],pqI=0,pqAns=false,pqHist=[];
+function pqDraw(){const c=PQ[pqOrder[pqI]];pqAns=false;$('#pTx').textContent=c.t;$('#pCount').textContent=`Affirmation ${pqI+1} / ${PQ.length}`;$('#pBar').style.width=(pqI/PQ.length*100)+'%';$$('#pO .o').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong');});$('#pM').className='msg';$('#pM').textContent='';$('#pNext').hidden=true;}
+(function(){
+  pqOrder=shuffle(PQ.map((_,i)=>i));
+  $('#pO').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||pqAns)return;pqAns=true;const c=PQ[pqOrder[pqI]],ok=+b.dataset.a===c.a;
+    $$('#pO .o').forEach(x=>{x.disabled=true;if(+x.dataset.a===c.a)x.classList.add('right');});if(!ok)b.classList.add('wrong');
+    $('#pM').className='msg '+(ok?'good':'bad');$('#pM').textContent=(ok?'Oui. ':'Pas tout à fait. ')+c.fb;
+    pqHist.push(ok);$('#pHist').innerHTML=pqHist.map(v=>`<span class="hd ${v?'ok':'ko'}">${v?'✓':'✗'}</span>`).join('');
+    $('#pNext').hidden=false;$('#pNext').textContent=pqI+1<PQ.length?'Suivante':'Recommencer';});
+  $('#pNext').addEventListener('click',()=>{pqI++;if(pqI>=PQ.length){pqI=0;pqOrder=shuffle(PQ.map((_,i)=>i));pqHist=[];$('#pHist').innerHTML='';}pqDraw();});
+  pqDraw();
+})();
+
+/* ================= REMETTRE EN ORDRE ================= */
+const OSETS={
+ cinq:{chip:"Les 5 étapes",steps:["Arrivée du PA : entrée de Ca²⁺", "Exocytose : libération du neurotransmetteur", "Diffusion dans la fente", "Fixation sur les récepteurs : PPSE ou PPSI", "Élimination (enzyme ou recapture)"]},
+ neu:{chip:"Le neurone intégrateur",steps:["Les dendrites reçoivent les messages", "Le corps cellulaire additionne les PPS", "Le segment initial décide : seuil de − 50 mV", "L'axone conduit le PA", "Les terminaisons libèrent le neurotransmetteur"]},
+ met:{chip:"Méthode : effet d'une drogue",steps:["Décrire le schéma de chaque drogue", "Repérer l'étape touchée", "Conclure : excès ou défaut de transmission", "Relier à la motricité volontaire et à la baisse des performances"]}
+};
+let oSet='cinq',oOrd=[],oNextI=0;
+function oDraw(){const S=OSETS[oSet];$('#steps').innerHTML=oOrd.map(i=>`<button class="stepc" data-i="${i}"><span class="num" hidden></span><span>${S.steps[i]}</span></button>`).join('');}
+function oNew(){const S=OSETS[oSet];oNextI=0;oOrd=shuffle(S.steps.map((_,i)=>i));while(oOrd.every((v,k)=>v===k))oOrd=shuffle(oOrd);oDraw();$('#omsg').className='msg';$('#omsg').textContent='';}
+(function(){
+  $('#oSets').innerHTML=Object.keys(OSETS).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===oSet}">${OSETS[k].chip}</button>`).join('');
+  $('#oSets').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;oSet=b.dataset.k;$$('#oSets .chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));oNew();});
+  $('#steps').addEventListener('click',e=>{
+    const b=e.target.closest('.stepc');if(!b||b.disabled)return;const i=+b.dataset.i,S=OSETS[oSet];
+    if(i===oNextI){b.classList.add('ok');b.disabled=true;const nm=b.querySelector('.num');nm.hidden=false;nm.textContent=i+1;oNextI++;
+      if(oNextI===S.steps.length){$('#omsg').className='msg good';$('#omsg').textContent='Bravo : tout est dans le bon ordre.';}else{$('#omsg').className='msg';$('#omsg').textContent="Bien. Quelle est l'étape suivante ?";}}
+    else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);$('#omsg').className='msg bad';$('#omsg').textContent="Pas encore : cette étape vient plus tard.";}
+  });
+  $('#reshuffle').addEventListener('click',oNew);oNew();
+})();
+
+/* ================= QUIZ ================= */
+const QS=[
+ {q:"Cite les 5 étapes de la transmission synaptique chimique.",o:["Arrivée du PA et entrée de Ca²⁺, exocytose, diffusion, fixation sur les récepteurs, élimination", "Fixation, diffusion, exocytose, arrivée du PA, élimination", "Exocytose, myélinisation, diffusion, fixation, sommation", "Arrivée du PA, sommation, recapture, fixation, diffusion"],a:0,e:"Question flash n° 1."},
+ {q:"Distingue sommation temporelle et sommation spatiale.",o:["Temporelle : PPS rapprochés d'une même synapse ; spatiale : PPS simultanés de synapses différentes", "Temporelle : synapses différentes ; spatiale : même synapse", "Aucune différence", "Temporelle : PPSI ; spatiale : PPSE"],a:0,e:"Question flash n° 2."},
+ {q:"Quel est l'effet du curare ? Des organophosphorés ?",o:["Curare : bloque les récepteurs de l'ACh (paralysie) ; organophosphorés : inhibent l'enzyme (hyperactivation)", "Curare : inhibe l'enzyme ; organophosphorés : bloquent les récepteurs", "Les deux bloquent l'exocytose", "Les deux bloquent la recapture"],a:0,e:"Question flash n° 3."},
+ {q:"Sur quels canaux l'adrénaline agit-elle à la membrane postsynaptique ?",o:["Les canaux Na⁺ (effet excitateur)", "Les canaux Cl⁻ (effet inhibiteur)", "Les canaux K⁺", "Les canaux Ca²⁺ présynaptiques"],a:0,e:"Question flash n° 4."},
+ {q:"Quel ion entre dans le bouton à l'arrivée du PA ?",o:["Ca²⁺", "Na⁺", "Cl⁻", "K⁺"],a:0,e:"Sans Ca²⁺, pas d'exocytose."},
+ {q:"Que provoque l'ouverture de canaux Na⁺ postsynaptiques ?",o:["Un PPSE : dépolarisation locale", "Un PPSI : hyperpolarisation", "Un PA direct", "Rien"],a:0,e:"PPSI : Cl⁻ et/ou K⁺."},
+ {q:"Quels sont des neurotransmetteurs inhibiteurs ?",o:["GABA et glycine", "Glutamate et acétylcholine", "Adrénaline et glutamate", "Dopamine seule"],a:0,e:"Glutamate : excitateur principal du SNC."},
+ {q:"À quelle condition un PA naît-il au segment initial ?",o:["Si la résultante algébrique atteint le seuil (− 50 mV)", "Si un seul PPSI arrive", "Si le potentiel est − 70 mV", "Toujours"],a:0,e:"Il naît en un seul point."},
+ {q:"Deux stimulations d'une même synapse sont séparées de 8 ms, puis de 5 ms. Que conclure ?",o:["8 ms : pas de sommation efficace ; 5 ms : sommation efficace, PA déclenché", "8 ms : PA ; 5 ms : pas de PA", "Aucun PA dans les deux cas", "PA dans les deux cas"],a:0,e:"Savoir-faire de la fiche."},
+ {q:"Quelle étape est touchée par la toxine botulique ?",o:["L'exocytose de l'acétylcholine", "La fixation sur les récepteurs", "La recapture", "La dégradation par l'enzyme"],a:0,e:"Paralysie flasque."},
+ {q:"Quelle étape est touchée par la cocaïne ?",o:["La recapture de la dopamine", "L'exocytose", "La diffusion", "L'ouverture des canaux Ca²⁺"],a:0,e:"Euphorie, dépendance."},
+ {q:"Le neurotransmetteur est-il excitateur ou inhibiteur en soi ?",o:["Non : c'est le récepteur qui décide", "Oui, toujours excitateur", "Oui, toujours inhibiteur", "Oui, selon sa couleur"],a:0,e:"Acétylcholine : excite le muscle, ralentit le cœur."}
+];
+let qI=0,qS=0,qA=false,qList=[];
+function startQuiz(){qList=QS.map(q=>{const idx=shuffle(q.o.map((t,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:q.e};});qI=0;qS=0;drawQ();}
+function drawQ(){
+  const box=$('#qbox');
+  if(qI>=qList.length){const p=qS/qList.length;
+    box.innerHTML=`<h2>Résultat</h2><p class="score">${qS} / ${qList.length}</p><p class="lead">${p===1?"Parfait : tu maîtrises le fonctionnement des synapses.":p>=0.7?"Très bien. Relis les pièges de la fiche pour les questions manquées.":"Reprends les onglets « Les 5 étapes » et « Substances et toxines », puis réessaie."}</p><button class="btn primary" id="qRe">Recommencer</button>`;
+    $('#qRe').addEventListener('click',startQuiz);return;}
+  const q=qList[qI];qA=false;
+  box.innerHTML=`<div class="qprog"><span>Question ${qI+1} / ${qList.length}</span><div class="bar"><i style="width:${qI/qList.length*100}%"></i></div></div><p class="qtext">${q.q}</p><div class="opts">${q.o.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div id="qx"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{
+    const b=e.target.closest('.o');if(!b||qA)return;qA=true;const i=+b.dataset.i;
+    $$('#qbox .o').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right');});
+    if(i===q.a)qS++;else b.classList.add('wrong');
+    $('#qx').innerHTML=`<div class="expl">${(i===q.a?'<b>Oui.</b> ':'<b>Pas tout à fait.</b> ')+q.e}</div><div class="row" style="margin-top:12px"><button class="btn primary" id="qN">${qI+1<qList.length?'Question suivante':'Voir le résultat'}</button></div>`;
+    $('#qN').addEventListener('click',()=>{qI++;drawQ();});
+  });
+}
+
+/* ================= ONGLETS ================= */
+function showTab(id){
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id?'true':'false'));
+  $$('section[role=tabpanel]').forEach(s=>s.hidden=s.id!==id);
+  active=id;
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+$('.tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab'),i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=-1;
+  if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;
+  if(n>=0){tabs[n].focus();showTab(tabs[n].dataset.tab);}
+});
+window.__showTab=showTab;
+startQuiz();
+requestAnimationFrame(loop);
+})();
+
+</script>
+<script>
+/* Ajustement automatique des étiquettes (Claude, déc. 2026) : grande taille sur téléphone,
+   réduite seulement si l'étiquette sort du cadre ou touche une voisine. */
+(function(){
+ if(!window.MutationObserver)return;
+ const mq=window.matchMedia('(max-width:640px)');
+ const cache=new Map();let busy=false;
+ function fit(svg){
+  if(!mq.matches)return;const R=svg.getBoundingClientRect();if(!R.width)return;
+  const T=[...svg.querySelectorAll('text')].filter(t=>(t.textContent||'').trim());
+  let fresh=false;
+  T.forEach(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const v=cache.get(k);if(v)t.style.setProperty('font-size',v+'px','important');else fresh=true;});
+  if(!fresh)return;
+  const vb=svg.viewBox&&svg.viewBox.baseVal,sc=vb&&vb.width?R.width/vb.width:1;
+  const info=T.map(t=>{const k=(t.getAttribute('class')||'')+'|'+t.textContent;const cs=getComputedStyle(t);let fs=parseFloat(cs.fontSize)||12;const done=cache.has(k);let min=fs*0.55;
+    if(!done){const white=/255, 255, 255|#fff/i.test(cs.fill),skip=white||t.closest('.mkb')||/mol-lab/.test(t.getAttribute('class')||'');const want=10.5/sc;
+      if(!skip&&fs<want){min=fs;fs=want;t.style.setProperty('font-size',fs+'px','important');}}
+    return {t,k,fs,min,done};});
+  const box=t=>t.getBoundingClientRect();
+  info.forEach(o=>{if(o.done)return;let n=0;while(n++<8){const b=box(o.t);if(b.width===0)break;if(b.left>=R.left-1&&b.right<=R.right+1)break;if(o.fs<=o.min)break;o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');}});
+  info.forEach(o=>{if(o.done)return;let r=o.t.previousElementSibling;while(r&&r.tagName==='text')r=r.previousElementSibling;if(!r||r.tagName!=='rect')return;const C=r.getBoundingClientRect();let b=box(o.t);const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;
+   if(!C.width||cx<C.left||cx>C.right||cy<C.top||cy>C.bottom)return;const lim=Math.min(o.min,o.fs*0.5);let n=0;
+   const ts=o.t.querySelectorAll('tspan');const pitch=ts.length>1?Math.abs(ts[1].getBoundingClientRect().top-ts[0].getBoundingClientRect().top):0;while(n++<12&&(b.width>C.width-8||(pitch>0&&o.fs*sc>pitch*1.1))&&o.fs>lim){o.fs*=0.92;o.t.style.setProperty('font-size',o.fs+'px','important');b=box(o.t);}});
+  for(let pass=0;pass<6;pass++){let ch=false;
+   for(let i=0;i<info.length;i++)for(let j=i+1;j<info.length;j++){const a=info[i],b=info[j];if(a.done&&b.done)continue;const A=box(a.t),B=box(b.t);if(!A.width||!B.width)continue;
+    const ix=Math.min(A.right,B.right)-Math.max(A.left,B.left),iy=Math.min(A.bottom,B.bottom)-Math.max(A.top,B.top);
+    if(ix>-2&&iy>3){[a,b].forEach(o=>{if(!o.done&&o.fs>o.min){o.fs*=0.9;o.t.style.setProperty('font-size',o.fs+'px','important');ch=true;}});}}
+   if(!ch)break;}
+  info.forEach(o=>{if(!o.done)cache.set(o.k,Math.round(o.fs*10)/10);});
+ }
+ const obs=new MutationObserver(ms=>{if(busy)return;busy=true;const S=new Set();ms.forEach(m=>{const s=m.target.closest?m.target.closest('.stagebox svg'):null;if(s)S.add(s);});S.forEach(fit);busy=false;});
+ function start(){document.querySelectorAll('.stagebox svg').forEach(s=>{obs.observe(s,{childList:true,subtree:true});fit(s);});
+  setInterval(()=>{document.querySelectorAll('.stagebox svg').forEach(s=>{if(s.getBoundingClientRect().width)fit(s);});},600);
+  document.addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('.stagebox svg').forEach(fit),60),true);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ mq.addEventListener&&mq.addEventListener('change',()=>cache.clear());
+})();
+</script>
+<!--app:debut-->
+<script type="application/json" id="app-data" data-app>{"numero":35,"gabarit":"A"}</script>
+<script src="../assets/store.js" data-app></script>
+<script src="../assets/app-bridge.js" data-app></script>
+<script src="../assets/plein-ecran.js" data-app></script>
+<!--app:fin--></body></html>
