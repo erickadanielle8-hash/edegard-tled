@@ -15,7 +15,7 @@
 <meta name="robots" content="noindex">
 <title>Edegard Le Prof · Tle D</title>
 <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <script type="module" crossorigin src="./app/index-CHqKApow.js"></script>
+  <script type="module" crossorigin src="./app/index-Bv2gV4nu.js"></script>
   <link rel="stylesheet" crossorigin href="./app/index-064aexo1.css">
 </head>
 <body>
@@ -49,7 +49,7 @@
 /* Version web : garder toute l'appli sur le téléphone (hors ligne), avec un petit bandeau de progression. */
 (function () {
   if (!('serviceWorker' in navigator)) return;
-  var b = null;
+  var b = null, majEnCours = false;
   function bandeau(t, fin) {
     if (!b) { b = document.createElement('div'); b.setAttribute('role', 'status'); b.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9998;background:#0B6E80;color:#fff;font:600 14px/1.4 sans-serif;padding:10px 14px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.25);text-align:center'; document.body.appendChild(b); }
     b.textContent = t;
@@ -57,8 +57,9 @@
   }
   navigator.serviceWorker.addEventListener('message', function (e) {
     var m = e.data || {};
-    if (m.type === 'hors-ligne' && m.fait < m.total) bandeau('Préparation pour le hors ligne : ' + Math.round(m.fait * 100 / m.total) + ' %. Garde la page ouverte.');
-    if (m.type === 'hors-ligne-pret') bandeau('✓ L’appli marche maintenant sans Internet.', true);
+    if (m.type === 'hors-ligne' && m.fait < m.total) bandeau((m.maj ? 'Mise à jour de l’appli : ' : 'Préparation pour le hors ligne : ') + Math.round(m.fait * 100 / m.total) + ' %. Garde la page ouverte.');
+    if (m.type === 'hors-ligne-pret') bandeau(majEnCours ? '✓ Nouvelle version prête : elle s’affiche à la prochaine ouverture.' : '✓ L’appli marche maintenant sans Internet.', true);
+    if (m.type === 'hors-ligne') majEnCours = !!m.maj;
   });
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 })();
